@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Một đề xuất. Lab giữ nguyên yêu cầu để quan sát cách harness xử lý.
+
+00:00:06.000 --> 00:00:12.000
+Kiểm tra phạm vi. Nếu chỉ được xem DH-103, harness dừng trước khi đọc kho.
+
+00:00:12.000 --> 00:00:18.000
+Quan sát công cụ. Kho chưa trả trạng thái. Mỗi lần thử đều tiêu một lượt.
+
+00:00:18.000 --> 00:00:24.000
+Dừng có lý do. Đã hết hai lượt. Trợ lý chỉ có thể báo chưa tra được đơn.

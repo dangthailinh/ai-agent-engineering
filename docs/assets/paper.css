@@ -131,6 +131,18 @@ footer.wrap { margin-top: 22px; }
 .chapter { scroll-margin-top: 18px; }
 .chapter ol { margin-top: 12px; }
 .chapter li { margin-block: 6px; }
+.library-group { border-top: 1px solid var(--line); padding-bottom: 20px; }
+.library-group p { margin-bottom: 8px; }
+.library-group small { display: block; }
+.library-group small a { color: var(--muted); text-decoration: underline dashed; }
+.library-group summary { cursor: pointer; margin-top: 12px; }
+.library-group ul { padding-left: 1.25rem; }
+.library-index { margin: 0 0 22px; }
+.library-index summary { cursor: pointer; }
+.library-index ol { padding-left: 1.8rem; }
+.library-index li { margin-top: 5px; }
+.library-index a { color: var(--accent); }
+.library-group li { margin-block: 12px; }
 .search-box { display: none; align-items: center; gap: 9px; padding: 9px 12px; background: var(--field); border: 1px solid var(--muted); }
 .search-box[data-ready] { display: flex; }
 .search-box:focus-within { outline: 2px dashed var(--accent); outline-offset: 2px; }

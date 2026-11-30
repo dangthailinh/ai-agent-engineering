@@ -90,6 +90,9 @@ def catalog(section, active, title, description, items):
             featured = LESSONS[NUM[DATA["featured_lesson"]]-1]
             spotlight = (f'<p class="video-feature"><a href="{lesson_url(featured)}">'
                          f'Video chuyên đề · {e(featured["title"])}</a></p>')
+            advanced = LESSONS[NUM[DATA["advanced_start"]]-1]
+            spotlight += (f'<p class="video-feature"><a href="{lesson_url(advanced)}">'
+                          f'Học chuyên sâu · {e(advanced["title"])}</a></p>')
         body = (f'<main class="wrap listing" id="main"><div id="bai-hoc">'
                 + intro(root, title, description, crumb) + spotlight + listing + '</div>'
                 + pager(section, idx+1, pages, root) + '</main>')
@@ -105,7 +108,7 @@ def chapters_page():
         parts.append(f'<section class="chapter" id="{chapter["slug"]}"><h2>Chương {idx:02} · '
                      f'{e(chapter["title"])}</h2><p>{e(chapter["desc"])}</p>'
                      f'<ol start="{start}">{links}</ol></section>')
-    desc = "Học theo thứ tự từ nền tảng đến dự án cuối."
+    desc = "Từ vòng lặp của một agent đến harness engineering và các ứng dụng thực tế."
     write("chuong/", "chapters", "Chương", desc, '<main class="wrap" id="main">'
           + intro("../", "Chương", desc) + ''.join(parts) + '</main>')
 
@@ -119,6 +122,42 @@ def search_page():
             '<noscript><p>Danh sách đầy đủ bên dưới có thể tìm bằng chức năng tìm trên trang của trình duyệt.</p></noscript>'
             + rows(LESSONS, "../") + '<script src="../assets/search.js" defer></script>')
     write("tim-kiem/", "search", "Tìm kiếm", desc, '<main class="wrap" id="main">'+body+'</main>')
+
+
+def library_page():
+    description = "Tài liệu gốc theo chương, kèm mục tiếng Việt để đọc song song."
+    groups = []
+    for number, chapter in enumerate(CHAPTERS, 1):
+        references = {}
+        for lesson in chapter["lessons"]:
+            offset = 2 if lesson.get("video_url") else 1
+            for index, section in enumerate(lesson.get("sections", []), offset):
+                for key in section.get("refs", []):
+                    label, url = SOURCES[key]
+                    references.setdefault(url, (label, lesson_url(lesson) + f"#muc-{index}", section["title"]))
+            for label, url in lesson.get("sources", []):
+                references.setdefault(url, (label, lesson_url(lesson), lesson["title"]))
+        if not references:
+            continue
+        first_key, why = chapter["reading_start"]
+        label, url = SOURCES[first_key]
+        _, anchor, section_title = references[url]
+        entries = []
+        for href, (name, target, title) in references.items():
+            if href != url:
+                entries.append(f'<li><a href="{e(href)}">{e(name)} ↗</a>'
+                               f'<small><a href="../{e(target)}">Đọc cùng bài · {e(title)}</a></small></li>')
+        more = (f'<details><summary>{len(entries)} nguồn khác trong chương</summary>'
+                f'<ul>{"".join(entries)}</ul></details>') if entries else ""
+        groups.append(f'<section class="chapter library-group" id="{e(chapter["slug"])}">'
+                      f'<h2>Chương {number:02} · {e(chapter["title"])}</h2>'
+                      f'<p><a href="{e(url)}">{e(label)} ↗</a></p><p>{e(why)}</p>'
+                      f'<small><a href="../{e(anchor)}">Đọc cùng bài · {e(section_title)}</a></small>{more}</section>')
+    shortcuts = ''.join(f'<li><a href="#{e(c["slug"])}">{e(c["title"])}</a></li>' for c in CHAPTERS)
+    index = (f'<details class="library-index"><summary>Chọn chương để đọc</summary>'
+             f'<nav aria-label="Chọn tài liệu theo chương"><ol>{shortcuts}</ol></nav></details>')
+    write("tai-lieu/", "library", "Thư viện tài liệu", description,
+          '<main class="wrap" id="main">' + intro("../", "Thư viện tài liệu", description) + index + ''.join(groups) + '</main>')
 
 
 def video(item):
@@ -274,7 +313,8 @@ def lesson_page(item):
     body = (f'<main class="wrap reader" id="main"><a class="back" href="{catalog_path}#bai-hoc">{icon("back")} Danh mục bài học</a>'
             f'<article><h1>{e(item["title"])}</h1>{meta(item)}<div class="reading-body">{toc}<div class="prose">'
             f'<p>{e(item["goal"])}</p>{sections}</div></div></article><p class="chapter-link">'
-            f'<a href="../../chuong/#{chapter["slug"]}"># Chương {chapter_id:02} · {e(chapter["title"])}</a></p>'
+            f'<a href="../../chuong/#{chapter["slug"]}"># Chương {chapter_id:02} · {e(chapter["title"])}</a>'
+            f' · <a href="../../tai-lieu/#{chapter["slug"]}">Tài liệu của chương</a></p>'
             f'<nav class="neighbors" aria-label="Bài liền kề">{"".join(neighbors)}</nav></main>')
     write(lesson_url(item), "lessons", item["title"], item["goal"], body)
 
@@ -294,6 +334,7 @@ if __name__ == "__main__":
               '<p>Các bài trong danh sách này đã được đăng. <a class="back" href="../../../chuong/">'
               'Xem toàn bộ lộ trình →</a></p></main>')
     chapters_page()
+    library_page()
     search_page()
     for lesson in LESSONS:
         lesson_page(lesson)

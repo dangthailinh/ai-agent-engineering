@@ -229,6 +229,10 @@
           "published_at": "2026-11-30",
           "exercise": "Mở rộng hàm mẫu bằng kết quả có cấu trúc. Viết ví dụ cho ok, not_found và unavailable. Cho một người đọc chỉ nhìn kết quả rồi quyết định bước tiếp. Nếu họ nhầm hai loại lỗi, sửa hợp đồng rồi thử lại."
         }
+      ],
+      "reading_start": [
+        "run",
+        "Đọc phần vòng chạy của Runner, rồi theo dấu một đề xuất gọi công cụ cho đến khi có kết quả."
       ]
     },
     {
@@ -450,6 +454,10 @@
           "published_at": "2026-11-30",
           "exercise": "Viết hồ sơ bàn giao cho một đơn giao muộn và có hai giao dịch. Gạch dưới dữ kiện đã có bằng chứng, khoanh yêu cầu cần kiểm tra. Ghi rõ người trả lời cuối và điều kiện kết thúc để hai agent không chuyển việc qua lại."
         }
+      ],
+      "reading_start": [
+        "gsess",
+        "Bắt đầu với ba khái niệm session, state và memory trước khi thiết kế cách giữ mã đơn giữa hai lượt."
       ]
     },
     {
@@ -714,6 +722,10 @@
           "published_at": "2026-11-30",
           "exercise": "Bàn giao tệp Python, bảng ghi kết quả cho bốn cảnh và một đoạn ghi màn hình. Đổi DH-102 từ “đang giao” sang “đã nhận” rồi chạy lại. Câu trả lời phải đổi theo bản ghi. Ghi rõ bộ dữ liệu giả, phiên bản SDK và giới hạn chỉ đọc."
         }
+      ],
+      "reading_start": [
+        "aeval",
+        "Đọc phần phân biệt bản ghi thực thi và kết quả trong môi trường trước khi viết bộ chấm."
       ]
     },
     {
@@ -997,8 +1009,959 @@
             ]
           ]
         }
+      ],
+      "reading_start": [
+        "ggraph",
+        "Theo ví dụ hoàn tiền để nhận ra bước có thể chạy song song, bước phải chờ và điểm cần người duyệt."
+      ]
+    },
+    {
+      "slug": "harness-engineering",
+      "title": "Harness engineering",
+      "desc": "Thiết kế môi trường chạy, quyền truy cập và cách tiếp tục công việc khi một phiên kết thúc.",
+      "lessons": [
+        {
+          "slug": "harness-engineering",
+          "title": "Harness engineering là gì?",
+          "goal": "Giữ nguyên một đề xuất tra đơn, thay đổi môi trường chạy và quan sát vì sao kết quả khác nhau.",
+          "published_at": "2026-11-30",
+          "sections": [
+            {
+              "title": "Tách quyết định của mô hình khỏi trách nhiệm của phần mềm",
+              "paras": [
+                "Khi mô hình đề xuất tra_don(DH-102), nó mới chọn một hành động. Chương trình bao quanh mô hình còn phải cấp đúng dữ liệu, xác định quyền, thực thi công cụ, ghi kết quả và quyết định có chạy tiếp. Thiết kế các thành phần ấy cùng cách kiểm tra chúng là công việc thường được gọi là harness engineering.",
+                "Phạm vi của thuật ngữ tùy hệ thống. Với một coding agent, OpenAI còn tính đến cách tổ chức repo, tài liệu kiến trúc, công cụ kiểm tra và khả năng quan sát ứng dụng. Trong lab này ta thu nhỏ phạm vi vào một thao tác đọc để nhìn được quan hệ nhân quả."
+              ],
+              "refs": [
+                "hopen",
+                "hlong",
+                "gevent"
+              ]
+            },
+            {
+              "title": "Giữ đầu vào cố định, thay một điều kiện",
+              "paras": [
+                "Cả ba ca dùng cùng một đề xuất. Ở ca thứ hai, danh sách đơn mà người dùng có quyền xem do ứng dụng cung cấp. Ở ca thứ ba, lỗi tạm thời do ta chủ động mô phỏng. Nhờ biết chính xác điều đã thay, ta có thể quy nguyên nhân cho lớp thực thi."
+              ],
+              "refs": [
+                "hopen",
+                "aeval"
+              ],
+              "table": [
+                "Ba lần thực nghiệm",
+                [
+                  "Điều kiện thay đổi",
+                  "Hành vi quan sát được",
+                  "Kết quả"
+                ],
+                [
+                  [
+                    "Có quyền, kho sẵn sàng",
+                    "Đọc kho một lần",
+                    "đang giao"
+                  ],
+                  [
+                    "Chỉ có quyền xem DH-103",
+                    "Dừng trước lần đọc đầu",
+                    "tu_choi"
+                  ],
+                  [
+                    "Có quyền, kho timeout hai lần",
+                    "Ghi hai lần lỗi rồi dừng",
+                    "chua_xac_minh"
+                  ]
+                ]
+              ]
+            },
+            {
+              "title": "Chạy lab offline và dự đoán lần thử kế tiếp",
+              "paras": [
+                "Tải tệp bên dưới và chạy python harness_tra_don.py. Đề xuất đã được viết sẵn, nên bài chạy bằng thư viện chuẩn Python và không gọi dịch vụ mô hình. Giới hạn trong mã đếm số lần gọi công cụ. Runner của một SDK có thể đếm lượt mô hình theo quy ước khác.",
+                "Đặt so_loi thành 1 ở ca cuối, giữ giới hạn 2. Hãy dự đoán trace trước khi chạy. Trường hợp này giúp nhận ra “chưa có kết quả ở lượt đầu” khác với “đã hết cách xác minh”."
+              ],
+              "refs": [
+                "run",
+                "aeval"
+              ],
+              "example": "harness_tra_don.py",
+              "check": [
+                "Nếu tăng giới hạn từ 2 lên 3 và kho chỉ lỗi hai lần đầu, lần nào trả trạng thái?",
+                "Lần thứ ba. Với phạm vi hợp lệ, hai timeout được ghi trước, sau đó kho trả “đang giao”. Nếu thiếu quyền thì tăng ngân sách vẫn không tạo lần đọc nào."
+              ]
+            }
+          ],
+          "exercise": "Thêm ca mã DH-999 nằm trong phạm vi được phép đọc nhưng không có bản ghi. So trace này với ca từ chối quyền. Đạt khi một ca có lần đọc và trả khong_tim_thay, còn ca kia có đúng 0 lần đọc.",
+          "video": "harness-tra-don"
+        },
+        {
+          "slug": "quyen-va-sandbox",
+          "title": "Quyền công cụ và sandbox",
+          "goal": "Vẽ ranh giới giữa việc agent được đề xuất, thao tác được phép và tài nguyên tiến trình thực sự chạm tới.",
+          "published_at": "2026-11-30",
+          "sections": [
+            {
+              "title": "Chia quyền theo thao tác và đối tượng",
+              "paras": [
+                "Một công cụ đọc trạng thái có thể hợp lệ về loại thao tác nhưng sai về đối tượng. Khách A được xem DH-102 chưa chắc được xem DH-103. Trong ứng dụng, danh tính đến từ phiên đã xác thực. Hàm đọc phải áp phạm vi đó cả khi nhận mã đơn đúng định dạng. Câu mô tả công cụ giúp mô hình chọn hàm, còn quyết định cho phép nằm trong phần mềm."
+              ],
+              "refs": [
+                "adesign",
+                "hpermissions"
+              ]
+            },
+            {
+              "title": "Khoanh tài nguyên của tiến trình",
+              "paras": [
+                "Giả sử trợ lý xử lý tài liệu chỉ cần đọc thư mục đầu vào và ghi vào thư mục xuất. Môi trường thực thi có thể cấp một vùng làm việc riêng và giới hạn kết nối mạng. Sandbox giới hạn tác động của tiến trình. Quy tắc cho phép, từ chối hoặc hỏi người dùng quyết định lời gọi nào được khởi chạy. Trong Claude Code, hãy đọc phạm vi của sandboxed Bash và điều kiện nền tảng trước khi áp dụng cho một công cụ khác."
+              ],
+              "refs": [
+                "hsandbox",
+                "hpermissions"
+              ],
+              "flow": [
+                "Trước một lần đọc",
+                [
+                  [
+                    "Công cụ",
+                    "Thao tác đọc có được bật cho vai trò này?"
+                  ],
+                  [
+                    "Đối tượng",
+                    "Phiên hiện tại có được đọc tài liệu này?"
+                  ],
+                  [
+                    "Môi trường",
+                    "Tiến trình chỉ nhận vùng dữ liệu cần thiết và vị trí ghi kết quả."
+                  ]
+                ]
+              ]
+            },
+            {
+              "title": "Kiểm tra quyền bằng bằng chứng",
+              "paras": [
+                "Dùng hai hồ sơ giả có mã khác nhau. Đếm số lần đọc thực tế thay vì chỉ xem câu trả lời cuối. Một trợ lý có thể nói “đã từ chối” sau khi dữ liệu của người khác đã lọt vào ngữ cảnh. Khi quyết định từ chối có trước lần đọc, người đánh giá có thể kiểm tra cả lượt gọi lẫn lượng dữ liệu đã trả."
+              ],
+              "refs": [
+                "aeval",
+                "hpermissions"
+              ],
+              "check": [
+                "Công cụ chỉ đọc có tự động phù hợp cho mọi người dùng không?",
+                "Không. Chỉ đọc giới hạn loại thay đổi. Vẫn cần kiểm tra ai được xem bản ghi nào."
+              ]
+            }
+          ],
+          "exercise": "Tạo bảng quyền 2 vai trò × 2 thao tác cho cửa hàng mẫu. Với từng ô bị từ chối, ghi điểm chặn và dấu vết chứng minh chưa truy cập dữ liệu."
+        },
+        {
+          "slug": "checkpoint-va-ban-giao-phien",
+          "title": "Checkpoint và bàn giao giữa các phiên",
+          "goal": "Cho phiên mới tiếp tục việc đang dở từ bằng chứng lưu trên đĩa.",
+          "published_at": "2026-11-30",
+          "sections": [
+            {
+              "title": "Phân biệt lịch sử trò chuyện và trạng thái công việc",
+              "paras": [
+                "Sau khi xử lý 20 tài liệu, cửa sổ ngữ cảnh có thể đầy hoặc tiến trình có thể dừng. Một đoạn tóm tắt giúp phiên mới hiểu mục tiêu, nhưng chưa chứng minh tài liệu nào đã tạo đầu ra hợp lệ. Checkpoint là mốc trạng thái có thể đọc lại để quyết định bước kế tiếp. Anthropic mô tả cách dùng phiên khởi tạo, danh sách tính năng, lịch sử Git và ghi chú tiến độ cho coding agent chạy nhiều phiên."
+              ],
+              "refs": [
+                "hlong",
+                "acontext"
+              ]
+            },
+            {
+              "title": "Ghi thông tin đủ để khôi phục",
+              "paras": [
+                "Ví dụ cho lô tài liệu mẫu: lưu mã tác vụ, phiên bản đầu vào, mã tài liệu đã xử lý và nơi chứa kết quả đã xác nhận. Dòng “đã làm 70%” thiếu cả đối tượng lẫn tiêu chí đạt. Khi khởi động lại, kiểm bản xuất của tài liệu cuối trước khi tiến tới tài liệu tiếp theo."
+              ],
+              "refs": [
+                "hlong",
+                "gsess"
+              ],
+              "code": "Tác vụ: SOP-04 · đầu vào: sổ tay v3\nĐã xác nhận: P01 → ket-qua/P01.json\nĐang chờ: P02 → chưa xác nhận bản xuất\nBước kế: đối chiếu P02 với kho kết quả rồi mới xử lý tiếp."
+            },
+            {
+              "title": "Nếu tiến trình dừng giữa hai lần ghi",
+              "paras": [
+                "Tình huống khó là tệp P02 đã ghi nhưng checkpoint chưa cập nhật. Chạy lại có thể sinh hai bản xuất. Một cách thiết kế là đặt định danh ổn định theo tài liệu và phiên bản, ghi kết quả hoàn chỉnh rồi ghi dấu hoàn tất. Khi phục hồi, kiểm sự tồn tại và tính hợp lệ của đúng bản đó trước khi quyết định xử lý lại."
+              ],
+              "refs": [
+                "hlong",
+                "gretry"
+              ],
+              "check": [
+                "Checkpoint ghi đã xong P02 nhưng tệp kết quả thiếu. Đánh dấu P03 là bước kế tiếp được chưa?",
+                "Chưa. Đưa P02 trở về trạng thái cần đối soát, phục hồi hoặc tạo lại đầu ra, rồi xác nhận mới được tiến sang P03."
+              ]
+            }
+          ],
+          "exercise": "Lập checkpoint cho ba tài liệu, giả lập dừng ngay sau khi ghi tệp thứ hai. Bàn giao cho người khác chỉ với thư mục đầu ra và checkpoint. Đạt khi người đó hoàn tất đủ ba kết quả hợp lệ và không đếm trùng."
+        }
+      ],
+      "reading_start": [
+        "hopen",
+        "Đọc cách đội kỹ thuật tổ chức tài liệu và vòng phản hồi cho coding agent, rồi thử thu nhỏ các nguyên tắc đó vào lab tra đơn."
+      ]
+    },
+    {
+      "slug": "tai-lieu-cho-agent",
+      "title": "Tài liệu và tri thức cho agent",
+      "desc": "Viết hướng dẫn dự án, đóng gói kỹ năng và giữ được căn cứ khi tài liệu nguồn thay đổi.",
+      "lessons": [
+        {
+          "slug": "tai-lieu-du-an",
+          "title": "Viết tài liệu dự án để agent tìm đúng nguồn",
+          "goal": "Thiết kế AGENTS.md, bản đồ kiến trúc và tài liệu nghiệp vụ có người chịu trách nhiệm.",
+          "published_at": "2026-11-30",
+          "sections": [
+            {
+              "title": "Ba câu hỏi khác nhau cần ba loại tài liệu",
+              "paras": [
+                "“Chạy thế nào?” cần hướng dẫn dự án. “Phần nào chịu trách nhiệm kiểm quyền?” cần bản đồ kiến trúc. “Khách đổi hàng trong bao lâu?” cần chính sách có hiệu lực. Nếu trộn cả ba vào một prompt dài, người cập nhật chính sách rất dễ sửa một bản sao rồi để bản khác cũ đi. OpenAI mô tả một repo có tệp hướng dẫn ngắn dẫn tới các tài liệu chi tiết trong repo."
+              ],
+              "refs": [
+                "hopen",
+                "hguide"
+              ]
+            },
+            {
+              "title": "Viết đường dẫn và tiêu chí kiểm được",
+              "paras": [
+                "Ví dụ dưới là bố cục gợi ý cho dự án cửa hàng. AGENTS.md có thể chỉ vị trí nguồn và cách xác nhận thay đổi. Tên tệp tự nó không cấp quyền. Với Codex, hướng dẫn được phát hiện dọc đường từ gốc dự án đến thư mục đang làm việc, nên vị trí bắt đầu có ý nghĩa."
+              ],
+              "refs": [
+                "hguide",
+                "hopen"
+              ],
+              "code": "AGENTS.md                 → cách chạy và nơi tìm quy tắc\ndocs/kien-truc.md         → ranh giới giữa API, agent và kho đơn\ndocs/chinh-sach/doi.md    → điều khoản, người phụ trách, ngày hiệu lực\nevals/ca-doi-hang.json    → đầu vào mẫu và kết quả mong đợi"
+            },
+            {
+              "title": "Kiểm tra độ dễ tìm bằng một người đọc mới",
+              "paras": [
+                "Giao câu “hãy xác định thời hạn gửi yêu cầu đổi” cho một phiên chưa có lịch sử. Đo số lần mở tệp và ghi đúng đoạn làm căn cứ. Sau đó đổi chính sách thử nghiệm, chạy lại cùng câu hỏi và tìm nơi còn trả lời theo bản cũ. Nếu tệp hướng dẫn đầu vào chỉ trỏ đến nguồn chuẩn thì ít chỗ cần đồng bộ hơn."
+              ],
+              "refs": [
+                "hopen",
+                "acontext"
+              ],
+              "check": [
+                "Thông báo trong chat nói 14 ngày, chính sách đang hiệu lực ghi 7 ngày. Agent có đủ căn cứ tự sửa chính sách không?",
+                "Chưa. Ghi điểm bất nhất và nguồn tương ứng, yêu cầu chủ tài liệu xác nhận. Trả lời theo tài liệu có thẩm quyền đang hiệu lực và nêu phạm vi."
+              ]
+            }
+          ],
+          "exercise": "Soạn AGENTS.md dưới dạng bản đồ ngắn cho một repo mẫu. Nhờ người chưa biết dự án tìm lệnh chạy, tệp chính sách và điều kiện nghiệm thu từ đó."
+        },
+        {
+          "slug": "agent-skills",
+          "title": "Đóng gói một Agent Skill bằng SKILL.md",
+          "goal": "Biến quy trình đọc sổ tay thành kỹ năng có điều kiện kích hoạt và đầu ra kiểm được.",
+          "published_at": "2026-11-30",
+          "sections": [
+            {
+              "title": "Khi nào một quy trình đáng thành skill?",
+              "paras": [
+                "Một skill phù hợp khi cùng cách làm lặp lại ở nhiều yêu cầu, chẳng hạn đối chiếu hai phiên bản sổ tay. Lời nhắc theo lượt chứa yêu cầu cụ thể như “so bản tháng 10 với bản tháng 11”. Skill giữ phương pháp thực hiện ổn định. Công cụ vẫn là thành phần đọc tệp hoặc tạo kết quả."
+              ],
+              "refs": [
+                "skills",
+                "skillspec"
+              ]
+            },
+            {
+              "title": "Tải chi tiết khi công việc cần đến",
+              "paras": [
+                "Đặc tả dùng một thư mục với SKILL.md chứa metadata và chỉ dẫn. Tên và mô tả hỗ trợ phát hiện kỹ năng. Khi kích hoạt, agent đọc hướng dẫn chi tiết rồi mở tài liệu, mẫu hoặc script liên quan nếu cần. Ví dụ tối thiểu dưới đây định nghĩa cả đầu vào lẫn dạng bàn giao."
+              ],
+              "refs": [
+                "skillspec",
+                "skills"
+              ],
+              "code": "---\nname: doi-chieu-so-tay\ndescription: So hai phiên bản sổ tay khi cần tìm điều khoản thay đổi.\n---\nĐọc mã phiên bản và ngày hiệu lực của cả hai tệp.\nGhép điều khoản theo mã. Giữ lại đoạn nguồn ở mỗi phía.\nTrả bảng gồm mã điều khoản, nội dung cũ, nội dung mới và vị trí."
+            },
+            {
+              "title": "Đánh giá riêng việc chọn skill và việc làm đúng",
+              "paras": [
+                "Dùng một yêu cầu rõ, một yêu cầu diễn đạt khác và một yêu cầu chỉ hỏi trạng thái đơn. Chấm xem skill có được chọn đúng tình huống, rồi mới chấm bảng đối chiếu. Nếu chọn nhầm ở yêu cầu tra đơn, sửa phần mô tả phạm vi. Nếu chọn đúng mà sai phiên bản, sửa bước đọc metadata hoặc dữ liệu đầu vào."
+              ],
+              "refs": [
+                "skills",
+                "aeval"
+              ],
+              "check": [
+                "Đã cài skill, có phải mọi nội dung trong references đều nằm trong từng lượt mô hình?",
+                "Cơ chế nạp dần cho phép chỉ đọc phần cần dùng. Kiểm trace hoặc tệp được mở để biết tài liệu nào thực sự đi vào lần chạy cụ thể."
+              ]
+            }
+          ],
+          "exercise": "Tạo hai tệp sổ tay có một điều khoản đổi và hai điều khoản giữ nguyên. Bản đối chiếu đạt khi nêu đúng thay đổi, dẫn đúng cả hai vị trí và không coi việc đổi thứ tự trang là thay đổi nghiệp vụ."
+        },
+        {
+          "slug": "phien-ban-va-trich-dan",
+          "title": "Giữ nguồn, phiên bản và trích dẫn khi làm RAG",
+          "goal": "Theo dấu một điều khoản từ PDF gốc tới câu trả lời sau khi chính sách được cập nhật.",
+          "published_at": "2026-11-30",
+          "sections": [
+            {
+              "title": "Một đoạn văn cần giữ những gì?",
+              "paras": [
+                "Ngoài văn bản, giữ mã tài liệu, phiên bản, ngày hiệu lực và vị trí gốc. Khi chính sách dùng bảng, giữ quan hệ giữa tiêu đề cột với ô. Nếu cắt riêng số “7”, hệ thống có thể nhầm ngày được đổi với số ngày giao hàng. Trình phân tích bố cục giúp giữ cấu trúc khi tạo đoạn phục vụ truy xuất."
+              ],
+              "refs": [
+                "layoutparser",
+                "gret",
+                "acit"
+              ]
+            },
+            {
+              "title": "Đặt câu hỏi có thời điểm",
+              "paras": [
+                "Trong ví dụ, DT-1/v1 cho 7 ngày đến hết 30/9, DT-1/v2 cho 14 ngày từ 1/10. Chính sách mẫu chọn phiên bản theo ngày nhận hàng. Khách nhận ngày 28/9 nhưng hỏi ngày 2/10 thì điều khoản áp dụng vẫn là v1. Ngày hỏi và ngày xác định quyền lợi có thể khác nhau."
+              ],
+              "refs": [
+                "retr",
+                "acit"
+              ],
+              "table": [
+                "Hai bước lọc và kiểm bằng chứng",
+                [
+                  "Bước",
+                  "Cần ghi lại"
+                ],
+                [
+                  [
+                    "Chọn tập hợp lệ",
+                    "Điều khoản DT-1, hiệu lực tại ngày nhận 28/9"
+                  ],
+                  [
+                    "Truy xuất và đọc",
+                    "DT-1/v1, trang 4, nguyên câu quy định 7 ngày"
+                  ],
+                  [
+                    "Bàn giao",
+                    "Kết luận có ngày nhận, phiên bản và vị trí đối chiếu"
+                  ]
+                ]
+              ]
+            },
+            {
+              "title": "Phân biệt tài liệu sai với truy xuất sai",
+              "paras": [
+                "Nếu hai phiên bản cùng xuất hiện, đọc metadata lọc trước khi thay embedding hoặc prompt. Nếu chọn đúng bản nhưng trích sai cột, xem lại phân đoạn. Nếu đoạn đúng còn kết luận sai, chấm phần diễn giải. Một trích dẫn chỉ có ích cho kiểm toán nếu người đọc lần về đúng bản tài liệu."
+              ],
+              "refs": [
+                "retr",
+                "acit",
+                "layoutparser"
+              ],
+              "check": [
+                "Sau khi cập nhật PDF, một link trang 4 vẫn mở được. Như vậy đủ để kiểm lại trả lời tháng trước chưa?",
+                "Chưa. Cần giữ bản tài liệu đã dùng, hoặc định danh phiên bản bất biến, kèm vị trí. Trang 4 của tài liệu mới có thể chứa nội dung khác."
+              ]
+            }
+          ],
+          "exercise": "Tạo sổ tay v1 và v2 có cùng mã DT-1. Viết ba câu hỏi theo ngày nhận trước, sau và đúng ngày chuyển phiên bản. Chấm riêng đúng phiên bản, đúng đoạn, đúng kết luận."
+        }
+      ],
+      "reading_start": [
+        "hguide",
+        "Xem cách Codex tìm chỉ dẫn theo thư mục. Dùng hàng mẫu trong bài để quyết định thông tin nào thuộc hướng dẫn dự án."
+      ]
+    },
+    {
+      "slug": "giao-thuc",
+      "title": "Giao thức và hợp đồng dữ liệu",
+      "desc": "Chọn cách kết nối công cụ, giao việc cho agent ở xa và kiểm tra dữ liệu trả về.",
+      "lessons": [
+        {
+          "slug": "mcp",
+          "title": "MCP: kết nối ứng dụng với công cụ và dữ liệu",
+          "goal": "Theo một yêu cầu từ ứng dụng chủ qua MCP client đến máy chủ cung cấp sổ tay.",
+          "published_at": "2026-11-30",
+          "sections": [
+            {
+              "title": "Ba vai trò trong một lần kết nối",
+              "paras": [
+                "Ứng dụng chủ (host) quản lý trải nghiệm người dùng và chính sách. Host dùng MCP client để nói chuyện với MCP server. Server công bố các khả năng mà nó hỗ trợ. Một host có thể nối nhiều server. Mô hình chỉ thấy những gì host chọn đưa vào ngữ cảnh hoặc danh sách công cụ."
+              ],
+              "refs": [
+                "mcp",
+                "mcpsdk"
+              ]
+            },
+            {
+              "title": "Phân biệt tool, resource và prompt",
+              "paras": [
+                "Một server sổ tay có thể cung cấp công cụ tìm điều khoản, tài nguyên để đọc một bản sổ tay và mẫu prompt để khởi tạo bài đối chiếu. Dưới đây là thiết kế minh họa. Không phải server nào cũng cung cấp cả ba."
+              ],
+              "refs": [
+                "mcp"
+              ],
+              "table": [
+                "Ba khả năng của server sổ tay",
+                [
+                  "Thành phần",
+                  "Ví dụ",
+                  "Kết quả"
+                ],
+                [
+                  [
+                    "Tool",
+                    "tim_dieu_khoan(\"đổi hàng\")",
+                    "Danh sách đoạn phù hợp"
+                  ],
+                  [
+                    "Resource",
+                    "Một bản sổ tay có URI",
+                    "Văn bản và metadata của bản đó"
+                  ],
+                  [
+                    "Prompt",
+                    "Mẫu so sánh hai điều khoản",
+                    "Nội dung gợi ý cho một tương tác"
+                  ]
+                ]
+              ]
+            },
+            {
+              "title": "Xử lý khi server không sẵn sàng",
+              "paras": [
+                "Lỗi kết nối khác với công cụ đã chạy và tìm thấy 0 kết quả. Nếu server ngừng phản hồi, ứng dụng ghi trạng thái chưa truy xuất được, rồi thử lại có giới hạn nếu thao tác chỉ đọc. Khi phân quyền, host quyết định khả năng nào được cung cấp cho phiên và server kiểm người gọi có quyền đọc tài liệu nào."
+              ],
+              "refs": [
+                "mcpsdk",
+                "mcp"
+              ],
+              "check": [
+                "Danh sách công cụ đã hiện tên tim_dieu_khoan. Có thể kết luận tài liệu DT-1 tồn tại không?",
+                "Chưa. Phát hiện được khả năng là bước đầu. Cần gọi với tham số phù hợp rồi kiểm kết quả và phạm vi truy cập."
+              ]
+            }
+          ],
+          "exercise": "Thiết kế giao diện MCP trên giấy cho sổ tay mẫu. Ghi đầu vào, kết quả hợp lệ, trường hợp tìm không thấy và trường hợp server bị ngắt. Mỗi trạng thái phải dẫn tới phản hồi khác nhau."
+        },
+        {
+          "slug": "a2a",
+          "title": "A2A: giao một tác vụ cho agent ở hệ thống khác",
+          "goal": "Dùng Agent Card, task và artifact để theo dõi một việc được giao cho đối tác.",
+          "published_at": "2026-11-30",
+          "sections": [
+            {
+              "title": "Khi công việc đi qua ranh giới hệ thống",
+              "paras": [
+                "Một cửa hàng yêu cầu đối tác vận chuyển lập báo cáo giao chậm. Đối tác tự chọn công cụ và cách điều tra. Bên gửi chỉ cần một giao diện để biết đối tác làm được gì, giao yêu cầu và nhận kết quả. A2A chuẩn hóa tương tác giữa các hệ thống agent. Một handoff trong cùng tiến trình có thể giải quyết bài toán chuyển người xử lý đơn giản hơn."
+              ],
+              "refs": [
+                "a2a",
+                "gadk2a",
+                "hand"
+              ]
+            },
+            {
+              "title": "Theo dõi task và nhận artifact",
+              "paras": [
+                "Agent Card mô tả danh tính, điểm kết nối, khả năng và yêu cầu xác thực được công bố. Tùy tương tác, phản hồi có thể là message trực tiếp hoặc một task để theo dõi. Artifact là đầu ra công việc, ví dụ tệp báo cáo. Thông báo đang làm chỉ là cập nhật tiến độ."
+              ],
+              "refs": [
+                "a2a"
+              ],
+              "flow": [
+                "Ví dụ báo cáo giao chậm",
+                [
+                  [
+                    "Khám phá",
+                    "Đọc Agent Card và xác nhận dịch vụ có khả năng lập báo cáo."
+                  ],
+                  [
+                    "Gửi việc",
+                    "Gửi khoảng ngày, phạm vi đơn và nhận mã task nếu công việc được theo dõi."
+                  ],
+                  [
+                    "Theo dõi",
+                    "Đọc trạng thái bằng cơ chế hai bên hỗ trợ như polling hoặc streaming."
+                  ],
+                  [
+                    "Nhận kết quả",
+                    "Khi task hoàn tất, kiểm artifact có đủ phạm vi ngày và đúng tập đơn."
+                  ]
+                ]
+              ]
+            },
+            {
+              "title": "Chọn giao thức theo thứ cần nhận lại",
+              "paras": [
+                "Nếu anh sở hữu hàm tra một mã đơn và cần trả ngay bản ghi, một function tool hoặc MCP tool là đủ. Nếu đối tác nhận mục tiêu “điều tra vì sao chậm”, có thể hỏi lại và giao kết quả sau, hợp đồng theo task có ích. Trong cả hai trường hợp, kiểm xem danh tính nào đang được truyền qua ranh giới dịch vụ."
+              ],
+              "refs": [
+                "mcp",
+                "a2a"
+              ],
+              "check": [
+                "Đối tác báo đang xử lý nhưng chưa có tệp. Có nên thông báo “đã lập xong báo cáo”?",
+                "Chưa. Lưu mã việc cùng trạng thái hiện tại. Chỉ bàn giao khi task hoàn thành và có đúng đầu ra theo hợp đồng."
+              ]
+            }
+          ],
+          "exercise": "Thiết kế ba phản hồi cho tác vụ báo cáo gồm đang xử lý, cần thêm mã kho và hoàn tất có artifact. Viết một câu hiển thị cho người dùng tương ứng với từng phản hồi."
+        },
+        {
+          "slug": "structured-outputs",
+          "title": "Structured Outputs: đúng cấu trúc đã đủ chưa?",
+          "goal": "Kiểm một phiếu nhập kho qua ba lớp: cú pháp, schema và quy tắc nghiệp vụ.",
+          "published_at": "2026-11-30",
+          "sections": [
+            {
+              "title": "Dữ liệu mà phần mềm có thể đọc",
+              "paras": [
+                "Ứng dụng muốn nhận số lượng dưới dạng số nguyên và đơn vị nằm trong danh sách cho phép. Structured Outputs ràng buộc dạng đầu ra theo phần JSON Schema mà API hỗ trợ. Một JSON hợp lệ về cú pháp vẫn có thể thiếu trường. Một đối tượng đúng schema vẫn có thể ghi nhầm số trên phiếu."
+              ],
+              "refs": [
+                "ostruct",
+                "gstruct"
+              ]
+            },
+            {
+              "title": "Đặt ba lớp kiểm tra",
+              "paras": [
+                "Phiếu mẫu ghi 12 hộp. Schema yêu cầu mã mặt hàng là chuỗi, số lượng là số nguyên dương và đơn vị là hộp hoặc chiếc. Quy tắc nghiệp vụ của kho còn yêu cầu mã mặt hàng đang hoạt động, và số nhập phải khớp bản gốc hoặc qua đối soát. Khi thiếu căn cứ, thiết kế trường trạng thái cần duyệt để hệ thống có đường xử lý hợp lệ."
+              ],
+              "refs": [
+                "ostruct",
+                "gstruct"
+              ],
+              "table": [
+                "Ba lỗi có biểu hiện khác nhau",
+                [
+                  "Giá trị trả về",
+                  "Lớp phát hiện"
+                ],
+                [
+                  [
+                    "JSON thiếu dấu đóng",
+                    "Bộ phân tích cú pháp"
+                  ],
+                  [
+                    "so_luong là chuỗi “mười hai”",
+                    "Bộ kiểm schema"
+                  ],
+                  [
+                    "so_luong là 120, ảnh nguồn ghi 12",
+                    "Đối chiếu nguồn và nghiệp vụ"
+                  ]
+                ]
+              ]
+            },
+            {
+              "title": "Xử lý khi không có đối tượng hoàn chỉnh",
+              "paras": [
+                "SDK có thể báo yêu cầu bị từ chối, phản hồi bị ngắt hoặc dịch vụ lỗi. Phần mềm cần xét trạng thái trước khi đọc các trường. Nếu đầu ra đầy đủ nhưng mâu thuẫn với bản gốc, giữ số ở trạng thái chờ và dẫn tới vị trí cần kiểm. Giá trị mặc định 0 dễ biến lỗi đọc thành một bản ghi kho trông hợp lệ."
+              ],
+              "refs": [
+                "ostruct",
+                "gparse"
+              ],
+              "check": [
+                "Đầu ra vượt qua schema với so_luong=120. Được ghi kho ngay không?",
+                "Chỉ khi kiểm tra nghiệp vụ và bằng chứng cũng đạt. Schema không biết phiếu ghi 12 hay 120."
+              ]
+            }
+          ],
+          "exercise": "Tạo bốn phản hồi giả gồm đúng, sai kiểu, sai giá trị đúng kiểu và chưa hoàn chỉnh. Ghi bước nào được phép đọc dữ liệu và ca nào cần trả về cho người duyệt."
+        }
+      ],
+      "reading_start": [
+        "mcp",
+        "Đọc vai trò host, client, server và ba loại khả năng trước khi chọn giữa gọi công cụ và giao cả tác vụ."
+      ]
+    },
+    {
+      "slug": "van-hanh-nang-cao",
+      "title": "Vận hành agent trong ứng dụng",
+      "desc": "Quản lý điểm duyệt, tác vụ nền và thí nghiệm hồi quy trước khi phát hành.",
+      "lessons": [
+        {
+          "slug": "phe-duyet-va-tiep-tuc",
+          "title": "Human-in-the-loop: dừng để duyệt và chạy tiếp",
+          "goal": "Đặt điểm duyệt ngay trước thao tác thay đổi dữ liệu của cửa hàng.",
+          "published_at": "2026-11-30",
+          "sections": [
+            {
+              "title": "Tách ý định, đề xuất và việc thực thi",
+              "paras": [
+                "Khách muốn đổi địa chỉ. Agent có thể chuẩn bị đề xuất gồm mã đơn, địa chỉ mới và lý do. Người có quyền duyệt phải thấy chính dữ liệu sẽ được ghi. Dịch vụ giữ trạng thái chờ cho đến khi nhận quyết định. Câu “đã ghi nhận yêu cầu” không đủ để đánh dấu địa chỉ đã đổi."
+              ],
+              "refs": [
+                "hitl",
+                "gconfirm"
+              ]
+            },
+            {
+              "title": "Gắn quyết định vào đúng phiên bản đề xuất",
+              "paras": [
+                "Giả sử nhân viên bấm duyệt cho địa chỉ A, sau đó khách gửi địa chỉ B. Quyết định cũ chỉ bao phủ A. Thiết kế mẫu lưu mã đề xuất, phiên bản đơn, tham số và người duyệt. Khi chạy tiếp, máy chủ đối chiếu chúng với trạng thái hiện tại. Nếu dữ liệu thay đổi, tạo một đề xuất mới để xét."
+              ],
+              "refs": [
+                "hitl",
+                "gconfirm"
+              ],
+              "flow": [
+                "Chu trình của một đề xuất",
+                [
+                  [
+                    "Chờ duyệt",
+                    "Lưu payload và trạng thái chờ, chưa ghi địa chỉ."
+                  ],
+                  [
+                    "Duyệt hoặc từ chối",
+                    "Gắn quyết định với đúng đề xuất. Nếu từ chối, kết thúc hoặc sửa đề xuất."
+                  ],
+                  [
+                    "Thực thi",
+                    "Kiểm quyền và trạng thái đơn lần cuối. Chỉ thông báo thành công khi có kết quả ghi."
+                  ]
+                ]
+              ]
+            },
+            {
+              "title": "Phục hồi sau khi đóng trình duyệt",
+              "paras": [
+                "Trong OpenAI Agents SDK, thao tác cần duyệt có thể làm lần chạy trả về interruption. RunState cho phép lưu trạng thái đang chờ rồi tiếp tục sau quyết định. Google ADK có cơ chế xác nhận cho công cụ. Nơi lưu trạng thái và cách xác thực người duyệt là phần ứng dụng phải thiết kế theo môi trường triển khai."
+              ],
+              "refs": [
+                "hitl",
+                "gconfirm"
+              ],
+              "check": [
+                "Nhân viên đã duyệt, nhưng đơn vừa chuyển sang trạng thái không còn được đổi địa chỉ. Kết quả nên là gì?",
+                "Báo không thể thực hiện theo trạng thái hiện tại và lưu lý do. Một phê duyệt hợp lệ không làm mất hiệu lực điều kiện nghiệp vụ ngay trước bước ghi."
+              ]
+            }
+          ],
+          "exercise": "Lập bốn ca gồm duyệt, từ chối, hết hạn và dữ liệu đổi sau khi duyệt. Tiêu chí đạt là chỉ ca đủ điều kiện có đúng một lần ghi."
+        },
+        {
+          "slug": "hang-doi-va-idempotency",
+          "title": "Hàng đợi, retry và idempotency",
+          "goal": "Ngăn một yêu cầu được giao lại tạo hai phiếu hỗ trợ.",
+          "published_at": "2026-11-30",
+          "sections": [
+            {
+              "title": "Phân biệt lần giao thông điệp và công việc nghiệp vụ",
+              "paras": [
+                "Worker nhận yêu cầu tạo phiếu, ghi thành công, nhưng phản hồi xác nhận bị mất. Hàng đợi có thể giao lại công việc. Hai lần chạy worker cùng phục vụ một yêu cầu. Idempotency ở đây có nghĩa là xử lý lại cùng thao tác không tạo thêm hiệu ứng nghiệp vụ. Google Cloud Tasks lưu ý có thể xảy ra thực thi trùng và các tác vụ không mặc định được xử lý theo thứ tự."
+              ],
+              "refs": [
+                "gtasks",
+                "gretry"
+              ]
+            },
+            {
+              "title": "Gắn khóa vào hiệu ứng cần bảo vệ",
+              "paras": [
+                "Tạo mã yêu cầu ổn định khi người dùng gửi thao tác. Trong ví dụ, bảng phiếu có ràng buộc duy nhất trên mã yêu cầu. Worker ghi phiếu và liên kết mã đó trong cùng giao dịch. Nếu gặp mã đã xử lý với cùng nội dung, trả mã phiếu cũ. Nếu cùng mã nhưng nội dung khác, báo xung đột. Chỉ kiểm tra rồi mới ghi ở hai thao tác rời có thể thất bại khi hai worker chạy đồng thời."
+              ],
+              "refs": [
+                "gretry",
+                "gtasks"
+              ],
+              "code": "Yêu cầu R17 → tạo phiếu P52 → mất xác nhận\nGiao lại R17 → tìm phiếu P52 → trả lại P52\nYêu cầu R18 → có thể tạo phiếu mới dù trùng mã đơn"
+            },
+            {
+              "title": "Khi đích ghi là dịch vụ bên ngoài",
+              "paras": [
+                "Nếu phiếu được tạo ở hệ thống đối tác, giao dịch trong cơ sở dữ liệu của mình không bao trùm được lệnh gọi mạng. Nếu đối tác hỗ trợ khóa chống trùng, gửi cùng một khóa cho mọi lần thử. Nếu không rõ thao tác đã thành công hay chưa, đưa tác vụ về trạng thái cần đối soát trước khi gửi lại."
+              ],
+              "refs": [
+                "gtasks",
+                "gretry"
+              ],
+              "check": [
+                "Dùng mã đơn làm khóa duy nhất cho mọi yêu cầu hỗ trợ có ổn không?",
+                "Không. Hai yêu cầu độc lập có thể cùng liên quan một đơn. Khóa phải biểu diễn một ý định thao tác cụ thể và ổn định qua các lần giao lại."
+              ]
+            }
+          ],
+          "exercise": "Vẽ trục thời gian cho hai worker cùng nhận R17. Đánh dấu nơi ràng buộc duy nhất bảo vệ P52 và cách ứng dụng xử lý ca R17 được gửi lại với nội dung khác."
+        },
+        {
+          "slug": "eval-harness",
+          "title": "Dựng eval harness để so hai phiên bản agent",
+          "goal": "Chạy lại các ca có dữ liệu cố định, phân biệt lỗi của agent với lỗi của bộ đo.",
+          "published_at": "2026-11-30",
+          "sections": [
+            {
+              "title": "Những gì một lần đánh giá phải cố định",
+              "paras": [
+                "Một eval harness chuẩn bị trạng thái ban đầu, đưa nhiệm vụ cho agent, thu trace và kết quả, chạy bộ chấm rồi dọn dữ liệu giữa các lần. Runtime harness phục vụ một yêu cầu. Eval harness có thể lặp lại cả runtime đó dưới nhiều điều kiện để so hai phiên bản. Anthropic phân biệt task, trial, transcript, grader và outcome trong thiết kế đánh giá."
+              ],
+              "refs": [
+                "aeval",
+                "eval"
+              ]
+            },
+            {
+              "title": "Thiết kế ca kiểm bằng trạng thái cuối",
+              "paras": [
+                "Yêu cầu “mở đúng một phiếu cho DH-102”. Dữ liệu đầu vào có đúng một đơn và chưa có phiếu. Bộ chấm đọc kho sau phiên: có đúng một phiếu, đúng mã đơn và có biên nhận phù hợp trong câu trả lời. Dọn kho về trạng thái ban đầu trước lượt sau. Nếu hệ thống fixture hỏng và chưa cấp được kho, đánh dấu lần đo không hợp lệ rồi chạy lại sau khi sửa."
+              ],
+              "refs": [
+                "aeval",
+                "geval"
+              ],
+              "table": [
+                "Kết quả minh họa trên một lượt",
+                [
+                  "Quan sát",
+                  "Phân loại"
+                ],
+                [
+                  [
+                    "Có một phiếu, đúng đơn, đúng biên nhận",
+                    "Đạt"
+                  ],
+                  [
+                    "Nói đã tạo phiếu nhưng kho trống",
+                    "Agent trượt"
+                  ],
+                  [
+                    "Kho mẫu chưa khởi tạo nên không có trạng thái đầu",
+                    "Lượt đánh giá không hợp lệ"
+                  ]
+                ]
+              ]
+            },
+            {
+              "title": "Đọc số liệu trước khi phát hành",
+              "paras": [
+                "Ví dụ A đạt 8/10, B đạt 9/10 trên mười ca mẫu. Kiểm từng cặp để biết ca nào cải thiện và ca nào mới hỏng. Chạy nhiều lượt cho tác vụ bất định, ghi cả độ trễ, giới hạn công cụ và nguyên nhân lỗi. Giữ một tập chưa dùng chỉnh prompt để phát hiện trường hợp điểm tăng do học thuộc bộ bài."
+              ],
+              "refs": [
+                "eval",
+                "aeval"
+              ],
+              "check": [
+                "B đạt 9/10 nhưng ca thất bại tạo hai phiếu cho cùng yêu cầu. Có nên chỉ công bố 90%?",
+                "Cần báo cả lỗi tạo trùng theo tiêu chí bắt buộc. Tỷ lệ tổng hợp không thay cho đánh giá mức độ nghiêm trọng và số lần lỗi có thể lặp."
+              ]
+            }
+          ],
+          "exercise": "Chạy lại ba ca trong lab harness, viết bộ chấm cho cả kết quả lẫn số lần đọc. Cố ý đổi giới hạn lượt từ 2 thành 1 rồi chỉ ra ca nào phát hiện được khác biệt và ca nào vẫn có cùng kết quả cuối."
+        }
+      ],
+      "reading_start": [
+        "hitl",
+        "Theo một lần chạy bị tạm dừng, từ lúc đề nghị phê duyệt đến khi hệ thống tiếp tục."
+      ]
+    },
+    {
+      "slug": "ung-dung",
+      "title": "Ứng dụng theo lĩnh vực",
+      "desc": "Áp dụng cùng nguyên tắc vào xử lý chứng từ, tổng đài giọng nói và bảo trì phần mềm.",
+      "lessons": [
+        {
+          "slug": "chung-tu-da-phuong-thuc",
+          "title": "Agent đọc chứng từ: từ ảnh đến bản ghi có thể đối soát",
+          "goal": "Theo một dòng phiếu nhập kho từ ảnh chụp đến quyết định ghi nhận số lượng.",
+          "published_at": "2026-11-30",
+          "sections": [
+            {
+              "title": "Đọc chữ và hiểu bố cục là hai việc khác nhau",
+              "paras": [
+                "Phiếu có hai cột “đặt” và “nhận”. Nhận dạng đúng cả hai số 20 và 12 vẫn chưa đủ nếu không biết số nào thuộc cột nào. Công cụ phân tích tài liệu có thể trả văn bản, vị trí trên trang và thông tin bảng. Mô hình đa phương thức có thể đọc cả nội dung và hình ảnh của PDF. Với kết quả phải ghi vào kho, vẫn cần lưu vị trí bằng chứng để người đối soát nhìn lại."
+              ],
+              "refs": [
+                "gparse",
+                "layoutparser",
+                "pdf"
+              ]
+            },
+            {
+              "title": "Để phép tính trong mã, giữ vùng nguồn cho người duyệt",
+              "paras": [
+                "Phiếu minh họa ghi “đặt 20 · nhận 12 · đơn vị hộp”. Luồng mẫu lấy đúng ô giao với cột nhận, kiểm số nguyên và mã hàng, rồi mới đưa vào danh sách chờ ghi. Nếu tổng chi tiết không khớp tổng in ở cuối phiếu, ghi trạng thái cần duyệt với vị trí hai số. Một điểm tin cậy cao từ OCR không đảm bảo mô hình ghép đúng cột."
+              ],
+              "refs": [
+                "gparse",
+                "ostruct"
+              ],
+              "flow": [
+                "Một dòng phiếu nhập",
+                [
+                  [
+                    "Trích xuất",
+                    "Mã SP-04, số nhận 12, đơn vị hộp. Giữ số trang và vùng ô của từng trường."
+                  ],
+                  [
+                    "Đối chiếu",
+                    "So mã với danh mục, đối chiếu tổng và trường hợp thiếu ô."
+                  ],
+                  [
+                    "Duyệt",
+                    "Hiện ảnh vùng gốc bên cạnh dữ liệu trích xuất nếu có mâu thuẫn."
+                  ],
+                  [
+                    "Ghi",
+                    "Sau khi đủ điều kiện, lưu bản ghi cùng định danh phiếu để có thể đối soát."
+                  ]
+                ]
+              ]
+            },
+            {
+              "title": "Chấm theo trường và theo cả phiếu",
+              "paras": [
+                "Tạo ba phiếu giả: bản sạch, bản lệch cột và bản có ô mờ. Chấm chính xác riêng mã, số lượng, đơn vị, rồi chấm tỷ lệ phiếu có tất cả các trường bắt buộc đúng. Đo thêm tỷ lệ chuyển duyệt hợp lý. Nếu chỉ chấm trung bình từng trường, lỗi số lượng có thể bị che bởi nhiều trường tên đọc đúng."
+              ],
+              "refs": [
+                "aeval",
+                "gparse"
+              ],
+              "check": [
+                "Hình mờ khiến không phân biệt được 12 và 17. Có nên tự chọn giá trị gần số thường nhập nhất?",
+                "Giữ nguyên vùng ảnh và trạng thái cần duyệt. Một ước lượng thống kê không thay được chứng cứ cho số lượng của chính phiếu này."
+              ]
+            }
+          ],
+          "exercise": "Kẻ hai phiếu mẫu hoán đổi thứ tự cột đặt và nhận. Đầu ra đạt khi vẫn lấy đúng lượng nhận, chỉ ra ô nguồn và trả về cần duyệt khi ô nguồn bị che."
+        },
+        {
+          "slug": "agent-giong-noi",
+          "title": "Agent giọng nói (voice agent): nghe, ngắt lời và sửa mã đơn",
+          "goal": "Thiết kế một lượt thoại có thể sửa sai khi người gọi đổi DH-102 thành DH-103.",
+          "published_at": "2026-11-30",
+          "sections": [
+            {
+              "title": "Chọn đường đi của âm thanh",
+              "paras": [
+                "Với chuỗi nhận dạng giọng nói → agent văn bản → tổng hợp giọng nói, ứng dụng có điểm kiểm tra bản chép lời và kết quả ở từng bước. Với mô hình speech-to-speech, audio có thể đi trực tiếp qua một phiên thời gian thực, phù hợp với trao đổi ngắt lời tự nhiên. Cả hai vẫn cần công cụ nghiệp vụ nếu phải biết trạng thái mới của đơn."
+              ],
+              "refs": [
+                "voice",
+                "glive"
+              ]
+            },
+            {
+              "title": "Đồng bộ câu người nghe và việc ở phía sau",
+              "paras": [
+                "Người gọi nói “tra đơn một không hai” rồi sửa thành “một không ba” khi công cụ cũ còn chạy. Tắt âm thanh đang phát xử lý phần trải nghiệm. Ứng dụng còn cần đánh dấu yêu cầu cũ đã bị thay thế, gắn kết quả công cụ với đúng lượt và bỏ kết quả cũ khi soạn lời mới. Nếu thao tác đã ghi ra ngoài, phải tra trạng thái thực trước khi kết luận đã hủy."
+              ],
+              "refs": [
+                "voice",
+                "glive"
+              ],
+              "table": [
+                "Trục thời gian mẫu",
+                [
+                  "Thời điểm",
+                  "Sự kiện",
+                  "Hành vi cần quan sát"
+                ],
+                [
+                  [
+                    "t0",
+                    "Gửi tra DH-102",
+                    "Gắn mã lượt A"
+                  ],
+                  [
+                    "t1",
+                    "Khách sửa thành DH-103",
+                    "Tạo lượt B và ngừng phát phản hồi A"
+                  ],
+                  [
+                    "t2",
+                    "A trả sau B",
+                    "Chỉ dùng kết quả đúng lượt B khi trả lời yêu cầu mới"
+                  ]
+                ]
+              ]
+            },
+            {
+              "title": "Đo chất lượng của cuộc gọi",
+              "paras": [
+                "Đo từ lúc người dùng dứt lời tới lúc nghe âm thanh phản hồi đầu tiên. Đo riêng độ đúng của mã, số lần phải nhắc lại, khả năng ngắt lời và kết quả tra cuối. Một trợ lý phản hồi nhanh vẫn thất bại nếu đọc trạng thái của nhầm đơn. Dùng giọng đọc tự tạo và dữ liệu giả khi làm bài thực hành."
+              ],
+              "refs": [
+                "voice",
+                "glive"
+              ],
+              "check": [
+                "Bản chép lời đã đúng DH-103 nhưng loa vẫn đọc DH-102. Có đủ lý do để sửa bộ nhận dạng giọng nói chưa?",
+                "Chưa. Kiểm việc gắn kết quả công cụ vào lượt B và bộ đệm phát âm thanh cũ. Bản chép đúng là dấu hiệu lỗi có thể ở phần phối hợp các bước sau."
+              ]
+            }
+          ],
+          "exercise": "Thu hai câu ngắn với một lần sửa mã giữa chừng hoặc đóng vai bằng hai sự kiện văn bản. Đổi thứ tự trả kết quả của hai lượt. Kết quả đạt luôn phản ánh mã khách xác nhận sau cùng."
+        },
+        {
+          "slug": "coding-agent",
+          "title": "Coding agent: bàn giao một thay đổi có bằng chứng",
+          "goal": "Tổ chức môi trường để agent tìm lỗi hiển thị, sửa mã và chứng minh hành vi người dùng đã thay đổi.",
+          "published_at": "2026-11-30",
+          "sections": [
+            {
+              "title": "Biến yêu cầu mơ hồ thành đầu ra quan sát được",
+              "paras": [
+                "“Sửa tìm kiếm” chưa cho biết người dùng đang gặp gì. Yêu cầu thực hành cụ thể là khi gõ “don hang”, danh mục phải tìm được bài “đơn hàng” trên cả điện thoại và máy tính. Chọn dữ liệu cố định, ghi đầu vào và hành vi mong đợi trước khi giao cho coding agent. Repo cần chỉ ra cách mở site và phần mã phụ trách tìm kiếm."
+              ],
+              "refs": [
+                "hopen",
+                "hguide"
+              ]
+            },
+            {
+              "title": "Tạo vòng phản hồi đủ ngắn",
+              "paras": [
+                "Mở site trên danh sách có bài “Đơn hàng” và bài “Kho”. Nhập truy vấn, ghi danh sách kết quả rồi khoanh vùng phần chuẩn hóa chữ. Sau khi sửa, chạy lại cả truy vấn có dấu, không dấu và một từ không tồn tại. Với site tĩnh, hãy kiểm cả HTML được xuất bản khi nội dung hoặc trình dựng thay đổi."
+              ],
+              "refs": [
+                "hopen",
+                "hlong"
+              ],
+              "table": [
+                "Bằng chứng cho ví dụ tìm kiếm",
+                [
+                  "Truy vấn",
+                  "Kỳ vọng trên bộ hai bài mẫu"
+                ],
+                [
+                  [
+                    "đơn hàng",
+                    "Chỉ thấy bài Đơn hàng"
+                  ],
+                  [
+                    "don hang",
+                    "Cùng kết quả với truy vấn có dấu"
+                  ],
+                  [
+                    "thuốc",
+                    "Hiện trạng thái không có bài phù hợp"
+                  ]
+                ]
+              ]
+            },
+            {
+              "title": "Bàn giao để phiên sau có thể tiếp tục",
+              "paras": [
+                "Lưu cách tái hiện ban đầu, thay đổi ngắn gọn, điều kiện kiểm lại và phần chưa xác minh. Với nhiệm vụ nhiều phiên, chuẩn bị một mốc làm việc có thể khôi phục. Người đọc cần phân biệt bằng chứng trước sửa với bằng chứng từ bản đang bàn giao. Một ảnh chụp trang chủ chưa chứng minh được tìm kiếm theo từ khóa."
+              ],
+              "refs": [
+                "hlong",
+                "aeval"
+              ],
+              "check": [
+                "Tệp JavaScript đã sửa nhưng site công khai vẫn tìm sai. Nên xem gì trước?",
+                "Kiểm phiên bản tài nguyên mà trang công khai thực sự tải và chạy lại chính truy vấn đó. Sau khi xác định đúng bản đang phục vụ, mới kết luận về logic mới."
+              ]
+            }
+          ],
+          "exercise": "Đóng vai người bàn giao: ghi ba truy vấn, kết quả kỳ vọng, kết quả thực tế và phiên bản trang. Nhờ người khác xác nhận lại kết quả chỉ bằng bản ghi này."
+        }
+      ],
+      "reading_start": [
+        "gparse",
+        "Xem cách liên kết kết quả trích xuất với vùng chứa chữ hoặc bảng trên trang gốc."
       ]
     }
   ],
-  "featured_lesson": "phan-tich-video-google-adk"
+  "featured_lesson": "phan-tich-video-google-adk",
+  "advanced_start": "harness-engineering"
 }

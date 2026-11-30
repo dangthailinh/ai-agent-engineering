@@ -25,7 +25,8 @@ def icon(name):
 def shell(title, description, body, page, active, repo):
     root = "../" * page.count("/")
     links = [("lessons", "", "Bài học", ""), ("chapters", "chuong/", "Chương", ""),
-             ("plans", "de-cuong/", "Đề cương", ""), ("published", "da-dang/", "Bài đã đăng", "archive"),
+             ("library", "tai-lieu/", "Tài liệu", ""), ("plans", "de-cuong/", "Đề cương", ""),
+             ("published", "da-dang/", "Bài đã đăng", "archive"),
              ("search", "tim-kiem/", "Tìm kiếm", "search")]
     nav = []
     for key, route, label, symbol in links:

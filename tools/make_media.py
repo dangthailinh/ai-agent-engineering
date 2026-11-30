@@ -77,22 +77,22 @@ SCENES = [
 ]
 
 
-def make_video():
+def make_video(name="vong-lap-agent", lesson="Bài 01", scenes=SCENES, labels=("Yêu cầu","Gọi công cụ","Kết quả","Trả lời")):
     w,h,fps,seconds=1024,576,20,6
     small, medium, large, serif = font(19), font(26), font(36), font(54,True)
-    prefix = MEDIA/"vong-lap-agent"
+    prefix = MEDIA/name
     base_frames=[]
-    for idx,(title,value,caption) in enumerate(SCENES):
+    for idx,(title,value,caption) in enumerate(scenes):
         img = Image.new("RGB",(w,h),"#f7f4ed")
         d=ImageDraw.Draw(img)
-        d.text((50,34),"Agent Notes    /    Bài 01",font=small,fill=INK)
+        d.text((50,34),"Agent Notes    /    "+lesson,font=small,fill=INK)
         d.text((970,34),f"{idx+1} / 4",font=small,fill=INK,anchor="rt")
         d.line((50,76,974,76),fill="#bcb6a9",width=1)
         d.text((50,100),title,font=serif,fill=INK)
         d.rounded_rectangle((50,189,974,337),radius=12,fill=["#edddc9","#e5e9dc","#dfe5e8","#edddc9"][idx])
         d.text((512,262),value,font=large,anchor="mm",fill=INK)
         d.text((50,367),caption,font=medium,fill=INK)
-        for j,label in enumerate(["Yêu cầu","Gọi công cụ","Kết quả","Trả lời"]):
+        for j,label in enumerate(labels):
             x=89+j*277
             if j<3: d.line((x,465,x+277,465),fill="#bab6a9",width=3)
             d.ellipse((x-9,456,x+9,474),fill=RUST if j<=idx else "#c3c0b6")
@@ -118,9 +118,18 @@ def make_video():
         if proc.wait():
             raise RuntimeError("Video encoding failed")
     cues=["WEBVTT",""]
-    for i,(title,_,caption) in enumerate(SCENES):
+    for i,(title,_,caption) in enumerate(scenes):
         cues.extend([f"00:00:{i*seconds:02}.000 --> 00:00:{(i+1)*seconds:02}.000",title+". "+caption,""])
     prefix.with_suffix(".vtt").write_text("\n".join(cues),encoding="utf-8")
+
+
+def make_harness_video():
+    make_video("harness-tra-don", "Bài 11", [
+        ("Một đề xuất", "tra_don(DH-102)", "Lab giữ nguyên yêu cầu để quan sát cách harness xử lý."),
+        ("Kiểm tra phạm vi", "DH-102 thuộc phạm vi được đọc", "Nếu chỉ được xem DH-103, harness dừng trước khi đọc kho."),
+        ("Quan sát công cụ", "Lần 1: timeout   →   Lần 2: timeout", "Kho chưa trả trạng thái. Mỗi lần thử đều tiêu một lượt."),
+        ("Dừng có lý do", "chua_xac_minh", "Đã hết hai lượt. Trợ lý chỉ có thể báo chưa tra được đơn."),
+    ], ("Đề xuất", "Quyền", "Kết quả", "Dừng"))
 
 
 if __name__=="__main__":
@@ -128,3 +137,4 @@ if __name__=="__main__":
     MEDIA.mkdir(parents=True,exist_ok=True)
     print_art()
     make_video()
+    make_harness_video()
