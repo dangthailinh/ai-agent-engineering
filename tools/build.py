@@ -10,6 +10,7 @@ from layout import icon, intro, shell
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
 DATA = json.loads((ROOT / "content/roadmap.json").read_text(encoding="utf-8"))
+SOURCES = json.loads((ROOT / "content/sources.json").read_text(encoding="utf-8"))
 CHAPTERS = DATA["chapters"]
 LESSONS = [item for chapter in CHAPTERS for item in chapter["lessons"]]
 NUM = {item["slug"]: n for n, item in enumerate(LESSONS, 1)}
@@ -81,7 +82,9 @@ def catalog(section, active, title, description, items):
         route = catalog_route(section, idx+1)
         root = root_for(route)
         crumb = f"{title} (Trang {idx+1})" if pages > 1 else title
-        listing = rows(items[idx*PAGE_SIZE:(idx+1)*PAGE_SIZE], root) if items else '<p>Chưa có bài trong mục này.</p>'
+        listing = rows(items[idx*PAGE_SIZE:(idx+1)*PAGE_SIZE], root) if items else (
+            '<p>Tất cả bài trong lộ trình đã được đăng. '
+            f'<a class="back" href="{root}chuong/">Xem lộ trình theo chương →</a></p>')
         spotlight = ""
         if active == "lessons" and idx == 0 and DATA.get("featured_lesson"):
             featured = LESSONS[NUM[DATA["featured_lesson"]]-1]
@@ -183,6 +186,44 @@ def course_player(item):
             f'<ol class="video-index">{links}</ol><script src="../../assets/video-seek.js" defer></script>')
 
 
+def learning_material(section):
+    blocks = []
+    if section.get("flow"):
+        caption, stages = section["flow"]
+        cards = ''.join(f'<li><strong>{e(label)}</strong><span>{e(detail)}</span></li>'
+                        for label, detail in stages)
+        blocks.append(f'<figure class="flow"><figcaption>{e(caption)}</figcaption><ol>{cards}</ol></figure>')
+    if section.get("table"):
+        caption, headers, records = section["table"]
+        head = ''.join(f'<th scope="col">{e(h)}</th>' for h in headers)
+        rows_html = ''.join('<tr>'+''.join(f'<td>{e(v)}</td>' for v in row)+'</tr>' for row in records)
+        blocks.append(f'<div class="data-table"><table><caption>{e(caption)}</caption>'
+                      f'<thead><tr>{head}</tr></thead><tbody>{rows_html}</tbody></table></div>')
+    if section.get("code"):
+        blocks.append(f'<pre><code>{e(section["code"])}</code></pre>')
+    if section.get("example"):
+        name = section["example"]
+        source = (OUT / "vi-du" / name).read_text(encoding="utf-8").strip()
+        blocks.append(f'<details class="solution" open><summary>Mã nguồn · {e(name)}</summary>'
+                      f'<pre><code>{e(source)}</code></pre></details>'
+                      f'<p><a download href="../../vi-du/{e(name)}">Tải {e(name)}</a></p>')
+    if section.get("check"):
+        question, answer = section["check"]
+        blocks.append(f'<p><strong>Tự kiểm tra.</strong> {e(question)}</p>'
+                      f'<details class="solution"><summary>Đối chiếu lời giải</summary><p>{e(answer)}</p></details>')
+    if "clip" in section:
+        seconds, label = section["clip"]
+        clip_url = "../../bai/" + DATA["featured_lesson"] + f'/?t={seconds}#video-khoa-hoc'
+        blocks.append(f'<p><a href="{clip_url}">Xem video ở {clock_label(seconds)} · {e(label)}</a></p>')
+    if section.get("refs"):
+        links = []
+        for key in section["refs"]:
+            label, url = SOURCES[key]
+            links.append(f'<a href="{e(url)}">{e(label)}</a>')
+        blocks.append('<div class="source-note"><span>Đọc nguồn</span> ' + ' · '.join(links) + '</div>')
+    return ''.join(blocks)
+
+
 def article_sections(item):
     parts = []
     if item.get("video_url"):
@@ -195,6 +236,7 @@ def article_sections(item):
             html += f'<ul class="video-notes">{points}</ul>'
         if s.get("practice"):
             html += '<p class="video-practice"><strong>Thử áp dụng.</strong> '+e(s["practice"])+'</p>'
+        html += learning_material(s)
         parts.append((s["title"], html))
     if item.get("video") and not item.get("video_url"):
         parts.append(("Video minh họa", video(item)))
@@ -245,6 +287,12 @@ if __name__ == "__main__":
             [item for item in LESSONS if published(item)])
     catalog("de-cuong/", "plans", "Đề cương", "Nội dung dự kiến cho các bài tiếp theo trong lộ trình.",
             [item for item in LESSONS if not published(item)])
+    if not any(not published(item) for item in LESSONS):
+        # Keep bookmarks for the former second page of draft lessons usable.
+        write("de-cuong/trang/2/", "plans", "Đề cương", "Các bài trong đề cương đã được đăng.",
+              '<main class="wrap" id="main"><h1>Đề cương đã hoàn thành</h1>'
+              '<p>Các bài trong danh sách này đã được đăng. <a class="back" href="../../../chuong/">'
+              'Xem toàn bộ lộ trình →</a></p></main>')
     chapters_page()
     search_page()
     for lesson in LESSONS:

@@ -1,0 +1,112 @@
+{
+  "errors": ["OpenAI · API error codes", "https://developers.openai.com/api/docs/guides/error-codes"],
+  "fastapi": ["FastAPI · First steps", "https://fastapi.tiangolo.com/tutorial/first-steps/"],
+  "run": [
+    "OpenAI · Running agents",
+    "https://openai.github.io/openai-agents-python/running_agents/"
+  ],
+  "quick": [
+    "OpenAI · Agents SDK quickstart",
+    "https://openai.github.io/openai-agents-python/quickstart/"
+  ],
+  "tools": [
+    "OpenAI · Tools",
+    "https://openai.github.io/openai-agents-python/tools/"
+  ],
+  "sess": [
+    "OpenAI · Sessions",
+    "https://openai.github.io/openai-agents-python/sessions/"
+  ],
+  "retr": [
+    "OpenAI · Retrieval",
+    "https://developers.openai.com/api/docs/guides/retrieval/"
+  ],
+  "hand": [
+    "OpenAI · Handoffs",
+    "https://openai.github.io/openai-agents-python/handoffs/"
+  ],
+  "eval": [
+    "OpenAI · Evaluation best practices",
+    "https://developers.openai.com/api/docs/guides/evaluation-best-practices/"
+  ],
+  "trace": [
+    "OpenAI · Tracing",
+    "https://openai.github.io/openai-agents-python/tracing/"
+  ],
+  "keys": [
+    "OpenAI · API key safety",
+    "https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety"
+  ],
+  "gloop": [
+    "Google · ADK runtime",
+    "https://adk.dev/runtime/"
+  ],
+  "gtools": [
+    "Google · Function tools",
+    "https://adk.dev/tools-custom/function-tools/"
+  ],
+  "gsess": [
+    "Google · Session, state and memory",
+    "https://adk.dev/sessions/"
+  ],
+  "gmem": [
+    "Google · Memory",
+    "https://adk.dev/sessions/memory/"
+  ],
+  "gret": [
+    "Google · RAG Engine overview",
+    "https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview"
+  ],
+  "gmulti": [
+    "Google · ADK workflows",
+    "https://adk.dev/workflows/"
+  ],
+  "geval": [
+    "Google · Evaluation criteria",
+    "https://adk.dev/evaluate/criteria/"
+  ],
+  "gtrace": [
+    "Google · Logging and observability",
+    "https://adk.dev/observability/"
+  ],
+  "ggraph": [
+    "Google Cloud · Graph workflows in ADK",
+    "https://cloud.google.com/blog/topics/developers-practitioners/graph-workflows-in-adk-everything-you-need-to-know"
+  ],
+  "agraph": [
+    "Anthropic · Building effective agents",
+    "https://www.anthropic.com/research/building-effective-agents"
+  ],
+  "atool": [
+    "Anthropic · Tool use with Claude",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+  ],
+  "adesign": [
+    "Anthropic · Writing effective tools for agents",
+    "https://www.anthropic.com/engineering/writing-tools-for-agents"
+  ],
+  "acontext": [
+    "Anthropic · Effective context engineering for AI agents",
+    "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+  ],
+  "acit": [
+    "Anthropic · Citations",
+    "https://platform.claude.com/docs/en/build-with-claude/citations"
+  ],
+  "aeval": [
+    "Anthropic · Demystifying evals for AI agents",
+    "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+  ],
+  "acost": [
+    "Anthropic · Track cost and usage",
+    "https://code.claude.com/docs/en/agent-sdk/cost-tracking"
+  ],
+  "gevent": [
+    "Google · Runtime event loop",
+    "https://adk.dev/runtime/event-loop/"
+  ],
+  "gsql": [
+    "Google Cloud · Graphs in BigQuery",
+    "https://docs.cloud.google.com/bigquery/docs/graph-overview"
+  ]
+}

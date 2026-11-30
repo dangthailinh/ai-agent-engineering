@@ -9,7 +9,9 @@ Sổ tay tiếng Việt về xây dựng, kiểm thử và vận hành AI agent.
 3. Chạy `python tools/build.py`. Từ thư mục repo, chạy `python -m http.server 8000 --directory docs` và mở http://localhost:8000 để kiểm tra. Các bài có `sections` sẽ xuất hiện trong bộ lọc **Đã đăng**.
 4. Commit cả nội dung gốc, media lẫn HTML vừa tạo. Khi bản cập nhật được đẩy lên `main`, GitHub Pages xuất bản từ thư mục `/docs`.
 
-Bài mở đầu là tài liệu biên soạn cho lộ trình. Đơn DH-102 là ví dụ minh họa. Tám bài còn lại bắt đầu ở trạng thái đề cương.
+Cả 10 bài đã có nội dung học và bài tập. DH-102, các điều khoản sổ tay và số liệu trace là dữ liệu mẫu. Mỗi mục liên kết tới tài liệu gốc qua trường `refs` và danh mục `content/sources.json`. Có thể thêm sơ đồ bằng `flow`, bảng bằng `table`, câu tự kiểm bằng `check`, hoặc liên kết đến mốc video chuyên đề bằng `clip`.
+
+Hai ví dụ Python trong `docs/vi-du/` vừa tải được vừa được nhúng nguyên văn khi dựng trang. Video mở đầu nằm trong repo. Video chuyên đề dung lượng lớn được phát từ GitHub Releases, chương và ảnh bìa nằm trong `docs/media/`.
 
 ## Tái tạo hình và video mở đầu
 

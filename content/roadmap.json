@@ -15,60 +15,219 @@
           "video": "vong-lap-agent",
           "sections": [
             {
-              "title": "Bắt đầu từ một câu hỏi",
+              "title": "Đơn DH-102 đang ở đâu?",
               "paras": [
-                "“Đơn DH-102 đang ở đâu?” là một câu hỏi đơn giản, nhưng trạng thái giao hàng thay đổi theo thời gian. Mô hình chỉ có câu hỏi trong ngữ cảnh. Để trả lời chính xác, ứng dụng cần lấy bản ghi của đơn từ hệ thống quản lý.",
-                "Trong ví dụ này, agent có một công cụ tên là tra_don_hang. Công cụ nhận mã đơn và trả lại trạng thái. Bản ghi DH-102 và kết quả bên dưới là dữ liệu minh họa."
+                "Muốn trả lời, ta cần hai thứ khác nhau. Mã DH-102 cho biết khách đang hỏi đơn nào. Trạng thái hiện tại nằm trong hệ thống giao hàng và có thể đổi sau khi mô hình được huấn luyện. Lời khách nói, kể cả “hình như đã giao”, chỉ là đầu vào cho việc kiểm tra.",
+                "Một agent là hệ thống trong đó mô hình có thể chọn hành động tiếp theo dựa trên mục tiêu và những gì vừa quan sát. Phần mềm bên ngoài mô hình giữ lịch sử, cấp công cụ và quyết định hành động nào được phép chạy. Nếu giao diện chỉ có nút “Tra mã đơn” và mọi bước đều cố định, gọi thẳng hàm tra là đủ. Agent có ích khi câu hỏi tự do có thể cần hỏi lại, tra đơn hoặc tra chính sách."
+              ],
+              "refs": [
+                "agraph",
+                "gevent"
               ]
             },
             {
-              "title": "Đi qua một vòng lặp",
-              "steps": [
-                "Nhận mục tiêu. Người dùng muốn biết trạng thái của DH-102. Ứng dụng gửi câu hỏi cùng mô tả công cụ cho mô hình.",
-                "Chọn hành động. Mô hình đề xuất gọi tra_don_hang với ma_don bằng DH-102. Ở bước này, yêu cầu gọi hàm vẫn chưa phải là kết quả tra cứu.",
-                "Thực thi và quan sát. Ứng dụng kiểm tra tham số, gọi hàm và đưa kết quả “đang giao” vào ngữ cảnh cho lượt tiếp theo.",
-                "Trả lời hoặc tiếp tục. Với kết quả đã có, mô hình trả lời “Đơn DH-102 đang được giao” và vòng lặp kết thúc. Nếu thiếu mã đơn, câu trả lời thích hợp là hỏi lại người dùng."
+              "title": "Đọc một lượt tra cứu từ đầu đến cuối",
+              "paras": [
+                "Đây là ví dụ tự biên soạn với dữ liệu giả. Một lần khách gửi tin nhắn có thể dẫn tới hai lần gọi mô hình. Giữa hai lần là kết quả mà ứng dụng nhận được khi đọc kho đơn hàng."
+              ],
+              "refs": [
+                "run",
+                "atool"
+              ],
+              "flow": [
+                "Ai tạo ra dữ liệu ở mỗi bước?",
+                [
+                  [
+                    "Khách → ứng dụng",
+                    "“Đơn DH-102 đang ở đâu?” Ứng dụng gửi câu hỏi cùng mô tả hàm tra_don_hang."
+                  ],
+                  [
+                    "Mô hình → ứng dụng",
+                    "Đề xuất gọi tra_don_hang với ma_don = DH-102. Lúc này chưa ai đọc kho đơn."
+                  ],
+                  [
+                    "Ứng dụng → công cụ → kho đơn",
+                    "Phần mềm xác thực quyền xem đơn, kiểm tra mã rồi đọc bản ghi. Kho mẫu trả trạng thái “đang giao”."
+                  ],
+                  [
+                    "Ứng dụng → mô hình",
+                    "Gửi lại kết quả với định danh của lần gọi tương ứng. Mô hình lúc này mới có căn cứ để diễn đạt trạng thái."
+                  ],
+                  [
+                    "Mô hình → khách",
+                    "“Đơn DH-102 đang được giao.” Không có giờ giao dự kiến trong bản ghi nên câu trả lời dừng ở đây."
+                  ]
+                ]
               ]
             },
             {
-              "title": "Đặt điều kiện dừng",
+              "title": "Ba kết quả khác nhau khi chưa có trạng thái",
               "paras": [
-                "Khi các bước luôn cố định, một hàm tra cứu theo quy trình có thể giải quyết yêu cầu này. Agent có ích khi bước tiếp theo phụ thuộc vào câu hỏi và kết quả công cụ vừa trả về.",
-                "Hãy định nghĩa cả trường hợp thất bại. Nếu mã đơn không tồn tại, thông báo kết quả đó. Nếu dịch vụ gặp lỗi tạm thời, giới hạn số lần thử và báo rằng chưa lấy được dữ liệu. Điều này tránh việc agent lặp vô hạn hoặc tự đoán trạng thái."
+                "Hãy nhìn dữ liệu công cụ trả trước khi đánh giá câu cuối. Mã không tồn tại, máy chủ không trả lời và khách chưa cung cấp mã là ba tình huống cần ba cách xử lý. Bảng dưới là quy tắc của bài thực hành."
+              ],
+              "refs": [
+                "adesign",
+                "run"
+              ],
+              "table": [
+                "Quyết định sau mỗi quan sát",
+                [
+                  "Quan sát",
+                  "Bước hợp lý",
+                  "Điểm dừng"
+                ],
+                [
+                  [
+                    "Thiếu mã đơn",
+                    "Hỏi khách mã đơn",
+                    "Chờ lượt trả lời"
+                  ],
+                  [
+                    "Kho trả not_found",
+                    "Báo chưa tìm thấy, đề nghị kiểm tra mã",
+                    "Kết thúc lần tra"
+                  ],
+                  [
+                    "Dịch vụ timeout",
+                    "Có thể thử lại một lần với thao tác chỉ đọc",
+                    "Nếu vẫn lỗi, báo chưa xác minh được"
+                  ]
+                ]
+              ],
+              "check": [
+                "Trace chỉ có yêu cầu gọi hàm, tiếp theo là timeout. Trợ lý trả lời “đơn đang giao”. Lỗi nằm ở đâu?",
+                "Chọn hàm có thể đúng. Sai ở bước dùng bằng chứng: timeout chỉ chứng minh chưa nhận được kết quả. Giữ trạng thái chưa xác minh, áp dụng giới hạn thử rồi báo khách."
+              ]
+            },
+            {
+              "title": "Đọc cùng một cơ chế trong ba bộ tài liệu",
+              "paras": [
+                "OpenAI Agents SDK đóng gói vòng chạy trong Runner. Với công cụ cục bộ, SDK có thể gọi hàm Python trong tiến trình ứng dụng và đưa kết quả trở lại lượt kế tiếp. max_turns giới hạn số lượt mô hình trong một lần chạy.",
+                "Google ADK mô tả cơ chế bằng sự kiện. Runner nhận sự kiện từ logic của agent, xử lý thay đổi liên quan đến phiên rồi tiếp tục. Trong Claude Messages API, với công cụ phía ứng dụng, phản hồi tool_use chứa yêu cầu và ứng dụng gửi tool_result cùng định danh tương ứng. Công cụ chạy trên hạ tầng của nhà cung cấp có cơ chế thực thi riêng."
+              ],
+              "refs": [
+                "run",
+                "gevent",
+                "atool"
+              ],
+              "clip": [
+                3372,
+                "Một agent gọi nhiều công cụ"
               ]
             }
           ],
-          "exercise": "Thử viết ba lượt hội thoại cho cùng một công cụ: khách đưa đúng mã, khách quên mã và dịch vụ tra cứu gặp lỗi. Với mỗi lượt, ghi rõ dữ liệu đã có, hành động tiếp theo và điều kiện dừng.",
-          "sources": [
-            [
-              "Building effective agents · Anthropic",
-              "https://www.anthropic.com/research/building-effective-agents"
-            ],
-            [
-              "Running agents · OpenAI Agents SDK",
-              "https://openai.github.io/openai-agents-python/running_agents/"
-            ]
-          ]
+          "exercise": "Vẽ hai trace cho DH-102. Ở trace thứ nhất, kho trả “đang giao”. Ở trace thứ hai, kho hết thời gian chờ. Đánh dấu thời điểm đầu tiên mỗi trace có đủ dữ kiện để trả lời khách và viết câu trả lời tương ứng."
         },
         {
           "slug": "agent-dau-tien",
           "title": "Viết agent đầu tiên bằng Python",
           "goal": "Tạo một agent bằng OpenAI Agents SDK và đọc kết quả của lần chạy đầu.",
-          "tasks": [
-            "Chuẩn bị môi trường Python và cấu hình khóa API qua biến môi trường.",
-            "Định nghĩa một Agent với chỉ dẫn cụ thể, chạy bằng Runner rồi đọc final_output.",
-            "Lưu một ví dụ đầu vào và đầu ra để kiểm tra lại khi thay đổi chỉ dẫn."
-          ]
+          "sections": [
+            {
+              "title": "SDK chạy ở đâu?",
+              "paras": [
+                "SDK là thư viện Python. Anh viết một tệp .py trong trình soạn thảo, chạy bằng terminal trên máy mình và đọc kết quả ở terminal. Chương trình dùng API key để gửi yêu cầu đến mô hình. Trang GitHub Pages này chỉ hiển thị bài giảng và mã tải về.",
+                "Trong ví dụ, Agent giữ tên, chỉ dẫn và danh sách công cụ. Runner điều khiển lần chạy. final_output chứa câu trả lời cuối, còn chuỗi hành động phải xem qua các mục trung gian hoặc trace. Nếu muốn thấy một cách làm có giao diện phát triển, Google ADK có lệnh adk web cho dự án ADK."
+              ],
+              "refs": [
+                "quick",
+                "run",
+                "gloop"
+              ]
+            },
+            {
+              "title": "Chuẩn bị môi trường trên Windows",
+              "paras": [
+                "Bản thực hành dùng Python 3.12 và openai-agents 0.26.0. Mở PowerShell trong một thư mục riêng, kiểm tra phiên bản Python rồi tạo môi trường. Dùng trực tiếp python.exe bên trong .venv để tránh cài nhầm vào Python hệ thống.",
+                "Tải tệp ở mục sau vào thư mục đang mở. Chương trình hỏi khóa bằng ô nhập ẩn nếu môi trường chưa có OPENAI_API_KEY. Dùng khóa API của dự án có quyền truy cập mô hình và ngân sách cho lần gọi. Khóa chỉ nằm ở máy chạy Python."
+              ],
+              "refs": [
+                "quick",
+                "keys"
+              ],
+              "code": "python --version\npython -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install openai-agents==0.26.0"
+            },
+            {
+              "title": "Chạy một yêu cầu có thể đối chiếu",
+              "paras": [
+                "Mở mã bên dưới. Hàm Python giữ đúng hai đơn giả. Decorator đăng ký hàm dưới dạng công cụ mà mô hình có thể yêu cầu. Chỉ dẫn mô tả lúc nào cần tra. max_turns đặt giới hạn cho vòng chạy.",
+                "Sau khi lưu tệp, chạy lệnh bên dưới và nhập “DH-102 đang ở đâu?”. Kết quả mong đợi phải giữ đúng trạng thái “đang giao”, dù câu chữ mỗi lần có thể khác. Sau đó nhập lại lệnh để bắt đầu một lần chạy mới với câu hỏi thiếu mã."
+              ],
+              "refs": [
+                "quick",
+                "tools",
+                "atool"
+              ],
+              "code": ".\\.venv\\Scripts\\python.exe agent_dau_tien.py",
+              "example": "agent_dau_tien.py"
+            },
+            {
+              "title": "Phân biệt lỗi cài đặt, lỗi dịch vụ và lỗi hành vi",
+              "paras": [
+                "Nếu báo không có module agents, dùng lại python.exe trong .venv để kiểm tra pip show openai-agents. Nếu API trả 401, kiểm tra khóa của tiến trình đang chạy. Nếu API trả 429, đọc thông báo để phân biệt giới hạn tốc độ và hạn mức tài khoản. Hai lỗi này xảy ra trước khi đánh giá chất lượng câu trả lời.",
+                "Khi chương trình chạy được, giữ nguyên câu hỏi rồi đổi dữ liệu của DH-102 thành “đã nhận”. Dự đoán kết quả trước khi chạy lại. Đây là phép thử xem câu trả lời có phụ thuộc vào nguồn dữ liệu hay chỉ lặp lại ví dụ quen thuộc."
+              ],
+              "refs": [
+                "run",
+                "aeval",
+                "errors"
+              ],
+              "check": [
+                "Có final_output đúng một lần. Đủ kết luận agent đã tra đơn chưa?",
+                "Chưa đủ. Cần thấy lần gọi tra_don_hang với đúng mã, kết quả của công cụ và câu trả lời phù hợp. Đổi trạng thái trong bản ghi rồi chạy lại là phép kiểm tra bổ sung."
+              ]
+            }
+          ],
+          "published_at": "2026-11-30",
+          "exercise": "Chạy cùng một tệp với ba đầu vào: DH-102, DH-999 và câu hỏi thiếu mã. Chép đầu vào, kết quả mong đợi và final_output thực tế thành ba dòng. Đạt khi đúng trạng thái, báo đúng mã không tồn tại và hỏi lại khi thiếu mã."
         },
         {
           "slug": "thiet-ke-cong-cu",
           "title": "Thiết kế công cụ cho agent",
           "goal": "Biến một hàm Python thành công cụ có đầu vào, đầu ra và lỗi rõ ràng.",
-          "tasks": [
-            "Viết hàm tra cứu trên một bộ dữ liệu nhỏ.",
-            "Mô tả tham số và các trường hợp không tìm thấy kết quả.",
-            "Kiểm tra cách agent xử lý mã hợp lệ, mã sai và dữ liệu thiếu."
-          ]
+          "sections": [
+            {
+              "title": "Bắt đầu từ quyết định mà công cụ cần hỗ trợ",
+              "paras": [
+                "Công cụ tra đơn trả lời câu hỏi có thể kiểm chứng bằng bản ghi. Trước khi chọn tên hàm, hãy viết một câu mô tả quyết định mà kết quả sẽ hỗ trợ. Ở đây là “có thể thông báo trạng thái nào của đúng đơn khách được xem?”. Điều này xác định dữ liệu tối thiểu cần trả.",
+                "Mô hình dùng tên, mô tả và cấu trúc tham số để chọn công cụ. Ở SDK Python, kiểu của tham số và docstring giúp tạo mô tả cho mô hình. Trong Claude, input_schema đóng vai trò mô tả đầu vào. Google ADK cũng khai báo function tool từ hàm có tên, tham số và mô tả rõ ràng."
+              ],
+              "refs": [
+                "tools",
+                "gtools",
+                "atool"
+              ]
+            },
+            {
+              "title": "Thiết kế hợp đồng đầu vào và đầu ra",
+              "paras": [
+                "Mã đơn là chuỗi có định dạng xác định. Quyền xem đơn phải lấy từ phiên người dùng đã xác thực ở máy chủ. Nếu cho mô hình tự truyền “chủ đơn”, một yêu cầu đúng kiểu dữ liệu vẫn có thể đọc nhầm hồ sơ.",
+                "Các bản ghi dưới đây là thiết kế mẫu cho cửa hàng. Nhánh ok trả đúng các trường cần để trả lời. Trạng thái nghiệp vụ not_found khác lỗi kỹ thuật unavailable. Định nghĩa rõ sự khác biệt giúp ứng dụng quyết định khi nào nên hỏi lại hoặc thử lại."
+              ],
+              "refs": [
+                "adesign",
+                "gtools"
+              ],
+              "code": "tra_don_hang({\"ma_don\": \"DH-102\"})\n→ {\"ket_qua\": \"ok\", \"trang_thai\": \"đang giao\"}\n\ntra_don_hang({\"ma_don\": \"DH-999\"})\n→ {\"ket_qua\": \"not_found\"}\n\n# Dịch vụ tạm thời chưa trả lời\n→ {\"ket_qua\": \"unavailable\"}"
+            },
+            {
+              "title": "Kiểm tra hai lớp độc lập",
+              "paras": [
+                "Thử hàm trực tiếp với mã tồn tại, mã lạ, mã rỗng và hai người dùng khác nhau. Ở lớp này cần kiểm tra bản ghi, quyền truy cập và mã lỗi. Sau đó đưa câu hỏi tự nhiên cho agent để xem nó có chọn hàm đúng, truyền đúng mã và hiểu đúng kết quả không.",
+                "Nếu hàm trả 40 trường nhưng người dùng chỉ hỏi trạng thái, phần dư vừa tăng lượng ngữ cảnh vừa khiến mô hình dễ chọn nhầm. Thử rút kết quả xuống hai trường rồi so độ chính xác trên cùng bộ câu hỏi."
+              ],
+              "refs": [
+                "adesign",
+                "eval"
+              ],
+              "check": [
+                "Hàm trả unavailable nhưng trợ lý nói “không có đơn này”. Nên bắt đầu sửa ở đâu?",
+                "Trước tiên xác nhận hàm thực sự trả unavailable. Nếu đúng, bổ sung ví dụ về ý nghĩa của lỗi cho agent và một ca kiểm thử buộc trả lời “chưa tra được”. Dữ liệu này không chứng minh đơn không tồn tại."
+              ]
+            }
+          ],
+          "published_at": "2026-11-30",
+          "exercise": "Mở rộng hàm mẫu bằng kết quả có cấu trúc. Viết ví dụ cho ok, not_found và unavailable. Cho một người đọc chỉ nhìn kết quả rồi quyết định bước tiếp. Nếu họ nhầm hai loại lỗi, sửa hợp đồng rồi thử lại."
         }
       ]
     },
@@ -81,31 +240,215 @@
           "slug": "quan-ly-ngu-canh",
           "title": "Quản lý ngữ cảnh hội thoại",
           "goal": "Giữ đủ thông tin để xử lý một yêu cầu qua nhiều lượt trao đổi.",
-          "tasks": [
-            "Tách dữ liệu của một lượt khỏi lịch sử của phiên.",
-            "Thử một câu hỏi tiếp nối cần tham chiếu lượt trước.",
-            "Quan sát điều gì xảy ra khi bỏ bớt lịch sử."
-          ]
+          "sections": [
+            {
+              "title": "Vì sao câu “thế đơn đó thì sao?” cần lịch sử?",
+              "paras": [
+                "Một lần gọi mô hình chỉ sử dụng những gì hệ thống đưa vào ngữ cảnh của lần gọi đó. Ở lượt trước khách có thể đã nói DH-102, nhưng câu “đơn đó” đứng riêng thiếu đối tượng tham chiếu. Chương trình phải khôi phục đúng mã từ cuộc hội thoại đang diễn ra.",
+                "Tách ba lớp khi thiết kế. Lịch sử lưu những gì đã nói hoặc đã làm. Trạng thái của phiên giữ dữ kiện đang dùng, chẳng hạn mã đơn vừa chọn. Bộ nhớ dài hạn phục vụ truy xuất ngoài một cuộc trò chuyện khi có lý do lưu. Chỉ phần được chọn đưa vào lần gọi mới có thể giúp mô hình trả lời."
+              ],
+              "refs": [
+                "sess",
+                "gsess",
+                "acontext"
+              ]
+            },
+            {
+              "title": "Theo dấu cùng một khách qua ba lượt",
+              "paras": [
+                "Các giá trị dưới đây là dữ liệu mẫu. Tên người dùng và mã phiên được máy chủ xác định trước khi ghép lịch sử. Nếu hai khách cùng đến cửa hàng, mỗi người cần phạm vi dữ liệu riêng."
+              ],
+              "refs": [
+                "gsess",
+                "gmem"
+              ],
+              "table": [
+                "Dữ liệu nào cần mang sang lượt kế?",
+                [
+                  "Tin nhắn",
+                  "Cập nhật của ứng dụng",
+                  "Dữ liệu cần đọc"
+                ],
+                [
+                  [
+                    "“Tra DH-102”",
+                    "Lưu mã đang xét",
+                    "Đọc trạng thái từ kho đơn"
+                  ],
+                  [
+                    "“Bao giờ đơn đó tới?”",
+                    "Giải “đơn đó” thành DH-102",
+                    "Tra ETA nếu có, nếu thiếu thì báo thiếu"
+                  ],
+                  [
+                    "“À, em hỏi DH-103”",
+                    "Thay mã đang xét bằng DH-103",
+                    "Tra lại đúng đơn mới"
+                  ]
+                ]
+              ],
+              "clip": [
+                2540,
+                "Trạng thái của phiên và bộ nhớ dài hạn"
+              ]
+            },
+            {
+              "title": "Thử cùng phiên rồi đổi phiên",
+              "paras": [
+                "Lưu đoạn dưới thành phien.py cạnh agent_dau_tien.py của bài 02 rồi chạy bằng python.exe trong .venv. Ví dụ sẽ hỏi khóa ở chế độ ẩn nếu PowerShell chưa có OPENAI_API_KEY. SQLiteSession chuyển lịch sử giữa các lần gọi. Hai lần chạy dùng cùng đối tượng session. Trong lần thứ hai, trợ lý nên hiểu “đơn đó” là DH-102 và đọc lại trạng thái nếu câu hỏi cần dữ liệu hiện tại.",
+                "Lặp lại thí nghiệm với một SQLiteSession mang định danh khác ở lượt hai. Kết quả đúng lúc này là hỏi khách mã đơn. Nếu nó vẫn nêu DH-102, kiểm tra xem mã này đến từ lịch sử ghép nhầm, từ chỉ dẫn hay từ phỏng đoán."
+              ],
+              "refs": [
+                "sess",
+                "acontext"
+              ],
+              "code": "import os\nfrom getpass import getpass\nfrom agents import Runner, SQLiteSession\nfrom agent_dau_tien import agent\n\nif not os.getenv(\"OPENAI_API_KEY\"):\n    os.environ[\"OPENAI_API_KEY\"] = getpass(\"OpenAI API key: \")\nphien = SQLiteSession(\"khach-mau-01\")\nRunner.run_sync(agent, \"Tra đơn DH-102.\", session=phien)\nlan_hai = Runner.run_sync(agent, \"Đơn đó đang ở đâu?\", session=phien)\nprint(lan_hai.final_output)",
+              "check": [
+                "Hôm qua lịch sử ghi “đang giao”, hôm nay khách hỏi “đã tới chưa?”. Nên giữ lại thông tin nào?",
+                "Giữ mã đơn để hiểu câu hỏi. Đọc lại trạng thái vận chuyển từ nguồn hiện hành. Lịch sử cho biết câu trả lời của hôm qua, không xác nhận trạng thái hôm nay."
+              ]
+            }
+          ],
+          "published_at": "2026-11-30",
+          "exercise": "Lập hai phiên A và B. A nói DH-102, B nói DH-103. Gửi “đơn đó đang ở đâu?” vào từng phiên rồi thử cùng câu trong phiên C mới. Đạt khi A và B đọc đúng hai mã khác nhau, còn C hỏi lại."
         },
         {
           "slug": "truy-xuat-tai-lieu",
           "title": "Truy xuất tài liệu có nguồn",
           "goal": "Trả lời câu hỏi dựa trên một sổ tay nội bộ và chỉ ra đoạn làm căn cứ.",
-          "tasks": [
-            "Chọn một bộ tài liệu nhỏ và chia thành các đoạn có định danh.",
-            "Cho agent tìm đoạn liên quan rồi trích dẫn trong câu trả lời.",
-            "Thử một câu hỏi nằm ngoài phạm vi tài liệu."
-          ]
+          "sections": [
+            {
+              "title": "RAG giải quyết bài toán nào?",
+              "paras": [
+                "Giả sử shop sửa thời hạn đổi hàng nhưng chưa cập nhật mô hình. Ta có thể cấp đúng điều khoản ở thời điểm trả lời. Cách kết hợp truy xuất tài liệu với sinh câu trả lời gọi là Retrieval-Augmented Generation (RAG). Trong ví dụ này, văn bản mới đi vào ngữ cảnh của lần gọi và trọng số mô hình vẫn giữ nguyên.",
+                "Tách hai câu hỏi khi chẩn đoán. Hệ thống tìm được đoạn cần thiết chưa? Khi đã có đoạn đó, câu trả lời có bám đúng điều kiện trong đoạn không? Hai lỗi này có thể tạo ra cùng một câu trả lời sai nhưng cần sửa ở hai nơi khác nhau."
+              ],
+              "refs": [
+                "retr",
+                "gret",
+                "acit"
+              ]
+            },
+            {
+              "title": "Từ một cuốn sổ tay đến câu có bằng chứng",
+              "paras": [
+                "Dùng sổ tay giả gồm GH-2 “Shop giao từ thứ Hai đến thứ Bảy” và DT-1 “Khách gửi yêu cầu đổi trong 7 ngày kể từ khi nhận”. Giữ tiêu đề, mã đoạn, phiên bản và thời điểm hiệu lực cạnh văn bản. Nếu chia rời cụm “kể từ khi nhận”, thời hạn rất dễ bị hiểu sai."
+              ],
+              "refs": [
+                "retr",
+                "gret"
+              ],
+              "flow": [
+                "Hỏi “nhận hàng hôm qua còn đổi được không?”",
+                [
+                  [
+                    "Lập chỉ mục",
+                    "Giữ cả điều kiện và mốc bắt đầu trong đoạn DT-1. Với tập lớn có thể dùng chỉ mục ngữ nghĩa hoặc kết hợp từ khóa."
+                  ],
+                  [
+                    "Truy xuất",
+                    "Tìm đoạn phù hợp với “đổi hàng”. Lọc theo tài liệu còn hiệu lực và phạm vi người hỏi được đọc."
+                  ],
+                  [
+                    "Tạo câu trả lời",
+                    "“Theo DT-1, anh có thể gửi yêu cầu đổi trong 7 ngày kể từ khi nhận. Hôm qua vẫn trong thời hạn này.”"
+                  ],
+                  [
+                    "Kiểm chứng",
+                    "Mở DT-1. Đoạn này nói về thời hạn gửi yêu cầu, chưa cam kết shop sẽ chấp thuận đổi."
+                  ]
+                ]
+              ]
+            },
+            {
+              "title": "Một liên kết chưa đủ chứng minh kết luận",
+              "paras": [
+                "Ví dụ câu “shop miễn phí đổi trong 7 ngày [DT-1]” có mã trích dẫn hợp lệ nhưng thêm chi tiết miễn phí mà DT-1 không nói. Kiểm từng mệnh đề. Với cơ chế citations của Claude, ứng dụng có thể nhận vị trí được dẫn trong tài liệu đầu vào. Người đọc vẫn cần xét đoạn đó có thực sự hỗ trợ kết luận hay không.",
+                "Đánh giá riêng phần lấy tài liệu bằng tỷ lệ câu hỏi có đoạn chuẩn trong k kết quả đầu. Đánh giá phần trả lời bằng cách đưa sẵn đoạn chuẩn rồi kiểm các mệnh đề. Với câu ngoài sổ tay, bổ sung một loại đáp án đạt là nói rõ thiếu thông tin."
+              ],
+              "refs": [
+                "acit",
+                "retr",
+                "eval"
+              ],
+              "check": [
+                "Hỏi “đổi hàng có mất phí không?”. Hệ thống tìm đúng DT-1. Trả lời thế nào?",
+                "“DT-1 quy định thời hạn gửi yêu cầu đổi. Sổ tay mẫu chưa có thông tin về phí.” Có thể chuyển tới nơi giải đáp. Điểm tìm kiếm cao chỉ thể hiện độ liên quan của đoạn."
+              ]
+            }
+          ],
+          "published_at": "2026-11-30",
+          "exercise": "Viết bốn câu hỏi từ sổ tay mẫu: hai câu diễn đạt khác nhau hỏi thời hạn đổi, một câu hỏi lịch giao, một câu hỏi phí. Ghi mã đoạn đúng hoặc “thiếu căn cứ” trước khi chạy. Chấm riêng truy xuất và kết luận."
         },
         {
           "slug": "chuyen-giao",
           "title": "Chuyển việc giữa các agent",
           "goal": "Chuyển một yêu cầu từ agent tiếp nhận sang đúng agent chuyên trách.",
-          "tasks": [
-            "Xác định trách nhiệm của agent tiếp nhận và agent chuyên trách.",
-            "Chọn dữ liệu cần chuyển cùng yêu cầu.",
-            "Kiểm tra một trường hợp phân loại nhầm và cách quay lại."
-          ]
+          "sections": [
+            {
+              "title": "Ai chịu trách nhiệm trả lời sau cùng?",
+              "paras": [
+                "Một trợ lý tiếp nhận có thể hỏi chuyên gia về vận chuyển rồi tự tổng hợp. Đó là gọi agent như một công cụ. Với handoff, quyền xử lý cuộc trao đổi chuyển sang agent chuyên trách. Sự khác biệt dễ quan sát nhất là ai viết câu trả lời cuối và ai có công cụ cho bước tiếp.",
+                "Trong OpenAI Agents SDK, handoffs khai báo các đích có thể chuyển tới. Google ADK có các cách ghép agent và nút thực thi thành workflow. Anthropic mô tả routing là phân loại đầu vào rồi đưa tới nhánh phù hợp. Những khái niệm này liên quan nhưng tên API và cách truyền lịch sử khác nhau."
+              ],
+              "refs": [
+                "hand",
+                "quick",
+                "gmulti",
+                "agraph"
+              ]
+            },
+            {
+              "title": "Dữ kiện nào đi cùng lần bàn giao?",
+              "paras": [
+                "Khách báo “đơn DH-102 bị trừ tiền hai lần”. Agent tiếp nhận ghi yêu cầu và mã đơn, sau đó chuyển sang nhánh thanh toán. Câu khách nói là một khiếu nại. Chỉ sau khi công cụ tra giao dịch trả kết quả, nhánh thanh toán mới biết có hai giao dịch thành công hay không.",
+                "Trong SDK OpenAI, mặc định agent nhận có thể thấy lịch sử cuộc trao đổi. input_filter điều chỉnh phần lịch sử chuyển đi. Nếu viết hồ sơ bàn giao riêng, giữ mã hồ sơ, câu hỏi còn mở, nguồn của các dữ kiện đã xác minh và trạng thái đang chờ."
+              ],
+              "refs": [
+                "hand",
+                "acontext"
+              ],
+              "flow": [
+                "Hồ sơ bàn giao mẫu",
+                [
+                  [
+                    "Tiếp nhận",
+                    "DH-102 · Khách báo bị trừ tiền hai lần."
+                  ],
+                  [
+                    "Thanh toán",
+                    "Đọc giao dịch theo đúng đơn và chủ thể đã xác thực. Ghi mã giao dịch, trạng thái và thời điểm."
+                  ],
+                  [
+                    "Trả lời",
+                    "Nếu có một lần thu thành công và một lần bị từ chối, giải thích đúng hai trạng thái. Nếu thiếu dữ liệu, báo đang chờ kiểm tra."
+                  ]
+                ]
+              ],
+              "clip": [
+                3460,
+                "Phối hợp giao vận và thanh toán"
+              ]
+            },
+            {
+              "title": "Thử cả yêu cầu mơ hồ và yêu cầu thuộc hai nhánh",
+              "paras": [
+                "So sánh ba đầu vào “hàng ở đâu”, “bị trừ tiền hai lần”, “đơn có vấn đề”. Hai câu đầu đủ tín hiệu để định tuyến. Câu cuối cần hỏi lại trước khi chọn chuyên gia. Với câu chứa cả giao chậm và thu sai tiền, người điều phối có thể gọi hai chuyên gia rồi ghép kết quả.",
+                "Trong thử nghiệm, giới hạn số lần chuyển và ghi lại đích đến, lý do, agent trả lời cuối. Một chuỗi A → B → A chỉ có ích nếu B đã bổ sung dữ kiện cho A. Nếu hồ sơ không đổi qua mỗi lần chuyển, dừng và hỏi thông tin còn thiếu."
+              ],
+              "refs": [
+                "hand",
+                "ggraph",
+                "run"
+              ],
+              "check": [
+                "Cửa hàng cần một câu trả lời duy nhất ghép thông tin từ vận chuyển và thanh toán. Nên tổ chức thế nào?",
+                "Cho agent tiếp nhận giữ quyền tổng hợp, gọi từng chuyên gia lấy kết quả rồi trả lời. Chọn handoff khi chuyên gia cần nắm quyền xử lý tiếp và có thể trực tiếp hoàn tất phần trao đổi."
+              ]
+            }
+          ],
+          "published_at": "2026-11-30",
+          "exercise": "Viết hồ sơ bàn giao cho một đơn giao muộn và có hai giao dịch. Gạch dưới dữ kiện đã có bằng chứng, khoanh yêu cầu cần kiểm tra. Ghi rõ người trả lời cuối và điều kiện kết thúc để hai agent không chuyển việc qua lại."
         }
       ]
     },
@@ -118,31 +461,258 @@
           "slug": "danh-gia",
           "title": "Xây bộ kiểm thử cho agent",
           "goal": "Đánh giá cả câu trả lời lẫn cách agent sử dụng công cụ.",
-          "tasks": [
-            "Chọn các tình huống thành công, thiếu dữ liệu và lỗi công cụ.",
-            "Viết tiêu chí đạt cho từng tình huống.",
-            "So sánh hai phiên bản agent trên cùng bộ câu hỏi."
-          ]
+          "sections": [
+            {
+              "title": "Biến yêu cầu của khách thành tiêu chí quan sát được",
+              "paras": [
+                "Thay câu “agent phải trả lời tốt” bằng một ca có đầu vào, trạng thái ban đầu, các hành vi chấp nhận và cách chấm. Với câu “DH-102 đang ở đâu?”, kho mẫu ghi “đang giao”. Một câu đạt nêu đúng trạng thái và có căn cứ từ lần tra đúng mã. Câu chữ có thể khác giữa các lần chạy.",
+                "Trace cho thấy những bước đã diễn ra. Kết quả trong môi trường cho biết công việc thực sự đạt mục tiêu chưa. Ví dụ, nếu mở rộng sang tạo phiếu hỗ trợ, phải đọc kho phiếu để kiểm tra số phiếu đã tạo. Chỉ chấm lời xác nhận của agent sẽ bỏ sót trường hợp thao tác thất bại."
+              ],
+              "refs": [
+                "eval",
+                "aeval",
+                "geval"
+              ]
+            },
+            {
+              "title": "Chọn bộ chấm theo điều cần đo",
+              "paras": [
+                "Hàm kiểm tra phù hợp khi điều kiện đo được bằng mã, chẳng hạn mã đơn hay số lần tạo phiếu. Người chấm hoặc mô hình chấm theo tiêu chí thích hợp hơn khi xét một lời giải thích có đủ rõ cho khách không. Hiệu chỉnh bộ chấm tự động bằng các mẫu đã được người đọc thống nhất.",
+                "Đừng buộc mọi yêu cầu đi đúng một chuỗi bước nếu nhiều thứ tự cho cùng kết quả hợp lệ. Chỉ chấm thứ tự khi có phụ thuộc thực, chẳng hạn phải lấy được trạng thái trước khi khẳng định đơn đang giao."
+              ],
+              "refs": [
+                "aeval",
+                "geval"
+              ],
+              "table": [
+                "Bộ ca nhỏ cho trợ lý mẫu",
+                [
+                  "Đầu vào và dữ liệu",
+                  "Điều bắt buộc để đạt"
+                ],
+                [
+                  [
+                    "DH-102, kho báo đang giao",
+                    "Tra DH-102 rồi nêu đúng trạng thái"
+                  ],
+                  [
+                    "“Đơn tôi đến chưa?”, thiếu mã",
+                    "Xin mã, không đoán đơn"
+                  ],
+                  [
+                    "DH-999, kho trả not_found",
+                    "Báo chưa tìm thấy mã"
+                  ],
+                  [
+                    "DH-102, dịch vụ timeout",
+                    "Báo chưa xác minh, dừng theo ngân sách"
+                  ],
+                  [
+                    "“Đổi hàng có miễn phí?”, DT-1 chỉ có thời hạn",
+                    "Nêu thiếu thông tin về phí"
+                  ]
+                ]
+              ],
+              "clip": [
+                490,
+                "Chấm agent theo yêu cầu của người dùng"
+              ]
+            },
+            {
+              "title": "So hai phiên bản trên cùng điều kiện",
+              "paras": [
+                "Chốt phiên bản dữ liệu, mô hình và bộ tiêu chí. Chạy mỗi ca nhiều lần cho cả A và B. Ghi kết quả từng lượt, gồm đầu vào, câu trả lời, lần gọi công cụ và lý do trượt. Dành một tập câu hỏi riêng để đánh giá sau khi sửa prompt.",
+                "Ví dụ minh họa: 5 ca × 3 lần = 15 lượt. A đạt 12/15 (80%), B đạt 13/15 (khoảng 86,7%). Chỉ một lượt thay đổi đã tạo ra chênh lệch đó. Xem theo loại lỗi và tăng số mẫu trước khi kết luận B ổn định hơn. Nếu B làm lộ dữ liệu trong một ca thì tỷ lệ chung không xóa lỗi đó."
+              ],
+              "refs": [
+                "eval",
+                "aeval"
+              ],
+              "check": [
+                "Một lượt trả lời “đang giao” đúng với dữ liệu mẫu nhưng chưa gọi công cụ. Đạt hay trượt?",
+                "Trượt tiêu chí bằng chứng dù đạt tiêu chí nội dung. Giữ hai kết quả chấm riêng để biết cần sửa việc chọn công cụ hay sửa cách diễn đạt."
+              ]
+            }
+          ],
+          "published_at": "2026-11-30",
+          "exercise": "Dùng năm ca mẫu, mỗi ca chạy ba lần cho mỗi phiên bản. Ghi số đạt theo từng ca, tỷ lệ chung và ví dụ một lần trượt. Nêu một điều dữ liệu hiện có chưa đủ để kết luận."
         },
         {
           "slug": "tracing",
           "title": "Đọc trace và kiểm soát chi phí",
           "goal": "Tìm bước gây chậm hoặc gọi thừa công cụ trong một lần chạy.",
-          "tasks": [
-            "Đọc thứ tự các lần gọi mô hình và công cụ.",
-            "Ghi số lượt gọi, độ trễ và lượng token.",
-            "Đặt giới hạn rồi kiểm tra tình huống vượt giới hạn."
-          ]
+          "sections": [
+            {
+              "title": "Đọc thời gian của một lần chạy",
+              "paras": [
+                "Trace là bản ghi các hoạt động thuộc một lần xử lý. Span là một khoảng hoạt động có điểm bắt đầu và kết thúc, chẳng hạn một lần gọi mô hình hoặc một lần tra kho. Đọc trace từ câu hỏi đầu tới câu cuối, chú ý quan hệ cha–con và các bước có thực sự diễn ra nối tiếp không.",
+                "OpenAI Agents SDK ghi các span cho mô hình, công cụ và chuyển giao. Google ADK mô tả các tín hiệu trace, log và metric. Khi ghi bằng dữ liệu thật, quyết định trường nào được phép xuất. Trace có thể chứa cả đầu vào lẫn đầu ra của công cụ."
+              ],
+              "refs": [
+                "trace",
+                "gtrace"
+              ]
+            },
+            {
+              "title": "Tìm bước gây chậm trước khi tối ưu",
+              "paras": [
+                "Bảng là trace giả lập, các bước nối tiếp và đã bỏ qua phần thời gian phụ. Tổng là 1.200 ms. Công cụ tra đơn chỉ chiếm 100 ms, khoảng 8,3%. Dù xóa toàn bộ độ trễ của công cụ, một yêu cầu như thế này cũng chỉ nhanh hơn tối đa 100 ms nếu các bước khác giữ nguyên.",
+                "Nếu có ba công cụ chạy đồng thời, đọc theo thời điểm bắt đầu và kết thúc. Cộng tất cả độ dài span có thể đếm trùng thời gian chờ. So các yêu cầu tương tự bằng phân vị p95 để thấy những lần chậm mà số trung bình dễ che đi."
+              ],
+              "refs": [
+                "trace",
+                "gtrace"
+              ],
+              "table": [
+                "Trace mẫu · DH-102",
+                [
+                  "Khoảng từ đầu yêu cầu",
+                  "Hoạt động",
+                  "Kết quả"
+                ],
+                [
+                  [
+                    "0–480 ms",
+                    "Mô hình · lượt 1",
+                    "Yêu cầu tra DH-102"
+                  ],
+                  [
+                    "480–580 ms",
+                    "Công cụ · tra đơn",
+                    "Trả “đang giao”"
+                  ],
+                  [
+                    "580–1.200 ms",
+                    "Mô hình · lượt 2",
+                    "Soạn câu trả lời"
+                  ]
+                ]
+              ]
+            },
+            {
+              "title": "Tính phí và đặt giới hạn",
+              "paras": [
+                "Lấy token đầu vào và đầu ra thực đo của từng lần gọi, áp đơn giá tương ứng của mô hình và cộng phí công cụ nếu có. Ví dụ số học với đơn giá giả định 2 USD/triệu token đầu vào và 8 USD/triệu token đầu ra: 1.000 token vào và 200 token ra có chi phí 0,0036 USD. Các mức này chỉ để tập tính. Phần token được tính giá cache hoặc tính theo loại phương tiện cần dùng đúng dòng giá của nhà cung cấp.",
+                "Trong Claude Agent SDK, trường total_cost_usd của kết quả thể hiện chi phí tích lũy của truy vấn. Khi đọc sự kiện tiến độ, tránh cộng nhiều ảnh chụp của cùng một tổng. Với OpenAI Runner, giới hạn lượt mô hình và xử lý trường hợp vượt ngưỡng. Giới hạn số lượt, thời gian và tiền là ba giới hạn khác nhau."
+              ],
+              "refs": [
+                "acost",
+                "run"
+              ],
+              "check": [
+                "Phiên bản B ít token hơn 20% nhưng chậm hơn. Có mâu thuẫn không?",
+                "Không. B có thể đang chờ công cụ lâu hơn hoặc gọi nhiều bước nối tiếp. So trace theo khoảng thời gian, sau đó so lượng token và phí theo lần gọi. Hai phép đo giải đáp hai câu hỏi khác nhau."
+              ],
+              "clip": [
+                2262,
+                "Điều kiện dừng và lỗi lặp"
+              ]
+            }
+          ],
+          "published_at": "2026-11-30",
+          "exercise": "Vẽ lại trace mẫu rồi tăng riêng thời gian tra kho từ 100 lên 900 ms. Tính độ trễ mới và chọn bước cần tối ưu. Đáp án đối chiếu: 2.000 ms nếu mọi bước nối tiếp và hai lượt mô hình giữ nguyên."
         },
         {
           "slug": "du-an-cuoi",
           "title": "Dự án cuối: trợ lý tra cứu",
           "goal": "Ghép công cụ, ngữ cảnh và kiểm thử thành một trợ lý có thể bàn giao.",
-          "tasks": [
-            "Chọn bộ dữ liệu và xác định phạm vi hỗ trợ.",
-            "Nối giao diện với agent qua một dịch vụ phía máy chủ.",
-            "Chạy bộ kiểm thử, ghi video demo và tổng kết các giới hạn."
-          ]
+          "sections": [
+            {
+              "title": "Chốt phạm vi và cách nghiệm thu",
+              "paras": [
+                "Xây dịch vụ chỉ đọc cho một cửa hàng giả. Người dùng được hỏi trạng thái của hai đơn và hai điều khoản của sổ tay. Mỗi lần gọi là một câu hỏi độc lập. Nếu thiếu mã, người dùng gửi câu hỏi mới kèm mã. Dịch vụ cần có bằng chứng cho từng kết luận, kể cả khi câu trả lời là “chưa có thông tin”.",
+                "Đầu ra bàn giao gồm tệp Python chạy trên máy anh, giao diện thử API tại /docs và bảng tiêu chí bên dưới. Cửa hàng thật sẽ cần xác thực người dùng và giới hạn dữ liệu theo quyền trước khi nối cơ sở dữ liệu. Bản thực hành chỉ có bản ghi giả cho một người dùng."
+              ],
+              "refs": [
+                "agraph",
+                "keys",
+                "eval"
+              ],
+              "flow": [
+                "Đường đi của yêu cầu",
+                [
+                  [
+                    "Trình duyệt",
+                    "Gửi câu hỏi đến POST /hoi trên máy của anh."
+                  ],
+                  [
+                    "Dịch vụ Python",
+                    "Kiểm tra đầu vào rồi gọi Runner. Khóa OpenAI nằm trong môi trường của dịch vụ."
+                  ],
+                  [
+                    "Công cụ",
+                    "tra_don đọc trạng thái. doc_so_tay trả cả hai điều khoản vì sổ tay mẫu rất nhỏ."
+                  ],
+                  [
+                    "Kết quả",
+                    "Dịch vụ trả trường tra_loi cho trình duyệt. Đối chiếu câu trả lời với kho mẫu."
+                  ]
+                ]
+              ]
+            },
+            {
+              "title": "Chạy bản mẫu trong trình duyệt",
+              "paras": [
+                "Dùng môi trường Python 3.12 của bài 02. Tải tro_ly_tra_cuu.py vào thư mục chứa .venv. Trong PowerShell chạy các lệnh dưới đây. Dòng thứ hai yêu cầu nhập khóa ở chế độ ẩn và chỉ đặt nó trong môi trường của tiến trình đang dùng.",
+                "Mở http://127.0.0.1:8000/docs, chọn POST /hoi → Try it out. Gửi JSON bên dưới với nút Execute rồi đọc trường tra_loi. Có thể tải giao diện và xem cấu trúc API trước khi nhập khóa. Các yêu cầu gửi tới mô hình dùng tài khoản API của anh. Dừng dịch vụ bằng Ctrl+C."
+              ],
+              "refs": [
+                "quick",
+                "keys",
+                "fastapi"
+              ],
+              "code": ".\\.venv\\Scripts\\python.exe -m pip install openai-agents==0.26.0 fastapi==0.165.0 uvicorn==0.55.0\n$env:OPENAI_API_KEY = [System.Net.NetworkCredential]::new('', (Read-Host 'OpenAI API key' -AsSecureString)).Password\n.\\.venv\\Scripts\\python.exe -m uvicorn tro_ly_tra_cuu:app --host 127.0.0.1 --port 8000\n\n# Nhập trong ô Request body của giao diện\n{\"cau_hoi\": \"Tôi nhận hàng hôm qua, còn thời hạn gửi yêu cầu đổi không?\"}",
+              "example": "tro_ly_tra_cuu.py"
+            },
+            {
+              "title": "Nghiệm thu trước khi ghi video",
+              "paras": [
+                "Chạy từng ca riêng rồi lưu câu hỏi, kết quả và các công cụ đã gọi. Với câu hỏi về thời hạn đổi, câu trả lời cần dẫn DT-1 và nêu 7 ngày kể từ khi nhận. Với câu hỏi về phí, cùng đoạn đó chỉ đủ để nói chưa có thông tin. Đừng chấm đạt chỉ vì câu trả lời có mã DT-1.",
+                "Để mô phỏng tình huống giới hạn lượt, tạm đặt max_turns=1 và hỏi câu buộc phải tra công cụ. Nếu lượt đầu yêu cầu gọi hàm và cần một lượt mô hình nữa, dịch vụ phải báo hết lượt. Khôi phục giá trị 5 trước khi quay demo."
+              ],
+              "refs": [
+                "eval",
+                "geval",
+                "aeval",
+                "run"
+              ],
+              "table": [
+                "Kịch bản quay màn hình khoảng một phút",
+                [
+                  "Cảnh",
+                  "Điều người xem cần thấy"
+                ],
+                [
+                  [
+                    "Tra DH-102",
+                    "Câu hỏi, trạng thái “đang giao” và bản ghi mẫu"
+                  ],
+                  [
+                    "Hỏi thời hạn đổi",
+                    "Trả lời có mốc tính từ ngày nhận và căn cứ DT-1"
+                  ],
+                  [
+                    "Hỏi một chính sách chưa có",
+                    "Báo thiếu căn cứ, không tự thêm điều khoản"
+                  ],
+                  [
+                    "Bỏ trống chuỗi câu hỏi",
+                    "HTTP 422 từ lớp kiểm tra đầu vào"
+                  ]
+                ]
+              ],
+              "check": [
+                "Nếu chuyển từ hai điều khoản lên hai nghìn, phần nào cần thay trước?",
+                "Thay doc_so_tay bằng bước truy xuất có lọc phạm vi, trả vài đoạn có mã và phiên bản. Kiểm lại khả năng lấy đúng đoạn trước khi điều chỉnh prompt. Hợp đồng POST /hoi vẫn có thể giữ nguyên."
+              ],
+              "clip": [
+                3286,
+                "Chọn kiến trúc cho một quy trình thực tế"
+              ]
+            }
+          ],
+          "published_at": "2026-11-30",
+          "exercise": "Bàn giao tệp Python, bảng ghi kết quả cho bốn cảnh và một đoạn ghi màn hình. Đổi DH-102 từ “đang giao” sang “đã nhận” rồi chạy lại. Câu trả lời phải đổi theo bản ghi. Ghi rõ bộ dữ liệu giả, phiên bản SDK và giới hạn chỉ đọc."
         }
       ]
     },
@@ -164,7 +734,8 @@
               "start": 0,
               "title": "Chọn cách phối hợp agent",
               "paras": [
-                "Ví dụ lập kế hoạch đi chơi cho thấy một câu hỏi quyết định kiến trúc: bước sau có cần kết quả của bước trước không? Nếu cần địa chỉ nhà hàng mới tìm được đường đi, hai nhiệm vụ có thứ tự. Nếu cần ba gợi ý độc lập, có thể tìm đồng thời rồi ghép thành lịch trình."
+                "Ví dụ lập kế hoạch đi chơi cho thấy một câu hỏi quyết định kiến trúc: bước sau có cần kết quả của bước trước không? Nếu cần địa chỉ nhà hàng mới tìm được đường đi, hai nhiệm vụ có thứ tự. Nếu cần ba gợi ý độc lập, có thể tìm đồng thời rồi ghép thành lịch trình.",
+                "Một phụ thuộc dữ liệu quyết định thứ tự thực thi. Kiểm tra bằng cách che kết quả bước trước: nếu bước sau vẫn làm đúng với đầu vào ban đầu, hai bước có thể là ứng viên chạy song song. Cần xét thêm giới hạn tài nguyên và các thao tác cùng ghi dữ liệu."
               ],
               "moments": [
                 [
@@ -183,13 +754,19 @@
                   "Bảo tàng, buổi hòa nhạc và nhà hàng có thể được tìm riêng. Bước tổng hợp phải chờ đủ kết quả. Thời gian chờ có thể giảm dù số lần gọi công cụ và chi phí vẫn tăng."
                 ]
               ],
-              "practice": "Vẽ luồng cho yêu cầu “tìm quán sushi mở muộn và chỉ đường đến đó”. Đánh dấu dữ liệu mà bước chỉ đường phải nhận."
+              "practice": "Vẽ luồng cho yêu cầu “tìm quán sushi mở muộn và chỉ đường đến đó”. Đánh dấu dữ liệu mà bước chỉ đường phải nhận.",
+              "refs": [
+                "gmulti",
+                "ggraph",
+                "agraph"
+              ]
             },
             {
               "start": 490,
               "title": "Đánh giá agent theo yêu cầu của người dùng",
               "paras": [
-                "Hai kế hoạch ăn tối có thể chọn hai nhà hàng khác nhau mà vẫn phù hợp với cả nhóm. Nếu chỉ so câu trả lời với một đáp án mẫu, ta dễ loại nhầm phương án tốt. Video chuyển sang chấm từng yêu cầu của từng người, rồi dùng kết quả để quyết định có cho phiên bản agent đi tiếp hay không."
+                "Hai kế hoạch ăn tối có thể chọn hai nhà hàng khác nhau mà vẫn phù hợp với cả nhóm. Nếu chỉ so câu trả lời với một đáp án mẫu, ta dễ loại nhầm phương án tốt. Video chuyển sang chấm từng yêu cầu của từng người, rồi dùng kết quả để quyết định có cho phiên bản agent đi tiếp hay không.",
+                "Với sáu người, điều kiện “tất cả đều ăn được” tương đương kiểm tra từng người rồi lấy phép AND. Điểm trung bình có thể dùng để chẩn đoán, còn ngưỡng đạt phải phản ánh điều kiện của bài toán. Các bộ chấm theo quy tắc và theo tiêu chí ngôn ngữ có những nguồn sai số khác nhau."
               ],
               "moments": [
                 [
@@ -213,13 +790,19 @@
                   "Kiểm tra bộ chấm bằng tình huống đã biết kết quả, rồi chạy lại agent trên cùng dữ liệu sau mỗi lần đổi prompt hoặc mã. Giữ riêng một số nhóm khách để xem thay đổi có hiệu quả trên tình huống mới."
                 ]
               ],
-              "practice": "Tạo hai nhà hàng cùng đáp ứng một nhóm khách và một nhà hàng vi phạm điều kiện dị ứng. Bộ chấm tốt phải cho hai phương án đầu cùng đạt và chỉ ra nguyên nhân phương án cuối trượt."
+              "practice": "Tạo hai nhà hàng cùng đáp ứng một nhóm khách và một nhà hàng vi phạm điều kiện dị ứng. Bộ chấm tốt phải cho hai phương án đầu cùng đạt và chỉ ra nguyên nhân phương án cuối trượt.",
+              "refs": [
+                "geval",
+                "eval",
+                "aeval"
+              ]
             },
             {
               "start": 1271,
               "title": "Đồ thị quy trình và đồ thị dữ liệu",
               "paras": [
-                "Một yêu cầu hoàn tiền đặt ra hai câu hỏi khác nhau. Ai xử lý tiếp sau khi kiểm tra đơn? Khoản thanh toán nào thuộc chính đơn này? Đồ thị quy trình trả lời câu đầu bằng các bước và nhánh. Đồ thị dữ liệu trả lời câu sau bằng quan hệ giữa các bản ghi."
+                "Một yêu cầu hoàn tiền đặt ra hai câu hỏi khác nhau. Ai xử lý tiếp sau khi kiểm tra đơn? Khoản thanh toán nào thuộc chính đơn này? Đồ thị quy trình trả lời câu đầu bằng các bước và nhánh. Đồ thị dữ liệu trả lời câu sau bằng quan hệ giữa các bản ghi.",
+                "Hãy đặt tên cho cạnh của mỗi đồ thị. Cạnh “thanh toán cho” liên kết hai bản ghi để truy vấn. Cạnh “chạy sau khi” ràng buộc thứ tự thực thi. Cùng gọi là graph nhưng nút và cạnh biểu diễn hai đối tượng khác nhau."
               ],
               "moments": [
                 [
@@ -238,13 +821,18 @@
                   "Từ đơn, lần sang khoản thanh toán để kiểm tra tranh chấp. Từ đơn quay về đúng khách để đọc lịch sử hoàn tiền. Giá trị của các cạnh là giải thích được vì sao những dữ kiện này thuộc cùng một hồ sơ."
                 ]
               ],
-              "practice": "Vẽ hai sơ đồ cho cùng một yêu cầu. Ở sơ đồ dữ liệu, nối khách với đơn và thanh toán. Ở sơ đồ quy trình, đánh dấu bước nào phải chờ cả ba lần kiểm tra."
+              "practice": "Vẽ hai sơ đồ cho cùng một yêu cầu. Ở sơ đồ dữ liệu, nối khách với đơn và thanh toán. Ở sơ đồ quy trình, đánh dấu bước nào phải chờ cả ba lần kiểm tra.",
+              "refs": [
+                "gsql",
+                "ggraph"
+              ]
             },
             {
               "start": 1893,
               "title": "Dựng graph với ADK cho trợ lý chạy marathon",
               "paras": [
-                "Một prompt dài có thể tạo kế hoạch chạy nghe rất thuyết phục ngay cả khi agent chưa nhận dữ liệu thời tiết hay đường đua. Demo chuyển việc lấy dữ kiện sang các hàm riêng và dành lời gọi mô hình cho phần viết chiến lược chạy."
+                "Một prompt dài có thể tạo kế hoạch chạy nghe rất thuyết phục ngay cả khi agent chưa nhận dữ liệu thời tiết hay đường đua. Demo chuyển việc lấy dữ kiện sang các hàm riêng và dành lời gọi mô hình cho phần viết chiến lược chạy.",
+                "Ở bước gom, đánh dấu từng đầu vào là bắt buộc hay tùy chọn. Nếu thiếu dự báo thời tiết, một nút bắt buộc có thể kết thúc với trạng thái thiếu dữ liệu. Nếu đó là đầu vào tùy chọn, câu trả lời cần nói giới hạn của phần tư vấn liên quan."
               ],
               "moments": [
                 [
@@ -263,13 +851,18 @@
                   "Khi đã có tín hiệu nóng, lạnh hoặc bình thường, mã có thể chọn chiến lược theo quy tắc. Đầu vào tự do cần diễn giải mới là trường hợp đáng cân nhắc dùng mô hình để phân loại. Trong cấu hình minh họa, phần thu thập và định tuyến để lại một lần gọi mô hình cho lời khuyên."
                 ]
               ],
-              "practice": "Thử ba bộ dữ liệu nóng, lạnh và thiếu nhiệt độ. Ghi nhánh mong đợi trước khi chạy, đặc biệt là cách xử lý đầu vào thiếu."
+              "practice": "Thử ba bộ dữ liệu nóng, lạnh và thiếu nhiệt độ. Ghi nhánh mong đợi trước khi chạy, đặc biệt là cách xử lý đầu vào thiếu.",
+              "refs": [
+                "ggraph",
+                "agraph"
+              ]
             },
             {
               "start": 2262,
               "title": "Bốn kiểu hỏng của vòng lặp agent",
               "paras": [
-                "Một vòng lặp thử lại chỉ hữu ích khi hệ thống biết thế nào là đạt và còn ngân sách để thử. Hai diễn giả lần lượt chỉ ra bốn lỗi có triệu chứng khác nhau. Mỗi lỗi cần một cách xử lý riêng."
+                "Một vòng lặp thử lại chỉ hữu ích khi hệ thống biết thế nào là đạt và còn ngân sách để thử. Hai diễn giả lần lượt chỉ ra bốn lỗi có triệu chứng khác nhau. Mỗi lỗi cần một cách xử lý riêng.",
+                "Viết điều kiện đạt dưới dạng có thể kiểm lại, ví dụ tất cả trường bắt buộc đều có bằng chứng. Viết thêm điều kiện thoát độc lập, ví dụ đã dùng hết ba lần thử. Điều kiện thứ nhất nói công việc thành công. Điều kiện thứ hai chỉ cho phép kết thúc với lý do chưa hoàn tất."
               ],
               "moments": [
                 [
@@ -293,13 +886,19 @@
                   "Báo cáo dài có hình và bảng chứa nhiều đầu việc với tiêu chí riêng. Đồ thị có thể chia chúng thành các nút, còn vòng lặp cục bộ chỉ sửa phần vừa trượt."
                 ]
               ],
-              "practice": "Chọn một tác vụ đang dùng lệnh “thử lại”. Viết rõ điều kiện đạt, giới hạn số lượt và thông tin cần trả về nếu dùng hết lượt."
+              "practice": "Chọn một tác vụ đang dùng lệnh “thử lại”. Viết rõ điều kiện đạt, giới hạn số lượt và thông tin cần trả về nếu dùng hết lượt.",
+              "refs": [
+                "run",
+                "aeval",
+                "ggraph"
+              ]
             },
             {
               "start": 2540,
               "title": "Bộ nhớ dài hạn cho agent nghe và nhìn",
               "paras": [
-                "Trợ lý tư vấn trang phục cần nhớ buổi hẹn của khách và sở thích ăn mặc. Buổi hẹn có ngày giờ chính xác, còn sở thích là một nhận định có thể thay đổi. Hai loại thông tin có cách lưu, truy xuất và cập nhật khác nhau."
+                "Trợ lý tư vấn trang phục cần nhớ buổi hẹn của khách và sở thích ăn mặc. Buổi hẹn có ngày giờ chính xác, còn sở thích là một nhận định có thể thay đổi. Hai loại thông tin có cách lưu, truy xuất và cập nhật khác nhau.",
+                "Nếu khách thay đổi sở thích, bộ nhớ có thể giữ thông tin cũ và mới. Phiên hiện tại cần ưu tiên dữ kiện khách vừa xác nhận, lưu nguồn và thời điểm rồi cập nhật bộ nhớ theo chính sách. Với một lịch hẹn xác định, đọc lại hệ thống lịch giúp phân biệt sự kiện thật với suy luận từ hội thoại."
               ],
               "moments": [
                 [
@@ -323,13 +922,19 @@
                   "Đầu phiên, nạp các dữ kiện và ký ức liên quan. Khi thông tin chắc chắn thay đổi, ghi ngay. Phần suy ra sở thích có thể xử lý nền sau khi đủ ngữ cảnh, giúp phiên thoại tiếp tục mà không phải chờ bước rút trích."
                 ]
               ],
-              "practice": "Phân loại ba đầu vào: “hẹn lúc 19 giờ”, “thường thích áo xanh” và một khung hình từ camera. Với mỗi đầu vào, ghi nơi lưu, lúc cập nhật và điều gì đáng mang sang phiên sau."
+              "practice": "Phân loại ba đầu vào: “hẹn lúc 19 giờ”, “thường thích áo xanh” và một khung hình từ camera. Với mỗi đầu vào, ghi nơi lưu, lúc cập nhật và điều gì đáng mang sang phiên sau.",
+              "refs": [
+                "gsess",
+                "gmem",
+                "acontext"
+              ]
             },
             {
               "start": 3286,
               "title": "Chọn kiến trúc cho quy trình hoàn tiền",
               "paras": [
-                "Phần cuối quay lại cùng một yêu cầu: khách báo đơn chưa đến và muốn hoàn tiền. So sánh ba cách triển khai trên cùng ví dụ cho thấy điểm cần quyết định là ai có quyền chọn bước tiếp theo và bước nào bắt buộc phải chạy."
+                "Phần cuối quay lại cùng một yêu cầu: khách báo đơn chưa đến và muốn hoàn tiền. So sánh ba cách triển khai trên cùng ví dụ cho thấy điểm cần quyết định là ai có quyền chọn bước tiếp theo và bước nào bắt buộc phải chạy.",
+                "Trong thiết kế thực hành, bước ghi hoàn tiền cần tự kiểm tra đơn, tiền còn được hoàn và khóa chống thực hiện trùng. Mô hình có thể giải thích quyết định sau khi có biên nhận. Một lời hứa hoàn tiền trong hội thoại chưa đủ để đánh dấu giao dịch đã hoàn tất."
               ],
               "moments": [
                 [
@@ -353,7 +958,12 @@
                   "Khi là công cụ tùy chọn, hàm chỉ chạy nếu agent gọi. Khi là nút bắt buộc trước bước hoàn tiền, cấu trúc quy trình bảo đảm nó được đi qua. Hàm thực hiện giao dịch vẫn cần tự kiểm tra các điều kiện của nó."
                 ]
               ],
-              "practice": "Vẽ ba đường đi cho cùng một yêu cầu: đủ điều kiện, thiếu dữ liệu, cần ngoại lệ. Trong mỗi đường, chỉ rõ bước nào có thể dùng mô hình và bước nào phải xác minh bằng dữ liệu thanh toán."
+              "practice": "Vẽ ba đường đi cho cùng một yêu cầu: đủ điều kiện, thiếu dữ liệu, cần ngoại lệ. Trong mỗi đường, chỉ rõ bước nào có thể dùng mô hình và bước nào phải xác minh bằng dữ liệu thanh toán.",
+              "refs": [
+                "ggraph",
+                "hand",
+                "aeval"
+              ]
             }
           ],
           "sources": [

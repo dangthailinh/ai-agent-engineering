@@ -104,6 +104,22 @@ footer.wrap { margin-top: 22px; }
 .video-practice { border-left: 2px solid var(--line); padding-left: 12px; }
 .toc { border-block: 1px dashed var(--line); margin: 0 0 18px; padding: 9px 0; font-size: 14px; }
 .toc summary { font-weight: 600; cursor: pointer; }
+.flow, .data-table, .solution { margin: 16px 0; }
+.flow figcaption, .data-table caption { text-align: left; font-weight: 600; margin-bottom: 8px; }
+.prose .flow ol { display: grid; gap: 6px; padding: 0; list-style: none; counter-reset: flow; }
+.prose .flow li { display: grid; grid-template-columns: 2rem 1fr; gap: 0 10px; padding: 10px 12px; margin: 0; border-inline-start: 2px solid var(--accent); background: var(--field); counter-increment: flow; }
+.flow li::before { content: counter(flow, decimal-leading-zero); grid-row: span 2; color: var(--muted); }
+.flow li span { grid-column: 2; }
+.data-table { overflow-x: auto; }
+.data-table table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.data-table td, .data-table th { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.data-table th { background: var(--field); }
+.prose pre { max-width: 100%; overflow-x: auto; padding: 14px; background: var(--field); border-radius: 4px; font-size: .88rem; line-height: 1.55; }
+.prose code { font-family: inherit; }
+.solution summary { cursor: pointer; text-decoration: underline dashed; text-underline-offset: 4px; }
+.solution p { padding: 8px 12px; border-inline-start: 2px solid var(--accent); margin: 8px 0; }
+.source-note { font-size: .84rem; line-height: 1.8; color: var(--muted); }
+.source-note span { font-weight: 600; }
 .toc ul { list-style: none; padding: 5px 0; }
 .toc li a { display: block; padding: 3px 0 3px 18px; position: relative; }
 .toc li a::before { content: "#"; color: var(--muted); position: absolute; left: 0; }
