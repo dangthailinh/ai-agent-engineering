@@ -1,0 +1,149 @@
+{
+  "title": "AI Agent Engineering",
+  "repo": "https://github.com/dangthailinh/ai-agent-engineering",
+  "chapters": [
+    {
+      "title": "Nền tảng về agent",
+      "slug": "nen-tang",
+      "desc": "Hiểu cách mô hình quyết định, gọi công cụ và biết khi nào nên dừng.",
+      "lessons": [
+        {
+          "slug": "vong-lap-agent",
+          "title": "Một agent hoạt động như thế nào?",
+          "goal": "Theo dấu một yêu cầu tra đơn hàng qua từng lượt gọi công cụ.",
+          "video": "vong-lap-agent",
+          "sections": [
+            {
+              "title": "Bắt đầu từ một câu hỏi",
+              "paras": [
+                "“Đơn DH-102 đang ở đâu?” là một câu hỏi đơn giản, nhưng trạng thái giao hàng thay đổi theo thời gian. Mô hình chỉ có câu hỏi trong ngữ cảnh. Để trả lời chính xác, ứng dụng cần lấy bản ghi của đơn từ hệ thống quản lý.",
+                "Trong ví dụ này, agent có một công cụ tên là tra_don_hang. Công cụ nhận mã đơn và trả lại trạng thái. Bản ghi DH-102 và kết quả bên dưới là dữ liệu minh họa."
+              ]
+            },
+            {
+              "title": "Đi qua một vòng lặp",
+              "steps": [
+                "Nhận mục tiêu. Người dùng muốn biết trạng thái của DH-102. Ứng dụng gửi câu hỏi cùng mô tả công cụ cho mô hình.",
+                "Chọn hành động. Mô hình đề xuất gọi tra_don_hang với ma_don bằng DH-102. Ở bước này, yêu cầu gọi hàm vẫn chưa phải là kết quả tra cứu.",
+                "Thực thi và quan sát. Ứng dụng kiểm tra tham số, gọi hàm và đưa kết quả “đang giao” vào ngữ cảnh cho lượt tiếp theo.",
+                "Trả lời hoặc tiếp tục. Với kết quả đã có, mô hình trả lời “Đơn DH-102 đang được giao” và vòng lặp kết thúc. Nếu thiếu mã đơn, câu trả lời thích hợp là hỏi lại người dùng."
+              ]
+            },
+            {
+              "title": "Đặt điều kiện dừng",
+              "paras": [
+                "Khi các bước luôn cố định, một hàm tra cứu theo quy trình có thể giải quyết yêu cầu này. Agent có ích khi bước tiếp theo phụ thuộc vào câu hỏi và kết quả công cụ vừa trả về.",
+                "Hãy định nghĩa cả trường hợp thất bại. Nếu mã đơn không tồn tại, thông báo kết quả đó. Nếu dịch vụ gặp lỗi tạm thời, giới hạn số lần thử và báo rằng chưa lấy được dữ liệu. Điều này tránh việc agent lặp vô hạn hoặc tự đoán trạng thái."
+              ]
+            }
+          ],
+          "exercise": "Thử viết ba lượt hội thoại cho cùng một công cụ: khách đưa đúng mã, khách quên mã và dịch vụ tra cứu gặp lỗi. Với mỗi lượt, ghi rõ dữ liệu đã có, hành động tiếp theo và điều kiện dừng.",
+          "sources": [
+            [
+              "Building effective agents · Anthropic",
+              "https://www.anthropic.com/research/building-effective-agents"
+            ],
+            [
+              "Running agents · OpenAI Agents SDK",
+              "https://openai.github.io/openai-agents-python/running_agents/"
+            ]
+          ]
+        },
+        {
+          "slug": "agent-dau-tien",
+          "title": "Viết agent đầu tiên bằng Python",
+          "goal": "Tạo một agent bằng OpenAI Agents SDK và đọc kết quả của lần chạy đầu.",
+          "tasks": [
+            "Chuẩn bị môi trường Python và cấu hình khóa API qua biến môi trường.",
+            "Định nghĩa một Agent với chỉ dẫn cụ thể, chạy bằng Runner rồi đọc final_output.",
+            "Lưu một ví dụ đầu vào và đầu ra để kiểm tra lại khi thay đổi chỉ dẫn."
+          ]
+        },
+        {
+          "slug": "thiet-ke-cong-cu",
+          "title": "Thiết kế công cụ cho agent",
+          "goal": "Biến một hàm Python thành công cụ có đầu vào, đầu ra và lỗi rõ ràng.",
+          "tasks": [
+            "Viết hàm tra cứu trên một bộ dữ liệu nhỏ.",
+            "Mô tả tham số và các trường hợp không tìm thấy kết quả.",
+            "Kiểm tra cách agent xử lý mã hợp lệ, mã sai và dữ liệu thiếu."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Ngữ cảnh và quy trình",
+      "slug": "ngu-canh",
+      "desc": "Quản lý những gì agent biết và cách công việc được chuyển giữa các bước.",
+      "lessons": [
+        {
+          "slug": "quan-ly-ngu-canh",
+          "title": "Quản lý ngữ cảnh hội thoại",
+          "goal": "Giữ đủ thông tin để xử lý một yêu cầu qua nhiều lượt trao đổi.",
+          "tasks": [
+            "Tách dữ liệu của một lượt khỏi lịch sử của phiên.",
+            "Thử một câu hỏi tiếp nối cần tham chiếu lượt trước.",
+            "Quan sát điều gì xảy ra khi bỏ bớt lịch sử."
+          ]
+        },
+        {
+          "slug": "truy-xuat-tai-lieu",
+          "title": "Truy xuất tài liệu có nguồn",
+          "goal": "Trả lời câu hỏi dựa trên một sổ tay nội bộ và chỉ ra đoạn làm căn cứ.",
+          "tasks": [
+            "Chọn một bộ tài liệu nhỏ và chia thành các đoạn có định danh.",
+            "Cho agent tìm đoạn liên quan rồi trích dẫn trong câu trả lời.",
+            "Thử một câu hỏi nằm ngoài phạm vi tài liệu."
+          ]
+        },
+        {
+          "slug": "chuyen-giao",
+          "title": "Chuyển việc giữa các agent",
+          "goal": "Chuyển một yêu cầu từ agent tiếp nhận sang đúng agent chuyên trách.",
+          "tasks": [
+            "Xác định trách nhiệm của agent tiếp nhận và agent chuyên trách.",
+            "Chọn dữ liệu cần chuyển cùng yêu cầu.",
+            "Kiểm tra một trường hợp phân loại nhầm và cách quay lại."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Đánh giá và vận hành",
+      "slug": "van-hanh",
+      "desc": "Đo chất lượng, đọc dấu vết thực thi và đưa agent vào một ứng dụng.",
+      "lessons": [
+        {
+          "slug": "danh-gia",
+          "title": "Xây bộ kiểm thử cho agent",
+          "goal": "Đánh giá cả câu trả lời lẫn cách agent sử dụng công cụ.",
+          "tasks": [
+            "Chọn các tình huống thành công, thiếu dữ liệu và lỗi công cụ.",
+            "Viết tiêu chí đạt cho từng tình huống.",
+            "So sánh hai phiên bản agent trên cùng bộ câu hỏi."
+          ]
+        },
+        {
+          "slug": "tracing",
+          "title": "Đọc trace và kiểm soát chi phí",
+          "goal": "Tìm bước gây chậm hoặc gọi thừa công cụ trong một lần chạy.",
+          "tasks": [
+            "Đọc thứ tự các lần gọi mô hình và công cụ.",
+            "Ghi số lượt gọi, độ trễ và lượng token.",
+            "Đặt giới hạn rồi kiểm tra tình huống vượt giới hạn."
+          ]
+        },
+        {
+          "slug": "du-an-cuoi",
+          "title": "Dự án cuối: trợ lý tra cứu",
+          "goal": "Ghép công cụ, ngữ cảnh và kiểm thử thành một trợ lý có thể bàn giao.",
+          "tasks": [
+            "Chọn bộ dữ liệu và xác định phạm vi hỗ trợ.",
+            "Nối giao diện với agent qua một dịch vụ phía máy chủ.",
+            "Chạy bộ kiểm thử, ghi video demo và tổng kết các giới hạn."
+          ]
+        }
+      ]
+    }
+  ]
+}

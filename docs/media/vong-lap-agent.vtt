@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Nhận yêu cầu. Người dùng cung cấp mã đơn. Agent cần dữ liệu mới để trả lời.
+
+00:00:06.000 --> 00:00:12.000
+Chọn công cụ. Mô hình đề xuất gọi hàm tra cứu với mã đơn đã nhận.
+
+00:00:12.000 --> 00:00:18.000
+Đọc kết quả. Ứng dụng chạy hàm và gửi kết quả về cho mô hình.
+
+00:00:18.000 --> 00:00:24.000
+Trả lời và dừng. Đã đủ thông tin để trả lời. Vòng lặp kết thúc.
