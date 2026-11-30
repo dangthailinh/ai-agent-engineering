@@ -23,7 +23,8 @@ function syncQuery() {
   update();
 }
 
-input.value = new URL(location.href).searchParams.get('q') || '';
+input.value = input.value || new URL(location.href).searchParams.get('q') || '';
 input.addEventListener('input', syncQuery);
 input.form.addEventListener('submit', event => { event.preventDefault(); syncQuery(); });
 update();
+input.form.dataset.ready = 'true';
