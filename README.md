@@ -1,6 +1,6 @@
-# Agent Notes · AI Agent Engineering
+# AIDEX · Thư viện kỹ năng AI
 
-Sổ tay tiếng Việt về xây dựng, kiểm thử và vận hành AI agent. Trang chính, từng bài, hình minh họa, video MP4 và phụ đề được lưu trong repo. Trình duyệt đọc HTML tĩnh, không cần khóa API.
+Thư viện tiếng Việt về các kỹ năng ứng dụng AI. Người đọc có thể chọn bài theo kỹ năng tại `ky-nang/` hoặc học lộ trình AI Agent Engineering theo chương. Danh mục kỹ năng nằm ở `content/skills.json`, mỗi nhóm trỏ tới bài bằng slug. Trình duyệt đọc HTML tĩnh, không cần khóa API.
 
 ## Cập nhật sau mỗi bài
 

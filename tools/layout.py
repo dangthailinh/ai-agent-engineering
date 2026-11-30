@@ -22,10 +22,12 @@ def icon(name):
             f'stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
 
 
-def shell(title, description, body, page, active, repo):
+def shell(title, description, body, page, active, repo, site_name):
     root = "../" * page.count("/")
+    brand = escape(site_name)
+    tab_title = f"{escape(title)} · {brand}" if page else f"{brand} · Thư viện kỹ năng AI"
     links = [("lessons", "", "Bài học", ""), ("chapters", "chuong/", "Chương", ""),
-             ("library", "tai-lieu/", "Tài liệu", ""), ("plans", "de-cuong/", "Đề cương", ""),
+             ("skills", "ky-nang/", "Kỹ năng", ""), ("library", "tai-lieu/", "Tài liệu", ""),
              ("published", "da-dang/", "Bài đã đăng", "archive"),
              ("search", "tim-kiem/", "Tìm kiếm", "search")]
     nav = []
@@ -39,16 +41,17 @@ def shell(title, description, body, page, active, repo):
             nav.append(f'<a href="{href}"{current}>{label}</a>')
     return f'''<!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(title)} · Agent Notes</title><meta name="description" content="{escape(description)}">
-<meta name="color-scheme" content="light dark"><link rel="icon" href="{root}assets/icon.png">
+<title>{tab_title}</title><meta name="description" content="{escape(description)}">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="{root}assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="{root}assets/aidex-robot.svg">
 <script src="{root}assets/theme.js"></script><link rel="stylesheet" href="{root}assets/paper.css">
 </head><body><a class="skip" href="#main">Đến nội dung</a>
-<header class="wrap" id="top"><div class="bar"><a class="brand" href="{root or './'}">Agent Notes</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="{root or './'}"><img src="{root}assets/aidex-robot.svg" alt="" width="32" height="32">{brand}</a>
 <button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false">{icon("menu")}{icon("close")}</button>
 <nav id="nav" aria-label="Điều hướng chính">{''.join(nav)}
 <button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối">{icon("moon")}{icon("sun")}</button></nav></div></header>
-{body}<footer class="wrap"><div class="foot"><span>Agent Notes <span aria-hidden="true">|</span> AI Agent Engineering</span>
-<a href="{repo}" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></footer></body></html>'''
+{body}<footer class="wrap"><div class="foot"><span>{brand} · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="{root}de-cuong/">Đề cương</a><a href="{repo}" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>'''
 
 
 def intro(root, label, description, crumb=None):

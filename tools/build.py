@@ -22,7 +22,7 @@ PAGE_SIZE = 4
 def write(route, active, title, description, body):
     dest = OUT / route / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(shell(title, description, body, route, active, DATA["repo"]), encoding="utf-8")
+    dest.write_text(shell(title, description, body, route, active, DATA["repo"], DATA["title"]), encoding="utf-8")
 
 
 def root_for(route):
@@ -88,7 +88,8 @@ def catalog(section, active, title, description, items):
         spotlight = ""
         if active == "lessons" and idx == 0 and DATA.get("featured_lesson"):
             featured = LESSONS[NUM[DATA["featured_lesson"]]-1]
-            spotlight = (f'<p class="video-feature"><a href="{lesson_url(featured)}">'
+            spotlight = ('<p class="video-feature"><a href="ky-nang/">Chọn bài theo kỹ năng →</a></p>'
+                         f'<p class="video-feature"><a href="{lesson_url(featured)}">'
                          f'Video chuyên đề · {e(featured["title"])}</a></p>')
             advanced = LESSONS[NUM[DATA["advanced_start"]]-1]
             spotlight += (f'<p class="video-feature"><a href="{lesson_url(advanced)}">'
@@ -108,7 +109,7 @@ def chapters_page():
         parts.append(f'<section class="chapter" id="{chapter["slug"]}"><h2>Chương {idx:02} · '
                      f'{e(chapter["title"])}</h2><p>{e(chapter["desc"])}</p>'
                      f'<ol start="{start}">{links}</ol></section>')
-    desc = "Từ vòng lặp của một agent đến harness engineering và các ứng dụng thực tế."
+    desc = "Lộ trình AI Agent Engineering, từ vòng lặp của một agent đến harness engineering và các ứng dụng thực tế."
     write("chuong/", "chapters", "Chương", desc, '<main class="wrap" id="main">'
           + intro("../", "Chương", desc) + ''.join(parts) + '</main>')
 
@@ -122,6 +123,20 @@ def search_page():
             '<noscript><p>Danh sách đầy đủ bên dưới có thể tìm bằng chức năng tìm trên trang của trình duyệt.</p></noscript>'
             + rows(LESSONS, "../") + '<script src="../assets/search.js" defer></script>')
     write("tim-kiem/", "search", "Tìm kiếm", desc, '<main class="wrap" id="main">'+body+'</main>')
+
+
+def skill_directory():
+    groups = json.loads((ROOT / "content/skills.json").read_text(encoding="utf-8"))
+    desc = "Chọn việc bạn muốn làm để tìm bài học và ví dụ thực hành."
+    parts = [intro("../", "Kỹ năng AI", desc)]
+    for group in groups:
+        links = []
+        for slug in group["lessons"]:
+            item = LESSONS[NUM[slug] - 1]
+            links.append(f'<li><a href="../{lesson_url(item)}">{e(item["title"])}</a></li>')
+        parts.append(f'<section class="chapter" id="{e(group["slug"])}"><h2>{e(group["title"])}</h2>'
+                     f'<p>{e(group["description"])}</p><ul>{"".join(links)}</ul></section>')
+    write("ky-nang/", "skills", "Kỹ năng AI", desc, '<main class="wrap" id="main">' + ''.join(parts) + '</main>')
 
 
 def library_page():
@@ -322,7 +337,7 @@ def lesson_page(item):
 if __name__ == "__main__":
     if len(NUM) != len(LESSONS):
         raise ValueError("Lesson slugs must be unique")
-    catalog("", "lessons", "Bài học", "Lộ trình thực hành AI Agent Engineering bằng tiếng Việt.", LESSONS)
+    catalog("", "lessons", "Thư viện kỹ năng AI", "Bài học, mã mẫu và tài liệu tiếng Việt để xây trợ lý, xử lý tài liệu và tự động hóa công việc với AI.", LESSONS)
     catalog("da-dang/", "published", "Bài đã đăng", "Các bài đã có nội dung để đọc và thực hành.",
             [item for item in LESSONS if published(item)])
     catalog("de-cuong/", "plans", "Đề cương", "Nội dung dự kiến cho các bài tiếp theo trong lộ trình.",
@@ -334,6 +349,7 @@ if __name__ == "__main__":
               '<p>Các bài trong danh sách này đã được đăng. <a class="back" href="../../../chuong/">'
               'Xem toàn bộ lộ trình →</a></p></main>')
     chapters_page()
+    skill_directory()
     library_page()
     search_page()
     for lesson in LESSONS:

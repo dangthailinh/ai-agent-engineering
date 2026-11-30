@@ -51,7 +51,9 @@ button:hover { color: var(--accent); }
 .skip:focus { position: absolute; z-index: 5; top: .5rem; left: .5rem; background: var(--bg); padding: .4rem; }
 .bar, #nav, .foot, .icon-btn, .menu-btn, .back, .pager, .pager a, .pager .disabled, .meta { display: flex; align-items: center; }
 .bar { min-height: 81px; border-bottom: 1px solid var(--line); justify-content: space-between; gap: 8px; }
-.brand { font-size: 24px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.brand img { display: block; flex: none; }
+.foot-links { display: flex; gap: 16px; }
 #nav { gap: 19px; }
 #nav > a:not(.icon-btn) { padding: 4px 6px; font-weight: 500; }
 #nav [aria-current] { text-decoration: underline wavy; text-underline-offset: 5px; }
@@ -155,6 +157,7 @@ footer.wrap { margin-top: 22px; }
 @media (max-width: 639px) {
   .bar { flex-wrap: wrap; min-height: 73px; padding-block: 14px; }
   .brand { font-size: 20px; }
+  .brand img { width: 29px; height: 29px; }
   #nav { width: 100%; gap: 6px 12px; flex-wrap: wrap; justify-content: center; }
   .js #nav { display: none; }
   .js .open #nav { display: grid; grid-template-columns: auto auto; padding: 4px 0 10px; justify-items: center; }

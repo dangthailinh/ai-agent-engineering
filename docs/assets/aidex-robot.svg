@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <title>Đầu robot AIDEX</title>
+  <g stroke="#27313d" stroke-width="2.4" stroke-linejoin="round">
+    <path d="m24 16 3-8" stroke="#eaa257" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="28" cy="6.5" r="3.8" fill="#ffb364"/>
+    <rect x="1.5" y="24" width="9" height="10" rx="4.5" fill="#ffb364"/>
+    <rect x="37.5" y="24" width="9" height="10" rx="4.5" fill="#ffb364"/>
+    <rect x="6" y="13" width="36" height="29" rx="11" fill="#fff1d7"/>
+  </g>
+  <rect x="10.5" y="18" width="27" height="18.5" rx="8" fill="#27313d"/>
+  <g fill="#b0efda">
+    <rect x="15.5" y="22.5" width="4.2" height="6" rx="2.1"/>
+    <rect x="28.3" y="22.5" width="4.2" height="6" rx="2.1"/>
+  </g>
+  <path d="M21 30q3 3.7 6 0" fill="none" stroke="#b0efda" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

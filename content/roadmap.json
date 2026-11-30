@@ -1,5 +1,5 @@
 {
-  "title": "AI Agent Engineering",
+  "title": "AIDEX",
   "repo": "https://github.com/dangthailinh/ai-agent-engineering",
   "chapters": [
     {
@@ -737,7 +737,7 @@
           "slug": "phan-tich-video-google-adk",
           "published_at": "2026-11-30",
           "title": "Google ADK qua 7 phần: từ một agent đến quy trình hoàn tiền",
-          "goal": "Bảy bài giảng của Google Cloud Tech trong một video dài 1 giờ 3 phút 50 giây. Agent Notes phân tích từng ví dụ bằng tiếng Việt và biên soạn bài tập cho mỗi phần. Chọn mốc thời gian để xem đúng đoạn.",
+          "goal": "Bảy bài giảng của Google Cloud Tech trong một video dài 1 giờ 3 phút 50 giây. AIDEX phân tích từng ví dụ bằng tiếng Việt và biên soạn bài tập cho mỗi phần. Chọn mốc thời gian để xem đúng đoạn.",
           "video": "google-adk",
           "video_url": "https://github.com/dangthailinh/ai-agent-engineering/releases/download/google-agent-engineering-video-v1/google-agent-engineering.mp4",
           "duration_seconds": 3830.224,

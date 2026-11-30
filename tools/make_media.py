@@ -85,7 +85,7 @@ def make_video(name="vong-lap-agent", lesson="Bài 01", scenes=SCENES, labels=("
     for idx,(title,value,caption) in enumerate(scenes):
         img = Image.new("RGB",(w,h),"#f7f4ed")
         d=ImageDraw.Draw(img)
-        d.text((50,34),"Agent Notes    /    "+lesson,font=small,fill=INK)
+        d.text((50,34),"AIDEX    /    "+lesson,font=small,fill=INK)
         d.text((970,34),f"{idx+1} / 4",font=small,fill=INK,anchor="rt")
         d.line((50,76,974,76),fill="#bcb6a9",width=1)
         d.text((50,100),title,font=serif,fill=INK)

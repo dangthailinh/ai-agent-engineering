@@ -1,0 +1,69 @@
+[
+  {
+    "slug": "tro-ly",
+    "title": "Xây dựng trợ lý AI",
+    "description": "Từ vòng lặp đầu tiên đến trợ lý tra cứu có công cụ và ngữ cảnh.",
+    "lessons": [
+      "vong-lap-agent",
+      "agent-dau-tien",
+      "thiet-ke-cong-cu",
+      "quan-ly-ngu-canh",
+      "du-an-cuoi"
+    ]
+  },
+  {
+    "slug": "tai-lieu",
+    "title": "Làm việc với tài liệu và dữ liệu",
+    "description": "Tìm đúng nguồn, trích dẫn đúng phiên bản và kiểm tra dữ liệu đầu ra.",
+    "lessons": [
+      "truy-xuat-tai-lieu",
+      "phien-ban-va-trich-dan",
+      "structured-outputs"
+    ]
+  },
+  {
+    "slug": "tu-dong-hoa",
+    "title": "Tự động hóa và kết nối",
+    "description": "Giao việc, nối dịch vụ và thêm bước duyệt trước khi thay đổi dữ liệu.",
+    "lessons": [
+      "chuyen-giao",
+      "mcp",
+      "a2a",
+      "phe-duyet-va-tiep-tuc",
+      "hang-doi-va-idempotency",
+      "phan-tich-video-google-adk"
+    ]
+  },
+  {
+    "slug": "lap-trinh",
+    "title": "Lập trình với AI",
+    "description": "Chuẩn bị tài liệu dự án, đóng gói kỹ năng và bàn giao mã có thể kiểm chứng.",
+    "lessons": [
+      "tai-lieu-du-an",
+      "agent-skills",
+      "harness-engineering",
+      "checkpoint-va-ban-giao-phien",
+      "coding-agent"
+    ]
+  },
+  {
+    "slug": "da-phuong-thuc",
+    "title": "Giọng nói và hình ảnh",
+    "description": "Đọc chứng từ từ ảnh và xử lý yêu cầu khi người nói sửa lời giữa chừng.",
+    "lessons": [
+      "chung-tu-da-phuong-thuc",
+      "agent-giong-noi"
+    ]
+  },
+  {
+    "slug": "van-hanh",
+    "title": "Kiểm thử và vận hành",
+    "description": "Đọc trace, kiểm soát quyền và đo chất lượng trước khi phát hành.",
+    "lessons": [
+      "danh-gia",
+      "tracing",
+      "quyen-va-sandbox",
+      "eval-harness"
+    ]
+  }
+]
