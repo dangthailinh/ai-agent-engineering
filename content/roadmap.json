@@ -145,6 +145,250 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "chuyen-de-google-adk",
+      "title": "Chuyên đề Google ADK",
+      "desc": "Phân tích các ví dụ thực tế trong video và áp dụng vào lộ trình.",
+      "lessons": [
+        {
+          "slug": "phan-tich-video-google-adk",
+          "published_at": "2026-11-30",
+          "title": "Google ADK qua 7 phần: từ một agent đến quy trình hoàn tiền",
+          "goal": "Bảy bài giảng của Google Cloud Tech trong một video dài 1 giờ 3 phút 50 giây. Agent Notes phân tích từng ví dụ bằng tiếng Việt và biên soạn bài tập cho mỗi phần. Chọn mốc thời gian để xem đúng đoạn.",
+          "video": "google-adk",
+          "video_url": "https://github.com/dangthailinh/ai-agent-engineering/releases/download/google-agent-engineering-video-v1/google-agent-engineering.mp4",
+          "duration_seconds": 3830.224,
+          "sections": [
+            {
+              "start": 0,
+              "title": "Chọn cách phối hợp agent",
+              "paras": [
+                "Ví dụ lập kế hoạch đi chơi cho thấy một câu hỏi quyết định kiến trúc: bước sau có cần kết quả của bước trước không? Nếu cần địa chỉ nhà hàng mới tìm được đường đi, hai nhiệm vụ có thứ tự. Nếu cần ba gợi ý độc lập, có thể tìm đồng thời rồi ghép thành lịch trình."
+              ],
+              "moments": [
+                [
+                  62,
+                  "Một agent và Google Search",
+                  "Một agent có thể tự chọn thứ tự tra cứu cho chuyến đi. Cách này ít thành phần và dễ thử. Khi chỉ dẫn phải chứa nhiều điều kiện bắt buộc, cần xem trace để biết mô hình có thực sự đi đủ bước."
+                ],
+                [
+                  192,
+                  "Tìm địa điểm rồi mới tìm đường",
+                  "Agent đầu ghi kết quả vào trạng thái của phiên. Agent tiếp theo đọc kết quả đó. Nếu chỉ ghi lời nhận xét chung mà thiếu tên hoặc địa chỉ, bước tìm đường vẫn có thể chạy nhưng dùng sai địa điểm."
+                ],
+                [
+                  312,
+                  "Ba nhánh tìm kiếm song song",
+                  "Bảo tàng, buổi hòa nhạc và nhà hàng có thể được tìm riêng. Bước tổng hợp phải chờ đủ kết quả. Thời gian chờ có thể giảm dù số lần gọi công cụ và chi phí vẫn tăng."
+                ]
+              ],
+              "practice": "Vẽ luồng cho yêu cầu “tìm quán sushi mở muộn và chỉ đường đến đó”. Đánh dấu dữ liệu mà bước chỉ đường phải nhận."
+            },
+            {
+              "start": 490,
+              "title": "Đánh giá agent theo yêu cầu của người dùng",
+              "paras": [
+                "Hai kế hoạch ăn tối có thể chọn hai nhà hàng khác nhau mà vẫn phù hợp với cả nhóm. Nếu chỉ so câu trả lời với một đáp án mẫu, ta dễ loại nhầm phương án tốt. Video chuyển sang chấm từng yêu cầu của từng người, rồi dùng kết quả để quyết định có cho phiên bản agent đi tiếp hay không."
+              ],
+              "moments": [
+                [
+                  634,
+                  "So với đáp án mẫu hay kiểm điều kiện?",
+                  "Comparator so với câu trả lời hoặc chuỗi gọi công cụ tham chiếu. Checker xét các điều kiện như ngân sách, dị ứng và giờ ăn. Đây là quyết định về tiêu chí chấm. Việc dùng mã hay mô hình để chấm là quyết định riêng."
+                ],
+                [
+                  792,
+                  "Chọn cách chấm phù hợp với dữ liệu",
+                  "Nếu thực đơn ghi rõ có món chay, hàm kiểm tra có thể đọc trực tiếp trường đó. Với yêu cầu như “giải thích rõ lý do”, mô hình chấm theo tiêu chí có thể hữu ích. Cần đối chiếu điểm của nó với ví dụ con người đã đọc."
+                ],
+                [
+                  1052,
+                  "Vì sao 3/6 người phù hợp vẫn trượt?",
+                  "Chỉ số trong demo bằng số người được đáp ứng mọi điều kiện chia cho tổng số người. Nhà hàng được đánh giá cao nhưng chỉ phù hợp với 3 trong 6 người, nên đạt 0,5. Ngưỡng của bài là 1. Lưu lý do trượt từng người giúp xác định chỗ cần sửa."
+                ],
+                [
+                  1149,
+                  "Đưa bài đánh giá vào pytest",
+                  "Kiểm tra bộ chấm bằng tình huống đã biết kết quả, rồi chạy lại agent trên cùng dữ liệu sau mỗi lần đổi prompt hoặc mã. Giữ riêng một số nhóm khách để xem thay đổi có hiệu quả trên tình huống mới."
+                ]
+              ],
+              "practice": "Tạo hai nhà hàng cùng đáp ứng một nhóm khách và một nhà hàng vi phạm điều kiện dị ứng. Bộ chấm tốt phải cho hai phương án đầu cùng đạt và chỉ ra nguyên nhân phương án cuối trượt."
+            },
+            {
+              "start": 1271,
+              "title": "Đồ thị quy trình và đồ thị dữ liệu",
+              "paras": [
+                "Một yêu cầu hoàn tiền đặt ra hai câu hỏi khác nhau. Ai xử lý tiếp sau khi kiểm tra đơn? Khoản thanh toán nào thuộc chính đơn này? Đồ thị quy trình trả lời câu đầu bằng các bước và nhánh. Đồ thị dữ liệu trả lời câu sau bằng quan hệ giữa các bản ghi."
+              ],
+              "moments": [
+                [
+                  1408,
+                  "Node, cạnh và bước chờ",
+                  "Ba bước đọc đơn, kiểm tra thanh toán và xem lịch sử có thể chạy song song. Nút áp chính sách cần kết quả của cả ba. Nếu hồ sơ cần người duyệt, quy trình có thể dừng ở đó trước khi soạn phản hồi."
+                ],
+                [
+                  1588,
+                  "Khi tìm theo độ giống chưa đủ",
+                  "Tìm kiếm vector hữu ích để tìm đoạn chính sách có ý nghĩa liên quan. Để biết giao dịch nào thuộc về đơn đang xét, cần khóa định danh hoặc quan hệ rõ ràng. Một đơn hàng có mô tả gần giống vẫn có thể thuộc khách khác."
+                ],
+                [
+                  1740,
+                  "Lần theo quan hệ trong BigQuery Graph",
+                  "Từ đơn, lần sang khoản thanh toán để kiểm tra tranh chấp. Từ đơn quay về đúng khách để đọc lịch sử hoàn tiền. Giá trị của các cạnh là giải thích được vì sao những dữ kiện này thuộc cùng một hồ sơ."
+                ]
+              ],
+              "practice": "Vẽ hai sơ đồ cho cùng một yêu cầu. Ở sơ đồ dữ liệu, nối khách với đơn và thanh toán. Ở sơ đồ quy trình, đánh dấu bước nào phải chờ cả ba lần kiểm tra."
+            },
+            {
+              "start": 1893,
+              "title": "Dựng graph với ADK cho trợ lý chạy marathon",
+              "paras": [
+                "Một prompt dài có thể tạo kế hoạch chạy nghe rất thuyết phục ngay cả khi agent chưa nhận dữ liệu thời tiết hay đường đua. Demo chuyển việc lấy dữ kiện sang các hàm riêng và dành lời gọi mô hình cho phần viết chiến lược chạy."
+              ],
+              "moments": [
+                [
+                  1960,
+                  "Kiểm tra nguồn của lời khuyên",
+                  "Nếu chương trình chưa gọi nguồn thời tiết và chưa đọc thông tin đường đua, con số trong lời khuyên chưa có căn cứ. Tách bước lấy dữ liệu giúp kiểm thử đầu vào trước khi đánh giá chất lượng lời khuyên."
+                ],
+                [
+                  2068,
+                  "Tách nhánh rồi gom kết quả",
+                  "Ba nhánh lấy thời tiết, phân tích đường chạy và đọc thể lực có thể chạy đồng thời. Nút join nhận kết quả của chúng để bước lập chiến lược dùng cùng một bộ dữ kiện."
+                ],
+                [
+                  2172,
+                  "Chọn nhánh bằng dữ liệu hay bằng mô hình",
+                  "Khi đã có tín hiệu nóng, lạnh hoặc bình thường, mã có thể chọn chiến lược theo quy tắc. Đầu vào tự do cần diễn giải mới là trường hợp đáng cân nhắc dùng mô hình để phân loại. Trong cấu hình minh họa, phần thu thập và định tuyến để lại một lần gọi mô hình cho lời khuyên."
+                ]
+              ],
+              "practice": "Thử ba bộ dữ liệu nóng, lạnh và thiếu nhiệt độ. Ghi nhánh mong đợi trước khi chạy, đặc biệt là cách xử lý đầu vào thiếu."
+            },
+            {
+              "start": 2262,
+              "title": "Bốn kiểu hỏng của vòng lặp agent",
+              "paras": [
+                "Một vòng lặp thử lại chỉ hữu ích khi hệ thống biết thế nào là đạt và còn ngân sách để thử. Hai diễn giả lần lượt chỉ ra bốn lỗi có triệu chứng khác nhau. Mỗi lỗi cần một cách xử lý riêng."
+              ],
+              "moments": [
+                [
+                  2298,
+                  "Chạy mãi không dừng",
+                  "Thiếu điều kiện thoát khiến mỗi lần thử tốn thêm thời gian và token. Đặt giới hạn số lượt, thời gian hoặc chi phí. Khi chạm ngưỡng, trả trạng thái chưa hoàn tất kèm lý do."
+                ],
+                [
+                  2347,
+                  "Agent tự xác nhận kết quả của mình",
+                  "Sai sót từ lượt đầu có thể được đưa vào ngữ cảnh của lượt sau và củng cố kết luận cũ. Tách người tạo kết quả khỏi bước kiểm tra. Nếu điều kiện đo được bằng mã, hãy kiểm trực tiếp trên kết quả."
+                ],
+                [
+                  2412,
+                  "Mục tiêu không kiểm chứng được",
+                  "“Làm bản tóm tắt tốt hơn” không cho bộ điều khiển biết khi nào dừng. Tiêu chí như giới hạn độ dài hoặc kết quả biên dịch có thể kiểm lại sau mỗi lượt."
+                ],
+                [
+                  2447,
+                  "Giao quá nhiều việc cho một vòng lặp",
+                  "Báo cáo dài có hình và bảng chứa nhiều đầu việc với tiêu chí riêng. Đồ thị có thể chia chúng thành các nút, còn vòng lặp cục bộ chỉ sửa phần vừa trượt."
+                ]
+              ],
+              "practice": "Chọn một tác vụ đang dùng lệnh “thử lại”. Viết rõ điều kiện đạt, giới hạn số lượt và thông tin cần trả về nếu dùng hết lượt."
+            },
+            {
+              "start": 2540,
+              "title": "Bộ nhớ dài hạn cho agent nghe và nhìn",
+              "paras": [
+                "Trợ lý tư vấn trang phục cần nhớ buổi hẹn của khách và sở thích ăn mặc. Buổi hẹn có ngày giờ chính xác, còn sở thích là một nhận định có thể thay đổi. Hai loại thông tin có cách lưu, truy xuất và cập nhật khác nhau."
+              ],
+              "moments": [
+                [
+                  2631,
+                  "Dữ kiện chính xác và sở thích",
+                  "Ngày hẹn, món đã mua hoặc mục trong danh sách mong muốn phù hợp với cơ sở dữ liệu có cấu trúc. Nhận xét như “thích trang phục tối màu cho bữa tối” có thể truy xuất theo ý nghĩa từ nhiều cuộc trò chuyện."
+                ],
+                [
+                  2772,
+                  "Memory Bank và tìm kiếm ngữ nghĩa",
+                  "Kho vector giúp tìm ký ức liên quan dù người dùng đổi cách diễn đạt. Memory Bank là phương án quản lý việc rút trích và cập nhật ký ức. Câu hỏi cần bản ghi chính xác vẫn nên đi đến nguồn dữ liệu có cấu trúc."
+                ],
+                [
+                  2863,
+                  "Âm thanh và hình ảnh thô",
+                  "Một đoạn hội thoại có thể cho biết bữa tối yêu cầu trang phục trang trọng. Để tư vấn lần sau, agent thường chỉ cần ghi nhận thông tin đó. Lưu toàn bộ bản ghi âm hoặc khung hình là một quyết định riêng về dữ liệu."
+                ],
+                [
+                  3145,
+                  "Hai đường ghi để giữ hội thoại trôi chảy",
+                  "Đầu phiên, nạp các dữ kiện và ký ức liên quan. Khi thông tin chắc chắn thay đổi, ghi ngay. Phần suy ra sở thích có thể xử lý nền sau khi đủ ngữ cảnh, giúp phiên thoại tiếp tục mà không phải chờ bước rút trích."
+                ]
+              ],
+              "practice": "Phân loại ba đầu vào: “hẹn lúc 19 giờ”, “thường thích áo xanh” và một khung hình từ camera. Với mỗi đầu vào, ghi nơi lưu, lúc cập nhật và điều gì đáng mang sang phiên sau."
+            },
+            {
+              "start": 3286,
+              "title": "Chọn kiến trúc cho quy trình hoàn tiền",
+              "paras": [
+                "Phần cuối quay lại cùng một yêu cầu: khách báo đơn chưa đến và muốn hoàn tiền. So sánh ba cách triển khai trên cùng ví dụ cho thấy điểm cần quyết định là ai có quyền chọn bước tiếp theo và bước nào bắt buộc phải chạy."
+              ],
+              "moments": [
+                [
+                  3372,
+                  "Một agent có thể gọi nhiều công cụ",
+                  "Agent tra đơn, theo dõi giao hàng, đọc chính sách rồi mới đề xuất xử lý. Bốn lần gọi công cụ vẫn có thể thuộc về một agent. Cách này phù hợp khi phạm vi điều tra hẹp và thông tin phải hỏi thay đổi theo tình huống."
+                ],
+                [
+                  3460,
+                  "Nhóm chuyên trách giao vận và thanh toán",
+                  "Agent điều phối giao đúng phần việc cho từng chuyên gia. Một lần bàn giao cần mang theo mã hồ sơ và dữ kiện đã xác minh. Thiếu kết quả theo dõi giao hàng, agent thanh toán có thể đưa ra quyết định từ thông tin chưa đủ."
+                ],
+                [
+                  3646,
+                  "Dùng workflow cho điều kiện bắt buộc",
+                  "Quy trình kiểm tra yêu cầu trùng, số tiền còn có thể hoàn và trường hợp ngoại lệ. Mã tính số tiền từ giao dịch. Hồ sơ có thể chuyển người duyệt hoặc quay lại hỏi dữ liệu còn thiếu. Chỉ sau khi có kết quả thực thi, mô hình mới soạn thông báo cho khách."
+                ],
+                [
+                  3732,
+                  "Cùng một hàm kiểm tra, hai cách đặt",
+                  "Khi là công cụ tùy chọn, hàm chỉ chạy nếu agent gọi. Khi là nút bắt buộc trước bước hoàn tiền, cấu trúc quy trình bảo đảm nó được đi qua. Hàm thực hiện giao dịch vẫn cần tự kiểm tra các điều kiện của nó."
+                ]
+              ],
+              "practice": "Vẽ ba đường đi cho cùng một yêu cầu: đủ điều kiện, thiếu dữ liệu, cần ngoại lệ. Trong mỗi đường, chỉ rõ bước nào có thể dùng mô hình và bước nào phải xác minh bằng dữ liệu thanh toán."
+            }
+          ],
+          "sources": [
+            [
+              "Google Cloud Tech · AI agent design patterns",
+              "https://www.youtube.com/watch?v=GDm_uH6VxPY"
+            ],
+            [
+              "Google Cloud Tech · Building a custom evaluation for your agent",
+              "https://www.youtube.com/watch?v=GatM9XV0gOw"
+            ],
+            [
+              "Google Cloud Tech · Why everyone is talking about graphs in AI",
+              "https://www.youtube.com/watch?v=2sS9XS-Fw90"
+            ],
+            [
+              "Google Cloud Tech · Graph Engineering with ADK",
+              "https://www.youtube.com/watch?v=Mzr7byMFy_4"
+            ],
+            [
+              "Google Cloud Tech · 4 ways loop engineering fails",
+              "https://www.youtube.com/watch?v=ruNekO9De8E"
+            ],
+            [
+              "Google Cloud · Agent state and memory with ADK",
+              "https://cloud.google.com/blog/topics/developers-practitioners/remember-this-agent-state-and-memory-with-adk"
+            ],
+            [
+              "Google Cloud · Graph workflows in ADK",
+              "https://cloud.google.com/blog/topics/developers-practitioners/graph-workflows-in-adk-everything-you-need-to-know"
+            ]
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "featured_lesson": "phan-tich-video-google-adk"
 }

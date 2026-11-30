@@ -82,8 +82,13 @@ def catalog(section, active, title, description, items):
         root = root_for(route)
         crumb = f"{title} (Trang {idx+1})" if pages > 1 else title
         listing = rows(items[idx*PAGE_SIZE:(idx+1)*PAGE_SIZE], root) if items else '<p>Chưa có bài trong mục này.</p>'
+        spotlight = ""
+        if active == "lessons" and idx == 0 and DATA.get("featured_lesson"):
+            featured = LESSONS[NUM[DATA["featured_lesson"]]-1]
+            spotlight = (f'<p class="video-feature"><a href="{lesson_url(featured)}">'
+                         f'Video chuyên đề · {e(featured["title"])}</a></p>')
         body = (f'<main class="wrap listing" id="main"><div id="bai-hoc">'
-                + intro(root, title, description, crumb) + listing + '</div>'
+                + intro(root, title, description, crumb) + spotlight + listing + '</div>'
                 + pager(section, idx+1, pages, root) + '</main>')
         write(route, active, crumb, description, body)
 
@@ -117,6 +122,8 @@ def video(item):
     name = item.get("video")
     if not name:
         return ""
+    if item.get("video_url"):
+        return course_player(item)
     for ext in ("mp4","webp","vtt"):
         if not (OUT / "media" / f"{name}.{ext}").is_file():
             raise FileNotFoundError(f"Missing {name}.{ext}")
@@ -136,9 +143,60 @@ def steps(items):
     return '<ol>'+''.join(f'<li>{e(s)}</li>' for s in items)+'</ol>'
 
 
+def clock_label(seconds):
+    minutes, second = divmod(int(seconds), 60)
+    return f"{minutes:02}:{second:02}"
+
+
+def seek_link(seconds):
+    label = clock_label(seconds)
+    return (f'<a class="seek" data-seek="{seconds}" href="?t={seconds}#video-khoa-hoc" '
+            f'aria-label="Xem video từ {label}">{label}</a>')
+
+
+def course_player(item):
+    sections = item["sections"]
+    duration = item["duration_seconds"]
+    starts = [s["start"] for s in sections]
+    if starts[0] != 0 or starts != sorted(set(starts)) or starts[-1] >= duration:
+        raise ValueError("Video chapters must start at zero and increase within the duration")
+    cues = ["WEBVTT", ""]
+    def stamp(seconds):
+        whole = int(seconds)
+        return f"{whole//3600:02}:{whole//60%60:02}:{whole%60:02}.{round((seconds-whole)*1000):03}"
+    for s, end in zip(sections, [*starts[1:], duration]):
+        if any(not s["start"] <= t < end for t, _, _ in s.get("moments", [])):
+            raise ValueError(f'Video timestamp outside section: {s["title"]}')
+        cues.extend([f'{stamp(s["start"])} --> {stamp(end)}', s["title"], ""])
+    name = item["video"]
+    if not (OUT/"media"/f"{name}.webp").is_file():
+        raise FileNotFoundError(f"Missing video poster for {name}")
+    (OUT/"media"/f"{name}-chapters.vtt").write_text("\n".join(cues), encoding="utf-8")
+    src = e(item["video_url"])
+    links = ''.join(f'<li>{seek_link(s["start"])} <a href="#muc-{i}">{e(s["title"])}</a></li>'
+                    for i,s in enumerate(sections, 2))
+    return (f'<video id="video-khoa-hoc" controls playsinline preload="metadata" poster="../../media/{name}.webp">'
+            f'<source src="{src}" type="video/mp4"><track kind="chapters" src="../../media/{name}-chapters.vtt" '
+            f'srclang="vi" label="Các phần trong video"></video><p class="video-source">'
+            f'Tiếng Anh · {int(duration)//3600}:{int(duration)//60%60:02}:{int(duration)%60:02} · '
+            f'<a href="{src}">Tải MP4 gốc trên GitHub</a></p>'
+            f'<ol class="video-index">{links}</ol><script src="../../assets/video-seek.js" defer></script>')
+
+
 def article_sections(item):
-    parts = [(s["title"], paragraphs(s.get("paras",[]))+steps(s.get("steps",[]))) for s in item.get("sections",[])]
-    if item.get("video"):
+    parts = []
+    if item.get("video_url"):
+        parts.append(("Video và mốc thời gian", video(item)))
+    for s in item.get("sections", []):
+        html = paragraphs(s.get("paras", [])) + steps(s.get("steps", []))
+        if s.get("moments"):
+            points = ''.join(f'<li>{seek_link(t)} <strong>{e(label)}.</strong> {e(note)}</li>'
+                             for t,label,note in s["moments"])
+            html += f'<ul class="video-notes">{points}</ul>'
+        if s.get("practice"):
+            html += '<p class="video-practice"><strong>Thử áp dụng.</strong> '+e(s["practice"])+'</p>'
+        parts.append((s["title"], html))
+    if item.get("video") and not item.get("video_url"):
         parts.append(("Video minh họa", video(item)))
     if item.get("summary"):
         parts.append(("Ghi chép sau bài học", paragraphs(item["summary"])))

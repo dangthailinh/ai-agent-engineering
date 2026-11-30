@@ -94,6 +94,14 @@ footer.wrap { margin-top: 22px; }
 .prose a.permalink { color: var(--accent); text-decoration: none; opacity: 0; font-size: .85em; }
 .prose h2:hover .permalink, .prose a.permalink:focus { opacity: 1; }
 .prose video { display: block; width: 100%; aspect-ratio: 16/9; margin: 12px 0 6px; background: #141722; }
+.video-feature { margin: -8px 0 24px; font-size: 14px; }
+.video-feature a, .prose a.seek { color: var(--accent); text-decoration: underline dashed; }
+.prose .video-source { color: var(--muted); font-size: 14px; }
+.prose .video-index, .prose .video-notes { list-style: none; padding: 0; }
+.prose .video-index li, .prose .video-notes li { padding: 0; }
+.prose .video-notes li { margin: 0 0 12px; }
+.seek { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.video-practice { border-left: 2px solid var(--line); padding-left: 12px; }
 .toc { border-block: 1px dashed var(--line); margin: 0 0 18px; padding: 9px 0; font-size: 14px; }
 .toc summary { font-weight: 600; cursor: pointer; }
 .toc ul { list-style: none; padding: 5px 0; }
