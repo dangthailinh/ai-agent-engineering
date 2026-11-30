@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản tin AI · AIDEX</title><meta name="description" content="Khám phá kiến thức AI từ các nhóm nghiên cứu và phát triển. Lưu bài để đọc hoặc thực hành sau.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../assets/aidex-robot.svg">
+<script src="../assets/theme.js"></script><link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/feed.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../"><img src="../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../">Bài học</a><a href="../chuong/">Chương</a><a href="../ky-nang/">Kỹ năng</a><a href="../tai-lieu/">Tài liệu</a><a href="../ban-tin/" aria-current="location">Bản tin</a><a class="icon-btn nav-published" href="../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main id="main" class="wrap feed"><nav class="crumb" aria-label="Đường dẫn"><a href="../">Trang chủ</a> <span aria-hidden="true">»</span> Bản tin AI</nav><h1>Bản tin AI</h1><p class="intro">Khám phá kiến thức AI từ các nhóm nghiên cứu và phát triển. Lưu bài để đọc hoặc thực hành sau.</p>
+<p id="feed-message" role="status" aria-live="polite"></p>
+<div id="feed-tools" hidden>
+<div class="feed-toolbar"><h2>Kho cập nhật</h2><button class="feed-button" id="feed-refresh" type="button">↻ Làm mới</button></div>
+<div class="feed-sync"><span id="feed-checked"></span> · <a href="#nguon">Xem nguồn</a> · <a href="#thuc-hanh">Góc thực hành</a></div>
+<form id="feed-filters" role="search" aria-label="Lọc kho cập nhật">
+<label class="feed-query">Tìm trong kho<input type="search" id="feed-search" placeholder="Ví dụ: harness, video, PDF" autocomplete="off"></label>
+<div class="feed-filter-row"><label>Định dạng<select id="feed-kind"></select></label>
+<label>Sắp xếp<select id="feed-order"><option value="mix">Khám phá nhiều nguồn</option><option value="new">Mới nhất</option></select></label></div>
+<details id="feed-publishers"><summary>Chọn nguồn <span id="publisher-count"></span></summary><fieldset><legend class="sr">Nguồn được hiển thị</legend><div id="feed-checkboxes"></div></fieldset></details>
+<label class="feed-only"><input type="checkbox" id="feed-saved"> Chỉ xem mục đã lưu <span id="saved-count"></span></label>
+</form>
+<p id="feed-count" class="feed-count" role="status"></p>
+<ul id="feed-list" class="feed-list" aria-label="Tài nguyên AI"></ul>
+<button id="feed-more" class="feed-button" type="button" hidden>Xem thêm</button>
+<button id="feed-reset" class="feed-button" type="button" hidden>Xóa bộ lọc</button></div>
+<section id="feed-fallback" class="chapter"><h2>Tài nguyên đọc ngay</h2><ul><li><a href="../hinh/rag.svg">Bản đồ RAG từ câu hỏi tới dẫn chứng</a></li><li><a href="../huong-dan/phieu-danh-gia-skill.md">Phiếu thực hành đánh giá một skill</a></li><li><a href="../bai/vong-lap-agent/">Một vòng gọi công cụ diễn ra thế nào?</a></li><li><a href="https://www.youtube.com/watch?v=oFI3ohzJDTY">AI for Science at Hugging Face</a></li><li><a href="https://www.youtube.com/watch?v=SUP5rlVHI0Y">Simple Scaling of Swarms viaCooperative Multi-agent RL</a></li><li><a href="https://huggingface.co/blog/video-trainium3">Taking Trainium3 to the Track: Generating Videos with LTX-2.5</a></li><li><a href="https://huggingface.co/blog/ggml-org/llamacpp-amd-bench">Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon</a></li><li><a href="https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin">Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference</a></li><li><a href="https://huggingface.co/blog/training-swarms">Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems</a></li><li><a href="https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents">Where scientists draw the line on AI agents</a></li><li><a href="https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga">An Indic Voice Agent with CUGA</a></li></ul></section>
+<section class="feed-desk" id="thuc-hanh" aria-labelledby="desk-heading"><div><h2 id="desk-heading">Thử viết skill xử lý hóa đơn</h2>
+<p>Viết một skill trích dữ liệu hóa đơn, rồi kiểm tra xem nó có điền nhầm trường còn thiếu hay không.</p></div>
+<ol><li><a href="https://agentskills.io/specification">Đọc cấu trúc SKILL.md</a></li>
+<li><a href="https://github.com/anthropics/skills/tree/main/skills/skill-creator">Xem mẫu của Anthropic</a></li>
+<li><a download href="../huong-dan/phieu-danh-gia-skill.md">Tải phiếu thử 3 ca ↓</a></li></ol></section>
+<details class="feed-reading"><summary>Đọc cùng OpenAI, Google và Anthropic · Đánh giá một agent</summary>
+<p>Giả sử agent trả lời “Đã cập nhật hóa đơn”. Làm sao biết tác vụ đã thành công?</p><ul>
+<li>Chuẩn bị một bộ đầu vào có đáp án, gồm cả hóa đơn đủ trường và hóa đơn thiếu ngày. Giữ lại ca gây lỗi để chạy lại sau mỗi lần sửa. <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices/">OpenAI · Thiết kế bộ đánh giá ↗</a></li>
+<li>Nếu tác vụ bắt buộc phải gọi công cụ cập nhật, ghi lại tên công cụ và đối số. Google ADK có tiêu chí đối chiếu chuỗi gọi công cụ với chuỗi mong đợi. <a href="https://adk.dev/evaluate/criteria/">Google ADK · Tiêu chí đánh giá ↗</a></li>
+<li>Đọc lại bản ghi hóa đơn sau khi agent kết thúc. Bản ghi đã thay đổi mới là bằng chứng tác vụ hoàn tất. Anthropic phân biệt kết quả trong môi trường với các bước agent đã thực hiện. <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic · Đánh giá kết quả ↗</a></li></ul>
+<p><a href="../bai/eval-harness/">Thực hành với bài eval harness của AIDEX →</a></p></details>
+<section class="feed-sources" id="nguon"><h2>Nguồn và lịch cập nhật</h2>
+<p>AIDEX đọc các nguồn mỗi 6 giờ và lưu danh mục trên GitHub. Nút làm mới tải bản đã xuất bản gần nhất. Dấu lưu bài thuộc về trình duyệt trên thiết bị này.</p>
+<ul id="feed-health"></ul><p><a href="kho.json" download="aidex-kho.json">Tải danh mục JSON ↓</a></p>
+<h3>Theo dõi trên X</h3><p>Tài khoản chính thức để xem thông báo trực tiếp. Bài đăng X được mở trên nền tảng của tác giả.</p>
+<p><a href="https://x.com/OpenAI">@OpenAI ↗</a> · <a href="https://x.com/AnthropicAI">@AnthropicAI ↗</a></p></section>
+<script defer src="../assets/feed.js"></script></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

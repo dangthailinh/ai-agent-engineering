@@ -13,6 +13,12 @@ Cả 25 bài trong 9 chương đã có nội dung. DH-102, các điều khoản 
 
 Ba ví dụ Python trong `docs/vi-du/` vừa tải được vừa được nhúng nguyên văn khi dựng trang. Lab harness chạy offline bằng thư viện chuẩn Python. Hai video ngắn nằm trong repo. Video chuyên đề dung lượng lớn được phát từ GitHub Releases, chương và ảnh bìa nằm trong `docs/media/`.
 
+## Bản tin AI
+
+Trang `ban-tin/` đọc danh mục tĩnh cùng tên miền. GitHub Actions chạy `refresh-feed.yml` vào phút 23 mỗi 6 giờ (UTC), hoặc chạy thủ công từ Actions. Workflow lưu bản cập nhật vào Git rồi yêu cầu Pages dựng lại thư mục `docs`. Trên máy cá nhân, chạy `python tools/refresh_feed.py` trước `python tools/build.py` để tải dữ liệu mới.
+
+Chỉnh nguồn tự động trong `content/feed-sources.json` và tài nguyên do biên tập viên chọn trong `content/feed-picks.json`. Bộ thu đọc RSS, Atom và danh mục skill chính thức song song. Nó lấy tối đa 12 mục phù hợp từ đầu mỗi feed trong một lượt, giữ mục từng thấy theo URL và giữ bản trước của từng nguồn khi mạng lỗi. Ngày ghi nhận skill là thời điểm AIDEX thấy thư mục hoặc phiên bản mới. Tệp `docs/ban-tin/kho.json` lưu thông tin tra cứu và liên kết gốc. Tệp hướng dẫn, hình minh họa và ví dụ AIDEX có đường tải riêng. Dấu lưu cá nhân dùng localStorage. Liên kết X mở tài khoản chính thức của tác giả.
+
 ## Tái tạo hình và video mở đầu
 
 Bản xuất sẵn nằm trong `docs/assets` và `docs/media`. Để dựng lại, cài Pillow và imageio-ffmpeg rồi chạy `python tools/make_media.py`. Trên máy không có phông hệ thống phù hợp, đặt biến môi trường `COURSE_SANS` và `COURSE_SERIF` thành đường dẫn phông chữ có hỗ trợ tiếng Việt.

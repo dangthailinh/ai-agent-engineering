@@ -54,7 +54,8 @@ button:hover { color: var(--accent); }
 .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
 .brand img { display: block; flex: none; }
 .foot-links { display: flex; gap: 16px; }
-#nav { gap: 19px; }
+#nav { gap: 10px; }
+#nav > a { white-space: nowrap; }
 #nav > a:not(.icon-btn) { padding: 4px 6px; font-weight: 500; }
 #nav [aria-current] { text-decoration: underline wavy; text-underline-offset: 5px; }
 #nav .icon-btn[aria-current] { color: var(--accent); }
@@ -154,7 +155,7 @@ footer.wrap { margin-top: 22px; }
   .toc { position: sticky; top: 20px; float: right; width: 190px; margin: 0 -224px 0 0; border: 0; padding: 0; max-height: 85vh; overflow: auto; }
   .toc summary { list-style: none; }
 }
-@media (max-width: 639px) {
+@media (max-width: 735px) {
   .bar { flex-wrap: wrap; min-height: 73px; padding-block: 14px; }
   .brand { font-size: 20px; }
   .brand img { width: 29px; height: 29px; }

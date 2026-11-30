@@ -1,0 +1,65 @@
+[
+  {
+    "id": "openai",
+    "name": "OpenAI",
+    "parser": "rss",
+    "feed": "https://openai.com/news/rss.xml",
+    "home": "https://openai.com/news/",
+    "kind": "article",
+    "host": "openai.com"
+  },
+  {
+    "id": "deepmind",
+    "name": "Google DeepMind",
+    "parser": "rss",
+    "feed": "https://deepmind.google/blog/rss.xml",
+    "home": "https://deepmind.google/blog/",
+    "kind": "article",
+    "host": "deepmind.google"
+  },
+  {
+    "id": "hf",
+    "name": "Hugging Face Blog",
+    "parser": "rss",
+    "feed": "https://huggingface.co/blog/feed.xml",
+    "home": "https://huggingface.co/blog",
+    "kind": "article",
+    "host": "huggingface.co"
+  },
+  {
+    "id": "agents",
+    "name": "OpenAI Agents SDK",
+    "parser": "atom",
+    "feed": "https://github.com/openai/openai-agents-python/releases.atom",
+    "home": "https://github.com/openai/openai-agents-python/releases",
+    "kind": "release",
+    "host": "github.com"
+  },
+  {
+    "id": "adk",
+    "name": "Google ADK",
+    "parser": "atom",
+    "feed": "https://github.com/google/adk-python/releases.atom",
+    "home": "https://github.com/google/adk-python/releases",
+    "kind": "release",
+    "host": "github.com"
+  },
+  {
+    "id": "anthropic",
+    "name": "Anthropic Skills",
+    "parser": "skills",
+    "feed": "https://api.github.com/repos/anthropics/skills/contents/skills",
+    "home": "https://github.com/anthropics/skills",
+    "kind": "skill",
+    "host": "github.com"
+  },
+  {
+    "id": "hf-video",
+    "name": "Hugging Face Video",
+    "parser": "atom",
+    "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCHlNU7kIZhRgSbhHvFoy72w",
+    "home": "https://www.youtube.com/@HuggingFace/videos",
+    "kind": "video",
+    "host": "www.youtube.com"
+  }
+]

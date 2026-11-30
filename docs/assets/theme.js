@@ -41,7 +41,7 @@
         menu.focus();
       }
     });
-    matchMedia('(min-width: 640px)').addEventListener('change', () => setMenu(false));
+    matchMedia('(min-width: 736px)').addEventListener('change', () => setMenu(false));
     const contents = document.querySelector('.toc');
     if (contents) {
       const wide = matchMedia('(min-width: 1260px)');

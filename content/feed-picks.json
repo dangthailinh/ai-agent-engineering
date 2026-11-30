@@ -1,0 +1,73 @@
+[
+  {
+    "id": "desk-1",
+    "source": "aidex",
+    "title": "Bản đồ RAG từ câu hỏi tới dẫn chứng",
+    "kind": "image",
+    "url": "hinh/rag.svg",
+    "note": "Sơ đồ tiếng Việt minh họa ba bước tìm đoạn tài liệu, đưa đoạn vào ngữ cảnh và đối chiếu câu trả lời với nguồn.",
+    "topic": "RAG",
+    "file": "hinh/rag.svg"
+  },
+  {
+    "id": "desk-2",
+    "source": "aidex",
+    "title": "Phiếu thực hành đánh giá một skill",
+    "kind": "guide",
+    "url": "huong-dan/phieu-danh-gia-skill.md",
+    "note": "Tải mẫu Markdown, thử ba hóa đơn giả lập và so sánh kết quả trước và sau khi sửa chỉ dẫn.",
+    "topic": "Đánh giá",
+    "file": "huong-dan/phieu-danh-gia-skill.md"
+  },
+  {
+    "id": "desk-3",
+    "source": "aidex",
+    "title": "Một vòng gọi công cụ diễn ra thế nào?",
+    "kind": "video",
+    "url": "bai/vong-lap-agent/",
+    "note": "Video có phụ đề tiếng Việt. Theo dõi yêu cầu tra đơn qua mô hình, công cụ và kết quả trả về.",
+    "topic": "Agent",
+    "file": "media/vong-lap-agent.mp4",
+    "poster": "media/vong-lap-agent.webp"
+  },
+  {
+    "id": "desk-4",
+    "source": "aidex",
+    "title": "Dựng harness cho tác vụ tra đơn",
+    "kind": "video",
+    "url": "bai/harness-engineering/",
+    "note": "Xem cách giới hạn công cụ, ghi lại từng bước và dừng một lần chạy khi đã đủ dữ kiện.",
+    "topic": "Harness",
+    "file": "media/harness-tra-don.mp4",
+    "poster": "media/harness-tra-don.webp"
+  },
+  {
+    "id": "desk-5",
+    "source": "aidex",
+    "title": "Google ADK qua bảy phần",
+    "kind": "video",
+    "url": "bai/phan-tich-video-google-adk/",
+    "note": "Mở mục lục video để tới đúng phần cần học và đọc phân tích tiếng Việt bên dưới.",
+    "topic": "Agent",
+    "poster": "media/google-adk.webp"
+  },
+  {
+    "id": "desk-6",
+    "source": "aidex",
+    "title": "Lab harness chạy trên máy",
+    "kind": "guide",
+    "url": "bai/harness-engineering/",
+    "note": "Tải mã Python, chạy với dữ liệu tra đơn giả lập và đối chiếu trace với bài học.",
+    "topic": "Harness",
+    "file": "vi-du/harness_tra_don.py"
+  },
+  {
+    "id": "desk-7",
+    "source": "spec",
+    "title": "Đặc tả của một Agent Skill",
+    "kind": "guide",
+    "url": "https://agentskills.io/specification",
+    "note": "Đọc cấu trúc thư mục, các trường bắt buộc trong SKILL.md và cách tách tài liệu tham chiếu.",
+    "topic": "Agent Skills"
+  }
+]

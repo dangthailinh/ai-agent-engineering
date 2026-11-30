@@ -1,0 +1,21 @@
+{
+  "algorithmic-art": "Nghệ thuật tạo sinh bằng thuật toán",
+  "brand-guidelines": "Áp dụng quy chuẩn nhận diện thương hiệu",
+  "canvas-design": "Thiết kế hình minh họa tĩnh",
+  "claude-api": "Xây ứng dụng với Claude API",
+  "doc-coauthoring": "Cùng AI soạn và chỉnh sửa tài liệu",
+  "docx": "Đọc và tạo tài liệu Word",
+  "frontend-design": "Thiết kế giao diện web",
+  "internal-comms": "Soạn thông báo nội bộ",
+  "mcp-builder": "Xây máy chủ MCP cho công cụ của agent",
+  "pdf": "Xử lý tệp PDF",
+  "pptx": "Soạn và chỉnh sửa bài trình chiếu",
+  "skill-creator": "Viết và đánh giá một skill",
+  "slack-gif-creator": "Tạo ảnh GIF cho Slack",
+  "theme-factory": "Áp dụng chủ đề trình bày",
+  "web-artifacts-builder": "Tạo sản phẩm tương tác trên web",
+  "webapp-testing": "Kiểm tra giao diện web",
+  "xlsx": "Làm việc với bảng tính",
+  "academy-guide": "Tra cứu hướng dẫn học trên Claude Academy",
+  "discernment-nudge": "Rèn thói quen đánh giá khi làm việc với AI"
+}

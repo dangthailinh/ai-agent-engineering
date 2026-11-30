@@ -28,6 +28,7 @@ def shell(title, description, body, page, active, repo, site_name):
     tab_title = f"{escape(title)} · {brand}" if page else f"{brand} · Thư viện kỹ năng AI"
     links = [("lessons", "", "Bài học", ""), ("chapters", "chuong/", "Chương", ""),
              ("skills", "ky-nang/", "Kỹ năng", ""), ("library", "tai-lieu/", "Tài liệu", ""),
+             ("feed", "ban-tin/", "Bản tin", ""),
              ("published", "da-dang/", "Bài đã đăng", "archive"),
              ("search", "tim-kiem/", "Tìm kiếm", "search")]
     nav = []
@@ -45,6 +46,7 @@ def shell(title, description, body, page, active, repo, site_name):
 <meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="{root}assets/icon.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="{root}assets/aidex-robot.svg">
 <script src="{root}assets/theme.js"></script><link rel="stylesheet" href="{root}assets/paper.css">
+{f'<link rel="stylesheet" href="{root}assets/feed.css">' if active == "feed" else ""}
 </head><body><a class="skip" href="#main">Đến nội dung</a>
 <header class="wrap" id="top"><div class="bar"><a class="brand" href="{root or './'}"><img src="{root}assets/aidex-robot.svg" alt="" width="32" height="32">{brand}</a>
 <button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false">{icon("menu")}{icon("close")}</button>

@@ -6,6 +6,7 @@ from math import ceil
 from pathlib import Path
 
 from layout import icon, intro, shell
+from feed_page import feed_page
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
@@ -88,7 +89,8 @@ def catalog(section, active, title, description, items):
         spotlight = ""
         if active == "lessons" and idx == 0 and DATA.get("featured_lesson"):
             featured = LESSONS[NUM[DATA["featured_lesson"]]-1]
-            spotlight = ('<p class="video-feature"><a href="ky-nang/">Chọn bài theo kỹ năng →</a></p>'
+            spotlight = ('<p class="video-feature"><a href="ban-tin/">Bản tin AI · Xem kiến thức mới từ nhiều nguồn →</a></p>'
+                         '<p class="video-feature"><a href="ky-nang/">Chọn bài theo kỹ năng →</a></p>'
                          f'<p class="video-feature"><a href="{lesson_url(featured)}">'
                          f'Video chuyên đề · {e(featured["title"])}</a></p>')
             advanced = LESSONS[NUM[DATA["advanced_start"]]-1]
@@ -351,6 +353,7 @@ if __name__ == "__main__":
     chapters_page()
     skill_directory()
     library_page()
+    feed_page(write, ROOT)
     search_page()
     for lesson in LESSONS:
         lesson_page(lesson)

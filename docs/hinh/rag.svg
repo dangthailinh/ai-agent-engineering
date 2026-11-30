@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" width="640" height="520" role="img" aria-labelledby="title detail">
+<title id="title">RAG từ câu hỏi tới dẫn chứng</title><desc id="detail">Ví dụ giả lập. Hỏi hạn đổi hàng, tìm đoạn 3 của chính sách C2, dùng đoạn này để trả lời 7 ngày. Khi thiếu nguồn, yêu cầu thêm tài liệu.</desc>
+<rect width="640" height="520" rx="18" fill="#202938"/>
+<g font-family="system-ui, sans-serif" fill="#f3f4ed">
+<text x="32" y="45" fill="#9fe4cb" font-size="18" font-weight="700">AIDEX  /  SỔ TAY TRỰC QUAN</text>
+<text x="32" y="91" font-size="33" font-weight="700">Từ câu hỏi tới dẫn chứng</text>
+<text x="32" y="123" fill="#c4cfdb" font-size="18">Ví dụ giả lập · “Tôi được đổi hàng trong bao lâu?”</text>
+<path d="M62 173V401" fill="none" stroke="#89c8bb" stroke-width="2"/>
+<g fill="#2e394a" stroke="#465468"><rect x="91" y="149" width="516" height="85" rx="8"/><rect x="91" y="258" width="516" height="85" rx="8"/><rect x="91" y="367" width="516" height="85" rx="8"/></g>
+<g fill="#a5e7cb"><circle cx="62" cy="180" r="19"/><circle cx="62" cy="289" r="19"/><circle cx="62" cy="398" r="19"/></g>
+<g text-anchor="middle" fill="#1f2a33" font-size="19" font-weight="700"><text x="62" y="187">1</text><text x="62" y="296">2</text><text x="62" y="405">3</text></g>
+<g font-size="23" font-weight="700"><text x="111" y="183">Tìm đoạn liên quan</text><text x="111" y="292">Đưa đoạn vào ngữ cảnh</text><text x="111" y="401">Đối chiếu câu trả lời</text></g>
+<g fill="#d6dfe8" font-size="18"><text x="111" y="213">Truy xuất chính sách C2, đoạn 3 về đổi hàng.</text><text x="111" y="322">Gửi câu hỏi, đoạn “7 ngày” và mã C2 §3.</text><text x="111" y="431">“Trong 7 ngày” phải khớp với C2 §3.</text></g>
+<text x="32" y="489" fill="#ffcc9f" font-size="18">Thiếu bằng chứng? Ghi rõ dữ kiện còn thiếu.</text></g></svg>

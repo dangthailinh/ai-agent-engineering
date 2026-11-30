@@ -1,0 +1,43 @@
+name: Refresh AIDEX library
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: aidex-library-refresh
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Collect feeds and rebuild catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/refresh_feed.py
+          python3 tools/build.py
+      - name: Save archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/ban-tin/
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh AI resource catalog"
+            git push origin HEAD:main
+          fi
+      - name: Request Pages build for the archived snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
