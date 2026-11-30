@@ -60,4 +60,5 @@
     } finally { pending = false; }
   }
   panel.addEventListener("toggle", read);
+  if (panel.open) read();
 })();
