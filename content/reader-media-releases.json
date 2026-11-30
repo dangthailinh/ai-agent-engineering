@@ -1,0 +1,98 @@
+{
+  "216ae4d806c3e286b3cc2d52": {
+    "body": "Buổi Journal Club bàn về score centering trong học tăng cường off-policy. Theo dõi cách tác giả phân biệt chính sách tạo dữ liệu và chính sách đang được cập nhật."
+  },
+  "45ddff590b500e591c430b05": {
+    "body": "Video điểm lại sự kiện Open Together của Hugging Face. Khi gặp một dự án, ghi lại hiện vật được công bố và một việc cụ thể có thể làm với nó."
+  },
+  "4870aa56515d20430a656960": {
+    "body": "Video phân tích DeepSeek Harness và cách tổ chức chức năng dưới dạng plugin. Theo dõi phần nào điều phối vòng lặp, phần nào được gắn thêm và thông tin nào đi qua ranh giới đó."
+  },
+  "4c3a3faf8075989ef7861938": {
+    "body": "Workshop gồm các bài nói và phần thảo luận về hậu huấn luyện agent với mô hình mở. Chú ý môi trường huấn luyện, tín hiệu thưởng và cách từng nhóm chấm kết quả."
+  },
+  "8095eead168035a6ce3e07d4": {
+    "body": "Video giới thiệu cách làm việc với mô hình cục bộ từ thanh menu trên Mac. Phân biệt thời gian tải trọng số lần đầu với độ trễ của lần hỏi sau khi nạp mô hình."
+  },
+  "8ecb695f9ae4234cce38c00d": {
+    "body": "Cuộc trao đổi giới thiệu hoạt động của nhóm AI for Science tại Hugging Face. Khi xem, ghi lại sản phẩm nghiên cứu nào người đọc có thể kiểm tra lại, chẳng hạn bộ dữ liệu hoặc bài đánh giá."
+  },
+  "922abf43cf5c230a16ca2b2d": {
+    "body": "Đoạn video ngắn điểm lại sự kiện Hugging Face Open Together. Xem ở khung dọc bên dưới hoặc chuyển sang toàn màn hình trong trình phát."
+  },
+  "a128fb5fc5b63fae716949b1": {
+    "body": "Nhóm nghiên cứu trình bày cách mở rộng GRPO để huấn luyện nhiều agent phối hợp. Phân biệt chất lượng đóng góp của từng agent với phần thưởng cho kết quả chung của nhóm."
+  },
+  "ad0575260105d97f05a49f2b": {
+    "body": "Buổi Local AI 301 giải thích lượng tử hóa với llama.cpp và vLLM. Khi đổi định dạng trọng số, so cả bộ nhớ, tốc độ và chất lượng trên cùng một đầu vào."
+  },
+  "b01c288aff08feca6cabdd4d": {
+    "body": "Ví dụ gửi tác vụ huấn luyện NanoGPT lên Hugging Face Jobs. Theo dõi đầu vào cần chuẩn bị, tài nguyên tính toán cần cấp và nơi lưu kết quả sau khi job kết thúc."
+  },
+  "c2c49fd22d47da7aba87a8ef": {
+    "body": "Video giới thiệu việc định tuyến yêu cầu suy luận qua OpenRouter. Lớp định tuyến nằm giữa ứng dụng và nhà cung cấp chạy mô hình, vì vậy cần ghi lại nơi thực sự phục vụ mỗi lần gọi."
+  },
+  "dabcc8c3bd33eb20b8bb58dc": {
+    "body": "Ví dụ nối ba bước: tệp CSV đến bucket, webhook báo sự kiện mới và một job chuyển dữ liệu sang Parquet. Thử gửi lại cùng sự kiện để xác định tệp đích có bị ghi trùng hay không."
+  },
+  "02be4a11c1b8f44b2214353a": {
+    "body": "Bản 2.14.0 có các thay đổi về môi trường thực thi và sandbox. Đối chiếu các mục dưới đây với cách ứng dụng hiện cô lập công cụ."
+  },
+  "11ec5a54f8f917714e42ff37": {
+    "body": "Bản alpha hỗ trợ tiếp tục cuộc hội thoại và phê duyệt đang chờ trên worker khác. Điều này liên quan trực tiếp đến cách lưu trạng thái tác vụ khi tạm dừng."
+  },
+  "16f11be211a4bdda5000b290": {
+    "body": "Bản vá điều chỉnh thiết lập lấy mẫu của Claude để tương thích với các dòng phiên bản Anthropic SDK. Đây là thay đổi đáng xem nếu ADK đang gọi Claude trong ứng dụng."
+  },
+  "230d7e70e475f7aad0b7693e": {
+    "body": "Bản phát hành cập nhật các tích hợp của ADK. Xem từng thành phần và đối chiếu với nhà cung cấp cùng loại công cụ mà ứng dụng đang dùng."
+  },
+  "395eb2f50bbc7a2cf6a2187c": {
+    "body": "Ghi chú 0.25.0 nêu lộ trình cho người đang dùng sandbox Runloop. Khi chuyển nhà cung cấp, trạng thái phiên và snapshot có thể cần được xử lý riêng."
+  },
+  "39bd24bc2f037c803c480f61": {
+    "body": "ADK bổ sung tín hiệu hủy qua runner, workflow và node. Ca cần kiểm tra là người dùng ngắt kết nối khi tác vụ phía máy chủ vẫn đang chạy."
+  },
+  "49164c7e1c5ca6a3121293ea": {
+    "body": "Bản 2.12.0 cập nhật thời gian tới lần gọi mô hình đầu tiên trong phiên dài và cách can thiệp vào đầu ra công cụ bằng callback. Đo riêng độ trễ ban đầu và thời gian hoàn thành cả lượt."
+  },
+  "4bdc26fb87f803ab1bbf4f53": {
+    "body": "Bản alpha cho phép chọn Codex làm provider theo từng lần chạy và tích hợp với cơ chế công cụ, phê duyệt của ứng dụng."
+  },
+  "6890afe569149122a9dbe3df": {
+    "body": "Phiên bản này cho phép cấu hình giới hạn số trang khi liệt kê qua MCP. Với danh mục công cụ dài, mức giới hạn ảnh hưởng tới các mục mà client nhận được."
+  },
+  "75ff5ae7503a78821fe90878": {
+    "body": "ADK 2.10.0 cập nhật vòng đời tài nguyên của skill và số skill có thể hoạt động. Bản này cũng bổ sung các phép đo thời gian, token và lượt gọi mô hình."
+  },
+  "801a621aa34cf0dadee3a7a7": {
+    "body": "Bản alpha cho phép xét duyệt đối số trước khi chạy công cụ Python và ghi nhớ quyết định trong phiên. Kiểm tra cả lượt đầu và lượt lặp lại của cùng công cụ."
+  },
+  "8a743f361cd25711b69e4fb6": {
+    "body": "ADK 2.13.0 đưa một nhóm tính năng từ thử nghiệm sang ổn định. Đối chiếu các mục dưới đây nếu dự án đang phụ thuộc vào cờ thử nghiệm."
+  },
+  "9566e4a73e7bad1a8e1af887": {
+    "body": "Ghi chú 0.26.0 gồm thay đổi ở ví dụ GPT-Live và các bản sửa trong SDK. Tên thành phần trên từng dòng cho biết phần nào có thể ảnh hưởng đến ứng dụng."
+  },
+  "a40d961f07a22107ce8df52d": {
+    "body": "Bản vá giữ tên sự kiện OpenTelemetry khi chạy ngoài Agent Engine. Thay đổi này liên quan tới các dashboard hoặc bộ lọc được cấu hình theo tên sự kiện."
+  },
+  "a63afb565a63f6c3664f7950": {
+    "body": "Bản 0.23.1 khôi phục các bước kiểm tra phát hành. Phân biệt thay đổi ở quy trình phát hành với hành vi lúc chạy khi cân nhắc nâng phiên bản."
+  },
+  "abdb22d1039cf6cb83b8c9f1": {
+    "body": "Bản alpha hỗ trợ dùng workflow Classic bên cạnh cách thực thi native và điều chỉnh mặc định về thao tác ghi của executor. Kiểm tra lại đường nhập thư viện cùng quyền ghi."
+  },
+  "b30178819836d6f45a5d086c": {
+    "body": "Trong 0.24.0, hàm định dạng lỗi có thể nhận loại tool_exception. Nếu có formatter riêng, thử cả thông báo tùy biến và thông báo mặc định."
+  },
+  "c3059e05e75e3c250c5d63d4": {
+    "body": "ADK 2.14.1 điều chỉnh tracing của FastAPI khi chạy trên Agent Engine. Có thể so trace của một yêu cầu trước và sau khi cập nhật."
+  },
+  "d79f0c94a46be338e0e0a90b": {
+    "body": "Bản vá thay đổi phần tích hợp Claude trong chế độ adaptive thinking. Nếu ứng dụng đọc phản hồi theo luồng, kiểm tra các sự kiện công khai mà API trả về."
+  },
+  "e4b77e51b5208a8e91e2682f": {
+    "body": "Bản alpha cho phép theo dõi công việc đã gửi qua đối tượng Turn, bao gồm đọc kết quả và hủy. Giao diện có thể quản lý lượt đang chạy khi người dùng gửi yêu cầu mới."
+  }
+}

@@ -16,6 +16,7 @@ import re
 import sys
 import time
 import xml.etree.ElementTree as ET
+from reader_material import feed_reading, markdown_available, public_intro
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "docs/ban-tin/kho.json"
@@ -86,7 +87,7 @@ def discover(config, labels):
                 continue
             slug = obj["name"]
             rows.append((labels.get(slug, slug), obj["html_url"], None, "Agent Skills",
-                         {"note": f"Mở thư mục {slug} trên GitHub để đọc SKILL.md và các tệp đi kèm.", "revision": obj["sha"]}))
+                         {"note": f"Skill {slug} của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.", "revision": obj["sha"]}))
     else:
         root = ET.fromstring(raw)
         entries = root.findall("./channel/item") if config["parser"] == "rss" else root.findall("{*}entry")
@@ -110,6 +111,7 @@ def discover(config, labels):
                 continue
             extras = {}
             description = entry.findtext("{*}description") or entry.findtext("{*}group/{*}description") or ""
+            extras["reading"] = feed_reading(entry, config["kind"], description)
             plain = unescape(re.sub(r"<[^>]+>", " ", description)).strip().splitlines()
             words = plain[0].split() if plain else []
             if len(words) >= 5 and not any("http" in w for w in words[:16]):
@@ -136,6 +138,7 @@ def refresh():
     old_sources = {s["id"]: s for s in previous["sources"]}
     now = utcstamp(datetime.now(timezone.utc))
     status = {}
+    notes = read_json(ROOT / "content/reader-notes.json")
     with ThreadPoolExecutor(max_workers=8) as pool:
         jobs = {pool.submit(discover, src, labels): src for src in sources}
         for job in as_completed(jobs):
@@ -150,6 +153,13 @@ def refresh():
             else:
                 for item in batch:
                     old = archive.get(item["id"], {})
+                    if key == "hf":
+                        item["originalMarkdown"] = old.get("originalMarkdown") or markdown_available(item["url"])
+                    material = item.get("reading") or old.get("reading") or {}
+                    if not material and item["id"] not in notes:
+                        material = public_intro(item)
+                    if material:
+                        item["reading"] = material
                     item["seen"] = old.get("seen", now)
                     if item.get("revision"):
                         item["changed"] = now if old.get("revision") != item["revision"] else old.get("changed", now)

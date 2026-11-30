@@ -19,6 +19,8 @@ Trang `ban-tin/` đọc danh mục tĩnh cùng tên miền. GitHub Actions chạ
 
 Chỉnh nguồn tự động trong `content/feed-sources.json` và tài nguyên do biên tập viên chọn trong `content/feed-picks.json`. Bộ thu đọc RSS, Atom và danh mục skill chính thức song song. Nó lấy tối đa 12 mục phù hợp từ đầu mỗi feed trong một lượt, giữ mục từng thấy theo URL và giữ bản trước của từng nguồn khi mạng lỗi. Ngày ghi nhận skill là thời điểm AIDEX thấy thư mục hoặc phiên bản mới. Tệp `docs/ban-tin/kho.json` lưu thông tin tra cứu và liên kết gốc. Tệp hướng dẫn, hình minh họa và ví dụ AIDEX có đường tải riêng. Dấu lưu cá nhân dùng localStorage. Liên kết X mở tài khoản chính thức của tác giả.
 
+Mỗi mục trong bản tin có một địa chỉ đọc cố định tại `ban-tin/doc/<id>/`, được dựng cùng lượt cập nhật kho. Hai tệp `content/reader-notes.json` và `content/reader-media-releases.json` lưu phần biên soạn tiếng Việt theo ID. Mục mới dùng phần giới thiệu của nhà xuất bản nếu có và dẫn tới nội dung nền trong lộ trình. Tài liệu AIDEX được hiển thị trực tiếp. Khi người đọc mở toàn văn Markdown, trình duyệt lấy bản hiện tại từ kho chính thức của tác giả và trình bày bằng markdown-it 15.0.3. Các ghi chú phát hành có liên kết đến giấy phép của dự án.
+
 ## Tái tạo hình và video mở đầu
 
 Bản xuất sẵn nằm trong `docs/assets` và `docs/media`. Để dựng lại, cài Pillow và imageio-ffmpeg rồi chạy `python tools/make_media.py`. Trên máy không có phông hệ thống phù hợp, đặt biến môi trường `COURSE_SANS` và `COURSE_SERIF` thành đường dẫn phông chữ có hỗ trợ tiếng Việt.

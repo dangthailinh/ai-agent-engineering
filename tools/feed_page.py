@@ -3,24 +3,29 @@ from html import escape
 import json
 
 from layout import intro
+from feed_reader import render_readers
 
 def feed_page(write, root):
     data = json.loads((root / "docs/ban-tin/kho.json").read_text(encoding="utf-8"))
+    render_readers(write, root, data)
     picks = [r for r in data["items"] if r["id"].startswith("desk-")]
     stories = sorted((r for r in data["items"] if r.get("published")), key=lambda r: r["published"], reverse=True)
-    links = []
-    for item in picks[:3] + stories[:8]:
-        url = item["url"]
-        href = url if url.startswith("https://") else "../" + url
-        links.append(f'<li><a href="{escape(href)}">{escape(item["title"])}</a></li>')
-    fallback = '<section id="feed-fallback" class="chapter"><h2>Tài nguyên đọc ngay</h2><ul>' + ''.join(links) + '</ul></section>'
-    desc = "Khám phá kiến thức AI từ các nhóm nghiên cứu và phát triển. Lưu bài để đọc hoặc thực hành sau."
+    def entry(item):
+        href = "doc/" + item["id"] + "/"
+        return f'<li><a href="{escape(href)}">{escape(item["title"])}</a></li>'
+    first = picks[:3] + stories[:8]
+    shown = {r["id"] for r in first}
+    rest = [r for r in data["items"] if r["id"] not in shown]
+    fallback = ('<section id="feed-fallback" class="chapter"><h2>Tài nguyên đọc ngay</h2><ul>' +
+                ''.join(map(entry, first)) + '</ul><details><summary>Xem phần còn lại của kho</summary><ul>' +
+                ''.join(map(entry, rest)) + '</ul></details></section>')
+    desc = "Chọn tiêu đề để đọc bài, xem video hoặc mở hướng dẫn ngay trên AIDEX. Lọc theo nguồn và lưu những mục muốn đọc tiếp."
     practice = """
 <section class="feed-desk" id="thuc-hanh" aria-labelledby="desk-heading"><div><h2 id="desk-heading">Thử viết skill xử lý hóa đơn</h2>
 <p>Viết một skill trích dữ liệu hóa đơn, rồi kiểm tra xem nó có điền nhầm trường còn thiếu hay không.</p></div>
-<ol><li><a href="https://agentskills.io/specification">Đọc cấu trúc SKILL.md</a></li>
-<li><a href="https://github.com/anthropics/skills/tree/main/skills/skill-creator">Xem mẫu của Anthropic</a></li>
-<li><a download href="../huong-dan/phieu-danh-gia-skill.md">Tải phiếu thử 3 ca ↓</a></li></ol></section>
+<ol><li><a href="doc/desk-7/">Đọc cấu trúc SKILL.md</a></li>
+<li><a href="doc/8a7784776c1d7d1da2d9eec1/">Đọc hướng dẫn viết skill</a></li>
+<li><a href="doc/desk-2/">Mở phiếu thử 3 ca →</a></li></ol></section>
 <details class="feed-reading"><summary>Đọc cùng OpenAI, Google và Anthropic · Đánh giá một agent</summary>
 <p>Giả sử agent trả lời “Đã cập nhật hóa đơn”. Làm sao biết tác vụ đã thành công?</p><ul>
 <li>Chuẩn bị một bộ đầu vào có đáp án, gồm cả hóa đơn đủ trường và hóa đơn thiếu ngày. Giữ lại ca gây lỗi để chạy lại sau mỗi lần sửa. <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices/">OpenAI · Thiết kế bộ đánh giá ↗</a></li>

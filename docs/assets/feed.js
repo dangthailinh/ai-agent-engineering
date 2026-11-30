@@ -21,6 +21,7 @@
   let limit = pageSize;
   const selected = new Set();
   let saved = new Set();
+  let returning = history.state?.aidexFeed;
   try {
     const stored = JSON.parse(localStorage.getItem(storeKey) || "[]");
     if (Array.isArray(stored)) saved = new Set(stored.filter(id => typeof id === "string"));
@@ -68,7 +69,10 @@
     const body = ui("div", "", "feed-card-body");
     const content = ui("div");
     const heading = ui("h3");
-    heading.append(link(row.title, row.url));
+    const reader = ui("a", row.title);
+    reader.href = "doc/" + encodeURIComponent(row.id) + "/";
+    reader.dataset.reader = row.id;
+    heading.append(reader);
     content.append(heading);
     if (row.note) content.append(ui("p", row.note, "feed-note"));
     if (row.excerpt) {
@@ -161,9 +165,29 @@
       const unchanged = next.checked === archive?.checked;
       archive = next;
       updateSources();
+      if (returning) {
+        kind.value = returning.kind || "";
+        search.value = returning.query || "";
+        onlySaved.checked = !!returning.saved;
+        byId("feed-order").value = returning.order || "mix";
+        limit = Math.max(pageSize, Number(returning.limit) || pageSize);
+        byId("feed-publishers").open = !!returning.open;
+        for (const input of byId("feed-checkboxes").querySelectorAll("input")) {
+          input.checked = returning.sources?.includes(input.value) || false;
+          if (input.checked) selected.add(input.value);
+        }
+      }
       render();
       byId("feed-fallback").hidden = true;
       byId("feed-tools").hidden = false;
+      if (returning) {
+        const last = returning;
+        returning = null;
+        requestAnimationFrame(() => {
+          list.querySelector('[data-reader="' + CSS.escape(last.id) + '"]')?.focus({ preventScroll: true });
+          window.scrollTo(0, last.top);
+        });
+      }
       if (manual) message.textContent = unchanged ? "Đang hiển thị bản mới nhất đã xuất bản." : "Đã tải bản cập nhật mới.";
     } catch {
       message.textContent = archive ? "Chưa tải được bản mới. Các mục đang mở vẫn đọc được." : "Chưa tải được kho. Các liên kết đọc ngay nằm bên dưới.";
@@ -196,6 +220,13 @@
     list.children[first]?.querySelector("h3 a")?.focus();
   };
   list.addEventListener("click", e => {
+    const reader = e.target.closest("[data-reader]");
+    if (reader && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+      const view = {id: reader.dataset.reader, top: scrollY, query: search.value,
+        kind: kind.value, order: byId("feed-order").value, saved: onlySaved.checked,
+        limit, sources: [...selected], open: byId("feed-publishers").open};
+      history.replaceState({ ...history.state, aidexFeed: view }, "");
+    }
     const button = e.target.closest("[data-save]");
     if (!button) return;
     const id = button.dataset.save;

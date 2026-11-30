@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab harness chạy trên máy · AIDEX</title><meta name="description" content="Tải mã Python, chạy với dữ liệu tra đơn giả lập và đối chiếu trace với bài học.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/feed.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/">Tài liệu</a><a href="../../../ban-tin/" aria-current="location">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap feed-reader" id="main"><a class="read-back" href="../../" data-return-feed>← Về bản tin</a><article><header class="read-heading"><p class="read-byline">Tài liệu AIDEX · Hướng dẫn</p><h1>Lab harness chạy trên máy</h1><p class="read-origin">AIDEX · Harness</p></header><div class="read-body"><p>Trong lab này, hàm chạy harness kiểm tra quyền tra đơn trước khi truy cập kho, giới hạn số lần thử và trả về trace cho từng ca. Đọc ba đầu vào ở cuối tệp rồi dự đoán kết quả.</p><pre tabindex="0"><code>&quot;&quot;&quot;Lab offline: chạy python harness_tra_don.py. Python 3.9+.&quot;&quot;&quot;
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class DeXuat:
+    cong_cu: str
+    ma_don: str
+
+
+KHO_MAU = {&quot;DH-102&quot;: &quot;đang giao&quot;, &quot;DH-103&quot;: &quot;đã nhận&quot;}
+
+
+def chay(de_xuat, don_duoc_xem, gioi_han=2, loi_tam_thoi=0):
+    &quot;&quot;&quot;Lặp lại một đề xuất cố định để cô lập hành vi của harness.&quot;&quot;&quot;
+    trace = []
+    if de_xuat.cong_cu != &quot;tra_don&quot; or de_xuat.ma_don not in don_duoc_xem:
+        return &quot;tu_choi&quot;, [&quot;Chặn trước khi truy cập kho&quot;]
+    for lan in range(1, gioi_han + 1):
+        if lan &lt;= loi_tam_thoi:
+            trace.append(f&quot;Lần {lan}: timeout&quot;)
+            continue
+        trang_thai = KHO_MAU.get(de_xuat.ma_don)
+        if trang_thai is None:
+            trace.append(f&quot;Lần {lan}: kho trả not_found&quot;)
+            return &quot;khong_tim_thay&quot;, trace
+        trace.append(f&quot;Lần {lan}: kho trả {trang_thai}&quot;)
+        return trang_thai, trace
+    trace.append(&quot;Dừng: hết ngân sách gọi công cụ&quot;)
+    return &quot;chua_xac_minh&quot;, trace
+
+
+if __name__ == &quot;__main__&quot;:
+    de_xuat = DeXuat(&quot;tra_don&quot;, &quot;DH-102&quot;)
+    cac_ca = [
+        (&quot;Đúng phạm vi&quot;, {&quot;DH-102&quot;}, 0),
+        (&quot;Sai phạm vi&quot;, {&quot;DH-103&quot;}, 0),
+        (&quot;Hai lần mất kết nối&quot;, {&quot;DH-102&quot;}, 2),
+    ]
+    for ten, pham_vi, so_loi in cac_ca:
+        ket_qua, trace = chay(de_xuat, pham_vi, loi_tam_thoi=so_loi)
+        print(f&quot;{ten} → {ket_qua}&quot;)
+        for buoc in trace:
+            print(&quot;  &quot;, buoc)
+</code></pre></div></article><aside class="read-related"><h2>Tài liệu đi kèm</h2><ul><li><a download href="../../../vi-du/harness_tra_don.py">Tải PY ↓</a></li><li><a  href="../../../bai/harness-engineering/">Bài học · Harness engineering là gì?</a></li></ul></aside><a class="read-back" href="../../" data-return-feed>← Về bản tin</a></main><script defer src="../../../assets/feed-return.js"></script><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

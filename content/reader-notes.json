@@ -1,0 +1,246 @@
+{
+  "0077e07924e43bf73f6b214e": {
+    "body": "Nhóm IBM Research dùng CUGA làm phần điều phối cho một trợ lý giọng nói. Bài toán là người dùng muốn hỏi bằng ngôn ngữ họ nói hằng ngày, trong khi tài liệu cần tra cứu lại được viết bằng tiếng Anh. Chất lượng của cả chuỗi phụ thuộc vào việc hệ thống giữ đúng ý câu hỏi khi chuyển giữa tiếng nói, văn bản và tài liệu.",
+    "practice": "Dùng một câu hỏi có tên riêng. So sánh bản chép lời, đoạn tài liệu tìm được và câu trả lời để xác định sai sót xuất hiện ở bước nào."
+  },
+  "00d52199bef25f9eda98fa79": {
+    "body": "Một bài đánh giá agent cần ba thứ ăn khớp nhau: tác vụ đại diện cho việc thực tế, môi trường để agent thao tác và cách chấm kết quả. Bài của Hugging Face giải thích vì sao bộ đánh giá cũng cần được bảo trì khi công cụ, dữ liệu hoặc hành vi của hệ thống thay đổi.",
+    "practice": "Với tác vụ đổi địa chỉ giao hàng, hãy chấm địa chỉ thực sự lưu trong đơn. Lưu cả một ca địa chỉ thiếu số nhà để phát hiện phiên bản trả lời thành công quá sớm."
+  },
+  "02e9abf47eaf3fa01f98fe0d": {
+    "body": "CodeRabbit mô tả việc kết hợp agent viết mã với khâu rà soát thay đổi. Con số tăng sản lượng trong tiêu đề là kết quả doanh nghiệp công bố cho quy trình của họ. Để hiểu con số đó phải biết nhóm đếm loại đầu ra nào và đo trong khoảng thời gian nào.",
+    "practice": "Trong một sprint, ghi riêng số thay đổi được chấp nhận, thời gian người duyệt bỏ ra và số thay đổi phải sửa lại."
+  },
+  "0e9fb0eb84f13acffdc59012": {
+    "body": "AlphaProof Code dùng Lean để biểu diễn và kiểm tra chứng minh về phần mềm. Trong ví dụ Signal, nhóm nghiên cứu kiểm tra tính chất của mã đến mức chỉ thị máy. Một chứng minh chỉ xác nhận điều đã được phát biểu trong đặc tả, nên việc viết đúng đặc tả là một phần của bài toán.",
+    "practice": "Thử phát biểu thuộc tính của hàm sắp xếp. Ngoài thứ tự tăng dần, cần kiểm tra đầu ra giữ nguyên số lần xuất hiện của từng phần tử."
+  },
+  "14e90e72d3401ddf817f6448": {
+    "body": "OpenAI giới thiệu một mô hình chuyên về an ninh phần mềm với mục tiêu hỗ trợ nhận biết vấn đề và phát triển bản sửa. Khi dùng kết quả trong công việc phòng vệ, người chịu trách nhiệm vẫn cần xác nhận phạm vi ảnh hưởng và tính đúng của bản vá.",
+    "practice": "Tạo phiếu rà soát cho một bản sửa đã có, gồm thành phần chịu ảnh hưởng, thay đổi dự kiến, người duyệt và kết quả kiểm tra hồi quy."
+  },
+  "1750855042e8ceec185ecc41": {
+    "body": "Theo Google DeepMind, Gemini Omni 1.2 Flash hỗ trợ tạo và chỉnh sửa đoạn video dài tới 15 giây. Một cải tiến được hãng nhấn mạnh là tính nhất quán giữa các khung hình. Điều đó đặc biệt quan trọng khi cùng nhân vật phải xuất hiện xuyên suốt một hành động.",
+    "practice": "Chọn ba điểm đầu, giữa, cuối của một clip. So sánh màu áo, hướng di chuyển và vị trí đồ vật ở cả ba điểm trước khi chấp nhận kết quả."
+  },
+  "1972a6107d7cc016e042577c": {
+    "body": "Google DeepMind giới thiệu PARDIG và SatWeave, hai bộ dữ liệu phục vụ nghiên cứu thời tiết. Một bộ hướng tới lập bản đồ lượng mưa, bộ kia tập hợp ảnh từ các vệ tinh địa tĩnh. Với dữ liệu theo không gian và thời gian, việc hiểu mỗi quan sát đo gì quan trọng ngang với việc chọn mô hình.",
+    "practice": "Khi thiết kế bài đánh giá, dành riêng một khoảng thời gian hoặc một vùng địa lý để xem mô hình có tổng quát hóa sang dữ liệu mới hay không."
+  },
+  "1dc99b611b2499a3b88164db": {
+    "body": "Tài liệu về Gemini 4 Argon mô tả cách nhóm phát triển đánh giá rủi ro trước khi phát hành và theo dõi hành vi trong quá trình vận hành. Hai thời điểm này cần bằng chứng khác nhau: kết quả trên bộ thử nghiệm và dấu hiệu quan sát được khi hệ thống được sử dụng.",
+    "practice": "Với agent tra cứu nội bộ, chọn một lỗi có thể theo dõi sau triển khai, chẳng hạn trả về tài liệu ngoài phạm vi quyền đọc. Xác định ai tiếp nhận cảnh báo."
+  },
+  "21b4758ab52123ac78ffa3db": {
+    "body": "OpenAI minh họa việc trợ lý dùng giao diện máy tính để hỗ trợ công việc hành chính của đội y tế, qua ví dụ xử lý yêu cầu dịch vụ. Khi đánh giá workflow, nhóm xem xét độ hữu ích, an toàn và chi phí. Tính đúng của một thao tác nhập liệu có thể kiểm tra độc lập với quyết định của nhân sự chuyên môn.",
+    "practice": "Dùng biểu mẫu và dữ liệu giả lập. Cho agent điền các trường có bằng chứng trong hồ sơ, đánh dấu trường còn thiếu và để người phụ trách duyệt trước khi gửi."
+  },
+  "3d2697b636d74b834fc0e734": {
+    "body": "NVIDIA trình bày Nemotron 3.5 Parse, mô hình chuyển ảnh trang tài liệu thành dữ liệu có cấu trúc để truy xuất hoặc đưa vào agent. Bài viết nối ba phần của bài toán: dữ liệu huấn luyện, tinh chỉnh theo miền tài liệu và giảm thời gian suy luận.",
+    "practice": "Đánh giá một trang có bảng nhiều cột. Ngoài độ đúng của chữ, kiểm tra từng giá trị còn nằm đúng hàng, cột và tiêu đề hay không."
+  },
+  "3e32bae570ff21ee59e510c6": {
+    "body": "Google DeepMind giới thiệu Gemini 4 Carbon cho tác vụ lập trình và suy luận kéo dài qua nhiều bước. Với loại tác vụ này, một bước đi sai có thể làm hỏng kết quả cuối dù nhiều bước riêng lẻ trông hợp lý.",
+    "practice": "Cho agent sửa một lỗi nhỏ trong dự án mẫu. Lưu yêu cầu ban đầu, quyết định chọn tệp, thay đổi cuối và kết quả chạy chương trình để biết nó đạt mục tiêu bằng cách nào."
+  },
+  "4094d4340f9e66f9e2fcbdf5": {
+    "body": "Trong ví dụ Qodo, agent rà soát mã được cung cấp thêm chuẩn lập trình và kiến thức riêng của tổ chức. Ngữ cảnh đó giúp nó hiểu những quy ước nằm ngoài phần mã vừa thay đổi, nhất là khi một hành vi có liên quan tới nhiều kho mã.",
+    "practice": "Lấy một quy ước cụ thể của dự án. So sánh nhận xét của agent khi có và khi thiếu tài liệu quy ước, rồi nhờ người duyệt chấm mức hữu ích."
+  },
+  "4e31b829ae6885914a657352": {
+    "body": "Google mô tả Gemini 4 Argon qua các tác vụ kỹ thuật và công việc chuyên môn phức tạp. Để so sánh khả năng này trên một bài toán của mình, cần xác định trước đầu ra nào là chấp nhận được và phần nào phải được kiểm chứng độc lập.",
+    "practice": "Chọn bài toán có dữ liệu đầu vào cố định, chẳng hạn lập lịch với ràng buộc nhân sự. Đếm trực tiếp số ràng buộc bị vi phạm trong lịch đầu ra."
+  },
+  "55cb0588b3e8436e78b20ba9": {
+    "body": "Bản thông báo triển khai Gemini 4 Carbon mô tả khả năng làm việc với tài liệu, phân tích dữ liệu và tạo sản phẩm bằng mã. Việc một mô hình hỗ trợ nhiều loại đầu ra đặt ra nhiều cách kiểm tra khác nhau cho cùng một yêu cầu.",
+    "practice": "Yêu cầu tạo cả bảng tổng hợp và biểu đồ từ cùng tệp CSV. Đối chiếu tổng số trong bảng với dữ liệu thực sự được vẽ."
+  },
+  "5b69826eead48a963c75ef96": {
+    "body": "DeepMind đặt Gemini 4 Hydrogen trong bối cảnh workflow có nhiều mô hình. Khi tách tác vụ thành các bước, hệ thống có thể dùng một mô hình cho việc thường gặp và chuyển những trường hợp khó sang mô hình khác. Chi phí cuối cùng phụ thuộc cả tần suất chuyển tiếp.",
+    "practice": "Đo tỷ lệ xử lý thành công và tổng chi phí trên cùng bộ yêu cầu trước và sau khi thêm bước định tuyến."
+  },
+  "5f721228af3682c2417b4131": {
+    "body": "BioBasicsBench được OpenAI giới thiệu như một bộ đánh giá khả năng diễn giải dữ liệu thực nghiệm của agent. Điểm có ích cho người xây agent là cách tách việc đọc bằng chứng khỏi kết luận: câu trả lời cần phù hợp với những gì đầu vào thực sự cho biết.",
+    "practice": "Áp dụng nguyên tắc đó cho dữ liệu bán hàng giả lập. Khi một tháng thiếu số liệu, kiểm tra xem agent có ghi nhận dữ liệu thiếu trước khi so sánh xu hướng hay không."
+  },
+  "67952d9a918d2536a7bf3b37": {
+    "body": "Sandbox của Codex giới hạn những gì một lệnh được đọc, được ghi và khả năng kết nối mạng. Ranh giới này do môi trường chạy thực thi. Vì thế, một lời nhắc yêu cầu agent chỉ sửa thư mục dự án cần đi kèm cấu hình quyền phù hợp trên máy.",
+    "practice": "Vẽ bảng quyền cho tác vụ sửa tài liệu: vùng làm việc được ghi, tài liệu tham chiếu được đọc, và hành động cần người dùng xác nhận."
+  },
+  "68ddb817fe4001c0fc7b7140": {
+    "body": "OpenAI mô tả việc dùng mô hình để đề xuất cải tiến trong thiết kế chip, gồm các khối tính toán trên Jalapeño và thiết kế lõi RISC-V. Giá trị của một phương án phải được đánh giá bằng công cụ kỹ thuật của miền đó, thay vì dựa vào lời giải thích của mô hình.",
+    "practice": "Khi xây agent tối ưu chương trình, giao việc sinh phương án cho mô hình và giao việc đo độ trễ, bộ nhớ, tính đúng cho bộ đo độc lập."
+  },
+  "6b6709b612e5913e3ffca54a": {
+    "body": "Gemini Robotics 2.5 kết nối hình ảnh, ngôn ngữ và hành động để điều khiển robot. Agent phải dựa vào cảnh quan sát sau mỗi bước, vì trạng thái thực có thể lệch khỏi trạng thái mà nó vừa dự đoán.",
+    "practice": "Trong một ví dụ mô phỏng nhặt khối màu, phân biệt sự kiện bộ điều khiển đã gửi lệnh đóng kẹp với quan sát khối đã được nhấc lên."
+  },
+  "701a571706ec6c00de8bbc6a": {
+    "body": "Hugging Face mô tả cách tinh chỉnh hành vi mô hình theo harness và phân bố tác vụ cụ thể. Harness quyết định cách mô hình thấy công cụ, nhận phản hồi và kết thúc lượt chạy. Thay harness có thể thay cả độ chính xác lẫn số lượt gọi cần thiết.",
+    "practice": "Giữ nguyên bộ tác vụ và ngân sách. Đo riêng tỷ lệ hoàn thành, số lần gọi công cụ và chi phí để biết thay đổi nào thực sự có lợi."
+  },
+  "819f2bb8e324e5e7f3ab174f": {
+    "body": "Loạt bài của Hugging Face đặt câu hỏi làm sao xây dựng, huấn luyện và đo hiệu quả một nhóm agent. Khi nhiều thành phần trao đổi với nhau, chất lượng còn phụ thuộc vào cách phân công và ghép kết quả.",
+    "practice": "So sánh một agent tra cứu với hai agent chia nhau hai tập tài liệu. Giữ cùng ngân sách và kiểm tra câu trả lời có dẫn được bằng chứng từ cả hai tập không."
+  },
+  "82fe289fe466dcc1d4f71a60": {
+    "body": "Đây là ví dụ của OpenAI về cách dùng Codex Security trong công việc rà soát phần mềm. Một kết quả rà soát hữu ích cần gắn với thay đổi cụ thể, người chịu trách nhiệm và bằng chứng rằng bản sửa hoạt động đúng.",
+    "practice": "Tách hai trạng thái trong bảng theo dõi nội bộ: đã nhận đề xuất sửa và đã xác minh bản sửa trên phiên bản đang sử dụng."
+  },
+  "88bd06d7e0e9b82f43a3c7b4": {
+    "body": "Bài của Ai2 xem xét những phần việc trong nghiên cứu mà người dùng sẵn sàng giao cho agent và những phần cần nhà nghiên cứu tự phán đoán. Khả năng kiểm tra lại sản phẩm trung gian ảnh hưởng đến việc người đọc có thể tin vào kết quả cuối đến đâu.",
+    "practice": "Khi nhờ agent tổng hợp tài liệu, yêu cầu nó giữ liên kết từ từng nhận định về tài liệu và đoạn căn cứ. Thử kiểm tra ngẫu nhiên ba nhận định."
+  },
+  "895b540db6a8889e694ca9f9": {
+    "body": "Google DeepMind mô tả việc kết hợp agent tìm phương án với kiểm chứng hình thức trong nghiên cứu thuật toán lượng tử. Phần đề xuất giúp khám phá không gian ứng viên, còn phần kiểm chứng loại các ứng viên vi phạm điều kiện toán học đã đặt ra.",
+    "practice": "Trong ví dụ đơn giản hơn, cho agent đề xuất cách rút gọn biểu thức rồi đối chiếu giá trị trên miền đầu vào đã định. Phân biệt kiểm tra mẫu với chứng minh trên toàn miền."
+  },
+  "89a905d5eae9fa3ef5a8af6c": {
+    "body": "iFood mô tả việc cung cấp coding agent qua hạ tầng chung cho hệ thống gồm nhiều kho mã. Bài toán ở quy mô này gồm cấp đúng ngữ cảnh dự án, theo dõi từng tác vụ và duyệt thay đổi ở đúng kho mã.",
+    "practice": "Ghi vào mỗi tác vụ tên kho, phiên bản đầu vào và người duyệt. Khi kết quả lệch kỳ vọng, ba thông tin này giúp tái hiện lần chạy."
+  },
+  "952d2516af2e905436adea3b": {
+    "body": "Control Room của OpenAI tập hợp thông tin về các workload mô hình đang chạy và cung cấp cơ chế dừng khi cần. Muốn dừng đúng công việc, hệ thống phải biết workload nào đang hoạt động và liên hệ được nó với đơn vị quản lý.",
+    "practice": "Thiết kế một tác vụ nền có mã định danh và trạng thái kết thúc rõ ràng. Thử hủy tác vụ đang chờ và tác vụ đang chạy, rồi quan sát trạng thái thực tế."
+  },
+  "99be0c0a7e074380d1a5d6cd": {
+    "body": "OpenAI trình bày các lớp kiểm soát rủi ro xuyên suốt từ nghiên cứu tới triển khai. Cô lập môi trường, đánh giá trước phát hành và theo dõi lúc vận hành giải quyết các thời điểm khác nhau của cùng vòng đời.",
+    "practice": "Lấy một quyền của agent, chẳng hạn ghi tệp. Chỉ ra nơi cấp quyền, nơi kiểm tra khi dùng và dấu vết có thể xem lại sau lần chạy."
+  },
+  "a734da9d3a1d876054f86e6e": {
+    "body": "Bảng benchmark llama.cpp cho Ryzen và Radeon giúp so sánh kết quả chạy mô hình trên các cấu hình phần cứng AMD. Số đo chỉ có ý nghĩa khi người đọc biết mô hình, mức lượng tử hóa và tham số chạy tương ứng.",
+    "practice": "Tách tốc độ xử lý prompt ban đầu khỏi tốc độ sinh token. Với ứng dụng trả lời ngắn, hãy đo cả thời gian tới token đầu tiên."
+  },
+  "bbd492caba72ca544b8bac32": {
+    "body": "Trong nghiên cứu tình huống của OpenAI, Cult.fit dùng Codex để hỗ trợ làm công cụ nội bộ cho nhiều nhóm công việc. Một yêu cầu bằng ngôn ngữ nghiệp vụ trở nên dễ kiểm tra hơn khi được chuyển thành ví dụ đầu vào và đầu ra mong muốn.",
+    "practice": "Chọn một báo cáo thủ công, lưu một đầu vào đã biết kết quả và dùng nó để đối chiếu công cụ mà agent tạo ra."
+  },
+  "c2bd7953104652e48b060cb8": {
+    "body": "Hugging Face kể lại quá trình chạy mô hình tạo video LTX-2.5 trên phần cứng Trainium3. Việc đưa mô hình sang nền tảng mới đòi hỏi xem cả đường xử lý từ đầu vào tới tệp video và đặc điểm của bộ tăng tốc.",
+    "practice": "Khi so hai cấu hình, giữ cố định prompt, thời lượng, độ phân giải và số bước. Ghi riêng chi phí khởi động cùng thời gian tạo clip tiếp theo."
+  },
+  "d96a2391b623b2cb26cccc90": {
+    "body": "Bài viết về Gemini 4 Argon cho robot bao quát suy luận không gian, điều khiển và chuyển cảnh thực sang mô phỏng. Việc giải thích đúng một cảnh và việc điều khiển thành công trong cảnh đó cần hai phép đánh giá riêng.",
+    "practice": "Trong một cảnh mô phỏng, hỏi vật nào ở bên trái hộp rồi thử nhiệm vụ di chuyển tới vật đó. Ghi riêng độ đúng của nhận định và kết quả hành động."
+  },
+  "df3be113c8aed13fbadf7f5f": {
+    "body": "Bài thực nghiệm tối ưu tốc độ suy luận Inkling 2 Mini trên một RTX PRO 6000. Kiến trúc của mô hình có các lớp được sử dụng lặp lại. Do đó hai mô hình có số tham số gần nhau vẫn có thể tạo ra tải tính toán khác nhau.",
+    "practice": "Thay từng tham số chạy riêng lẻ. Đo tốc độ trên cả prompt ngắn và dài để tránh chọn cấu hình chỉ nhanh trên một trường hợp."
+  },
+  "e55c8f2df06c07ffc92b5ea2": {
+    "body": "Bài của Dharma-AI phân tích vì sao ước lượng thời gian fine-tuning từ số phép tính thường khác thời gian thực tế. Phép tính lý thuyết mô tả một phần công việc, trong khi lịch chạy còn chịu ảnh hưởng của cách cấp dữ liệu và mức sử dụng phần cứng.",
+    "practice": "Ghi thời gian chuẩn bị dữ liệu, thời gian mỗi bước và thời gian lưu checkpoint. So các phần đó với tổng thời gian từ lúc gửi tác vụ đến lúc nhận kết quả."
+  },
+  "ec56b5eff9affb1c339e466c": {
+    "body": "Tác giả thử chạy mô hình mixture-of-experts lớn trong giới hạn bộ nhớ của máy cá nhân. Mỗi token chỉ dùng một phần expert, nhưng trọng số vẫn phải được lưu hoặc chuyển tới thiết bị khi cần. Bộ nhớ đủ để khởi chạy chưa cho biết độ trễ khi dùng tương tác.",
+    "practice": "Đo riêng dung lượng lưu trữ, bộ nhớ đỉnh, thời gian nạp và token mỗi giây. Chạy đủ dài để thấy chi phí chuyển expert."
+  },
+  "f0b81ce3c14612880642c854": {
+    "body": "RadixArk trình bày DaisyRose-27B, mô hình được hậu huấn luyện trên tác vụ agent kéo dài. Harness tóm tắt các giai đoạn của phiên làm việc để trải nghiệm huấn luyện có thể kéo dài qua nhiều lượt, đồng thời mô hình vẫn có giới hạn ngữ cảnh riêng.",
+    "practice": "Khi tóm tắt phiên agent, giữ lại mục tiêu, quyết định đã xác minh và việc còn dang dở. Chạy lượt kế tiếp để kiểm tra xem bản tóm tắt có làm mất ràng buộc quan trọng không."
+  },
+  "fd9bebbff7e692862dad0cea": {
+    "body": "Google DeepMind giới thiệu Gemini 4 Neon qua các ví dụ công việc phân tích, kỹ thuật và lập trình. Để đánh giá khả năng áp dụng vào một dự án, cần dùng dữ liệu và tiêu chí hoàn thành của chính dự án đó.",
+    "practice": "Chọn ba yêu cầu đã có lời giải do người làm. Chạy lại với cùng đầu vào, chấm theo đáp án đã lưu và ghi rõ những lỗi lặp lại."
+  },
+  "03534a15033633424d76e4b7": {
+    "body": "Skill này áp bảng màu và kiểu chữ theo nhận diện của Anthropic cho tài liệu hoặc giao diện. Đưa cả nội dung cần trình bày và loại sản phẩm đầu ra để agent biết nên xử lý phần nào.",
+    "example": "Hãy trình bày lại trang hướng dẫn này theo bộ nhận diện của Anthropic. Giữ nguyên câu chữ và thứ tự các bước.",
+    "practice": "So hai bản cạnh nhau, kiểm tra độ tương phản của liên kết, chữ nhỏ và nút trong giao diện."
+  },
+  "08955d51118973ac41019759": {
+    "body": "Quy trình đồng soạn tài liệu bắt đầu từ việc thu thập ngữ cảnh, chuyển sang dựng và sửa từng phần, rồi thử đọc từ góc nhìn người chưa biết dự án.",
+    "example": "Cùng tôi viết hướng dẫn bàn giao ca trực. Trước tiên hỏi về người đọc, sự cố cần ghi nhận và mẫu đang dùng.",
+    "practice": "Đưa bản nháp cho một người mới. Nếu họ chưa biết làm gì khi thiếu thông tin, bổ sung ngay ví dụ ở bước tương ứng."
+  },
+  "23fc1b366ccd02bf45f9f42b": {
+    "body": "Skill này dùng Playwright để kiểm tra hành vi của ứng dụng web cục bộ. Mô tả một thao tác người dùng có thể lặp lại và dấu hiệu thành công quan sát được trên giao diện.",
+    "example": "Mở trang danh mục ở máy tôi, lọc theo Video, lưu mục đầu tiên rồi tải lại trang. Ghi nhận mục đó còn trong danh sách đã lưu hay không.",
+    "practice": "Lưu ảnh màn hình ở bước thất bại và tên điều khiển đã bấm để người sửa có thể tái hiện."
+  },
+  "3aa96300f8907b3ae99868eb": {
+    "body": "Skill tập hợp hướng dẫn xây ứng dụng với Claude API, gồm gọi mô hình, streaming và dùng công cụ. Cho biết ngôn ngữ, phiên bản SDK đang dùng và kết quả muốn nhận.",
+    "example": "Viết ví dụ Python nhận văn bản theo luồng và ghép lại thành một câu trả lời hoàn chỉnh. Đọc cấu hình khóa từ biến môi trường.",
+    "practice": "Thử đầu vào ngắn và thử ngắt kết nối giữa chừng để kiểm tra giao diện hiển thị trạng thái kết thúc đúng."
+  },
+  "43d4d8ee4457f47654b96662": {
+    "body": "Skill gợi một câu hỏi phản tư sau khi người dùng nhận kết quả đủ quan trọng để hành động. Mục tiêu là giúp họ tự đánh giá một giả định hoặc quyết định trong bản nháp.",
+    "example": "Sau khi đề xuất lịch học, hãy hỏi một câu giúp tôi nhận ra giả định nào về quỹ thời gian cần kiểm tra lại.",
+    "practice": "Câu hỏi nên nhắm vào một chi tiết của kết quả vừa nhận và có thể trả lời bằng bằng chứng thực tế."
+  },
+  "474bb1da5ce2cb83256bf502": {
+    "body": "Skill chọn cấu trúc phù hợp cho các dạng truyền thông nội bộ như báo cáo tiến độ hay thông báo thay đổi. Cung cấp độc giả, mốc thời gian và việc họ cần làm.",
+    "example": "Soạn thông báo cho đội hỗ trợ về việc đổi ca từ thứ Hai. Dùng lịch đính kèm và nêu người liên hệ khi có xung đột.",
+    "practice": "Đối chiếu từng ngày và người phụ trách với lịch gốc trước khi gửi."
+  },
+  "4ee2ee8570fab85219134249": {
+    "body": "Skill xử lý bảng tính như tạo workbook, sửa công thức và phân tích dữ liệu. Tên trang tính, ý nghĩa dòng dữ liệu và đơn vị đo giúp xác định phạm vi phép tính.",
+    "example": "Từ bảng giao dịch mẫu, tạo một trang tổng theo tháng bằng công thức. Giữ nguyên bảng giao dịch và ghi đơn vị VND.",
+    "practice": "Thay thử một số tiền ở bảng nguồn. Ô tổng phải đổi theo và vẫn khớp với kết quả cộng tay."
+  },
+  "64a3d90d4cac3d32d5a8a1c8": {
+    "body": "Skill hướng người học tới khóa hoặc hướng dẫn phù hợp trong Claude Academy. Nêu vai trò của người học, việc muốn làm và kiến thức đã có để thu hẹp lựa chọn.",
+    "example": "Tôi biết Python cơ bản và muốn học gọi công cụ với Claude. Hãy tìm một bài phù hợp và nêu việc tôi nên làm được sau bài.",
+    "practice": "Đọc mục tiêu của khóa để xác nhận nó dạy đúng kỹ năng còn thiếu."
+  },
+  "7ef71285d2196e3efc14e99a": {
+    "body": "Skill soạn, đọc và chỉnh sửa tệp trình chiếu. Đề bài tốt có người nghe, thời lượng trình bày và một thông điệp chính cho mỗi phần.",
+    "example": "Dùng bảng tổng hợp đính kèm để tạo bốn slide báo cáo tháng. Ghi rõ đơn vị và nguồn dưới biểu đồ.",
+    "practice": "Mở bản trình chiếu ở chế độ toàn màn hình để kiểm tra nhãn trục, chữ tràn và thứ tự ý khi thuyết trình."
+  },
+  "8a7784776c1d7d1da2d9eec1": {
+    "body": "Skill hướng dẫn thiết kế, thử và cải tiến một Agent Skill. Viết mô tả bám sát tình huống kích hoạt, chỉ rõ đầu ra và dùng bộ ví dụ để đo kết quả qua từng lần sửa.",
+    "example": "Giúp tôi tạo skill trích ba trường từ hóa đơn. Viết một ca đủ dữ kiện, một ca thiếu ngày và một ca có cả tạm tính lẫn tổng tiền.",
+    "practice": "Chạy cùng đầu vào trước và sau khi bật skill. Lưu đầu ra thật và chấm theo cùng một đáp án."
+  },
+  "8caa7ed6b35ca1e648b9c93b": {
+    "body": "Theme Factory áp bộ màu và kiểu chữ nhất quán lên một sản phẩm có sẵn. Có thể xem thử một chủ đề với nội dung thực trước khi áp lên toàn bộ tài liệu.",
+    "example": "Tạo hai bản xem thử trang tiêu đề với hai theme. Giữ nguyên bố cục và nội dung để tôi so sánh độ dễ đọc.",
+    "practice": "Kiểm tra tiêu đề, chú thích, biểu đồ và trạng thái liên kết sau khi đổi theme."
+  },
+  "8d5f79168ade90a4107b95e8": {
+    "body": "Skill tạo hình nghệ thuật bằng thuật toán với p5.js. Dùng seed cho phần ngẫu nhiên giúp tái tạo bố cục và chỉ thay đổi một tham số mỗi lần chỉnh.",
+    "example": "Tạo một trường đường cong bằng p5.js. Cho tôi điều chỉnh mật độ, màu và seed, đồng thời ghi giá trị đã dùng.",
+    "practice": "Đặt lại cùng seed và bộ tham số. Bố cục phải tái tạo được."
+  },
+  "87afa1053def55cd49d52e43": {
+    "body": "Skill hướng dẫn phát triển một ý tưởng thị giác rồi thể hiện nó thành hình tĩnh. Đầu vào nên có kích thước, người xem và thông tin bắt buộc phải xuất hiện.",
+    "example": "Thiết kế áp phích A4 thông báo buổi học AI. Dùng ba thông tin tôi cung cấp và chừa khoảng trống để in mã QR.",
+    "practice": "Mở ảnh ở kích thước in dự kiến, kiểm tra ngày giờ, lề và độ đọc được của chữ nhỏ."
+  },
+  "add1c3b1de475bc2a6c45611": {
+    "body": "Skill giúp tạo hoạt ảnh GIF dùng trong Slack. Kích thước khung, độ dài vòng lặp và số màu ảnh hưởng đồng thời đến dung lượng và độ mượt.",
+    "example": "Tạo một GIF biểu tượng robot vẫy tay, nền trong suốt và vòng lặp ngắn. Xuất thêm khung đầu để xem trước.",
+    "practice": "Xem hai vòng liên tục, kiểm tra điểm nối cuối–đầu và dung lượng tệp thực tế."
+  },
+  "ca93444cdf7bad51a68924ee": {
+    "body": "Skill làm việc với tài liệu Word, bao gồm tạo nội dung có cấu trúc và chỉnh sửa tệp hiện có. Nêu các phần được phép sửa và các phần định dạng cần bảo toàn.",
+    "example": "Mở tệp bàn giao mẫu, thêm mục việc còn lại sau phần tiến độ và giữ nguyên các tiêu đề đang dùng.",
+    "practice": "Kiểm tra ngắt trang, bảng, tiêu đề và nội dung tiếng Việt trên bản Word đã xuất."
+  },
+  "d8f7beb31a1d7d3e9eca416a": {
+    "body": "Skill hỗ trợ tạo ứng dụng web tương tác có nhiều thành phần. Chia giao diện thành phần nhập liệu, trạng thái và kết quả giúp mô tả được điều gì thay đổi sau mỗi thao tác.",
+    "example": "Tạo công cụ ôn từ vựng có thêm thẻ, lật thẻ và đánh dấu đã nhớ. Dùng mười thẻ mẫu để tôi thử ngay.",
+    "practice": "Thử danh sách rỗng, thêm thẻ mới và mở lại sản phẩm để biết dữ liệu nào được lưu."
+  },
+  "e23d438a42d29f893c030623": {
+    "body": "Skill đặt các quyết định về bố cục, chữ và tương tác vào bối cảnh sản phẩm cụ thể. Cung cấp nội dung thật và nhiệm vụ chính của người dùng trước khi chọn phong cách.",
+    "example": "Thiết kế trang đọc bài kỹ thuật cho điện thoại. Dùng đoạn văn, bảng và đoạn mã mẫu này để chọn cỡ chữ và khoảng cách.",
+    "practice": "Thử đọc ở chiều rộng 320 px. Bảng và mã có thể cuộn riêng mà trang vẫn đọc được theo chiều dọc."
+  },
+  "e4e8ef072e439a174127f800": {
+    "body": "Skill hướng dẫn xây máy chủ MCP để cung cấp công cụ cho ứng dụng AI. Bắt đầu từ một hành động có đầu vào rõ ràng và kết quả dễ kiểm tra trước khi mở rộng số công cụ.",
+    "example": "Thiết kế công cụ tra mã sách trong danh mục thử nghiệm. Chỉ cho phép đọc và trả về kết quả riêng khi mã không tồn tại.",
+    "practice": "Thử mã hợp lệ, mã không tồn tại và đầu vào thiếu. Mỗi trường hợp phải có phản hồi phân biệt được."
+  },
+  "ea80f09e2f48a32033500e70": {
+    "body": "Skill xử lý PDF cho các tác vụ đọc, trích xuất hoặc ghép tài liệu. PDF có lớp chữ và PDF chỉ chứa ảnh cần cách đọc khác nhau, nhất là khi tài liệu có bảng.",
+    "example": "Trích bảng chi phí từ hai trang mẫu. Ghi kèm số trang cho từng dòng và đánh dấu ô không đọc rõ.",
+    "practice": "Mở lại PDF gốc, đối chiếu các ô sát đường kẻ và kiểm tra ký tự dễ nhầm như số 0 với chữ O."
+  },
+  "desk-7": {
+    "body": "Một Agent Skill là một thư mục có SKILL.md làm điểm vào. Phần đầu tệp khai báo tên và mô tả để agent nhận ra lúc nào nên dùng skill. Phần thân mô tả quy trình. Tệp ví dụ và tài liệu chi tiết có thể nằm riêng để chỉ đọc khi cần.",
+    "example": "Ví dụ thư mục tom-tat-bien-ban chứa SKILL.md và một mẫu biên bản. Phần mô tả ghi rõ đầu vào là ghi chú cuộc họp, đầu ra gồm quyết định, người phụ trách và hạn hoàn thành.",
+    "practice": "Dùng một cuộc họp thiếu hạn hoàn thành để kiểm tra xem skill có giữ trường đó ở trạng thái chưa xác định hay tự điền một ngày."
+  }
+}

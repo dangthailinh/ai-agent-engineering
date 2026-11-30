@@ -1,55 +1,55 @@
 {
  "schema": 1,
- "checked": "2026-11-30T04:05:22Z",
+ "checked": "2026-11-30T04:23:34Z",
  "sources": [
   {
    "id": "openai",
    "name": "OpenAI",
    "home": "https://openai.com/news/",
    "ok": true,
-   "lastSuccess": "2026-11-30T04:05:22Z"
+   "lastSuccess": "2026-11-30T04:23:34Z"
   },
   {
    "id": "deepmind",
    "name": "Google DeepMind",
    "home": "https://deepmind.google/blog/",
    "ok": true,
-   "lastSuccess": "2026-11-30T04:05:22Z"
+   "lastSuccess": "2026-11-30T04:23:34Z"
   },
   {
    "id": "hf",
    "name": "Hugging Face Blog",
    "home": "https://huggingface.co/blog",
    "ok": true,
-   "lastSuccess": "2026-11-30T04:05:22Z"
+   "lastSuccess": "2026-11-30T04:23:34Z"
   },
   {
    "id": "agents",
    "name": "OpenAI Agents SDK",
    "home": "https://github.com/openai/openai-agents-python/releases",
    "ok": true,
-   "lastSuccess": "2026-11-30T04:05:22Z"
+   "lastSuccess": "2026-11-30T04:23:34Z"
   },
   {
    "id": "adk",
    "name": "Google ADK",
    "home": "https://github.com/google/adk-python/releases",
    "ok": true,
-   "lastSuccess": "2026-11-30T04:05:22Z"
+   "lastSuccess": "2026-11-30T04:23:34Z"
   },
   {
    "id": "anthropic",
    "name": "Anthropic Skills",
    "home": "https://github.com/anthropics/skills",
    "ok": true,
-   "lastSuccess": "2026-11-30T04:05:22Z"
+   "lastSuccess": "2026-11-30T04:23:34Z"
   },
   {
    "id": "hf-video",
    "name": "Hugging Face Video",
    "home": "https://www.youtube.com/@HuggingFace/videos",
    "ok": true,
-   "lastSuccess": "2026-11-30T04:05:22Z"
+   "lastSuccess": "2026-11-30T04:23:34Z"
   }
  ],
  "items": [
@@ -132,6 +132,8 @@
    "kind": "article",
    "topic": "Agent",
    "published": "2026-11-25T10:22:09Z",
+   "reading": {},
+   "originalMarkdown": false,
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -142,6 +144,8 @@
    "kind": "article",
    "topic": "Đánh giá",
    "published": "2026-11-23T00:00:00Z",
+   "reading": {},
+   "originalMarkdown": true,
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -152,6 +156,34 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-11-07T00:58:18Z",
+   "reading": {
+    "changes": [
+     "Execution environments and sandboxes:",
+     "BaseEnvironment, LocalEnvironment, EnvironmentToolset, DaytonaEnvironment, and E2BEnvironment are now stable. (c54b253, 799fc94)",
+     "BaseEnvironment.read_file_stream streams files in chunks across LocalEnvironment, E2BEnvironment, and DaytonaEnvironment so ReadFileTool reads line ranges without loading the whole file into memory. See the unit guide for more details.",
+     "AgentEngineEnvironment reads and writes large files in chunks and reports commands over 570 seconds as timed out before the service deadline. See the unit guide and sample for more details. (4c88040, 5843c58, b13fa19, d3a199d)",
+     "ContainerCodeExecutor supports input and output files, and RunSkillScriptTool runs skill scripts from validated paths and arguments instead of a shell command string. (effd641, ff61524)",
+     "Evaluation:",
+     "MultiRunConfig (adk eval --num_runs) and --parallelism run each eval case multiple times concurrently and combine scores or pass rates across runs. See the eval config and agent evaluator guides for more details. (7f3517e, e9e8f61)",
+     "AgentEvaluator accepts a BaseNode or App built at runtime, and --eval_storage_uri stores eval files outside a read-only agents_dir. (ce92e92, ff66b1f)",
+     "ToolArgsMatcher compares tool call arguments in evaluations and EnvironmentSimulation using exact, case-insensitive, numeric-tolerance, or LLM-backed semantic checks. See the unit guide for more details. (ed76f94, 08c289b)",
+     "A2A: The A2A integration is now stable, and adk generate_agent_card builds an A2A agent card from the CLI. See the unit guide for more details. (95d4a56, 875e2ae)",
+     "Integrations:",
+     "TeamsRunner connects an ADK agent to Microsoft Teams chats and channels. See the unit guide for more details.",
+     "OpenAIDecisionsClassifier classifies workflow and tool-gating questions with the OpenAI Decisions API. See the unit guide for more details.",
+     "MongoDbMemoryService adds vector search retrieval (retrieval_mode=\"vector\" or \"auto\") and TTL expiration (memory_ttl_days). See the unit guide for more details.",
+     "Stable APIs: 26 auth, environment, app, CLI and cache modules, 16 toolset and integration features, and the mature evaluation and user simulation classes graduate from experimental, so you can build on them without experimental warnings. (c54b253, 799fc94, 1112606)",
+     "Workflow performance: Long multi-turn workflows run faster and use less memory; a 30-node workflow's 200-turn run is 23% faster with 9% lower peak memory. (532580c, 1f21370)",
+     "Enum tool arguments arrive as members: FunctionTool parameters annotated Enum, Optional[Enum], or list[Enum] now receive enum members instead of the raw strings the model sent (as FUNCTION_TOOL_ARG_VALIDATION already did). For a plain Enum, arg == \"value\", string-keyed dict lookups, match on strings, json.dumps, and string methods no longer work. A callable require_confirmation still receives the raw values (unless FUNCTION_TOOL_ARG_VALIDATION is on). For a (str, Enum), str() and, on Python 3.11+, f-strings now render Cls.MEMBER. Compare against members, use .value, or switch to StrEnum. Enum members a tool returns in its result are still sent to the model as their values. (82fe029, 58332a2)",
+     "VertexAiSessionService.create_session accepts only session config options: extra keyword arguments are limited to display_name, ttl, expire_time, and labels (plus camelCase aliases). Other Sessions API config keys, such as http_options, session_state, sessionId, and wait_for_completion, now raise ValueError (HTTP 400 when sent as session options to adk api_server). Use state= and session_id= for state and IDs.",
+     "RunSkillScriptTool no longer takes command in environment mode: with a SkillToolset environment, the model now passes args, short_options, and positional_args instead of a free-form shell command, scripts run from the skill directory instead of the environment working directory, and only .py, .sh, and .bash scripts are supported (others return UNSUPPORTED_SCRIPT_TYPE). Calls, eval sets, or prompts that pass command now return INVALID_ARGUMENTS. This closes a hole that let a prompt-injected model run arbitrary shell commands.",
+     "/run_live now closes the socket with code 1007 on a malformed frame and 1000 when the run ends, instead of leaving it hanging; reconnect for each new live run instead of reusing an idle socket.",
+     "OpenAPI tool query parameters now follow their declared style and explode.",
+     "DatabaseSessionService creates new PostgreSQL JSON columns as json instead of jsonb; existing jsonb tables are not migrated and keep working (the PostgreSQL sample README shows how to convert them). Queries outside ADK that rely on jsonb-only operators or GIN indexes will not work on new tables.",
+     "gen_ai.invoke_workflow.duration, gen_ai.client.operation.duration, and gen_ai.client.token.usage histograms now use the semconv bucket bounds.",
+     "An agent with an output_schema, no tools of its own, and a transfer target now gets the set_model_response tool instead of JSON mode on models that cannot combine a response schema with function calling, which adds two events per response."
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -162,6 +194,9 @@
    "kind": "article",
    "topic": "Agent",
    "published": "2026-11-09T08:00:00Z",
+   "reading": {
+    "abstract": "CodeRabbit uses OpenAI models to govern and trust AI-generated code and Codex to ship 20 times more software with the same engineering team."
+   },
    "excerpt": "CodeRabbit uses OpenAI models to govern and trust AI-generated code and Codex to ship 20 times…",
    "seen": "2026-11-30T04:01:26Z"
   },
@@ -173,7 +208,7 @@
    "kind": "skill",
    "topic": "Agent Skills",
    "published": null,
-   "note": "Mở thư mục brand-guidelines trên GitHub để đọc SKILL.md và các tệp đi kèm.",
+   "note": "Skill brand-guidelines của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
    "revision": "1dc8bd3584b80568edae7da16382363e24ecf0f0",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
@@ -186,7 +221,7 @@
    "kind": "skill",
    "topic": "Agent Skills",
    "published": null,
-   "note": "Mở thư mục doc-coauthoring trên GitHub để đọc SKILL.md và các tệp đi kèm.",
+   "note": "Skill doc-coauthoring của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
    "revision": "d9df960e61fe2bafe9183e37de6f9f6b73b74087",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
@@ -199,6 +234,9 @@
    "kind": "article",
    "topic": "Đánh giá",
    "published": "2026-11-10T12:02:28Z",
+   "reading": {
+    "abstract": "AlphaProof Code agents wrote three million lines of proofs in Lean to verify Signal’s core encryption."
+   },
    "excerpt": "AlphaProof Code agents wrote three million lines of proofs in Lean to verify Signal’s core encryption.",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -210,6 +248,30 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-11-23T20:11:07Z",
+   "reading": {
+    "changes": [
+     "Resume conversations and pending approvals across workers with Responses or Codex.",
+     "Recover supported native Codex command and edit approvals.",
+     "Configure tool execution hooks and filter available function tools.",
+     "Opt into Runner text redaction and detailed operation tracing with either provider.",
+     "Upgrade checkpoint readers before writers. Alpha.2 introduces new persisted state formats.",
+     "Alpha.2 reads alpha.1 RunState schema 1.22 and always writes schema 1.24, even with redaction disabled. Alpha.1 cannot read new snapshots.",
+     "Protected ResumableSession checkpoints use version 2.",
+     "Use ResumableSession to persist conversation history and pending approvals together. Supply a ResumableSessionStore with atomic conditional writes or use RedisSessionStore. Protect checkpoint storage and allow one writer per session. See the session guide.",
+     "On a replacement worker, call session = await ResumableSession.resume(store, session_id) and state = await session.load_state(agent). Recreate config with the appropriate model provider, matching tool declaration and authorization policy, hooks, and redactor. Use CodexProvider for pending native Codex approvals. Approve or reject the original interruption through RunState, then continue with await Runner.run(agent, state, session=session, run_config=config).",
+     "Native Codex recovery supports one pending direct exec_command or apply_patch approval in one local environment. Restore the same workspace path, permissions, and required hooks. Affected files must match their saved state. Missing required SDK tools or hooks leave approvals pending. Managed native hooks can also stop approval recovery. Keep required hooks enabled. Restored native results enter the conversation's replay history. See the native approval example.",
+     "After failure or worker loss, inspect the checkpoint and workspace. Reconcile partial edits and other external effects before retrying. Recovery cannot restart terminated commands or recover alpha.1 approvals that ended the model call.",
+     "Configure RunConfig.tool_execution with ToolExecutionConfig. Experimental prepare_tool_input modifies arguments before approval and execution. prepare_tool_output modifies results after execution. Both support SDK tools with either provider and hooked native Codex tools. Responses-hosted tools execute outside these callbacks.",
+     "Use prepare_tool_declaration to change or withhold supported function declarations. The Runner rechecks eligibility before execution, including after approval. See the tool hooks example.",
+     "With input or output hooks configured, sdk_only_tool_hooks=True disables native Codex workspace tools and their approval recovery.",
+     "Embedded Codex Core rust-v0.166.0 includes a patch blocking native dispatch when any synchronous PreToolUse handler fails or times out. After approval, the replacement worker runs configured on_tool_start callbacks and reuses the approved input without applying prepare_tool_input again. Asynchronous notifications and output hooks cannot prevent an action already started. See the required tool hooks patch.",
+     "When the manager run is cancelled, active Agent.as_tool() calls get up to 250 ms to clean up. Repeated cancellation does not reset the deadline. Tools that exceed the timeout may continue running and cause side effects or state changes after cancellation returns. #6130",
+     "Opt into RunConfig.redact_text with your own synchronous callback. It changes recognized text sent to the model and SDK tools, replies, streams, and persisted state. Supply the same callback when continuing protected sessions. Protected runs withhold raw stream events and restrict automatic traces to metadata. Binary media and native Codex operations remain outside its protection. See the redaction guide.",
+     "Use RunConfig(tracing={\"operation_detail\": \"metadata\"}) for operation metadata with either provider. Set \"operation_detail\" to \"content\" to capture bounded model inputs and outputs, tool arguments, and available results. Model retries add events to the same model span.",
+     "Default SDK tracing can expose native Codex results, including file contents, through returned responses or replayed history. Set RunConfig(trace_include_sensitive_data=False) to suppress sensitive trace payloads in every mode. Use RunConfig(tracing_disabled=True) to disable SDK tracing entirely.",
+     "Install the verified wheel with its [opentelemetry] extra and use OpenTelemetryTracingProcessor to export SDK spans through your application's tracer provider. OpenTelemetry exports payloads only in \"content\" mode. See the OpenTelemetry setup."
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -220,6 +282,9 @@
    "kind": "article",
    "topic": "Agent",
    "published": "2026-11-05T09:00:00Z",
+   "reading": {
+    "abstract": "Introducing GPT‑6 Cyber, OpenAI’s cybersecurity model for finding exploitable vulnerabilities and developing fixes, trained to stay within authorized scope."
+   },
    "excerpt": "Introducing GPT‑6 Cyber, OpenAI’s cybersecurity model for finding exploitable vulnerabilities and developing fixes, trained to stay…",
    "seen": "2026-11-30T04:01:26Z"
   },
@@ -231,6 +296,18 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-11-25T01:01:43Z",
+   "reading": {
+    "changes": [
+     "Models: Maintain compatibility across Anthropic SDK versions 1.x and 2.x when configuring Claude sampling settings.",
+     "A2A: Fix streamed output persistence behavior for RemoteA2aAgent calls to prevent incomplete output states.",
+     "Tools: Improve error reporting when Apigee tool calls receive arguments that are not JSON objects.",
+     "Routing: Ensure reliable dynamic instruction gating by tracking transient instructions correctly.",
+     "a2a: revert persisting streamed RemoteA2aAgent output without last_chunk (c4bdc84), closes #7255",
+     "models: handle Claude sampling settings on anthropic 1.x and 2.x",
+     "report Apigee tool calls whose arguments are not a JSON object (6a4ba6a), closes #7740",
+     "track transient instructions and gate dynamic instruction routing (347dca6), closes #8217"
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -241,6 +318,7 @@
    "kind": "article",
    "topic": "Mô hình và suy luận",
    "published": "2026-11-05T17:05:16Z",
+   "reading": {},
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -251,6 +329,9 @@
    "kind": "article",
    "topic": "Tài liệu và dữ liệu",
    "published": "2026-11-10T11:13:04Z",
+   "reading": {
+    "abstract": "Foundational precipitation and geostationary satellite datasets to observe the planet clearly."
+   },
    "excerpt": "Foundational precipitation and geostationary satellite datasets to observe the planet clearly.",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -262,6 +343,7 @@
    "kind": "article",
    "topic": "Mô hình và suy luận",
    "published": "2026-10-13T19:43:07Z",
+   "reading": {},
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -272,6 +354,9 @@
    "kind": "video",
    "topic": "Mô hình và suy luận",
    "published": "2026-10-26T13:38:50Z",
+   "reading": {
+    "abstract": "Kashif Rasul from the Hugging Face research team gives an in-depth derivation of the mathematics behind the score centering paper, followed by discussion among…"
+   },
    "excerpt": "Kashif Rasul from the Hugging Face research team gives an in-depth derivation of the mathematics behind…",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -283,6 +368,7 @@
    "kind": "article",
    "topic": "Agent",
    "published": "2026-11-16T06:00:00Z",
+   "reading": {},
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -293,6 +379,34 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-11-19T22:59:36Z",
+   "reading": {
+    "changes": [
+     "Integrations:",
+     "Verify addresses, reverse-geocode coordinates, and fetch Street View imagery directly from an agent with GoogleMapsToolset (get_street_view_image, validate_address, and reverse_geocode). See the unit guide and sample for more details.",
+     "Answer open-ended analytics questions without knowing exact table_references upfront: BigQueryToolset's ask_data_insights now accepts search_scope (includeProjectIds and includeDatasetReferences) to discover relevant tables across projects or datasets.",
+     "Sessions and artifacts:",
+     "Keep slow database or network writes off the critical path of agent turns with experimental BufferedSessionService and BaseSessionService.append_events, which buffer session events in memory and flush them in background batches. See the unit guide for more details. (e1deb17, f4fab78)",
+     "Use a single artifact service across local development and cloud object stores (gs://, s3://, file://, and memory://): FsspecArtifactService now writes, deletes, and versions artifacts (save_artifact, delete_artifact, get_artifact_version, and list_artifact_versions), including S3 custom metadata. (df9f9d0, b916291)",
+     "Evaluation:",
+     "Distinguish whether an agent can solve a task at least once (pass_at_k / pass@k) versus reliably on every run (pass_hat_k / pass^k) in multi_run_config: adk eval now reports their mean across the eval set, prints a per-case multi-run summary table by default, and saves MultiRunCaseSummary results to .evalset_result.json. See the unit guide for more details. (5c7a829, b64b540, 287c0b0)",
+     "Score tool calls with partial credit per argument instead of failing the whole call on one mismatched parameter using tool_parameter_match (ToolParameterMatchCriterion), backed by ToolArgsMatcher and IN_ORDER, EXACT, or ANY_ORDER call pairing. See the unit guide for more details.",
+     "Execution environments: Isolate sandboxes per user or session without making other concurrent sessions wait during sandbox startup: BaseEnvironment methods now receive the calling run's ctx: Context, and BaseEnvironment.scope (EnvironmentScope.SHARED, USER, or SESSION) scopes initialization locks accordingly. See the unit guide for more details. (1bd22e3, 691ecbe)",
+     "Live streaming and performance:",
+     "Keep voice audio, transcriptions, and barge-ins flowing while slow tools execute: run_live now runs every tool call in a background task, and BaseLlmConnection.send_context_update updates system instructions or tools mid-session on open Gemini 3.x Live connections without reconnecting. See the unit guide for more details. (e5dd820, 6ccd07b)",
+     "Cut RAG memory search latency up to 6x in VertexAiRagMemoryService and VertexAiRagRetrieval by reusing API clients per event loop, and start parallel fan-out branches concurrently in resumable Workflow runs by coalescing status checkpoints once per scheduler tick. (112491d, 6dbe5bb)",
+     "Interactive Visual Agent Builder removed from ADK Web: Developers increasingly build agents by co-building with a coding agent rather than wiring nodes by hand, and builder usage has declined steadily. ADK Web now focuses on running, testing, debugging, and evaluating agents. Agents you built with the builder are standard Agent Config YAML and still run with adk web, adk run, and adk deploy. To create new agents, use a coding agent such as Antigravity with the Agents CLI skills, or start from adk create. The /dev/apps/{app_name}/builder* routes and google.adk.cli.built_in_agents are removed. (c890aa3, e2a21ac, fb08c78)",
+     "Explicit prompt arguments in McpInstructionProvider (security hardening): To avoid exposing unrelated session.state keys to external MCP servers, McpInstructionProvider no longer auto-fills prompt arguments from session.state. Pass McpInstructionProvider(..., arguments=...) (a mapping or a callable over ReadonlyContext) for any arguments the prompt expects.",
+     "Live function calls run in background tasks: run_live executes all tool calls in background tasks without blocking audio or interruptions; parallel calls emit separate FunctionResponse events as each finishes, and tool exceptions return an error response instead of ending the live run.",
+     "DYNAMIC_INSTRUCTION_ROUTING enabled by default: Dynamic instructions from load_artifacts and load_mcp_resource are placed in a user-role message before the current turn instead of appended to system_instruction so the static instruction prefix stays cacheable (set ADK_DISABLE_DYNAMIC_INSTRUCTION_ROUTING=1 to opt out).",
+     "add BaseLlmConnection.send_context_update",
+     "add CheckGroundingClient for grounding verification",
+     "add samples for context filter, Model Armor and BigQuery plugins",
+     "artifacts: add write, delete, and version metadata support to FsspecArtifactService",
+     "artifacts: support artifact metadata on S3 in FsspecArtifactService",
+     "attach agent cached_content seed on initial turn (3256db0), closes #7536",
+     "bigquery: add search_scope support to ask_data_insights"
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -303,7 +417,7 @@
    "kind": "skill",
    "topic": "Agent Skills",
    "published": null,
-   "note": "Mở thư mục webapp-testing trên GitHub để đọc SKILL.md và các tệp đi kèm.",
+   "note": "Skill webapp-testing của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
    "revision": "5ffb7dc66b9fd4c25c3e400a4c00da99a349b714",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
@@ -316,6 +430,34 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-11-18T19:17:33Z",
+   "reading": {
+    "changes": [
+     "Migrate Runloop workloads to another supported sandbox provider, such as Modal, or remain on 0.24.0 while migrating. Provider-specific sessions and snapshots require a separate data migration.",
+     "Resume nested agent-tool approvals with output guardrails using RunState schema 1.22. Pydantic checkpoints now preserve default values and in-place edits. Use a custom serializer for process-local resources.",
+     "OpenAIResponsesCompactionSession now defaults to gpt-6-luna. Set model=\"gpt-4.1\" to keep the previous choice. Agent model settings also follow the selected model more closely. Native Chat Completions tool requests for gpt-6-sol and gpt-6-luna default to non-reasoning mode when no effort is supplied.",
+     "Runner handoffs can opt into recovery with failure_error_function. Omitting it preserves exception propagation. The demo REPL can now approve or reject individual tool calls.",
+     "MCP v2 Streamable HTTP supports concurrent requests. MCP v1 retains serialized requests. Failed and incomplete Responses calls now retain provider-reported token usage.",
+     "expose utilities for third-party session adapters (#5428)",
+     "sandbox: remove Runloop provider (#5369)",
+     "avoid loading workspace startup files during internal sandbox operations (#5406)",
+     "preserve nested ToolContext approval decisions across resume (#5633)",
+     "avoid repeatedly fingerprinting completed tool calls (#5421)",
+     "add opt-in handoff error recovery (#5418)",
+     "align implicit settings with provider-selected models (#5425)",
+     "align model defaults with TS SDK (#6064)",
+     "allow concurrent Streamable HTTP requests on MCP v2 (#5641)",
+     "default GPT-6 Chat Completions tool requests to non-reasoning (#5420)",
+     "deps-dev: bump aiohttp from 3.14.3 to 3.14.5 (#5403)",
+     "deps-dev: bump dapr from 1.18.3 to 1.19.0 (#5711)",
+     "deps-dev: bump fastapi from 0.141.1 to 0.162.2 (#6053)",
+     "deps-dev: bump playwright from 1.50.0 to 1.63.0 (#5402)",
+     "deps-dev: bump pytest from 9.0.3 to 9.2.0 (#5710)",
+     "deps-dev: bump rich from 14.3.3 to 15.0.0 (#6055)",
+     "deps-dev: bump ruff from 0.16.8 to 0.17.1 (#5439)",
+     "deps-dev: bump twilio from 9.11.1 to 9.12.0 (#5486)",
+     "deps-dev: bump websockets from 15.0.1 to 16.1.1 (#5484)"
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -326,6 +468,34 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-10-08T21:50:37Z",
+   "reading": {
+    "changes": [
+     "Execution cancellation: Pass an abort_signal to Runner, Workflow, and nodes to stop a run gracefully; /run_sse now cancels the run when the client disconnects. See the unit guide for more details. (ef5bbcf, 3d73603)",
+     "Tool confirmation in workflows: Tool nodes now pause for user approval via RequestInput, the same way an LlmAgent does, instead of passing an error downstream.",
+     "ModelConsultTool: Let an agent consult another model mid-task, capped by per-turn and per-session budgets. See the unit guide for more details.",
+     "SQLite memory service: Keep agent memory in a local SQLite database, selected with a sqlite:// memory service URI.",
+     "MCP SDK 2.x: Connect to MCP servers over the modern protocol through a new opt-in path.",
+     "add a sample preloading memory profiles into the instruction",
+     "add avatar configuration to server commands (e4c0d94), closes #5435",
+     "add max llm calls to server commands (14f4154), closes #5434",
+     "add optional abort_signal support to Runner, Workflow, and Nodes (ef5bbcf), closes #4796",
+     "add pagination to list_accessible_data_agents in data_agent toolset",
+     "add sqlite memory service",
+     "add the model consult session context handover layer",
+     "cli: wire abort_signal to /run_sse on client disconnect",
+     "default Vertex project from GCP metadata",
+     "events: add internal metadata for ADK events",
+     "honor tool_thread_pool_config for sync tools outside live mode",
+     "let BigQuery tools run where CMEK is required (4d06641), closes #3931",
+     "live: default to a pre-built avatar for VIDEO live sessions",
+     "mark spans whose response came from a callback",
+     "mcp: add an opt-in modern-protocol connect path for MCP SDK 2.x",
+     "plugins: add optional ToolCallIntegrityPlugin",
+     "propagate grounding metadata from MCP _meta (0960104), closes #6081",
+     "skip init.py for config-based adk create (d594b69), closes #6753",
+     "synthesize abort event and function response on cancellation"
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -336,7 +506,7 @@
    "kind": "skill",
    "topic": "Agent Skills",
    "published": null,
-   "note": "Mở thư mục claude-api trên GitHub để đọc SKILL.md và các tệp đi kèm.",
+   "note": "Skill claude-api của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
    "revision": "523da4b0c36e7e79fcbf9e81e748e374efa3a6c1",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
@@ -349,6 +519,8 @@
    "kind": "article",
    "topic": "Mô hình và suy luận",
    "published": "2026-11-26T05:05:36Z",
+   "reading": {},
+   "originalMarkdown": false,
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -359,6 +531,7 @@
    "kind": "article",
    "topic": "Mô hình và suy luận",
    "published": "2026-10-28T17:00:58Z",
+   "reading": {},
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -369,6 +542,9 @@
    "kind": "article",
    "topic": "Agent",
    "published": "2026-11-02T00:00:00Z",
+   "reading": {
+    "abstract": "Qodo brings company knowledge and coding standards into Codex, helping developers catch P0 issues across repositories before opening a pull request."
+   },
    "excerpt": "Qodo brings company knowledge and coding standards into Codex, helping developers catch P0 issues across repositories…",
    "seen": "2026-11-30T04:01:26Z"
   },
@@ -380,7 +556,7 @@
    "kind": "skill",
    "topic": "Agent Skills",
    "published": null,
-   "note": "Mở thư mục discernment-nudge trên GitHub để đọc SKILL.md và các tệp đi kèm.",
+   "note": "Skill discernment-nudge của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
    "revision": "290670f304c67cf36725d7612583cf203f7a4e50",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
@@ -393,6 +569,9 @@
    "kind": "video",
    "topic": "Kiến thức AI",
    "published": "2026-11-06T10:30:19Z",
+   "reading": {
+    "abstract": "The AI revolution will not be centralized. 🤗"
+   },
    "excerpt": "The AI revolution will not be centralized. 🤗",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -404,7 +583,7 @@
    "kind": "skill",
    "topic": "Agent Skills",
    "published": null,
-   "note": "Mở thư mục internal-comms trên GitHub để đọc SKILL.md và các tệp đi kèm.",
+   "note": "Skill internal-comms của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
    "revision": "9869687dcf6deb6802ca88ac11e67b6f7278017a",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
@@ -417,6 +596,9 @@
    "kind": "video",
    "topic": "Harness",
    "published": "2026-11-09T05:15:35Z",
+   "reading": {
+    "abstract": "In this video we take a deep dive into DeepSeek Harness (DSH), DeepSeek's open-source agent harness, built on the Cordis plugin system around one…"
+   },
    "excerpt": "In this video we take a deep dive into DeepSeek Harness (DSH), DeepSeek's open-source agent harness,…",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -428,6 +610,34 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-10-13T16:35:19Z",
+   "reading": {
+    "changes": [
+     "Performance: Cut time to first model request by 40% in long sessions.",
+     "Tools: Intercept and filter tool outputs before returning them to the model using after_tool_callback.",
+     "Workflows: Require human confirmation before executing workflow nodes via require_confirmation.",
+     "Deployment: Deploy agents to Agent Engine using dedicated custom service accounts.",
+     "Python 3.15: Install and run ADK on Python 3.15.",
+     "add --state_file option to adk run (c390266), closes #7083",
+     "add after_tool_callback to screen tool output (fdda17c), closes #6966",
+     "add skill-level security support to AgentCardBuilder",
+     "agents: adapt BaseNode in tool consumers and preserve ToolUnion compatibility",
+     "antigravity: preserve model thinking parts, client tool responses, and sub-agent hierarchy in ADK events",
+     "cli: source the agent builder assistant's ADK knowledge from the installed package",
+     "continue with de-identified text when only SDP matched (315c3dd), closes #7369",
+     "encrypt google credential in session",
+     "eval: report the efficiency metrics for evals run from the Dev UI",
+     "install lightweight Gemini Enterprise (Agent Platform) SDK without the GAPIC stack",
+     "live: add an internal model for Live background tool calls",
+     "live: implement CascadeLive model & sample",
+     "migrate ADK to google-cloud-aiplatform v2.2 (agentplatform)",
+     "migrate VertexAiExampleStore and VertexAiRagRetrieval away from vertexai.preview",
+     "persist skill-script outputs as artifacts (beaef0d), closes #5579",
+     "plugins: add on_schema_error and on_schema_ready callback hooks to BigQueryLoggerConfig",
+     "plugins: enrich AGENT_STARTING metadata in BigQueryAgentAnalyticsPlugin",
+     "print next steps after adk create",
+     "resume Gemini generations paused with a continuation token"
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -438,6 +648,15 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-11-20T20:51:28Z",
+   "reading": {
+    "changes": [
+     "Choose Codex per run. Import CodexProvider from agents.models.codex and create provider = CodexProvider(). Pass RunConfig(model_provider=provider) to the Runner. Codex uses your saved login. For API key authentication, use CodexProvider(api_key=...). The provider selects the model for agents that use a model name or the default model. Run the same agent with either provider",
+     "Reuse Codex Core inside Python. The wheel embeds unmodified Codex Core rust-v0.166.0 through PyO3. Direct calls to Core eliminate codex app-server startup and JSON-RPC. Reuse the provider to share one ThreadManager across calls. Each call gets a fresh thread. Use an SDK session for history and close the provider with await provider.aclose() when you finish. Thread lifetime and history · Codex source",
+     "Use SDK tools and approvals. Stream text, hand off to a specialist, pause for approval before a Python tool runs, and validate typed output. Native commands follow Codex's sandbox and approval settings. A native approval prompt ends the model call. Execution and approvals · Supported tools and model settings",
+     "Automatic session compaction uses local conversation history for Codex, including after an approval pause. Compaction needs its own OpenAI client or credentials. Session compaction",
+     "Saved sandbox manifests preserve inline binary files when you resume a run. If you share these manifests, upgrade all readers before saving non-UTF-8 content. Use LocalFile when older SDKs need to read the manifest. Manifest compatibility"
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -448,6 +667,9 @@
    "kind": "video",
    "topic": "Agent",
    "published": "2026-10-26T14:32:20Z",
+   "reading": {
+    "abstract": "Training Agents IRL: four talks and a panel on post-training agents with open models"
+   },
    "excerpt": "Training Agents IRL: four talks and a panel on post-training agents with open models",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -459,6 +681,7 @@
    "kind": "article",
    "topic": "Mô hình và suy luận",
    "published": "2026-10-13T16:01:52Z",
+   "reading": {},
    "seen": "2026-11-30T04:01:26Z"
   },
   {
@@ -469,7 +692,7 @@
    "kind": "skill",
    "topic": "Agent Skills",
    "published": null,
-   "note": "Mở thư mục xlsx trên GitHub để đọc SKILL.md và các tệp đi kèm.",
+   "note": "Skill xlsx của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
    "revision": "aad9fca510bd437479fdd5f55cbd70247f7b5780",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
@@ -482,6 +705,7 @@
    "kind": "article",
    "topic": "Mô hình và suy luận",
    "published": "2026-11-10T16:03:47Z",
+   "reading": {},
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -492,6 +716,7 @@
    "kind": "article",
    "topic": "Mô hình và suy luận",
    "published": "2026-11-12T18:00:50Z",
+   "reading": {},
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -502,6 +727,9 @@
    "kind": "article",
    "topic": "Agent",
    "published": "2026-11-06T00:00:00Z",
+   "reading": {
+    "abstract": "OpenAI introduces BioBasicsBench, a 100-task benchmark measuring how well AI agents interpret raw experimental data and handle everyday wet-lab science."
+   },
    "excerpt": "OpenAI introduces BioBasicsBench, a 100-task benchmark measuring how well AI agents interpret raw experimental data and…",
    "seen": "2026-11-30T04:01:26Z"
   },
@@ -513,7 +741,7 @@
    "kind": "skill",
    "topic": "Agent Skills",
    "published": null,
-   "note": "Mở thư mục academy-guide trên GitHub để đọc SKILL.md và các tệp đi kèm.",
+   "note": "Skill academy-guide của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
    "revision": "baddb91c315ea384f9191615054ba8026eb57ba2",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
@@ -526,6 +754,9 @@
    "kind": "article",
    "topic": "Agent",
    "published": "2026-11-18T08:00:00Z",
+   "reading": {
+    "abstract": "See how Codex runs commands on your machine while enforcing the filesystem and network limits you control across macOS, Linux, and Windows."
+   },
    "excerpt": "See how Codex runs commands on your machine while enforcing the filesystem and network limits you…",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -537,6 +768,34 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-10-02T01:08:23Z",
+   "reading": {
+    "changes": [
+     "mcp: add configurable MCP listing page limits (#5133)",
+     "sandbox: add opt-in Docker removal protection (#5116)",
+     "sandbox: allow configuring memory consolidation turns (#5135)",
+     "sessions: add an opt-in encrypted history scan budget (#5118)",
+     "avoid awaiting cleanup during coroutine closure (#5163)",
+     "ci: update and group CodeQL actions together (#5262)",
+     "ci: validate release source before building distributions (#5220)",
+     "core/extensions: respect sensitive trace capture for model metadata (#5129)",
+     "core: bound agent tool streaming callback backlogs (#5106)",
+     "core: isolate nested agent tool state across fresh runs (#5123)",
+     "core: preserve closed parent constraints in singleton allOf (#5131)",
+     "core: preserve guarded final outputs in agent tools (#5115)",
+     "core: preserve structured guardrail diagnostics and agent output during persistence (#5016)",
+     "core: preserve tool identity during asynchronous enablement (#5136)",
+     "core: redact default tool failure details (#5112)",
+     "core: redact streaming task exception tracebacks (#5121)",
+     "core: reject silently discarded kwargs tool arguments (#5174)",
+     "core: resolve tools after agent start hooks (#5124)",
+     "core: restore nested agent tool state against the tool's own agent (#5142)",
+     "core: retry pre-request WebSocket handshake failures (#4780)",
+     "core: scope function tool approvals to their owning agent (#5144)",
+     "core: select built-in shell and apply_patch tools by their own type (#4952)",
+     "core: serialize only traced fields in ModelSettings.to_traceable_dict (#5003)",
+     "core: validate agent tool stream callbacks before execution (#5125)"
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -547,6 +806,9 @@
    "kind": "article",
    "topic": "Mô hình và suy luận",
    "published": "2026-11-18T00:00:00Z",
+   "reading": {
+    "abstract": "OpenAI models optimized circuits used in Jalapeño silicon and improved RISC‑V core designs, showing progress in AI-assisted chip design with GPT‑6 Astra."
+   },
    "excerpt": "OpenAI models optimized circuits used in Jalapeño silicon and improved RISC‑V core designs, showing progress in…",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -558,6 +820,9 @@
    "kind": "article",
    "topic": "Đa phương thức",
    "published": "2026-11-09T19:51:47Z",
+   "reading": {
+    "abstract": "Our most capable vision-language-action model enhances robot dexterity, reliability, and safety"
+   },
    "excerpt": "Our most capable vision-language-action model enhances robot dexterity, reliability, and safety",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -569,6 +834,8 @@
    "kind": "article",
    "topic": "Harness",
    "published": "2026-11-20T00:00:00Z",
+   "reading": {},
+   "originalMarkdown": true,
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -579,6 +846,34 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-09-25T19:00:05Z",
+   "reading": {
+    "changes": [
+     "Skills: Control resource usage and tool persistence dynamically using new ephemeral lifecycles and active skill limits (experimental; enable with ADK_ENABLE_SKILL_LIFECYCLE=1).",
+     "Database Integrations: Perform high-performance vector and hybrid searches seamlessly within your agent flows with the new MongoDB toolset.",
+     "Evaluation: Optimize agent execution costs and latency with new evaluation metrics for tracking duration, token consumption, and model call counts.",
+     "Model Support: Integrate OpenAI reasoning models more effectively with automated request parameter adaptation and precise reasoning token reporting.",
+     "BigQuery protected write mode now runs a non-SELECT statement only when the dry run places it in the session's anonymous dataset, so multi-statement scripts, CALL, EXPORT DATA and other statements the dry run gives no destination are rejected.",
+     "BigQuery protected mode keeps its BigQuery session in process memory instead of session state, so its temporary tables do not survive a restart or carry over to another replica.",
+     "OpenAIResponsesLlm ignores thinking_config (thinking_level / thinking_budget) with a warning; use OpenAIGenerateContentConfig.effort instead.",
+     "AgentEvaluator.evaluate and evaluate_eval_set raise ValueError when no eval cases are evaluated, instead of passing.",
+     "Instruction templating leaves ${var} and backslash-escaped \\{var} as written instead of filling them from state.",
+     "Legacy live-audio modules under google.adk.flows.llm_flows (audio_cache_manager, audio_transcriber, transcription_manager) emit a DeprecationWarning on import; move to google.adk.live. Test suites run with -W error will fail on these imports.",
+     "add a duration efficiency metric to ADK eval",
+     "add an EPHEMERAL skill lifecycle that lasts one turn (experimental, off by default; enable with ADK_ENABLE_SKILL_LIFECYCLE=1)",
+     "add an opt-in unload_skill tool to SkillToolset (experimental, off by default; enable with ADK_ENABLE_SKILL_LIFECYCLE=1)",
+     "add dev-only deploy endpoints for Agent Runtime, Cloud Run, and GKE",
+     "add informational efficiency metrics (tokens, calls) to ADK eval",
+     "add MongoDB toolset with vector and hybrid search",
+     "add name-based request processor helpers to BaseLlmFlow",
+     "add on_error handler to skill listing functions",
+     "add optional context_builder to RemoteA2aAgent (322e3bf), closes #3301",
+     "add programmatic skill activation APIs to SkillToolset",
+     "add skill lifecycle modes and an active-skill cap to SkillToolset (experimental, off by default; enable with ADK_ENABLE_SKILL_LIFECYCLE=1)",
+     "bigquery: add default_project_id and default_dataset_id to BigQueryToolConfig",
+     "cli: add gemini-3.8-flash to the adk create model options",
+     "cli: auto-configure session and memory services on Agent Runtime"
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -589,7 +884,7 @@
    "kind": "skill",
    "topic": "Agent Skills",
    "published": null,
-   "note": "Mở thư mục pptx trên GitHub để đọc SKILL.md và các tệp đi kèm.",
+   "note": "Skill pptx của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
    "revision": "1c0176bffc8752e4c4a22eaa8e142a55cc178990",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
@@ -602,6 +897,34 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-11-16T04:41:48Z",
+   "reading": {
+    "changes": [
+     "Approve Python tool calls before they run. Review the arguments and approve or reject the call. You can remember a decision for the rest of the Session. Managed approval example",
+     "Connect your own model client. The native tool loop works with async Responses and Chat Completions clients, LiteLLM, AnyLLM, and custom adapters. Application-owned model clients",
+     "Add Realtime voice to a Session. Use a server WebSocket, connect a browser over WebRTC, or attach to an existing SIP call. Realtime connection options",
+     "Resume more kinds of work. Save supported pending tool requests and approvals. Request and token budgets keep the usage already spent when you restore a supported checkpoint. Restore a checkpoint with a budget",
+     "Install on more Linux systems. The preview adds an ARM64 wheel. Both Linux wheels support glibc 2.28 or newer. Preview wheel platform requirements",
+     "Observe tool-search calls, tool-search results, and hosted MCP approval decisions through ModelOutputItemCompleted. Use include_execution_details=True to receive full items; receive summaries by default. Live tool observations",
+     "Use native Session Realtime APIs from agents.realtime.native, including RealtimeAgentConfig(is_tool_enabled=...). Keep retained Classic/v0 Realtime imports under agents.realtime. Native voice · Classic imports",
+     "Handle managed function approvals with FunctionToolApprovalRequest and FunctionToolApprovalDecision. Set run_input_policy_before_approval=True to run the input policy before the approval predicate as well as before execution. Return FinishTurn(output) from tool_batch_completion to propose a final value with output validation and completion checks. Managed approvals · Finish a tool batch",
+     "Create a remote conversation only when needed with ConversationsHistory.ensure_conversation_id(). Preserve a checked history prefix with Session.replace_history_suffix(keep_prefix_count=...), and append staged checkpoint input with SessionState.with_appended_pending_input(). Read Unix milliseconds from StoredTurn.started_at_ms and completed_at_ms. History APIs · History edits",
+     "Use SQLAlchemySQLiteSessionStore for an application-owned synchronous SQLite engine, and ResponsesSocketFactoryOptions for resolved WebSocket connection parameters. Read received logprob data through TextLogprobsFact, TokenLogprob, TokenLogprobAlternative, and MalformedLogprobsFact, with unchanged serialized record kinds. Import ModelRunOwner from agents.models and ApplicationToolOutput from agents.state. SQLite storage · Model ownership and socket options · Logprob facts",
+     "Group prompt-cache routing for fresh Sessions with an explicit TraceOptions.group_id. Keep the saved cache key when restoring a Session. Set a borrowed model adapter's prompt_cache_key to override only that adapter's outgoing key. Treat routing as affinity without a guaranteed cache hit. Prompt-cache routing",
+     "Route work through native handoffs or call a specialist with Agent.as_tool(). Add input and output guardrails, or use Agent.decide() for a separate typed decision with explicit input. Handoffs · Typed decisions",
+     "Use standalone Python function tools and select MCP tools by alias. Defer eligible tool schemas with ToolSearch. Function tools also support strict schemas, output schemas, and an option to ignore extra arguments. Python tool declarations · Tool schema discovery",
+     "Use Redis, MongoDB, SQLAlchemy, or a Dapr Redis state component to store supported root conversations through CustomStorage. Compatible Responses providers also support provider-managed conversation history. Application-owned storage",
+     "Use ordinary manual FunctionTool requests and preapproved HttpMCP tools with CustomStorage. Suspend a supported manual request and restore into independent memory. To continue through the original backend, use an unchanged checkpoint with one unresolved ordinary manual call. Keep managed function approvals, pending MCP requests, and staged input outside that same-backend restore path. CustomStorage support and checkpoint limits",
+     "Open read-only execution environments, supply skills, or implement command and patch tools with application callbacks. Callbacks run with the application's permissions. Read-only workspaces · Native skills",
+     "Set per-request model options for sampling, retries, deadlines, and prompt caching. Request produced items and history from one-shot runs, or opt in to provider reasoning summaries and tool-argument deltas. Model request controls · Streaming and retained history",
+     "Native streaming HTTP can negotiate HTTP/2. Buffered Responses continue to use HTTP/1.1.",
+     "Set NativeProvider(tool_output_token_limit=...) to adjust the approximate tool-result budget for model context. Leave it unset to use the model's default. The setting is separate from the final answer limit. Tool output limit reference",
+     "Reject invalid web-starter request bodies and prompts before admitting work. Reject deeply nested JSON, non-object bodies, and text without valid UTF-8 encoding. Web-starter request validation",
+     "Wait for confirmed remote command exit during cancellation. Report a failure when the executor acknowledges a stop without confirming exit.",
+     "Preserve the backing store's configured history limit when a Classic compaction wrapper has no explicit settings. Explicit wrapper and per-run limits still take precedence.",
+     "Strict Python tools return a retryable error to the model when the original arguments fail validation, before approval or callback execution. A corrected call still goes through approval when required. Function argument validation reference",
+     "Preserve completed tool results during supported checkpoint restores. Report uncertain calls for reconciliation before reopening local profiles with interrupted child work. Recover after an interruption"
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -612,6 +935,9 @@
    "kind": "video",
    "topic": "Mô hình và suy luận",
    "published": "2026-10-23T07:55:07Z",
+   "reading": {
+    "abstract": "Meet Llama: run AI models locally on your Mac, right from the menu bar."
+   },
    "excerpt": "Meet Llama: run AI models locally on your Mac, right from the menu bar.",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -623,6 +949,8 @@
    "kind": "article",
    "topic": "Đánh giá",
    "published": "2026-11-26T00:00:00Z",
+   "reading": {},
+   "originalMarkdown": true,
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -633,6 +961,9 @@
    "kind": "article",
    "topic": "Agent",
    "published": "2026-11-19T00:00:00Z",
+   "reading": {
+    "abstract": "Watch a demo of the Codex Security Plugin and see the workflow in action, from getting started to reviewing the results shown in the…"
+   },
    "excerpt": "Watch a demo of the Codex Security Plugin and see the workflow in action, from getting…",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -644,7 +975,7 @@
    "kind": "skill",
    "topic": "Agent Skills",
    "published": null,
-   "note": "Mở thư mục canvas-design trên GitHub để đọc SKILL.md và các tệp đi kèm.",
+   "note": "Skill canvas-design của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
    "revision": "95095faaee2ea943e85a5d1d562fde06841e835e",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
@@ -657,6 +988,8 @@
    "kind": "article",
    "topic": "Agent",
    "published": "2026-11-25T18:52:55Z",
+   "reading": {},
+   "originalMarkdown": false,
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -667,6 +1000,9 @@
    "kind": "article",
    "topic": "Đánh giá",
    "published": "2026-11-23T16:59:40Z",
+   "reading": {
+    "abstract": "Using agent teams and formal verification to improve quantum algorithms for fusion and chemistry."
+   },
    "excerpt": "Using agent teams and formal verification to improve quantum algorithms for fusion and chemistry.",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -678,6 +1014,7 @@
    "kind": "article",
    "topic": "Agent",
    "published": "2026-11-24T00:00:00Z",
+   "reading": {},
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -688,6 +1025,34 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-10-23T18:08:23Z",
+   "reading": {
+    "changes": [
+     "Stability: Access 12 mature experimental features now promoted to stable status. See the unit guide for more details.",
+     "Classifiers: Route workflows with TypeSafe's Jev models via the new TypesafeClassifier and ClassifierNode. Jev returns calibrated probabilities in a single forward pass, much faster than an LLM. See the unit guide for more details. (ddf8c55, e8c4bac)",
+     "Live Audio: Enable natural real-time voice interactions with barge-in support alongside Gemini speech-to-text and text-to-speech integration. See the unit guide for more details.",
+     "MongoDB Sessions & Memory: Persist sessions in MongoDB and share them across runner replicas with the new MongoDbSessionService. Add long-term memory without an embedding model using MongoDbMemoryService, which recalls past turns by keyword match on any MongoDB deployment, with no vector index needed. Both are experimental. See the session service and memory service guides for more details. (0df43f5, e40e349)",
+     "MongoDB: Deploy MongoDbToolset to Agent Engine without packaging your connection string, and let Atlas Automated Embedding embed search queries server-side, with no Google embedding call or credentials needed. See the unit guide for more details. (bc3773f, 2f6c666, 8bbfc33)",
+     "Performance: Enjoy up to 8x faster execution turns for string-model agents and reduced event-loading overhead.",
+     "Telemetry: Defaults to OpenTelemetry GenAI v2 (otel_semconv_1_44, removing call_llm); set ADK_TELEMETRY_SCHEMA_VERSION_OPT_IN=otel_semconv_1_36 to keep the legacy v1 schema. See the unit guide for more details.",
+     "telemetry: deprecate call_llm span and OpenTelemetry 1.36 GenAI semconv",
+     "add delete_memory api to BaseMemoryService (41e5c7b), closes #6949",
+     "add MongoDB-backed memory service",
+     "add MongoDB-backed session service",
+     "add OpenSandbox environment (69d1c90), closes #6758",
+     "classifiers: add BaseClassifier and typed question/answer types",
+     "classifiers: add ClassifierNode for workflow routing",
+     "classifiers: add LlmClassifier",
+     "eval: split invocation duration into model, tool and framework time",
+     "features: promote 12 mature experimental features to stable",
+     "honor ADK_SUPPRESS_EXPERIMENTAL_FEATURE_WARNINGS (b592dee), closes #5114",
+     "integrations: add TypesafeClassifier for TypeSafe's Jev models",
+     "integrations: keep MongoDB credentials out of Agent Engine packages",
+     "live: add barge-in support to CascadeLiveConnection",
+     "live: add Gemini speech-to-text and text-to-speech for CascadeLive",
+     "live: add ZIP_STORED visual frame pack and unpack helpers",
+     "make MongoDbToolset picklable for Agent Engine"
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -698,7 +1063,7 @@
    "kind": "skill",
    "topic": "Agent Skills",
    "published": null,
-   "note": "Mở thư mục skill-creator trên GitHub để đọc SKILL.md và các tệp đi kèm.",
+   "note": "Skill skill-creator của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
    "revision": "3cf9a8db32597ba3e24b584a3d696f4e11c7d7b6",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
@@ -711,7 +1076,7 @@
    "kind": "skill",
    "topic": "Agent Skills",
    "published": null,
-   "note": "Mở thư mục theme-factory trên GitHub để đọc SKILL.md và các tệp đi kèm.",
+   "note": "Skill theme-factory của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
    "revision": "e05534d132fb1b21f9917840874758e30f0a9b1a",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
@@ -724,7 +1089,7 @@
    "kind": "skill",
    "topic": "Agent Skills",
    "published": null,
-   "note": "Mở thư mục algorithmic-art trên GitHub để đọc SKILL.md và các tệp đi kèm.",
+   "note": "Skill algorithmic-art của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
    "revision": "4aef6bcad51d058ec32b1acb9da436851863e56e",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
@@ -737,6 +1102,9 @@
    "kind": "video",
    "topic": "Kiến thức AI",
    "published": "2026-11-27T14:00:18Z",
+   "reading": {
+    "abstract": "What does the AI for Science team actually do at Hugging Face? In this deep dive, Aritra sits down with ML researcher Emma to…"
+   },
    "excerpt": "What does the AI for Science team actually do at Hugging Face? In this deep dive,…",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -748,6 +1116,7 @@
    "kind": "video",
    "topic": "Kiến thức AI",
    "published": "2026-11-06T10:41:04Z",
+   "reading": {},
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -758,6 +1127,9 @@
    "kind": "article",
    "topic": "Mô hình và suy luận",
    "published": "2026-11-09T13:00:00Z",
+   "reading": {
+    "abstract": "Learn how OpenAI’s Control Room tracks model workloads across our research infrastructure and can rapidly stop them when safety or security concerns arise."
+   },
    "excerpt": "Learn how OpenAI’s Control Room tracks model workloads across our research infrastructure and can rapidly stop…",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -769,6 +1141,34 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-11-24T03:22:54Z",
+   "reading": {
+    "changes": [
+     "Upgrade the GPT-Live demo to 1.1",
+     "allow SDK 0.25 in the external provider example (#6068)",
+     "apply the Docker removal CPU limit to path inspection",
+     "bound TAR path validation work per component",
+     "check Realtime output guardrails at turn completion",
+     "give per-call MCP metadata priority over discovery defaults",
+     "honor the global tracing switch in Realtime",
+     "limit UnixLocal snapshot link rebasing to regular files",
+     "preserve handoff redaction in Session history",
+     "protect apply_patch staging during alias moves",
+     "require application approval for local images in codex_tool (#6171)",
+     "sandbox memory selection across UTC offsets (#6066)",
+     "sandbox: restrict Docker storage mount privileges (#6189)",
+     "stop queued function tools after input guardrail rejection",
+     "support opt-in JSON validation for Codex tool parameters (#6067)",
+     "🟢 LOW · Docker storage. Docker now rejects InContainerMountStrategy, including read-only mounts, during creation and resume. The SDK refuses to reuse privileged containers or those with added capabilities. It also requires inspectable host settings. Start a fresh session with the revised manifest. Omit the prior session and any RunState containing it. Restore saved workspace files from a snapshot if needed. See src/agents/sandbox/sandboxes/docker.py and docs/sandbox/clients.md.",
+     "🟢 LOW · Custom tracing providers. In v0.25.0, Realtime sent its configured server tracing settings without checking the global provider. An inherited TraceProvider.is_disabled() now returns True. To retain server traces, implement the method using the same state as set_disabled(). The default provider already does this. See src/agents/tracing/provider.py and src/agents/realtime/openai_realtime.py.",
+     "🟢 LOW · Local images in the experimental Codex tool. A model-supplied file path no longer grants access. This also affects pending calls. Grant a named reference for each trusted image and use that reference in the call. See src/agents/extensions/experimental/codex/codex_tool.py.",
+     "🟢 LOW · Sandbox moves and snapshots. Moving between aliases of one file now requires private staging. On backends without that support, update the original path in place. UnixLocal only rebases absolute links to archived regular files. Before saving, replace absolute directory or root links with safe relative links. See src/agents/sandbox/apply_patch.py and src/agents/sandbox/sandboxes/unix_local.py.",
+     "Docker mounts. Replace in-container mounts with DockerVolumeMountStrategy and a compatible driver. For storage such as S3 Files, mount it on the Docker host and use a trusted SandboxPathGrant. Preserve read-only access and any bucket prefix. Create a fresh session with the updated manifest.",
+     "Realtime tracing. A custom TraceProvider must report its actual disabled state through is_disabled() to enable server traces. The built-in provider honors the global tracing switch.",
+     "Codex tool inputs. For an image you control, pass image_attachments={\"diagram\": \"/app/diagram.png\"}. Use \"diagram\" as the local_image path. Grant only absolute paths without commas. For strict input types such as tuples, opt into parameter_validation_mode=\"json\". The default remains \"python\".",
+     "Guardrails and history. An input tripwire stops queued function tools. Use run_in_parallel=False to check input before any tool starts. Handoff filters keep redacted call arguments in saved session history. Realtime checks remaining text and audio transcripts at turn end.",
+     "MCP. For conflicting keys, explicit call metadata takes priority, followed by tool_meta_resolver, then discovery defaults."
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -779,6 +1179,9 @@
    "kind": "article",
    "topic": "Mô hình và suy luận",
    "published": "2026-11-18T06:00:00Z",
+   "reading": {
+    "abstract": "OpenAI explains how it manages frontier AI risk from training through deployment with model alignment, sandboxing, blocking safeguards, and monitoring."
+   },
    "excerpt": "OpenAI explains how it manages frontier AI risk from training through deployment with model alignment, sandboxing,…",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -790,6 +1193,9 @@
    "kind": "video",
    "topic": "Agent",
    "published": "2026-11-27T09:09:34Z",
+   "reading": {
+    "abstract": "The Hugging Face research team discuss a simple extension to GRPO for training multi-agent systems of agents to collaborate."
+   },
    "excerpt": "The Hugging Face research team discuss a simple extension to GRPO for training multi-agent systems of…",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -801,6 +1207,12 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-09-18T18:08:40Z",
+   "reading": {
+    "changes": [
+     "Telemetry: OpenTelemetry event names are now preserved on platforms outside of Agent Engine, ensuring more accurate and consistent tracking.",
+     "telemetry: only drop the OTel event name on Agent Engine"
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -811,6 +1223,34 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-10-02T15:36:24Z",
+   "reading": {
+    "changes": [
+     "restore release tests and refresh required readiness check (#5278)",
+     "Review mode: final candidate",
+     "Intended release: patch, 0.23.1",
+     "Minimum required release type: patch",
+     "Versioning verdict: compatible",
+     "28 files changed (+622/-42): release automation, test fixtures, integration/example tooling, and release metadata.",
+     "The clean candidate contains current main a575a6e637feb9aea1b591237b007dd4991ddfba plus only six release-owned metadata files. Package, lockfile, manifest, source version and API baseline agree on 0.23.1. Snapshot source b31b9f8d13d49142a64f8873f2cc2ee40441a795 is an ancestor of the candidate.",
+     "Relative to v0.23.0, SDK runtime source changes only its version string. API snapshot content, dependencies, Python support and persisted schemas are unchanged.",
+     "First PyPI publication of the 0.23 series includes earlier migration requirements",
+     "Risk: 🟢 LOW with the previously reviewed migration paths. Users upgrading from 0.22.3 receive the 0.23.0 behavior changes as well as this patch.",
+     "Evidence: PyPI has neither 0.23.0 nor 0.23.1. The 0.23.0 release assessment in #5226 covers strict tools, approval restoration, encrypted history, resource limits, voice defaults and provider changes; this candidate does not alter those runtime paths.",
+     "Files: CHANGELOG.md, src/agents/version.py; unchanged 0.23.0 runtime contracts assessed in #5226.",
+     "Action: Carry forward the 0.23.0 migration guidance in the 0.23.1 announcement, particularly explicit strict-tool parameters, fresh legacy approvals, trusted encrypted-history import, resource-limit overrides and the explicit prior voice-model override.",
+     "Release checks recover without changing package behavior",
+     "Risk: 🟢 LOW. Test-loop initialization and required-check ownership are corrected while publication authorization remains intact.",
+     "Evidence: OS mocks are installed after event-loop initialization and restored before teardown. Authorized review events rerun the current PR-triggered readiness check instead of replacing or cancelling it. Source validation, native human approval, isolated builds and OIDC publishing remain unchanged.",
+     "Files: tests/sandbox/test_unix_local_user_file_io.py, .github/scripts/release_automation.py, .github/workflows/release-readiness-refresh.yml, .github/workflows/release-readiness.yml.",
+     "Action: Submit the exact-head human approval, allow readiness to refresh, merge through normal protections, and verify the publisher and uploaded provenance.",
+     "External-provider coverage now requires explicit maintainer intent",
+     "Risk: 🟢 LOW with an existing opt-in path. Default integration and automatic example runs no longer implicitly select the affected external-provider cases.",
+     "Evidence: Integration bootstrap resets inherited enable flags, removes the listed external-provider credentials by default, and rejects external model overrides without opt-in. External cases are deselected by default; automatic examples use the expanded skip list. Manual example selection remains available.",
+     "Files: .github/scripts/run_integration_tests.py, integration_tests/conftest.py, Makefile, examples/run_examples.py, integration_tests/README.md.",
+     "Action: Use make integration-tests-providers-external, adding -- --all when direct-provider coverage is intended. Do not interpret default coverage as external-provider validation.",
+     "Coverage source: current open PRs #5279 and #4828; #4828 head fa2c43bc9e252c75d76d60c06959a725f1dc0205 has no release documentation coverage. No separate open docs/ PR was found after inspecting the current file lists."
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -821,6 +1261,8 @@
    "kind": "article",
    "topic": "Đánh giá",
    "published": "2026-11-26T11:37:17Z",
+   "reading": {},
+   "originalMarkdown": false,
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -831,6 +1273,34 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-11-08T07:07:12Z",
+   "reading": {
+    "changes": [
+     "Use Classic workflows alongside native execution. Import the retained v0 runtime through agents.classic. This alpha also changes executor write defaults; review the upgrade actions before opening existing environments.",
+     "Keep conversations in your own storage. Add durable root Sessions with CustomStorage, and reconcile uncertain tool effects before resuming work.",
+     "Add voice and hosted tools to native agents. Connect speech workflows to a Session, or use FileSearch, CodeInterpreter, and ImageGeneration through compatible Responses providers.",
+     "Control context, completion, and usage. Transform model input, retain selected context during compaction, review proposed answers, and limit observed root usage.",
+     "Review Environment write policies. New Environments default to write_policy=\"strict\", which requires a compatible Linux or macOS executor. The working directory remains writable; use writable_roots for additional directories. To retain the previous remote policy, including on Windows executors, set write_policy=\"legacy\" and leave writable_roots=None. Local execution requires strict mode. When restoring legacy remote checkpoints or profiles, select legacy explicitly; reopening does not upgrade their policy. See the executor policy and restore rules.",
+     "Check implicit reasoning settings. The bundled model catalog changes the default reasoning effort from low to medium for gpt-6-astra, gpt-6.1-sol, and gpt-5.6-sol. Set model_settings={\"reasoning_effort\": \"low\"} explicitly if you need the previous effort. This describes bundled metadata; an explicit setting or provider model metadata can select another value. (#5517)",
+     "Rename MCP approval modes. Replace approval_mode=\"auto\" with \"native\", and \"approve\" with \"preapproved\". The old values are rejected; the new names preserve their respective approval behavior.",
+     "Update child step callbacks. NativeAgents.before_step now receives one ChildStepContext, with context, child, and step_index, instead of separate child and step-index arguments. Root before_step callbacks keep their existing signature.",
+     "Handle MCP forms and URLs separately. ElicitationRequest is now the union FormRequest | UrlRequest. Use FormRequest.reply() or respond() for forms; use UrlRequest.reply_url_accept() or accept_url() for URL consent.",
+     "Application-owned conversation storage. SessionStore, SQLiteSessionStore, and CustomStorage persist root history and automatic Python tool results. This initial profile excludes native tools, Environments, children, planning tools, generated-code execution, manual tools, and portable checkpoints. SQLiteSessionStore requires one host and a local POSIX filesystem. Both local profiles and custom stores can report uncertain root calls for explicit reconciliation; neither automatically replays those effects. (#5514, #5502)",
+     "Provider-hosted tools and storage. Add FileSearch, CodeInterpreter, and ImageGeneration, Code Interpreter caller policies, and provider-managed storage. Hosted tools require an API-key provider and a compatible standard Responses model; they exclude Responses Lite and Codex login. Hosted web search adds domain and location controls and retains citations. (#5576, hosted-tool guide)",
+     "Context and completion hooks. Agent.transform_context changes sampled input without changing stored history. before_compact and selected-item retention control compaction. before_complete can accept, return ContinueTurn, or stop a proposed answer; rejected text may already have streamed and remains in history. Advanced prepare_request editing supports a restricted HTTP profile. See the hook contracts and limits.",
+     "Observed usage budgets. RunBudget limits root request admissions, reported tokens, or estimated cost before the next request. An admitted request can exceed a limit. Children are excluded; missing usage stops further admission by default. Active budgeted operations cannot use portable checkpoints. (#5555)",
+     "MCP resources, prompts, and reconnection. Use Session.list_mcp_resources(), list_mcp_resource_templates(), read_mcp_resource(), list_mcp_prompts(), and get_mcp_prompt() with a selected HTTP or stdio server while the Session is idle. Retrieved data does not enter model context automatically. Scoped tool selection and explicit reconnection preserve control over admitted tools without replaying uncertain calls. (#5597, #5604, #5556)",
+     "Local execution and project search. Environment.local() runs supported executor tools locally. On Linux, LocalStorageMount(source=path) grants read-only access to an existing canonical directory; source and destination must match. project_glob and project_grep search beneath the Environment's fixed working directory without granting command execution. (#5501, #5575, #5574)",
+     "Integration and supervision. Add native A2A client and server adapters through the a2a extra, explicit TraceContext, workflow tracing controls, API-key rate-limit snapshots, turn receipts, exact-turn steering, and attention waits. Classic integrations use the classic and classic-* extras; Classic and native objects and checkpoints remain separate.",
+     "Speech with native history and policies. agents.voice.NativeSessionVoiceWorkflow uses a caller-owned text-output Session with the speech pipeline. It speaks accepted final text after completion review and output validation. The application handles interactions and Session lifetime. Install the voice extra; Realtime agents remain under agents.classic.realtime. (#5596)",
+     "Choose function-tool timeout handling. timeout_behavior=\"error_as_result\" returns a timeout error to the model, with optional timeout_error_function formatting. Raising remains the default. (#5605)",
+     "Optional buffered Responses. NativeProvider(response_mode=\"buffered\") reads each complete HTTP JSON response before emitting model output. Select a standard Responses model explicitly; the default model uses Responses Lite. Buffered mode requires API-key authentication and excludes WebSockets, native children, and Codex login. Streaming remains the default. (#5589)",
+     "Experimental saved-login reuse. NativeProvider(auth=CodexLogin()) can use a saved Codex login over HTTP. Omit api_key and base_url. This experimental feature may change or be removed; see the authentication guidance and limits.",
+     "Keep Classic mount credential files private during creation and replacement, and bound Classic sandbox archive extraction.",
+     "Stop deferred work and automatic compaction after cancellation. Retain cleanup owners so callers can retry unfinished release of resources without repeating reconciliation or tool effects.",
+     "Stop sampling retries after terminal provider authentication failures. Report typed output-failure reasons and captured context limits, and preserve cache-write token counts.",
+     "Retain provider response observations and execution details under their configured policies. Reduce native startup and event-reading overhead."
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -841,6 +1311,9 @@
    "kind": "video",
    "topic": "Mô hình và suy luận",
    "published": "2026-11-11T06:39:06Z",
+   "reading": {
+    "abstract": "Learn about quantization in this livestream and get started with quantization using llama.cpp and vLLM."
+   },
    "excerpt": "Learn about quantization in this livestream and get started with quantization using llama.cpp and vLLM.",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -852,7 +1325,7 @@
    "kind": "skill",
    "topic": "Agent Skills",
    "published": null,
-   "note": "Mở thư mục slack-gif-creator trên GitHub để đọc SKILL.md và các tệp đi kèm.",
+   "note": "Skill slack-gif-creator của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
    "revision": "c61d2f7bb6334b68a6936ad3f41ebfc7cb76fe2a",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
@@ -865,6 +1338,9 @@
    "kind": "video",
    "topic": "Mô hình và suy luận",
    "published": "2026-11-16T16:00:20Z",
+   "reading": {
+    "abstract": "How to use 🤗 Jobs to run any kind of training task when your GPU is too small"
+   },
    "excerpt": "How to use 🤗 Jobs to run any kind of training task when your GPU is…",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -876,6 +1352,34 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-11-18T19:20:04Z",
+   "reading": {
+    "changes": [
+     "Update custom error formatters. RunConfig.tool_error_formatter can receive kind=\"tool_exception\" and an optional error. Handle the new kind or return None to retain the default message. Explicit per-tool handlers keep precedence; unconfigured defaults stay unchanged.",
+     "Plan upgrades around saved runs. New RunState snapshots use schema 1.21. Finish affected older same-name agent graphs on their original SDK. Keep the agent code and original hook ordering unchanged. Use unique agent names for new durable runs; renaming a saved graph is not a migration.",
+     "Recover completed work more reliably. Deferred approval history, completed tool outputs, aliases, and compaction state survive supported recovery paths. Automatic compaction waits for approvals. Redis replaces history atomically on supported standalone clients. Conversations appends respect the 20-item request limit. Reconcile partial writes before retrying.",
+     "Harden local execution and display. macOS sandbox commands deny Launch Services requests. Sandbox tools recover from invalid model arguments. Protected mount errors preserve caller exception data while detaching the caught traceback. The realtime demo displays tool content as text.",
+     "Honor tracing choices through resume and cleanup. Per-run tracing opt-out applies inside caller traces, and approved resumed tools attach to the resumed agent span.",
+     "Use richer integration examples and metadata. MCP tools expose optional mcp_annotations as discovery hints. New Decisions recipes demonstrate classification, routing, and tool review with OpenAI >=3.26.0,<4. They use a separate client, not an Agents model adapter.",
+     "Refresh optional dependency locks. The Temporal extra uses temporalio==1.34.0; the Vercel extra supports vercel-sandbox>=0.7.0,<0.9. Core Python and OpenAI SDK minimums are unchanged.",
+     "expose MCP annotations on converted tools (#5356)",
+     "support run-wide tool exception formatting (#5326)",
+     "batch OpenAI conversation session writes within the API limit (#5334)",
+     "defer automatic compaction for pending approvals (#5363)",
+     "deps-dev: bump fastapi from 0.139.2 to 0.141.1 (#5312)",
+     "deps-dev: bump grpcio from 1.83.1 to 1.84.0 (#5310)",
+     "deps-dev: bump pymdown-extensions from 11.0.2 to 12.1 (#5314)",
+     "deps-dev: bump pymongo from 4.18.1 to 4.18.2 (#5313)",
+     "deps: bump boto3 from 1.42.75 to 1.43.109 (#5378)",
+     "deps: bump filelock from 3.20.3 to 4.0.12 (#5375)",
+     "deps: bump fsspec from 2025.7.0 to 2026.6.0 (#5317)",
+     "deps: bump redis from 7.0.1 to 8.1.0 (#5379)",
+     "deps: bump temporalio from 1.33.0 to 1.34.0 (#5377)",
+     "deps: bump vercel-sandbox from 0.7.0 to 0.8.0 (#5374)",
+     "deps: update fastapi requirement from >=0.141.1 to >=0.142.2 in /examples/realtime/twilio_sip (#5372)",
+     "deps: update fastapi requirement in /examples/realtime/twilio_sip",
+     "deps: update openai requirement from <4,>=3.19.1 to >=3.20.0,<4 in /examples/realtime/twilio_sip (#5308)"
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -886,6 +1390,9 @@
    "kind": "article",
    "topic": "Agent",
    "published": "2026-11-05T20:00:00Z",
+   "reading": {
+    "abstract": "Cult.fit is using Codex to help teams across functions build tools, move faster, and change how work gets done."
+   },
    "excerpt": "Cult.fit is using Codex to help teams across functions build tools, move faster, and change how…",
    "seen": "2026-11-30T04:01:26Z"
   },
@@ -897,6 +1404,8 @@
    "kind": "article",
    "topic": "Đa phương thức",
    "published": "2026-11-27T00:00:00Z",
+   "reading": {},
+   "originalMarkdown": true,
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -907,6 +1416,9 @@
    "kind": "video",
    "topic": "Mô hình và suy luận",
    "published": "2026-11-19T22:15:17Z",
+   "reading": {
+    "abstract": "Hugging Face inference requests can now route through OpenRouter, giving you access to available providers directly from model pages. This tutorial walks through the…"
+   },
    "excerpt": "Hugging Face inference requests can now route through OpenRouter, giving you access to available providers directly…",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -918,6 +1430,11 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-11-12T21:30:11Z",
+   "reading": {
+    "changes": [
+     "tracing: turn off FastAPI's native tracing on Agent Engine"
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -928,7 +1445,7 @@
    "kind": "skill",
    "topic": "Agent Skills",
    "published": null,
-   "note": "Mở thư mục docx trên GitHub để đọc SKILL.md và các tệp đi kèm.",
+   "note": "Skill docx của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
    "revision": "1ee48004300dcd1b30aa2aec2246c0b4f54c5f89",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
@@ -941,6 +1458,12 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-09-15T18:03:42Z",
+   "reading": {
+    "changes": [
+     "Claude Integration: Access the step-by-step reasoning process of Claude models by ensuring visible thoughts are requested during adaptive thinking tasks.",
+     "request visible thoughts for Claude adaptive thinking"
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -951,7 +1474,7 @@
    "kind": "skill",
    "topic": "Agent Skills",
    "published": null,
-   "note": "Mở thư mục web-artifacts-builder trên GitHub để đọc SKILL.md và các tệp đi kèm.",
+   "note": "Skill web-artifacts-builder của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
    "revision": "821b94f16c123d5f12e4e72eda9f7a162e2698f6",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
@@ -964,6 +1487,7 @@
    "kind": "article",
    "topic": "Đa phương thức",
    "published": "2026-10-13T16:01:58Z",
+   "reading": {},
    "seen": "2026-11-30T04:01:26Z"
   },
   {
@@ -974,6 +1498,9 @@
    "kind": "video",
    "topic": "Tài liệu và dữ liệu",
    "published": "2026-10-22T12:56:47Z",
+   "reading": {
+    "abstract": "Files keep landing in your Hugging Face Storage Bucket. Here is how to process each one automatically, without downloading anything."
+   },
    "excerpt": "Files keep landing in your Hugging Face Storage Bucket. Here is how to process each one…",
    "seen": "2026-11-30T03:57:03Z"
   },
@@ -985,6 +1512,8 @@
    "kind": "article",
    "topic": "Mô hình và suy luận",
    "published": "2026-11-25T00:00:00Z",
+   "reading": {},
+   "originalMarkdown": true,
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -995,7 +1524,7 @@
    "kind": "skill",
    "topic": "Agent Skills",
    "published": null,
-   "note": "Mở thư mục frontend-design trên GitHub để đọc SKILL.md và các tệp đi kèm.",
+   "note": "Skill frontend-design của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
    "revision": "d79e2a5bb4df4a386c2adcdd9ab8709bba28c3f6",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
@@ -1008,6 +1537,31 @@
    "kind": "release",
    "topic": "SDK",
    "published": "2026-11-03T16:48:20Z",
+   "reading": {
+    "changes": [
+     "Control submitted work through a captured Turn, with get_result(), passive events(), manual request handling, steering, and cancellation. Queue prompts with Session.submit(..., if_busy=\"queue\"), or steer the active Turn with if_busy=\"steer\".",
+     "Add LocalStorage to reopen conversations from a local profile, and extend portable SessionState capture and recovery. Add idle forks, caller-supplied compaction summaries, and checks for feature support and checkpoint readiness. LocalStorage profiles cannot export portable checkpoints.",
+     "Add NativeOutput for native strict output and PromptedOutput for JSON validated in Python. Optional max_retries performs bounded corrections without tools or replaying the task. LocalStorage requires max_retries=0.",
+     "Handle live manual tool requests and resume supported pending requests from checkpoints. Add experimental external-job recovery through agents.experimental.deferred and an optional MCP Tasks adapter.",
+     "Select tools for each submission or model step within the Session's opening permissions. Add native web search, native child checklists, and native goals for local-storage Sessions.",
+     "Validate Python tool return annotations and add tool policies for inspecting arguments and results. Extend native MCP support with argument replacement, result transforms, and application-managed form and URL interactions over supported HTTP, stdio, and model WebSocket paths.",
+     "Add NetworkPolicy for native commands on supported Linux and macOS executors, subject to each platform's network and Unix socket limits. Manage remote executor lifetimes through an Environment supplied when opening a Session or running an Agent.",
+     "Enable native child approvals and form requests with NativeAgents(interactions=True). Children continue to share the Session's tools and application context.",
+     "Configure native OpenTelemetry export and inspect typed observations. NativeError now exposes available provider status codes, error codes, request IDs, and failure categories.",
+     "Test real SDK sessions and Python tools against local scripted responses with agents.testing.ScriptedResponses, without a live model or API key.",
+     "Use Agent.run() or Agent.run_sync() for one-shot calls; the redundant Runner aliases have been removed.",
+     "Replace Turn.wait() and Session.wait() with Turn.get_result() on the captured Turn.",
+     "Replace Session.interrupt() with Turn.cancel() for one root Turn or Session.cancel_all() for the whole Session.",
+     "Rename Subagent.submit() to Subagent.start(). Unify Python callbacks and manual tools under FunctionTool; remove the separate ManualTool declaration.",
+     "Agent declarations are immutable. Create a new Agent to change defaults, use with_output_type() for an output-type variant, or use supported idle Session updates for an open conversation.",
+     "Tool selection and Session updates cannot expand the permissions captured when the Session opened. Restored Sessions use current application tools, credentials, and policies.",
+     "Keep each captured Turn's result stable across accepted steering, native continuations, and later submissions. Preserve one-shot manual checkpoints, matching interaction replies, and output-repair state across supported save and restore boundaries.",
+     "Improve native child cancellation and Session cleanup. Stop native work when result policies expire, and preserve policy failure reasons when reporting root and child results.",
+     "Reject malformed Python tool result envelopes and preserve server errors through MCP result transforms. Support nested OpenAI extension forms and HTTP telemetry export with client certificates.",
+     "Move the preview source to the public repository. Refocus installation guidance on prebuilt wheels and move SDK build instructions to CONTRIBUTING.md.",
+     "Add examples for browser applications, AG-UI streaming, deferred jobs, evaluation, observability, and common application tasks. Remove migration guides from the preview documentation."
+    ]
+   },
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -1018,7 +1572,7 @@
    "kind": "skill",
    "topic": "Agent Skills",
    "published": null,
-   "note": "Mở thư mục mcp-builder trên GitHub để đọc SKILL.md và các tệp đi kèm.",
+   "note": "Skill mcp-builder của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
    "revision": "ea6e4d7bc108b44b3009129688049e23d801f0f3",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
@@ -1031,6 +1585,8 @@
    "kind": "article",
    "topic": "Mô hình và suy luận",
    "published": "2026-11-18T18:53:43Z",
+   "reading": {},
+   "originalMarkdown": false,
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -1041,7 +1597,7 @@
    "kind": "skill",
    "topic": "Agent Skills",
    "published": null,
-   "note": "Mở thư mục pdf trên GitHub để đọc SKILL.md và các tệp đi kèm.",
+   "note": "Skill pdf của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
    "revision": "ff7f37394819e5fa311324f953e3c0053a12309d",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
@@ -1054,6 +1610,8 @@
    "kind": "article",
    "topic": "Mô hình và suy luận",
    "published": "2026-11-18T00:00:00Z",
+   "reading": {},
+   "originalMarkdown": true,
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -1064,6 +1622,8 @@
    "kind": "article",
    "topic": "Mô hình và suy luận",
    "published": "2026-11-18T19:54:56Z",
+   "reading": {},
+   "originalMarkdown": false,
    "seen": "2026-11-30T03:57:03Z"
   },
   {
@@ -1074,6 +1634,7 @@
    "kind": "article",
    "topic": "Mô hình và suy luận",
    "published": "2026-11-18T21:35:43Z",
+   "reading": {},
    "seen": "2026-11-30T03:57:03Z"
   }
  ]
