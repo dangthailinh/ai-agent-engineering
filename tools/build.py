@@ -1,7 +1,11 @@
-"""Generate the GitHub Pages site using only the Python standard library."""
-import json
+"""Build all course and catalog pages. Run with Python 3.9+."""
+from datetime import date
 from html import escape as e
+import json
+from math import ceil
 from pathlib import Path
+
+from layout import icon, intro, shell
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
@@ -9,119 +13,181 @@ DATA = json.loads((ROOT / "content/roadmap.json").read_text(encoding="utf-8"))
 CHAPTERS = DATA["chapters"]
 LESSONS = [item for chapter in CHAPTERS for item in chapter["lessons"]]
 NUM = {item["slug"]: n for n, item in enumerate(LESSONS, 1)}
-REPO = DATA["repo"]
-TITLE = DATA["title"]
-MARK = '<span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>'
-ARROW = '<span aria-hidden="true">→</span>'
+CHAPTER = {item["slug"]: (n, chapter) for n, chapter in enumerate(CHAPTERS, 1)
+           for item in chapter["lessons"]}
+PAGE_SIZE = 4
 
 
-def published(lesson):
-    return bool(lesson.get("sections"))
+def write(route, active, title, description, body):
+    dest = OUT / route / "index.html"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(shell(title, description, body, route, active, DATA["repo"]), encoding="utf-8")
 
 
-def lesson_url(lesson, prefix=""):
-    return f'{prefix}bai/{lesson["slug"]}/'
+def root_for(route):
+    return "../" * route.count("/")
 
 
-def shell(title, description, body, prefix="", home=False):
-    return f'''<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)} · Agent Notes</title><meta name="description" content="{e(description)}">
-<meta name="theme-color" content="#f8f7f2"><link rel="icon" href="{prefix}assets/icon.png">
-<link rel="stylesheet" href="{prefix}assets/site.css"></head><body>
-<a class="skip" href="#main">Đến nội dung</a>
-<header><div class="wrap top"><a class="brand" href="{prefix or './'}">{MARK} Agent Notes</a>
-<nav aria-label="Điều hướng chính"><a class="nav-road" href="{prefix or './'}" {'aria-current="page"' if home else ''}>Lộ trình</a>
-<a href="{prefix}#bai-hoc">Bài học</a><a href="{REPO}" lang="en">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
-{body}<footer><div class="wrap foot"><span class="foot-brand">{MARK} Agent Notes</span>
-<span>Sổ tay AI Agent Engineering</span><a href="{REPO}">Mã nguồn trên GitHub ↗</a></div></footer></body></html>'''
+def lesson_url(item):
+    return "bai/" + item["slug"] + "/"
 
 
-def status(lesson):
-    if published(lesson):
-        return '<span class="status live"><i></i>Đã đăng</span>'
-    return '<span class="status">Đề cương</span>'
+def published(item):
+    return bool(item.get("sections"))
 
 
-def home_page():
-    first = next(item for item in LESSONS if published(item))
-    count = len(LESSONS)
-    total_live = sum(map(published, LESSONS))
-    groups = []
-    for n,ch in enumerate(CHAPTERS,1):
-        cards=[]
-        for item in ch["lessons"]:
-            num=NUM[item["slug"]]
-            cards.append(f'''<a class="course" data-state="{'live' if published(item) else 'plan'}" href="{lesson_url(item)}">
-<div class="course-meta"><span>Bài {num:02}</span>{status(item)}</div>
-<h4>{e(item["title"])}</h4><p>{e(item["goal"])}</p><div class="card-end"><span>{'Đọc bài học' if published(item) else 'Xem đề cương'}</span>{ARROW}</div></a>''')
-        groups.append(f'''<section class="chapter" data-chapter><div class="chapter-head"><span class="chapter-no">Chương {n:02}</span>
-<h3>{e(ch["title"])}</h3></div><div class="grid">{''.join(cards)}</div></section>''')
-    return shell("Lộ trình "+TITLE,"Lộ trình học AI Agent Engineering bằng tiếng Việt, kèm bài thực hành và video minh họa.",f'''
-<main id="main" class="wrap"><section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="short-rule"></span> Sổ tay thực hành</div>
-<h1>AI Agent<br><em>Engineering</em></h1><p>Lộ trình học cách xây dựng, kiểm thử và vận hành AI agent qua từng bài thực hành bằng tiếng Việt.</p>
-<a class="primary" href="{lesson_url(first)}">Bắt đầu học {ARROW}</a></div>
-<figure class="art"><img src="assets/sheets.webp" width="1040" height="640" alt="Ba lớp minh họa cho mô hình, công cụ và kết quả của một agent.">
-<figcaption><span>Hình 01</span><span>Mô hình · Công cụ · Kết quả</span></figcaption></figure></section>
-<section id="bai-hoc" aria-labelledby="catalog-title"><div class="catalog-head"><div><h2 id="catalog-title">Danh mục bài học</h2>
-<p>{len(CHAPTERS)} chương <span>·</span> {count} bài học <span>·</span> {total_live} bài đã đăng</p></div>
-<div id="filters" aria-label="Lọc bài học" role="group" hidden><button data-filter="all" aria-pressed="true">Tất cả</button>
-<button data-filter="live" aria-pressed="false">Đã đăng</button><button data-filter="plan" aria-pressed="false">Đề cương</button></div></div>
-<span class="sr" id="filter-result" role="status"></span>{''.join(groups)}</section></main>
-<script src="assets/catalog.js" defer></script>''',home=True)
+def meta(item):
+    number = NUM[item["slug"]]
+    chapter_number, _ = CHAPTER[item["slug"]]
+    status = "Đã đăng" if published(item) else "Đề cương"
+    symbol = icon("book")
+    if published(item) and item.get("published_at"):
+        when = date.fromisoformat(item["published_at"])
+        symbol = icon("calendar")
+        status = f'Đã đăng <time datetime="{when.isoformat()}">{when:%d/%m/%Y}</time>'
+    return (f'<div class="meta">{symbol}<span>{status} · Bài {number:02} · '
+            f'Chương {chapter_number:02}</span></div>')
 
 
-def video_block(item):
-    slug=item.get("video")
-    if not slug:
+def rows(items, root):
+    result = []
+    for item in items:
+        chapter = CHAPTER[item["slug"]][1]["title"]
+        result.append(f'<li data-chapter="{e(chapter)}"><h2><a href="{root}{lesson_url(item)}">'
+                      f'{e(item["title"])}</a></h2>{meta(item)}<p>{e(item["goal"])}</p></li>')
+    return '<ul class="posts">' + ''.join(result) + '</ul>'
+
+
+def catalog_route(section, number):
+    return section if number == 1 else f"{section}trang/{number}/"
+
+
+def pager(section, page, pages, root):
+    if pages < 2:
         return ""
-    for extension in ("mp4","webp","vtt"):
-        if not (OUT/"media"/f"{slug}.{extension}").is_file():
-            raise FileNotFoundError(f"Missing media for {slug}: {extension}")
-    base="../../media/"+slug
-    return f'''<section><h2>Video minh họa</h2><video playsinline controls preload="metadata" poster="{base}.webp">
-<source src="{base}.mp4" type="video/mp4"><track kind="captions" srclang="vi" label="Tiếng Việt" src="{base}.vtt"></video>
-<a class="under" href="{base}.mp4">Mở tệp video MP4 ↗</a></section>'''
+    def control(target, label, direction):
+        content = icon(direction) + label if direction == "left" else label + icon(direction)
+        if 1 <= target <= pages:
+            href = root + catalog_route(section, target) or "./"
+            return f'<a href="{href}">{content}</a>'
+        return f'<span class="disabled" aria-disabled="true">{content}</span>'
+    return (f'<nav class="pager" aria-label="Phân trang">{control(page-1,"Trước","left")}'
+            f'<span aria-label="Trang {page} trên {pages}">{page} / {pages}</span>{control(page+1,"Sau","right")}</nav>')
 
 
-def lesson_page(ch, item, idx):
-    num=NUM[item["slug"]]
-    blocks=[]
-    for section in item.get("sections",[]):
-        text="".join(f"<p>{e(p)}</p>" for p in section.get("paras",[]))
-        if section.get("steps"):
-            text+="<ol>"+"".join(f"<li>{e(x)}</li>" for x in section["steps"])+"</ol>"
-        blocks.append(f'<section><h2>{e(section["title"])}</h2>{text}</section>')
-    blocks.append(video_block(item))
+def catalog(section, active, title, description, items):
+    pages = max(1, ceil(len(items)/PAGE_SIZE))
+    for idx in range(pages):
+        route = catalog_route(section, idx+1)
+        root = root_for(route)
+        crumb = f"{title} (Trang {idx+1})" if pages > 1 else title
+        listing = rows(items[idx*PAGE_SIZE:(idx+1)*PAGE_SIZE], root) if items else '<p>Chưa có bài trong mục này.</p>'
+        body = (f'<main class="wrap listing" id="main"><div id="bai-hoc">'
+                + intro(root, title, description, crumb) + listing + '</div>'
+                + pager(section, idx+1, pages, root) + '</main>')
+        write(route, active, crumb, description, body)
+
+
+def chapters_page():
+    parts = []
+    for idx, chapter in enumerate(CHAPTERS, 1):
+        links = ''.join(f'<li><a href="../{lesson_url(item)}">{e(item["title"])}</a></li>'
+                        for item in chapter["lessons"])
+        start = NUM[chapter["lessons"][0]["slug"]]
+        parts.append(f'<section class="chapter" id="{chapter["slug"]}"><h2>Chương {idx:02} · '
+                     f'{e(chapter["title"])}</h2><p>{e(chapter["desc"])}</p>'
+                     f'<ol start="{start}">{links}</ol></section>')
+    desc = "Học theo thứ tự từ nền tảng đến dự án cuối."
+    write("chuong/", "chapters", "Chương", desc, '<main class="wrap" id="main">'
+          + intro("../", "Chương", desc) + ''.join(parts) + '</main>')
+
+
+def search_page():
+    desc = "Tìm theo tên bài, tên chương hoặc nội dung mô tả."
+    body = (intro("../", "Tìm kiếm", desc) +
+            '<form class="search-box" role="search"><label class="sr" for="q">Từ khóa</label>'
+            + icon("search") + '<input type="search" id="q" name="q" placeholder="Tìm bài học…" autocomplete="off">'
+            '</form><p id="result-count" role="status"></p>'
+            '<noscript><p>Danh sách đầy đủ bên dưới có thể tìm bằng chức năng tìm trên trang của trình duyệt.</p></noscript>'
+            + rows(LESSONS, "../") + '<script src="../assets/search.js" defer></script>')
+    write("tim-kiem/", "search", "Tìm kiếm", desc, '<main class="wrap" id="main">'+body+'</main>')
+
+
+def video(item):
+    name = item.get("video")
+    if not name:
+        return ""
+    for ext in ("mp4","webp","vtt"):
+        if not (OUT / "media" / f"{name}.{ext}").is_file():
+            raise FileNotFoundError(f"Missing {name}.{ext}")
+    url = "../../media/" + name
+    return (f'<video controls playsinline preload="metadata" poster="{url}.webp"><source src="{url}.mp4" type="video/mp4">'
+            f'<track kind="captions" src="{url}.vtt" srclang="vi" label="Tiếng Việt"></video>'
+            f'<a href="{url}.mp4">Mở tệp MP4 ↗</a>')
+
+
+def paragraphs(texts):
+    return ''.join(f'<p>{e(p)}</p>' for p in texts)
+
+
+def steps(items):
+    if not items:
+        return ""
+    return '<ol>'+''.join(f'<li>{e(s)}</li>' for s in items)+'</ol>'
+
+
+def article_sections(item):
+    parts = [(s["title"], paragraphs(s.get("paras",[]))+steps(s.get("steps",[]))) for s in item.get("sections",[])]
+    if item.get("video"):
+        parts.append(("Video minh họa", video(item)))
     if item.get("summary"):
-        blocks.append('<section><h2>Ghi chép sau bài học</h2>'+''.join(f'<p>{e(p)}</p>' for p in item["summary"])+'</section>')
+        parts.append(("Ghi chép sau bài học", paragraphs(item["summary"])))
     if item.get("exercise"):
-        blocks.append('<section class="exercise"><h2>Bài tập thực hành</h2><p>'+e(item["exercise"])+'</p></section>')
+        parts.append(("Bài tập thực hành", paragraphs([item["exercise"]])))
     if item.get("tasks"):
-        blocks.append('<section><h2>Nội dung dự kiến</h2><ol>'+''.join(f"<li>{e(x)}</li>" for x in item["tasks"])+'</ol><p class="note">Bản tổng hợp và video sẽ được bổ sung khi bài học được đăng.</p></section>')
+        parts.append(("Nội dung dự kiến", steps(item["tasks"]) +
+                      "<p>Bản tổng hợp và video sẽ được bổ sung khi bài học được đăng.</p>"))
     if item.get("sources"):
-        links=''.join(f'<li><a href="{e(url)}">{e(name)} ↗</a></li>' for name,url in item["sources"])
-        blocks.append(f'<section><h2>Tài liệu tham khảo</h2><ul>{links}</ul></section>')
-    menu=''.join(f'<li><a href="{lesson_url(x,"../../")}" '+('aria-current="page"' if x==item else '')+f'><span>{NUM[x["slug"]]:02}</span>{e(x["title"])}</a></li>' for x in ch["lessons"])
-    tail=f'<a class="next" href="../../#bai-hoc">Về danh mục {ARROW}</a>'
-    if num<len(LESSONS):
-        after=LESSONS[num]
-        kind="Bài tiếp theo" if published(after) else "Đề cương tiếp theo"
-        tail=f'<a class="next" href="{lesson_url(after,"../../")}"><small>{kind}</small><strong>{e(after["title"])} {ARROW}</strong></a>'
-    return shell(item["title"],item["goal"],f'''<main id="main" class="wrap reading">
-<a class="back" href="../../#bai-hoc">← Danh mục bài học</a><div class="read-layout"><article>
-<div class="course-meta"><span>Chương {idx:02} / Bài {num:02}</span>{status(item)}</div><h1>{e(item["title"])}</h1>
-<p class="lead">{e(item["goal"])}</p>{''.join(blocks)}{tail}</article>
-<aside><div class="eyebrow">Chương {idx:02}</div><h2>{e(ch["title"])}</h2><ol>{menu}</ol></aside>
-</div></main>''',prefix="../../")
+        links = ''.join(f'<li><a href="{e(url)}">{e(name)} ↗</a></li>' for name,url in item["sources"])
+        parts.append(("Tài liệu tham khảo", "<ul>"+links+"</ul>"))
+    return parts
 
 
-if __name__=="__main__":
-    if len(NUM)!=len(LESSONS):
+def lesson_page(item):
+    num = NUM[item["slug"]]
+    chapter_id, chapter = CHAPTER[item["slug"]]
+    parts = article_sections(item)
+    anchors = [(f"muc-{i}", title, html) for i,(title,html) in enumerate(parts,1)]
+    sections = ''.join(f'<section id="{anchor}"><h2>{e(title)} <a class="permalink" href="#{anchor}" '
+                       f'aria-label="Liên kết đến {e(title)}">#</a></h2>{html}</section>' for anchor,title,html in anchors)
+    toc = ""
+    if len(anchors)>1:
+        links = ''.join(f'<li><a href="#{a}">{e(t)}</a></li>' for a,t,_ in anchors)
+        toc = (f'<details class="toc"><summary>Mục lục</summary><nav aria-label="Mục lục"><ul>{links}</ul>'
+               '<a href="#top" class="to-top">↑ Đầu trang</a></nav></details>')
+    catalog_path = "../../" + catalog_route("", ceil(num/PAGE_SIZE))
+    neighbors = []
+    for index, label in [(num-2, "← Bài trước"),(num, "Bài tiếp theo →")]:
+        if 0 <= index < len(LESSONS):
+            other = LESSONS[index]
+            neighbors.append(f'<a href="../../{lesson_url(other)}"><small>{label}</small>{e(other["title"])}</a>')
+    body = (f'<main class="wrap reader" id="main"><a class="back" href="{catalog_path}#bai-hoc">{icon("back")} Danh mục bài học</a>'
+            f'<article><h1>{e(item["title"])}</h1>{meta(item)}<div class="reading-body">{toc}<div class="prose">'
+            f'<p>{e(item["goal"])}</p>{sections}</div></div></article><p class="chapter-link">'
+            f'<a href="../../chuong/#{chapter["slug"]}"># Chương {chapter_id:02} · {e(chapter["title"])}</a></p>'
+            f'<nav class="neighbors" aria-label="Bài liền kề">{"".join(neighbors)}</nav></main>')
+    write(lesson_url(item), "lessons", item["title"], item["goal"], body)
+
+
+if __name__ == "__main__":
+    if len(NUM) != len(LESSONS):
         raise ValueError("Lesson slugs must be unique")
-    for idx,chapter in enumerate(CHAPTERS,1):
-        for item in chapter["lessons"]:
-            directory=OUT/"bai"/item["slug"]
-            directory.mkdir(parents=True,exist_ok=True)
-            (directory/"index.html").write_text(lesson_page(chapter,item,idx),encoding="utf-8")
-    (OUT/"index.html").write_text(home_page(),encoding="utf-8")
+    catalog("", "lessons", "Bài học", "Lộ trình thực hành AI Agent Engineering bằng tiếng Việt.", LESSONS)
+    catalog("da-dang/", "published", "Bài đã đăng", "Các bài đã có nội dung để đọc và thực hành.",
+            [item for item in LESSONS if published(item)])
+    catalog("de-cuong/", "plans", "Đề cương", "Nội dung dự kiến cho các bài tiếp theo trong lộ trình.",
+            [item for item in LESSONS if not published(item)])
+    chapters_page()
+    search_page()
+    for lesson in LESSONS:
+        lesson_page(lesson)

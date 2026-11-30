@@ -9,6 +9,7 @@
       "lessons": [
         {
           "slug": "vong-lap-agent",
+          "published_at": "2026-11-30",
           "title": "Một agent hoạt động như thế nào?",
           "goal": "Theo dấu một yêu cầu tra đơn hàng qua từng lượt gọi công cụ.",
           "video": "vong-lap-agent",
