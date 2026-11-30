@@ -1,55 +1,55 @@
 {
  "schema": 1,
- "checked": "2026-11-30T04:26:07Z",
+ "checked": "2026-11-30T19:24:07Z",
  "sources": [
   {
    "id": "openai",
    "name": "OpenAI",
    "home": "https://openai.com/news/",
    "ok": true,
-   "lastSuccess": "2026-11-30T04:26:07Z"
+   "lastSuccess": "2026-11-30T19:24:07Z"
   },
   {
    "id": "deepmind",
    "name": "Google DeepMind",
    "home": "https://deepmind.google/blog/",
    "ok": true,
-   "lastSuccess": "2026-11-30T04:26:07Z"
+   "lastSuccess": "2026-11-30T19:24:07Z"
   },
   {
    "id": "hf",
    "name": "Hugging Face Blog",
    "home": "https://huggingface.co/blog",
    "ok": true,
-   "lastSuccess": "2026-11-30T04:26:07Z"
+   "lastSuccess": "2026-11-30T19:24:07Z"
   },
   {
    "id": "agents",
    "name": "OpenAI Agents SDK",
    "home": "https://github.com/openai/openai-agents-python/releases",
    "ok": true,
-   "lastSuccess": "2026-11-30T04:26:07Z"
+   "lastSuccess": "2026-11-30T19:24:07Z"
   },
   {
    "id": "adk",
    "name": "Google ADK",
    "home": "https://github.com/google/adk-python/releases",
    "ok": true,
-   "lastSuccess": "2026-11-30T04:26:07Z"
+   "lastSuccess": "2026-11-30T19:24:07Z"
   },
   {
    "id": "anthropic",
    "name": "Anthropic Skills",
    "home": "https://github.com/anthropics/skills",
    "ok": true,
-   "lastSuccess": "2026-11-30T04:26:07Z"
+   "lastSuccess": "2026-11-30T19:24:07Z"
   },
   {
    "id": "hf-video",
    "name": "Hugging Face Video",
    "home": "https://www.youtube.com/@HuggingFace/videos",
    "ok": true,
-   "lastSuccess": "2026-11-30T04:26:07Z"
+   "lastSuccess": "2026-11-30T19:24:07Z"
   }
  ],
  "items": [
@@ -225,6 +225,20 @@
    "revision": "d9df960e61fe2bafe9183e37de6f9f6b73b74087",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "0a3390a79dd7dfa6c76d113a",
+   "source": "hf-video",
+   "title": "Hugging Face Journal Club: Idea basins and how agents explore ideas",
+   "url": "https://www.youtube.com/watch?v=mjCzwfAA7uo",
+   "kind": "video",
+   "topic": "Agent",
+   "published": "2026-11-30T15:38:27Z",
+   "reading": {
+    "abstract": "The Hugging Face research team discuss one of the most useful concepts in understanding multi-agent / swarm systems today: idea basins. Based on the…"
+   },
+   "excerpt": "The Hugging Face research team discuss one of the most useful concepts in understanding multi-agent /…",
+   "seen": "2026-11-30T19:24:07Z"
   },
   {
    "id": "0e9fb0eb84f13acffdc59012",
@@ -813,6 +827,20 @@
    "seen": "2026-11-30T03:57:03Z"
   },
   {
+   "id": "6a5f72a1ed40d8002f87a567",
+   "source": "hf-video",
+   "title": "Neurips2026 ML Intern Repro Hackathon: Modal Office Hours",
+   "url": "https://www.youtube.com/watch?v=xIISDN1iFe8",
+   "kind": "video",
+   "topic": "Kiến thức AI",
+   "published": "2026-11-30T19:17:07Z",
+   "reading": {
+    "abstract": "Neurips2026 ML Intern Repro Hackathon: Modal Office Hours"
+   },
+   "excerpt": "Neurips2026 ML Intern Repro Hackathon: Modal Office Hours",
+   "seen": "2026-11-30T19:24:07Z"
+  },
+  {
    "id": "6b6709b612e5913e3ffca54a",
    "source": "deepmind",
    "title": "Gemini Robotics 2.5 accelerates real-world general dexterity",
@@ -1345,6 +1373,20 @@
    "seen": "2026-11-30T03:57:03Z"
   },
   {
+   "id": "b0781d4fb6cfd1395c8efda7",
+   "source": "hf",
+   "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
+   "url": "https://huggingface.co/blog/allenai/olmicro",
+   "kind": "article",
+   "topic": "Mô hình và suy luận",
+   "published": "2026-11-30T16:17:39Z",
+   "reading": {
+    "abstract": "Today we’re releasing Olmicro, a suite of five fully open base language models ranging from 275 million to 2.7 billion parameters. Built for research…"
+   },
+   "originalMarkdown": false,
+   "seen": "2026-11-30T19:24:07Z"
+  },
+  {
    "id": "b30178819836d6f45a5d086c",
    "source": "agents",
    "title": "OpenAI Agents SDK · v0.24.0",
@@ -1381,6 +1423,44 @@
     ]
    },
    "seen": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "b9f9e32e694d9a37f7c2a1d5",
+   "source": "agents",
+   "title": "OpenAI Agents SDK · v0.26.1",
+   "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.1",
+   "kind": "release",
+   "topic": "SDK",
+   "published": "2026-11-30T18:58:53Z",
+   "reading": {
+    "changes": [
+     "deps: update httpx2 requirement from >=2.16.0 to >=2.16.2 in /examples/realtime/twilio (#6196)",
+     "deps: update httpx2 requirement from >=2.16.0 to >=2.16.2 in /examples/realtime/twilio_sip (#6198)",
+     "deps: update httpx2 requirement in /examples/realtime/twilio",
+     "deps: update httpx2 requirement in /examples/realtime/twilio_sip",
+     "deps: update openai requirement from <4,>=3.48.0 to >=3.52.0,<4 in /examples/realtime/twilio_sip (#6200)",
+     "deps: update openai requirement in /examples/realtime/twilio_sip",
+     "deps: update python-multipart requirement",
+     "deps: update python-multipart requirement from >=0.0.33 to >=0.0.34 in /examples/realtime/twilio (#6197)",
+     "Keep placeholder response IDs out of continuation and compaction (#6258)",
+     "memory: Match SQLite branch content in the copy transaction (#6259)",
+     "Preserve annotated recursive references and wrap non-object RootModel outputs (#6251)",
+     "Preserve named function choices in streamed Chat Completions (#6256)",
+     "Replay Chat Completions handoffs with null reasoning content (#6254)",
+     "Stream quoted, Chinese, and Japanese sentences before the voice turn ends (#6250)",
+     "🟢 LOW — Tool decisions and saved runs. With always_approve=True, the runner has been preserving explicit rejections of other calls to the same function. Nested runs have been keeping their pending approvals separate, even with the same local call ID. In upgrade checks, both versions have been resuming each other's saved approvals.",
+     "Application guidance — Same RunState approval and resume APIs.",
+     "Files — src/agents/run_context.py, src/agents/run_state.py, src/agents/run_internal/turn_resolution.py.",
+     "🟢 LOW — SQLite branch lifetime. After a pop of the last item, AdvancedSQLiteSession has been keeping the branch available until deletion or session clear. In upgrade checks, both versions have been reading and updating each other's populated branches.",
+     "Application guidance — Automatic upgrade on opening an existing database. A new branch ID after deletion or clear.",
+     "File — src/agents/extensions/memory/advanced_sqlite_session.py.",
+     "🟢 LOW — Structured outputs and strict tool inputs. The SDK has been wrapping strict scalar and list RootModel output schemas in an object. It has also been accepting bare values from custom providers and returning the declared Python model. Strict date and UUID parameters have been accepting their JSON strings.",
+     "Provider guidance — Example JSON for RootModel[list[int]] under the new schema — {\"response\":[1,2]}.",
+     "Files — src/agents/agent_output.py, src/agents/_function_tool_arguments.py, src/agents/strict_schema.py.",
+     "Output types in docs/agents.md — The JSON example above alongside the Python return type."
+    ]
+   },
+   "seen": "2026-11-30T19:24:07Z"
   },
   {
    "id": "bbd492caba72ca544b8bac32",
@@ -1438,6 +1518,20 @@
    "seen": "2026-11-30T03:57:03Z"
   },
   {
+   "id": "c342853d324ffd162b14ad2e",
+   "source": "openai",
+   "title": "Netomi unlocks the agentic web for the enterprise",
+   "url": "https://openai.com/business/customer-stories/netomi-2026",
+   "kind": "article",
+   "topic": "Agent",
+   "published": "2026-11-30T08:00:00Z",
+   "reading": {
+    "abstract": "Netomi’s Agentic Digital Experience Studio uses OpenAI’s frontier intelligence to shape a brand’s digital world as each customer explores it."
+   },
+   "excerpt": "Netomi’s Agentic Digital Experience Studio uses OpenAI’s frontier intelligence to shape a brand’s digital world as…",
+   "seen": "2026-11-30T19:24:07Z"
+  },
+  {
    "id": "ca93444cdf7bad51a68924ee",
    "source": "anthropic",
    "title": "Đọc và tạo tài liệu Word",
@@ -1465,6 +1559,20 @@
     ]
    },
    "seen": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "d8ce1ccdf4ac4fcbf88f2cde",
+   "source": "hf",
+   "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+   "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+   "kind": "article",
+   "topic": "Tài liệu và dữ liệu",
+   "published": "2026-11-30T15:10:01Z",
+   "reading": {
+    "abstract": "Documents are more than text. Tables, formulas, code, lists, pictures and the order you read them in all carry meaning, and most conversion tools…"
+   },
+   "originalMarkdown": false,
+   "seen": "2026-11-30T19:24:07Z"
   },
   {
    "id": "d8f7beb31a1d7d3e9eca416a",
