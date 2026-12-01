@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sơ đồ agent · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Vẽ sơ đồ gồm agent đón tiếp, công cụ tìm sách và agent kế toán. Sơ đồ giúp nhìn ngay hướng chuyển giao nào có trong cấu hình trước khi chạy thử.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/aidex-robot.svg">
+<script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/paper.css">
+<link rel="stylesheet" href="../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../"><img src="../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../">Bài học</a><a href="../../chuong/">Chương</a><a href="../../ky-nang/">Kỹ năng</a><a href="../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../tai-lieu/">Tài liệu</a> / <a href="../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn · 34 / 135</p><h1 id="agent-visualization">Sơ đồ agent</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../muc-luc/#extensions">Extensions</a><a href="../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Vẽ sơ đồ gồm agent đón tiếp, công cụ tìm sách và agent kế toán. Sơ đồ giúp nhìn ngay hướng chuyển giao nào có trong cấu hình trước khi chạy thử.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p>Trực quan hóa agent cho phép bạn tạo biểu diễn đồ họa có cấu trúc của các agent và kết nối của chúng với các agent, công cụ và máy chủ MCP khác bằng cách sử dụng <strong>Đồ thị</strong>. Điều này rất hữu ích để hiểu cách các agent, công cụ và chuyển giao tương tác trong một ứng dụng.</p>
+<h2 id="installation">Cài đặt</h2>
+<p>Cài đặt nhóm phụ thuộc <code>viz</code> tùy chọn:</p>
+<div class="language-bash highlight"><pre><code>pip install "openai-agents[viz]"
+</code></pre></div>
+<h2 id="generating-a-graph">Tạo biểu đồ</h2>
+<p>Bạn có thể tạo trực quan hóa agent bằng cách sử dụng hàm <code>draw_graph</code>. Hàm này tạo ra một đồ thị có hướng trong đó:</p>
+<ul>
+<li><strong>Agent</strong> được thể hiện dưới dạng hộp màu vàng.</li>
+<li><strong>máy chủ MCP</strong> được thể hiện dưới dạng hộp màu xám.</li>
+<li><strong>Công cụ</strong> được thể hiện dưới dạng hình elip màu xanh lá cây.</li>
+<li><strong>Chuyển giao</strong> là các cạnh được định hướng từ agent này sang agent khác.</li>
+</ul>
+<h3 id="example-usage">Cách sử dụng ví dụ</h3>
+<div class="language-python highlight"><pre><code>import os
+
+from agents import Agent, handoff
+from agents.decorators import tool
+from agents.mcp.server import MCPServerStdio
+from agents.extensions.visualization import draw_graph
+
+
+@tool
+def get_weather(city: str) -&gt; str:
+    return f"The weather in {city} is sunny."
+
+
+spanish_agent = Agent(
+    name="Spanish agent",
+    instructions="You only speak Spanish.",
+)
+
+english_agent = Agent(
+    name="English agent",
+    instructions="You only speak English",
+)
+
+current_dir = os.path.dirname(os.path.abspath(__file__))
+samples_dir = os.path.join(current_dir, "sample_files")
+mcp_server = MCPServerStdio(
+    name="Filesystem Server, via npx",
+    params={
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-filesystem", samples_dir],
+    },
+)
+
+triage_agent = Agent(
+    name="Triage agent",
+    instructions="Handoff to the appropriate agent based on the language of the request.",
+    handoffs=[handoff(spanish_agent), handoff(english_agent)],
+    tools=[get_weather],
+    mcp_servers=[mcp_server],
+)
+
+draw_graph(triage_agent)
+</code></pre></div>
+<p><img alt="Biểu đồ agent" src="../assets/images/graph.png"></p>
+<p>Điều này tạo ra một biểu đồ thể hiện trực quan cấu trúc của <strong>agent phân loại</strong> và các kết nối của nó với các agent và công cụ phụ.</p>
+<p><code>draw_graph()</code> mở rộng đệ quy các agent mục tiêu được cung cấp trực tiếp trong <code>handoffs</code> hoặc được đăng ký thông qua <code>handoff(agent)</code>. Trong cả hai dạng, biểu đồ bao gồm các công cụ, máy chủ MCP và chuyển giao xuôi dòng của từng mục tiêu. Tùy chỉnh <code>Handoff</code> không có mục tiêu sẵn có <code>Agent</code> chỉ được hiển thị dưới dạng đích được đặt tên, do đó biểu đồ không thể mở rộng tài nguyên phía sau đích đó.</p>
+<p>Các nút biểu đồ được xác định bởi agent, công cụ, máy chủ MCP hoặc đối tượng chuyển giao tùy chỉnh cơ bản thay vì tên được hiển thị. Các đối tượng riêng biệt có cùng tên vẫn là các nút riêng biệt có cùng nhãn hiển thị và mỗi cạnh kết nối với đối tượng tương ứng.</p>
+<h2 id="understanding-the-visualization">Hiểu trực quan</h2>
+<p>Biểu đồ được tạo bao gồm:</p>
+<ul>
+<li>A <strong>nút bắt đầu</strong> (<code>__start__</code>) biểu thị điểm vào.</li>
+<li>Agent được biểu thị là <strong>hình chữ nhật</strong> với màu vàng.</li>
+<li>Công cụ được biểu thị là <strong>hình elip</strong> với màu xanh lục.</li>
+<li>Máy chủ MCP được biểu thị là <strong>hình chữ nhật</strong> với màu xám.</li>
+<li>Các cạnh được định hướng biểu thị sự tương tác:</li>
+<li><strong>Mũi tên rắn</strong> để chuyển giao giữa các agent.</li>
+<li><strong>Mũi tên chấm</strong> cho các lệnh gọi công cụ.</li>
+<li><strong>Mũi tên nét đứt</strong> đối với các lệnh gọi máy chủ MCP.</li>
+<li><strong>nút cuối</strong> (<code>__end__</code>) cho biết nơi kết thúc quá trình thực thi.</li>
+</ul>
+<p><strong>Ghi chú:</strong> Máy chủ MCP được hiển thị trong các phiên bản gần đây của gói <code>agents</code>, bao gồm <strong>v0.2.8</strong>, trong đó hành vi này đã được xác minh. Nếu bạn không thấy hộp MCP trong hình ảnh trực quan của mình, hãy nâng cấp lên bản phát hành mới nhất.</p>
+<h2 id="customizing-the-graph">Tùy chỉnh biểu đồ</h2>
+<h3 id="showing-the-graph">Hiển thị biểu đồ</h3>
+<p>Theo mặc định, <code>draw_graph</code> hiển thị đồ thị nội tuyến. Để hiển thị biểu đồ trong một cửa sổ riêng biệt, hãy viết như sau:</p>
+<div class="language-python highlight"><pre><code>draw_graph(triage_agent).view()
+</code></pre></div>
+<h3 id="saving-the-graph">Lưu biểu đồ</h3>
+<p>Theo mặc định, <code>draw_graph</code> hiển thị đồ thị nội tuyến. Để lưu nó dưới dạng tệp, hãy chỉ định tên tệp:</p>
+<div class="language-python highlight"><pre><code>draw_graph(triage_agent, filename="agent_graph")
+</code></pre></div>
+<p>Điều này sẽ tạo ra <code>agent_graph.png</code> trong thư mục làm việc.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/visualization/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/visualization/">Bản nguồn đã dùng</a> · <a href="../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../testing/"><small>← Trang trước</small>Kiểm thử agent</a><a href="../repl/"><small>Trang tiếp →</small>Công cụ tương tác REPL</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

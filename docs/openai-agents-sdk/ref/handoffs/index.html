@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API chuyển giao · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Tạo đường chuyển từ agent tiếp nhận sang agent thanh toán. Kiểm tra thông tin yêu cầu hóa đơn nào được chuyển tiếp và agent nào xử lý lượt cuối.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../tai-lieu/">Tài liệu</a> / <a href="../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent · 70 / 135</p><h1 id="handoffs">API chuyển giao</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../muc-luc/#extensions">Extensions</a><a href="../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Tạo đường chuyển từ agent tiếp nhận sang agent thanh toán. Kiểm tra thông tin yêu cầu hóa đơn nào được chuyển tiếp và agent nào xử lý lượt cuối.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.handoffs"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.handoffs.HandoffInputFilter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">HandoffInputFilter</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>HandoffInputFilter: TypeAlias = Callable[
+    [HandoffInputData], MaybeAwaitable[HandoffInputData]
+]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Một chức năng lọc dữ liệu đầu vào được chuyển đến agent tiếp theo.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.handoffs.HandoffHistoryMapper" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">HandoffHistoryMapper</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>HandoffHistoryMapper: TypeAlias = Callable[
+    [list[TResponseInputItem]], list[TResponseInputItem]
+]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Một hàm ánh xạ bản ghi trước đó tới phần tải trọng tóm tắt lồng nhau.</p>
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.handoffs.HandoffInputData" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">HandoffInputData</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/handoffs/__init__.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass(frozen=True)
+class HandoffInputData:
+    input_history: str | tuple[TResponseInputItem, ...]
+    """
+    The input history before `Runner.run()` was called.
+    """
+
+    pre_handoff_items: tuple[RunItem, ...]
+    """
+    The items generated before the agent turn where the handoff was invoked.
+    """
+
+    new_items: tuple[RunItem, ...]
+    """
+    The new items generated during the current agent turn, including the item that triggered the
+    handoff and the tool output message representing the response from the handoff output.
+    """
+
+    run_context: RunContextWrapper[Any] | None = None
+    """
+    The run context at the time the handoff was invoked. Note that, since this property was added
+    later on, it is optional for backwards compatibility.
+    """
+
+    input_items: tuple[RunItem, ...] | None = None
+    """
+    Items to include in the next agent's input. When set, these items are used instead of
+    new_items for building the input to the next agent. This allows filtering duplicates
+    from agent input while preserving all items in new_items for session history.
+    """
+
+    def clone(self, **kwargs: Any) -&gt; HandoffInputData:
+        """
+        Make a copy of the handoff input data, with the given arguments changed. For example, you
+        could do:
+
+        ```
+        new_handoff_input_data = handoff_input_data.clone(new_items=())
+        ```
+        """
+
+        cloned = dataclasses_replace(self, **kwargs)
+        owned_items = getattr(self, "_nested_history_owned_items", ())
+        if owned_items:
+            object.__setattr__(cloned, "_nested_history_owned_items", owned_items)
+        return cloned
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.handoffs.HandoffInputData.input_history" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">input_history</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>input_history: str | tuple[TResponseInputItem, ...]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lịch sử đầu vào trước <code>Runner.run()</code> được gọi.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.handoffs.HandoffInputData.pre_handoff_items" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">pre_handoff_items</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>pre_handoff_items: tuple[RunItem, ...]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Các mục được tạo trước khi agent chuyển sang vị trí chuyển giao được gọi.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.handoffs.HandoffInputData.new_items" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">new_items</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>new_items: tuple[RunItem, ...]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Các mục mới được tạo trong lượt agent hiện tại, bao gồm mục đã kích hoạt chuyển giao và thông báo đầu ra công cụ thể hiện phản hồi từ đầu ra chuyển giao.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.handoffs.HandoffInputData.run_context" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">run_context</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>run_context: RunContextWrapper[Any] | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Bối cảnh chạy tại thời điểm chuyển giao được gọi. Lưu ý rằng, vì thuộc tính này đã được thêm vào sau này nên nó là tùy chọn để tương thích ngược.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.handoffs.HandoffInputData.input_items" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">input_items</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>input_items: tuple[RunItem, ...] | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Các mục cần đưa vào thông tin đầu vào của agent tiếp theo. Khi được đặt, các mục này sẽ được sử dụng thay vì new_items để tạo đầu vào cho agent tiếp theo. Điều này cho phép lọc các bản sao từ thông tin đầu vào của agent trong khi vẫn giữ tất cả các mục trong new_items cho lịch sử phiên.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.handoffs.HandoffInputData.clone" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">nhân bản</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>clone(**kwargs: Any) -&gt; HandoffInputData
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một bản sao của dữ liệu đầu vào chuyển giao, với các đối số đã cho đã được thay đổi. Ví dụ: bạn có thể làm:</p>
+<div class="language-text highlight"><pre><code>new_handoff_input_data = handoff_input_data.clone(new_items=())
+</code></pre></div>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/handoffs/__init__.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def clone(self, **kwargs: Any) -&gt; HandoffInputData:
+    """
+    Make a copy of the handoff input data, with the given arguments changed. For example, you
+    could do:
+
+    ```
+    new_handoff_input_data = handoff_input_data.clone(new_items=())
+    ```
+    """
+
+    cloned = dataclasses_replace(self, **kwargs)
+    owned_items = getattr(self, "_nested_history_owned_items", ())
+    if owned_items:
+        object.__setattr__(cloned, "_nested_history_owned_items", owned_items)
+    return cloned
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.handoffs.Handoff" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Chuyển giao</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>Generic[TContext, TAgent]</code></p>
+
+
+
+        <p>Chuyển giao là khi một agent ủy quyền một nhiệm vụ cho một agent khác.</p>
+<p>Ví dụ: trong kịch bản hỗ trợ khách hàng, bạn có thể có một "nhân viên phân loại" xác định nhân viên nào sẽ xử lý yêu cầu của người dùng và các nhân viên phụ chuyên về các lĩnh vực khác nhau như thanh toán, quản lý tài khoản, v.v.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/handoffs/__init__.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class Handoff(Generic[TContext, TAgent]):
+    """A handoff is when an agent delegates a task to another agent.
+
+    For example, in a customer support scenario you might have a "triage agent" that determines
+    which agent should handle the user's request, and sub-agents that specialize in different areas
+    like billing, account management, etc.
+    """
+
+    tool_name: str
+    """The name of the tool that represents the handoff."""
+
+    tool_description: str
+    """The description of the tool that represents the handoff."""
+
+    input_json_schema: dict[str, Any]
+    """The JSON schema for the handoff tool-call arguments.
+
+    This schema is exposed to the model as the handoff tool's ``parameters``. It only describes the
+    structured payload passed to ``on_invoke_handoff`` and does not replace the next agent's main
+    input.
+    """
+
+    on_invoke_handoff: Callable[[RunContextWrapper[Any], str], Awaitable[TAgent]]
+    """The function that invokes the handoff.
+
+    The parameters passed are: (1) the handoff run context, (2) the arguments from the LLM as a
+    JSON string (or an empty string if ``input_json_schema`` is empty). Must return an agent.
+    """
+
+    agent_name: str
+    """The name of the agent that is being handed off to."""
+
+    input_filter: HandoffInputFilter | None = None
+    """A function that filters the inputs that are passed to the next agent.
+
+    By default, the new agent sees the entire conversation history. In some cases, you may want to
+    filter inputs (for example, to remove older inputs or remove tools from existing inputs). The
+    function receives the entire conversation history so far, including the input item that
+    triggered the handoff and a tool call output item representing the handoff tool's output. You
+    are free to modify the input history or new items as you see fit. The next agent receives the
+    input history plus ``input_items`` when provided, otherwise it receives ``new_items``. Use
+    ``input_items`` to filter model input while keeping ``new_items`` intact for session history.
+    The receiving agent's model receives the forwarded history. Use this filter to select content
+    that may be shared and remove or redact content that must not be shared.
+    Nested handoff history is not a redaction mechanism. ``nest_handoff_history`` builds history
+    from ``input_history``, ``pre_handoff_items``, and ``new_items``; it ignores ``input_items``.
+    Sanitize those three source fields before nesting, or sanitize the returned ``input_history``
+    before returning the nested result. The latter approach keeps the original ``new_items``
+    available for session history. Filtering only ``input_items`` does not sanitize nested history.
+    IMPORTANT: in streaming mode, we will not stream anything as a result of this function. The
+    items generated before will already have been streamed. Server-managed conversations
+    (`conversation_id`, `previous_response_id`, or `auto_previous_response_id`) do not support
+    handoff input filters.
+    """
+
+    nest_handoff_history: bool | None = None
+    """Override the run-level ``nest_handoff_history`` behavior for this handoff only.
+
+    Server-managed conversations (`conversation_id`, `previous_response_id`, or
+    `auto_previous_response_id`) automatically disable nested handoff history with a warning.
+    """
+
+    strict_json_schema: bool = True
+    """Whether the input JSON schema is in strict mode. We strongly recommend setting this to True
+    because it increases the likelihood of correct JSON input."""
+
+    is_enabled: bool | Callable[[RunContextWrapper[Any], AgentBase[Any]], MaybeAwaitable[bool]] = (
+        True
+    )
+    """Whether the handoff is enabled.
+
+    Either a bool or a callable that takes the run context and agent and returns whether the
+    handoff is enabled. You can use this to dynamically enable or disable a handoff based on your
+    context or state.
+    """
+
+    _agent_ref: weakref.ReferenceType[AgentBase[Any]] | None = field(
+        default=None, init=False, repr=False
+    )
+    """Weak reference to the target agent when constructed via `handoff()`."""
+
+    _default_tool_identity: tuple[str, str] | None = field(default=None, kw_only=True, repr=False)
+    """The target agent name and derived tool name when the default was used."""
+
+    failure_error_function: ToolErrorFunction | None = None
+    """Optional invocation-error formatter used by ``Runner`` (not Realtime sessions).
+
+    ``None`` preserves exception propagation. A sync or async formatter returns the tool
+    output sent to the calling agent, which can then retry or answer without transferring.
+    For a generic message, pass ``agents.default_tool_error_function``. Custom formatters
+    must return only application-approved error details and may re-raise unrecoverable errors.
+    This also handles application ``on_invoke_handoff``/``on_handoff`` exceptions; recovery
+    does not roll back callback side effects. Cancellation and formatter errors propagate.
+    Transfer hooks and input filters run only after a successful invocation and are not
+    covered by this handler.
+    """
+
+    def get_transfer_message(self, agent: AgentBase[Any]) -&gt; str:
+        return json.dumps({"assistant": agent.name})
+
+    @classmethod
+    def default_tool_name(cls, agent: AgentBase[Any]) -&gt; str:
+        return _transforms.transform_string_function_style(
+            f"transfer_to_{agent.name}",
+            warn_on_whitespace=False,
+        )
+
+    @classmethod
+    def default_tool_description(cls, agent: AgentBase[Any]) -&gt; str:
+        return (
+            f"Handoff to the {agent.name} agent to handle the request. "
+            f"{agent.handoff_description or ''}"
+        )
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.handoffs.Handoff.tool_name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_name</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_name: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tên của công cụ đại diện cho sự chuyển giao.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.handoffs.Handoff.tool_description" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_description</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_description: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mô tả công cụ đại diện cho việc chuyển giao.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.handoffs.Handoff.input_json_schema" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">input_json_schema</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>input_json_schema: dict[str, Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lược đồ JSON cho các đối số lệnh gọi công cụ chuyển giao.</p>
+<p>Lược đồ này được hiển thị cho mô hình dưới dạng <code>parameters</code> của công cụ chuyển giao. Nó chỉ mô tả tải trọng có cấu trúc được chuyển đến <code>on_invoke_handoff</code> và không thay thế đầu vào chính của agent tiếp theo.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.handoffs.Handoff.on_invoke_handoff" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">on_invoke_handoff</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>on_invoke_handoff: Callable[
+    [RunContextWrapper[Any], str], Awaitable[TAgent]
+]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Hàm gọi đến sự chuyển giao.</p>
+<p>Các tham số được truyền là: (1) bối cảnh chạy chuyển giao, (2) các đối số từ LLM dưới dạng chuỗi JSON (hoặc một chuỗi trống nếu <code>input_json_schema</code> trống). Phải trả lại một agent.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.handoffs.Handoff.agent_name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent_name</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent_name: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tên của agent đang được chuyển giao cho.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.handoffs.Handoff.input_filter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">input_filter</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>input_filter: HandoffInputFilter | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Một hàm lọc các đầu vào được chuyển cho agent tiếp theo.</p>
+<p>Theo mặc định, agent mới sẽ xem toàn bộ lịch sử cuộc trò chuyện. Trong một số trường hợp, bạn có thể muốn lọc đầu vào (ví dụ: xóa đầu vào cũ hơn hoặc xóa công cụ khỏi đầu vào hiện có). Hàm này nhận toàn bộ lịch sử hội thoại cho đến nay, bao gồm mục đầu vào đã kích hoạt chuyển giao và mục đầu ra của cuộc gọi công cụ đại diện cho đầu ra của công cụ chuyển giao. Bạn có thể tự do sửa đổi lịch sử đầu vào hoặc các mục mới khi bạn thấy phù hợp. Agent tiếp theo nhận được lịch sử đầu vào cộng với <code>input_items</code> khi được cung cấp, nếu không nó sẽ nhận được <code>new_items</code>. Sử dụng <code>input_items</code> để lọc đầu vào mô hình trong khi vẫn giữ nguyên <code>new_items</code> cho lịch sử phiên. Mô hình của agent nhận nhận được lịch sử chuyển tiếp. Sử dụng bộ lọc này để chọn nội dung có thể được chia sẻ và xóa hoặc loại bỏ nội dung không được chia sẻ. Lịch sử chuyển giao lồng nhau không phải là một cơ chế biên tập. <code>nest_handoff_history</code> xây dựng lịch sử từ <code>input_history</code>, <code>pre_handoff_items</code> và <code>new_items</code>; nó bỏ qua <code>input_items</code>. Vệ sinh ba trường nguồn đó trước khi lồng hoặc vệ sinh <code>input_history</code> được trả về trước khi trả về kết quả lồng nhau. Cách tiếp cận thứ hai giữ nguyên <code>new_items</code> gốc cho lịch sử phiên. Chỉ lọc <code>input_items</code> không loại bỏ lịch sử lồng nhau. QUAN TRỌNG: ở chế độ phát trực tuyến, chúng tôi sẽ không phát trực tuyến bất kỳ nội dung nào do chức năng này. Các mục được tạo trước đó sẽ được phát trực tuyến. Các cuộc hội thoại do máy chủ quản lý (<code>conversation_id</code>, <code>previous_response_id</code> hoặc <code>auto_previous_response_id</code>) không hỗ trợ các bộ lọc đầu vào chuyển giao.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.handoffs.Handoff.nest_handoff_history" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">nest_handoff_history</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>nest_handoff_history: bool | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Ghi đè hành vi <code>nest_handoff_history</code> ở cấp độ chạy chỉ cho lần chuyển giao này.</p>
+<p>Các cuộc hội thoại do máy chủ quản lý (<code>conversation_id</code>, <code>previous_response_id</code> hoặc <code>auto_previous_response_id</code>) sẽ tự động tắt lịch sử chuyển giao lồng nhau kèm theo một cảnh báo.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.handoffs.Handoff.strict_json_schema" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">strict_json_schema</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>strict_json_schema: bool = True
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lược đồ JSON đầu vào có ở chế độ nghiêm ngặt hay không. Chúng tôi thực sự khuyên bạn nên đặt giá trị này thành True vì nó làm tăng khả năng nhập JSON chính xác.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.handoffs.Handoff.is_enabled" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">is_enabled</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>is_enabled: (
+    bool
+    | Callable[
+        [RunContextWrapper[Any], AgentBase[Any]],
+        MaybeAwaitable[bool],
+    ]
+) = True
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Liệu chuyển giao có được kích hoạt hay không.</p>
+<p>Bool hoặc một lệnh có thể gọi lấy bối cảnh và agent đang chạy rồi trả về xem tính năng chuyển giao có được bật hay không. Bạn có thể sử dụng tính năng này để tự động kích hoạt hoặc vô hiệu hóa chuyển giao dựa trên ngữ cảnh hoặc trạng thái của mình.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.handoffs.Handoff.failure_error_function" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">failure_error_function</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>failure_error_function: ToolErrorFunction | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trình định dạng lỗi lệnh gọi tùy chọn được sử dụng bởi <code>Runner</code> (không phải phiên Thời gian thực).</p>
+<p><code>None</code> duy trì việc truyền bá ngoại lệ. Trình định dạng đồng bộ hóa hoặc không đồng bộ trả về kết quả đầu ra của công cụ được gửi đến agent gọi điện, sau đó agent này có thể thử lại hoặc trả lời mà không cần chuyển. Đối với tin nhắn chung, hãy chuyển <code>agents.default_tool_error_function</code>. Trình định dạng tùy chỉnh chỉ được trả về các chi tiết lỗi được ứng dụng phê duyệt và có thể gây ra các lỗi không thể khôi phục. Điều này cũng xử lý các ngoại lệ của ứng dụng <code>on_invoke_handoff</code>/<code>on_handoff</code>; recovery không khôi phục tác dụng phụ gọi lại. Lỗi hủy và định dạng lan truyền. Móc chuyển và bộ lọc đầu vào chỉ chạy sau khi gọi thành công và không được xử lý bởi trình xử lý này.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.handoffs.default_handoff_history_mapper" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">default_handoff_history_mapper</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>default_handoff_history_mapper(
+    transcript: list[TResponseInputItem],
+) -&gt; list[TResponseInputItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về một tin nhắn trợ lý tóm tắt bản ghi.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/handoffs/history.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def default_handoff_history_mapper(
+    transcript: list[TResponseInputItem],
+) -&gt; list[TResponseInputItem]:
+    """Return a single assistant message summarizing the transcript."""
+
+    summary_message = _build_summary_message(transcript)
+    return [summary_message]
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.handoffs.get_conversation_history_wrappers" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_conversation_history_wrappers</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>get_conversation_history_wrappers() -&gt; tuple[str, str]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về điểm đánh dấu bắt đầu/kết thúc hiện tại được sử dụng cho bản tóm tắt cuộc hội thoại lồng nhau.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/handoffs/history.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def get_conversation_history_wrappers() -&gt; tuple[str, str]:
+    """Return the current start/end markers used for the nested conversation summary."""
+
+    return (_conversation_history_start, _conversation_history_end)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.handoffs.nest_handoff_history" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">nest_handoff_history</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>nest_handoff_history(
+    handoff_input_data: HandoffInputData,
+    *,
+    history_mapper: HandoffHistoryMapper | None = None,
+) -&gt; HandoffInputData
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tóm tắt bản ghi trước đó cho nhân viên tiếp theo mà không cần biên tập lại dữ liệu nhạy cảm.</p>
+<p>Bản ghi được xây dựng từ <code>input_history</code>, <code>pre_handoff_items</code> và <code>new_items</code>. Mọi ghi đè <code>input_items</code> hiện có đều bị bỏ qua. Do đó, các đối số và kết quả đầu ra của công cụ từ các trường nguồn đó có thể vẫn còn trong văn bản tóm tắt được tạo.</p>
+<p>Dọn dẹp cả ba trường nguồn trước khi gọi hàm này hoặc dọn dẹp <code>input_history</code> được trả về trước khi chuyển tiếp kết quả lồng nhau. Việc dọn dẹp lịch sử được trả về cho phép <code>new_items</code> gốc vẫn có sẵn cho lịch sử phiên. Chỉ lọc <code>input_items</code> không ngăn nội dung nhạy cảm xâm nhập vào lịch sử lồng nhau.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/handoffs/history.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def nest_handoff_history(
+    handoff_input_data: HandoffInputData,
+    *,
+    history_mapper: HandoffHistoryMapper | None = None,
+) -&gt; HandoffInputData:
+    """Summarize the previous transcript for the next agent without redacting sensitive data.
+
+    The transcript is built from ``input_history``, ``pre_handoff_items``, and ``new_items``.
+    Any existing ``input_items`` override is ignored. Tool arguments and outputs from those
+    source fields can therefore remain in the generated summary text.
+
+    Sanitize all three source fields before calling this function, or sanitize the returned
+    ``input_history`` before forwarding the nested result. Sanitizing the returned history
+    allows the original ``new_items`` to remain available for session history. Filtering only
+    ``input_items`` does not prevent sensitive content from entering nested history.
+    """
+
+    nested, _ = _nest_handoff_history_with_provenance(
+        handoff_input_data,
+        history_mapper=history_mapper,
+    )
+    return nested
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.handoffs.reset_conversation_history_wrappers" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">reset_conversation_history_wrappers</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>reset_conversation_history_wrappers() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Khôi phục các điểm đánh dấu <code>&lt;CONVERSATION HISTORY&gt;</code> mặc định.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/handoffs/history.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def reset_conversation_history_wrappers() -&gt; None:
+    """Restore the default ``&lt;CONVERSATION HISTORY&gt;`` markers."""
+
+    global _conversation_history_start, _conversation_history_end
+    _conversation_history_start = _DEFAULT_CONVERSATION_HISTORY_START
+    _conversation_history_end = _DEFAULT_CONVERSATION_HISTORY_END
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.handoffs.set_conversation_history_wrappers" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">set_conversation_history_wrappers</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>set_conversation_history_wrappers(
+    *, start: str | None = None, end: str | None = None
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Ghi đè các điểm đánh dấu bao bọc bản tóm tắt cuộc trò chuyện đã tạo.</p>
+<p>Vượt qua <code>None</code> để giữ nguyên hai bên.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/handoffs/history.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def set_conversation_history_wrappers(
+    *,
+    start: str | None = None,
+    end: str | None = None,
+) -&gt; None:
+    """Override the markers that wrap the generated conversation summary.
+
+    Pass ``None`` to leave either side unchanged.
+    """
+
+    global _conversation_history_start, _conversation_history_end
+    if start is not None:
+        _conversation_history_start = start
+    if end is not None:
+        _conversation_history_end = end
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.handoffs.handoff" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">chuyển giao</span>
+
+
+</h3>
+          <div class="doc-overloads">
+<div class="language-python doc-signature highlight"><pre><code>handoff(
+    agent: Agent[TContext],
+    *,
+    tool_name_override: str | None = None,
+    tool_description_override: str | None = None,
+    input_filter: Callable[
+        [HandoffInputData], HandoffInputData
+    ]
+    | None = None,
+    nest_handoff_history: bool | None = None,
+    is_enabled: bool
+    | Callable[
+        [RunContextWrapper[Any], Agent[Any]],
+        MaybeAwaitable[bool],
+    ] = True,
+    failure_error_function: ToolErrorFunction | None = None,
+) -&gt; Handoff[TContext, Agent[TContext]]
+</code></pre></div><div class="language-python doc-signature highlight"><pre><code>handoff(
+    agent: Agent[TContext],
+    *,
+    on_handoff: OnHandoffWithInput[THandoffInput],
+    input_type: type[THandoffInput],
+    tool_description_override: str | None = None,
+    tool_name_override: str | None = None,
+    input_filter: Callable[
+        [HandoffInputData], HandoffInputData
+    ]
+    | None = None,
+    nest_handoff_history: bool | None = None,
+    is_enabled: bool
+    | Callable[
+        [RunContextWrapper[Any], Agent[Any]],
+        MaybeAwaitable[bool],
+    ] = True,
+    failure_error_function: ToolErrorFunction | None = None,
+) -&gt; Handoff[TContext, Agent[TContext]]
+</code></pre></div><div class="language-python doc-signature highlight"><pre><code>handoff(
+    agent: Agent[TContext],
+    *,
+    on_handoff: OnHandoffWithoutInput,
+    tool_description_override: str | None = None,
+    tool_name_override: str | None = None,
+    input_filter: Callable[
+        [HandoffInputData], HandoffInputData
+    ]
+    | None = None,
+    nest_handoff_history: bool | None = None,
+    is_enabled: bool
+    | Callable[
+        [RunContextWrapper[Any], Agent[Any]],
+        MaybeAwaitable[bool],
+    ] = True,
+    failure_error_function: ToolErrorFunction | None = None,
+) -&gt; Handoff[TContext, Agent[TContext]]
+</code></pre></div>          </div>
+<div class="language-python doc-signature highlight"><pre><code>handoff(
+    agent: Agent[TContext],
+    tool_name_override: str | None = None,
+    tool_description_override: str | None = None,
+    on_handoff: OnHandoffWithInput[THandoffInput]
+    | OnHandoffWithoutInput
+    | None = None,
+    input_type: type[THandoffInput] | None = None,
+    input_filter: Callable[
+        [HandoffInputData], HandoffInputData
+    ]
+    | None = None,
+    nest_handoff_history: bool | None = None,
+    is_enabled: bool
+    | Callable[
+        [RunContextWrapper[Any], Agent[TContext]],
+        MaybeAwaitable[bool],
+    ] = True,
+    failure_error_function: ToolErrorFunction | None = None,
+) -&gt; Handoff[TContext, Agent[TContext]]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một chuyển giao từ một agent.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>agent</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../agent/#agents.agent.Agent">Agent</a>[<span title="agents.run_context.TContext">TContext</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Các agent để chuyển giao cho.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>tool_name_override</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tùy chọn ghi đè tên của công cụ đại diện cho quá trình chuyển giao.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>tool_description_override</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Ghi đè tùy chọn cho mô tả công cụ đại diện cho quá trình chuyển giao.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>on_handoff</code>
+            </td>
+            <td>
+                  <code>OnHandoffWithInput[THandoffInput] | OnHandoffWithoutInput | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Một chức năng chạy khi chuyển giao được gọi. Trình trợ giúp <code>handoff()</code> luôn trả về <code>agent</code> cụ thể được ghi lại ở đây, vì vậy hãy sử dụng <code>on_handoff</code> cho các tác dụng phụ hoặc ghi sổ thay vì lựa chọn đích động.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>input_type</code>
+            </td>
+            <td>
+                  <code>type[THandoffInput] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Loại đối số lệnh gọi công cụ chuyển giao. Nếu được cung cấp, các đối số JSON do mô hình tạo sẽ được xác thực theo loại này và giá trị được phân tích cú pháp sẽ được chuyển đến <code>on_handoff</code>. Điều này chỉ ảnh hưởng đến tải trọng của công cụ chuyển giao chứ không ảnh hưởng đến đầu vào chính của agent tiếp theo.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>input_filter</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Callable">Callable</span>[[<a class="autorefs autorefs-internal" href="#agents.handoffs.HandoffInputData">HandoffInputData</a>], <a class="autorefs autorefs-internal" href="#agents.handoffs.HandoffInputData">HandoffInputData</a>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Một hàm lọc các đầu vào được chuyển cho agent tiếp theo.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>nest_handoff_history</code>
+            </td>
+            <td>
+                  <code>bool | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Ghi đè tùy chọn cho cờ cấp RunConfig <code>nest_handoff_history</code>. Nếu <code>None</code> chúng tôi sẽ quay lại cấu hình của lần chạy.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>is_enabled</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span> | <span title="collections.abc.Callable">Callable</span>[[<a class="autorefs autorefs-internal" href="../run_context/#agents.run_context.RunContextWrapper">RunContextWrapper</a>[<span title="typing.Any">Any</span>], <a class="autorefs autorefs-internal" href="../agent/#agents.agent.Agent">Agent</a>[<span title="agents.run_context.TContext">TContext</span>]], <span title="agents.util._types.MaybeAwaitable">MaybeAwaitable</span>[<span title="bool">bool</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Liệu chuyển giao có được kích hoạt hay không. Có thể là bool hoặc có thể gọi được, lấy bối cảnh và agent đang chạy rồi trả về xem tính năng chuyển giao có được bật hay không. Chuyển giao bị vô hiệu hóa sẽ bị ẩn khỏi LLM trong thời gian chạy.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>failure_error_function</code>
+            </td>
+            <td>
+                  <code>ToolErrorFunction | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tùy chọn đồng bộ hóa hoặc định dạng lỗi lệnh gọi không đồng bộ cho Runner. Không bảo tồn việc truyền bá ngoại lệ. Vượt qua <code>default_tool_error_function</code> để nhận phản hồi chung về mô hình có thể nhìn thấy hoặc trình định dạng tùy chỉnh trả về các chi tiết đã được ứng dụng phê duyệt. Agent gọi vẫn hoạt động sau khi xử lý lỗi. Các lỗi gọi lại ứng dụng cũng được xử lý mà không gây ra tác dụng phụ; trình định dạng có thể xuất hiện lại các lỗi không an toàn để khôi phục. Hủy bỏ, lỗi định dạng và lỗi trong móc truyền hoặc bộ lọc đầu vào lan truyền.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/handoffs/__init__.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def handoff(
+    agent: Agent[TContext],
+    tool_name_override: str | None = None,
+    tool_description_override: str | None = None,
+    on_handoff: OnHandoffWithInput[THandoffInput] | OnHandoffWithoutInput | None = None,
+    input_type: type[THandoffInput] | None = None,
+    input_filter: Callable[[HandoffInputData], HandoffInputData] | None = None,
+    nest_handoff_history: bool | None = None,
+    is_enabled: bool
+    | Callable[[RunContextWrapper[Any], Agent[TContext]], MaybeAwaitable[bool]] = True,
+    failure_error_function: ToolErrorFunction | None = None,
+) -&gt; Handoff[TContext, Agent[TContext]]:
+    """Create a handoff from an agent.
+
+    Args:
+        agent: The agent to handoff to.
+        tool_name_override: Optional override for the name of the tool that represents the handoff.
+        tool_description_override: Optional override for the description of the tool that
+            represents the handoff.
+        on_handoff: A function that runs when the handoff is invoked. The ``handoff()`` helper
+            always returns the specific ``agent`` captured here, so use ``on_handoff`` for side
+            effects or bookkeeping rather than dynamic destination selection.
+        input_type: The type of the handoff tool-call arguments. If provided, the model-generated
+            JSON arguments are validated against this type and the parsed value is passed to
+            ``on_handoff``. This only affects the handoff tool payload, not the next agent's main
+            input.
+        input_filter: A function that filters the inputs that are passed to the next agent.
+        nest_handoff_history: Optional override for the RunConfig-level ``nest_handoff_history``
+            flag. If ``None`` we fall back to the run's configuration.
+        is_enabled: Whether the handoff is enabled. Can be a bool or a callable that takes the run
+            context and agent and returns whether the handoff is enabled. Disabled handoffs are
+            hidden from the LLM at runtime.
+        failure_error_function: Optional sync or async invocation-error formatter for Runner.
+            None preserves exception propagation. Pass ``default_tool_error_function`` for
+            generic model-visible feedback, or a custom formatter returning application-approved
+            details. The calling agent stays active after a handled failure. Application callback
+            errors are also handled, without rolling back side effects; the formatter may re-raise
+            errors that are unsafe to recover. Cancellation, formatter errors, and errors in
+            transfer hooks or input filters propagate.
+    """
+
+    if input_type is not None and on_handoff is None:
+        raise UserError("You must provide on_handoff when input_type is provided")
+    type_adapter: TypeAdapter[Any] | None
+    if input_type is not None:
+        if not callable(on_handoff):
+            raise UserError("on_handoff must be callable")
+        sig = inspect.signature(on_handoff)
+        if len(sig.parameters) != 2:
+            raise UserError("on_handoff must take two arguments: context and input")
+
+        type_adapter = TypeAdapter(input_type)
+        input_json_schema = type_adapter.json_schema()
+    else:
+        type_adapter = None
+        input_json_schema = {}
+        if on_handoff is not None:
+            sig = inspect.signature(on_handoff)
+            if len(sig.parameters) != 1:
+                raise UserError("on_handoff must take one argument: context")
+
+    async def _invoke_handoff_impl(
+        ctx: RunContextWrapper[Any], input_json: str | None = None
+    ) -&gt; Agent[TContext]:
+        if input_type is not None and type_adapter is not None:
+            if input_json is None:
+                _error_tracing.attach_error_to_current_span(
+                    SpanError(
+                        message="Handoff function expected non-null input, but got None",
+                        data={"details": "input_json is None"},
+                    )
+                )
+                raise ModelBehaviorError("Handoff function expected non-null input, but got None")
+
+            validated_input = _json.validate_json(
+                json_str=input_json,
+                type_adapter=type_adapter,
+                partial=False,
+                strict=True,
+                contains_tool_data=True,
+            )
+            input_func = cast(OnHandoffWithInput[THandoffInput], on_handoff)
+            result = input_func(ctx, validated_input)
+            if inspect.isawaitable(result):
+                await result
+        elif on_handoff is not None:
+            no_input_func = cast(OnHandoffWithoutInput, on_handoff)
+            result = no_input_func(ctx)
+            if inspect.isawaitable(result):
+                await result
+
+        return agent
+
+    tool_name = tool_name_override or Handoff.default_tool_name(agent)
+    tool_description = tool_description_override or Handoff.default_tool_description(agent)
+
+    # Always ensure the input JSON schema is in strict mode. If needed, we can make this
+    # configurable in the future.
+    input_json_schema = ensure_strict_json_schema(input_json_schema)
+
+    async def _is_enabled(ctx: RunContextWrapper[Any], agent_base: AgentBase[Any]) -&gt; bool:
+        from ..agent import Agent
+
+        assert callable(is_enabled), "is_enabled must be callable here"
+        assert isinstance(agent_base, Agent), "Can't handoff to a non-Agent"
+        result = is_enabled(ctx, agent_base)
+        if inspect.isawaitable(result):
+            return await result
+        return bool(result)
+
+    handoff_obj = Handoff(
+        tool_name=tool_name,
+        tool_description=tool_description,
+        input_json_schema=input_json_schema,
+        on_invoke_handoff=partial(_invoke_handoff_with_redaction, _invoke_handoff_impl),
+        input_filter=input_filter,
+        nest_handoff_history=nest_handoff_history,
+        agent_name=agent.name,
+        failure_error_function=failure_error_function,
+        is_enabled=_is_enabled if callable(is_enabled) else is_enabled,
+        _default_tool_identity=(agent.name, tool_name) if not tool_name_override else None,
+    )
+    handoff_obj._agent_ref = weakref.ref(agent)
+    return handoff_obj
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/handoffs/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/handoffs/">Bản nguồn đã dùng</a> · <a href="../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../ref/stream_events/"><small>← Trang trước</small>Sự kiện truyền theo luồng</a><a href="../../ref/lifecycle/"><small>Trang tiếp →</small>Hook vòng đời</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

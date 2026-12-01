@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản lý máy chủ MCP · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Ứng dụng có hai máy chủ, một cho sách và một cho lịch. Quan sát trạng thái kết nối của từng máy chủ khi một dịch vụ tạm ngừng.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../assets/aidex-robot.svg">
+<script src="../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../"><img src="../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../">Bài học</a><a href="../../../../chuong/">Chương</a><a href="../../../../ky-nang/">Kỹ năng</a><a href="../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../tai-lieu/">Tài liệu</a> / <a href="../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent · 91 / 135</p><h1 id="manager">Quản lý máy chủ MCP</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../muc-luc/#extensions">Extensions</a><a href="../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Ứng dụng có hai máy chủ, một cho sách và một cho lịch. Quan sát trạng thái kết nối của từng máy chủ khi một dịch vụ tạm ngừng.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.mcp.manager"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.mcp.manager.MCPServerManager" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">MCPServerManager</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>AbstractAsyncContextManager['MCPServerManager']</code></p>
+
+
+
+        <p>Quản lý vòng đời máy chủ MCP và chỉ hiển thị các máy chủ được kết nối.</p>
+<p>Sử dụng trình trợ giúp này để duy trì kết nối/dọn dẹp MCP trong cùng một tác vụ và tránh lỗi chạy khi máy chủ không khả dụng. Người quản lý sẽ cố gắng kết nối từng máy chủ và sau đó hiển thị tập hợp con được kết nối thông qua <code>active_servers</code>.</p>
+
+
+<details class="basic-usage" open>
+  <summary>Cách sử dụng cơ bản</summary>
+  <p>không đồng bộ với MCPServerManager([server_a, server_b]) làm người quản lý: Agent = Agent( name="Assistant",guide="...", mcp_servers=manager.active_servers, )</p>
+</details>
+
+<details class="fastapi-lifespan-example" open>
+  <summary>Ví dụ về tuổi thọ của FastAPI</summary>
+  <p>@asynccontextmanager async def life(app: FastAPI): không đồng bộ với MCPServerManager([server_a, server_b]) làm người quản lý: app.state.mcp_manager = năng suất của người quản lý</p>
+<p>ứng dụng = FastAPI(tuổi thọ=tuổi thọ)</p>
+</details>        <p>Hành vi quan trọng: - <code>active_servers</code> chỉ bao gồm các máy chủ được kết nối thành công. <code>failed_servers</code> lưu giữ các lỗi và <code>errors</code> ánh xạ máy chủ tới các lỗi. - <code>drop_failed_servers=True</code> xóa các máy chủ bị lỗi khỏi <code>active_servers</code> (được khuyến nghị). Nếu sai, <code>active_servers</code> sẽ vẫn bao gồm tất cả các máy chủ. - <code>strict=True</code> tăng khi kết nối lần đầu bị lỗi. Nếu Sai, lỗi sẽ được ghi lại và quá trình chạy có thể tiếp tục với các máy chủ còn lại. - <code>reconnect(failed_only=True)</code> thử lại các máy chủ bị lỗi và làm mới <code>active_servers</code>. - <code>connect_in_parallel=True</code> sử dụng một nhiệm vụ riêng biệt cho mỗi máy chủ để cho phép kết nối đồng thời trong khi vẫn duy trì mối quan hệ của nhiệm vụ để dọn dẹp. - Thời gian chờ của vòng đời được xác nhận trong quá trình xây dựng và phân công. Họ chấp nhận số giây hữu hạn dương hoặc <code>None</code> để tắt thời gian chờ. Zero bị từ chối vì nó sẽ tạo ra thời hạn ngay lập tức.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/mcp/manager.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class MCPServerManager(AbstractAsyncContextManager["MCPServerManager"]):
+    """Manage MCP server lifecycles and expose only connected servers.
+
+    Use this helper to keep MCP connect/cleanup on the same task and avoid
+    run failures when a server is unavailable. The manager will attempt to
+    connect each server and then expose the connected subset via
+    `active_servers`.
+
+    Basic usage:
+        async with MCPServerManager([server_a, server_b]) as manager:
+            agent = Agent(
+                name="Assistant",
+                instructions="...",
+                mcp_servers=manager.active_servers,
+            )
+
+    FastAPI lifespan example:
+        @asynccontextmanager
+        async def lifespan(app: FastAPI):
+            async with MCPServerManager([server_a, server_b]) as manager:
+                app.state.mcp_manager = manager
+                yield
+
+        app = FastAPI(lifespan=lifespan)
+
+    Important behaviors:
+    - `active_servers` only includes servers that connected successfully.
+      `failed_servers` holds the failures and `errors` maps servers to errors.
+    - `drop_failed_servers=True` removes failed servers from `active_servers`
+      (recommended). If False, `active_servers` will still include all servers.
+    - `strict=True` raises on the first connection failure. If False, failures
+      are recorded and the run can proceed with the remaining servers.
+    - `reconnect(failed_only=True)` retries failed servers and refreshes
+      `active_servers`.
+    - `connect_in_parallel=True` uses a dedicated worker task per server to
+      allow concurrent connects while preserving task affinity for cleanup.
+    - Lifecycle timeouts are validated during construction and assignment. They
+      accept positive finite seconds or `None` to disable the timeout. Zero is
+      rejected because it would create an immediate deadline.
+    """
+
+    def __init__(
+        self,
+        servers: Iterable[MCPServer],
+        *,
+        connect_timeout_seconds: float | None = 10.0,
+        cleanup_timeout_seconds: float | None = 10.0,
+        drop_failed_servers: bool = True,
+        strict: bool = False,
+        suppress_cancelled_error: bool = True,
+        connect_in_parallel: bool = False,
+    ) -&gt; None:
+        self._all_servers = self._unique_servers(servers)
+        self._active_servers = list(self._all_servers)
+        self.connect_timeout_seconds = connect_timeout_seconds
+        self.cleanup_timeout_seconds = cleanup_timeout_seconds
+        self.drop_failed_servers = drop_failed_servers
+        self.strict = strict
+        self.suppress_cancelled_error = suppress_cancelled_error
+        self.connect_in_parallel = connect_in_parallel
+        self._workers: dict[MCPServer, _ServerWorker] = {}
+        self._lifecycle_lock = asyncio.Lock()
+
+        self._failed_servers: list[MCPServer] = []
+        self._failed_server_set: set[MCPServer] = set()
+        self._connected_servers: set[MCPServer] = set()
+        self._errors: dict[MCPServer, BaseException] = {}
+
+    @property
+    def active_servers(self) -&gt; list[MCPServer]:
+        """Return the active MCP servers after connection attempts."""
+        return list(self._active_servers)
+
+    @property
+    def all_servers(self) -&gt; list[MCPServer]:
+        """Return all MCP servers managed by this instance."""
+        return list(self._all_servers)
+
+    @property
+    def failed_servers(self) -&gt; list[MCPServer]:
+        """Return a snapshot of MCP servers with recorded failures."""
+        return list(self._failed_servers)
+
+    @property
+    def errors(self) -&gt; dict[MCPServer, BaseException]:
+        """Return a snapshot of recorded MCP server errors."""
+        return dict(self._errors)
+
+    @property
+    def connect_timeout_seconds(self) -&gt; float | None:
+        """Return the lifecycle connect timeout."""
+        return self._connect_timeout_seconds
+
+    @connect_timeout_seconds.setter
+    def connect_timeout_seconds(self, timeout_seconds: float | None) -&gt; None:
+        self._connect_timeout_seconds = _validate_lifecycle_timeout(
+            timeout_seconds, field_name="connect_timeout_seconds"
+        )
+
+    @property
+    def cleanup_timeout_seconds(self) -&gt; float | None:
+        """Return the lifecycle cleanup timeout."""
+        return self._cleanup_timeout_seconds
+
+    @cleanup_timeout_seconds.setter
+    def cleanup_timeout_seconds(self, timeout_seconds: float | None) -&gt; None:
+        self._cleanup_timeout_seconds = _validate_lifecycle_timeout(
+            timeout_seconds, field_name="cleanup_timeout_seconds"
+        )
+
+    async def __aenter__(self) -&gt; MCPServerManager:
+        await self.connect_all()
+        return self
+
+    async def __aexit__(self, exc_type, exc_val, exc_tb) -&gt; bool | None:
+        await self.cleanup_all()
+        return None
+
+    async def connect_all(self) -&gt; list[MCPServer]:
+        """Connect all servers in order and return the active list."""
+        if not await self._acquire_lifecycle_lock():
+            return self.active_servers
+        try:
+            return await self._connect_all()
+        finally:
+            self._lifecycle_lock.release()
+
+    async def _connect_all(self) -&gt; list[MCPServer]:
+        previous_connected_servers = set(self._connected_servers)
+        previous_active_servers = list(self._active_servers)
+        self._failed_servers = []
+        self._failed_server_set = set()
+        self._errors = {}
+
+        servers_to_connect = self._servers_to_connect(self._all_servers)
+        connected_servers: list[MCPServer] = []
+        try:
+            if self.connect_in_parallel:
+                await self._connect_all_parallel(servers_to_connect)
+            else:
+                for server in servers_to_connect:
+                    await self._attempt_connect(server)
+                    if server not in self._failed_server_set:
+                        connected_servers.append(server)
+        except BaseException:
+            if self.connect_in_parallel:
+                await self._cleanup_servers(servers_to_connect)
+            else:
+                servers_to_cleanup = self._unique_servers(
+                    [*connected_servers, *self._failed_servers]
+                )
+                await self._cleanup_servers(servers_to_cleanup)
+            if self.drop_failed_servers:
+                self._active_servers = [
+                    server for server in self._all_servers if server in previous_connected_servers
+                ]
+            else:
+                self._active_servers = previous_active_servers
+            raise
+
+        self._refresh_active_servers()
+
+        return self.active_servers
+
+    async def reconnect(self, *, failed_only: bool = True) -&gt; list[MCPServer]:
+        """Reconnect servers and return the active list.
+
+        Args:
+            failed_only: If True, only retry servers that previously failed.
+                If False, cleanup and retry all servers.
+        """
+        if not await self._acquire_lifecycle_lock():
+            return self.active_servers
+        try:
+            return await self._reconnect(failed_only=failed_only)
+        finally:
+            self._lifecycle_lock.release()
+
+    async def _reconnect(self, *, failed_only: bool) -&gt; list[MCPServer]:
+        if failed_only:
+            failed_servers = self._unique_servers(self._failed_servers)
+            servers_to_retry = await self._cleanup_servers(failed_servers)
+        else:
+            await self._cleanup_all()
+            servers_to_retry = list(self._all_servers)
+            self._failed_servers = []
+            self._failed_server_set = set()
+            self._errors = {}
+
+        servers_to_retry = self._servers_to_connect(servers_to_retry)
+        try:
+            if self.connect_in_parallel:
+                await self._connect_all_parallel(servers_to_retry)
+            else:
+                for server in servers_to_retry:
+                    await self._attempt_connect(server)
+        finally:
+            self._refresh_active_servers()
+        return self.active_servers
+
+    async def cleanup_all(self) -&gt; None:
+        """Cleanup all servers in reverse order."""
+        if not await self._acquire_lifecycle_lock():
+            return
+        try:
+            await self._cleanup_all()
+        finally:
+            self._lifecycle_lock.release()
+
+    async def _acquire_lifecycle_lock(self) -&gt; bool:
+        try:
+            await self._lifecycle_lock.acquire()
+        except asyncio.CancelledError:
+            if not self.suppress_cancelled_error:
+                raise
+            return False
+        return True
+
+    async def _cleanup_all(self) -&gt; None:
+        try:
+            for server in reversed(self._all_servers):
+                try:
+                    await self._cleanup_server(server)
+                except asyncio.CancelledError as exc:
+                    if not self.suppress_cancelled_error:
+                        raise
+                    log_tool_action_debug(
+                        logger,
+                        get_mcp_server_log_message("Cleanup cancelled for MCP server", server),
+                        exc,
+                    )
+                    self._errors[server] = exc
+                except Exception as exc:
+                    log_tool_action_error(
+                        logger,
+                        get_mcp_server_log_message("Failed to cleanup MCP server", server),
+                        exc,
+                    )
+                    self._errors[server] = exc
+        finally:
+            self._refresh_active_servers()
+
+    async def _run_with_timeout(
+        self, func: Callable[[], Awaitable[Any]], timeout_seconds: float | None
+    ) -&gt; None:
+        await _run_with_timeout_in_task(func, timeout_seconds)
+
+    async def _attempt_connect(
+        self, server: MCPServer, *, raise_on_error: bool | None = None
+    ) -&gt; None:
+        if raise_on_error is None:
+            raise_on_error = self.strict
+        try:
+            await self._run_connect(server)
+            self._connected_servers.add(server)
+            if server in self._failed_server_set:
+                self._remove_failed_server(server)
+                self._errors.pop(server, None)
+        except asyncio.CancelledError as exc:
+            # Always record so connect_all()'s failure cleanup includes this server.
+            # Re-raising without recording left partially-opened servers uncleaned
+            # (especially under `async with`, where __aexit__ never runs).
+            self._record_failure(server, exc, phase="connect")
+            if not self.suppress_cancelled_error:
+                raise
+        except Exception as exc:
+            self._record_failure(server, exc, phase="connect")
+            if raise_on_error:
+                raise
+        except BaseException as exc:
+            self._record_failure(server, exc, phase="connect")
+            raise
+
+    def _refresh_active_servers(self) -&gt; None:
+        if self.drop_failed_servers:
+            self._active_servers = [
+                server for server in self._all_servers if server in self._connected_servers
+            ]
+        else:
+            self._active_servers = list(self._all_servers)
+
+    def _record_failure(self, server: MCPServer, exc: BaseException, phase: str) -&gt; None:
+        log_tool_action_error(
+            logger,
+            get_mcp_server_log_message(f"Failed to {phase} MCP server", server),
+            exc,
+        )
+        if server not in self._failed_server_set:
+            self._failed_servers.append(server)
+            self._failed_server_set.add(server)
+        self._errors[server] = exc
+
+    async def _run_connect(self, server: MCPServer) -&gt; None:
+        if self.connect_in_parallel:
+            worker = await self._get_worker(server)
+            await worker.connect(self.connect_timeout_seconds)
+        else:
+            await self._run_with_timeout(server.connect, self.connect_timeout_seconds)
+
+    async def _cleanup_server(self, server: MCPServer) -&gt; None:
+        if (
+            self.connect_in_parallel
+            and server not in self._workers
+            and server not in self._connected_servers
+        ):
+            return
+        if self.connect_in_parallel and server in self._workers:
+            worker = self._workers[server]
+            try:
+                await worker.cleanup(self.cleanup_timeout_seconds)
+            finally:
+                if worker.is_done:
+                    self._handle_worker_done(server, worker)
+                elif self._workers.get(server) is worker:
+                    self._connected_servers.discard(server)
+            return
+        try:
+            await self._run_with_timeout(server.cleanup, self.cleanup_timeout_seconds)
+        finally:
+            self._connected_servers.discard(server)
+
+    async def _cleanup_servers(self, servers: Iterable[MCPServer]) -&gt; list[MCPServer]:
+        servers_list = list(servers)
+        cleaned_servers: set[MCPServer] = set()
+        for server in reversed(servers_list):
+            try:
+                await self._cleanup_server(server)
+            except asyncio.CancelledError as exc:
+                if not self.suppress_cancelled_error:
+                    raise
+                log_tool_action_debug(
+                    logger,
+                    get_mcp_server_log_message("Cleanup cancelled for MCP server", server),
+                    exc,
+                )
+                self._errors[server] = exc
+            except Exception as exc:
+                log_tool_action_error(
+                    logger,
+                    get_mcp_server_log_message("Failed to cleanup MCP server", server),
+                    exc,
+                )
+                self._errors[server] = exc
+            else:
+                cleaned_servers.add(server)
+        return [server for server in servers_list if server in cleaned_servers]
+
+    async def _connect_all_parallel(self, servers: list[MCPServer]) -&gt; None:
+        tasks = [
+            asyncio.create_task(self._attempt_connect(server, raise_on_error=False))
+            for server in servers
+        ]
+        results = await asyncio.gather(*tasks, return_exceptions=True)
+        if not self.suppress_cancelled_error:
+            for result in results:
+                if isinstance(result, asyncio.CancelledError):
+                    raise result
+        for result in results:
+            if isinstance(result, BaseException) and not isinstance(result, asyncio.CancelledError):
+                raise result
+        if self.strict and self._failed_servers:
+            first_failure = None
+            if self.suppress_cancelled_error:
+                for server in self._failed_servers:
+                    error = self._errors.get(server)
+                    if error is None or isinstance(error, asyncio.CancelledError):
+                        continue
+                    first_failure = server
+                    break
+            else:
+                first_failure = self._failed_servers[0]
+            if first_failure is not None:
+                error = self._errors.get(first_failure)
+                if error is not None:
+                    raise error
+                raise RuntimeError(f"Failed to connect MCP server '{first_failure.name}'")
+
+    async def _get_worker(self, server: MCPServer) -&gt; _ServerWorker:
+        worker = self._workers.get(server)
+        if worker is not None and worker.is_stopping:
+            await worker.cleanup(self.cleanup_timeout_seconds)
+            self._discard_worker(server, worker)
+            worker = self._workers.get(server)
+        if worker is not None and worker.is_done:
+            self._discard_worker(server, worker)
+            worker = self._workers.get(server)
+        if worker is None:
+            worker = _ServerWorker(
+                server=server,
+                cleanup_timeout_seconds_fn=lambda: self.cleanup_timeout_seconds,
+            )
+            self._workers[server] = worker
+            worker.add_done_callback(lambda _task: self._handle_worker_done(server, worker))
+        return worker
+
+    def _handle_worker_done(self, server: MCPServer, worker: _ServerWorker) -&gt; None:
+        if worker.cleanup_error is None:
+            self._discard_worker(server, worker)
+        elif self._workers.get(server) is worker:
+            self._connected_servers.discard(server)
+
+    def _discard_worker(self, server: MCPServer, worker: _ServerWorker) -&gt; None:
+        if self._workers.get(server) is worker:
+            self._workers.pop(server, None)
+            self._connected_servers.discard(server)
+
+    def _remove_failed_server(self, server: MCPServer) -&gt; None:
+        if server in self._failed_server_set:
+            self._failed_server_set.remove(server)
+        self._failed_servers = [
+            failed_server for failed_server in self._failed_servers if failed_server != server
+        ]
+
+    def _servers_to_connect(self, servers: Iterable[MCPServer]) -&gt; list[MCPServer]:
+        unique = self._unique_servers(servers)
+        if not self._connected_servers:
+            return unique
+        return [server for server in unique if server not in self._connected_servers]
+
+    @staticmethod
+    def _unique_servers(servers: Iterable[MCPServer]) -&gt; list[MCPServer]:
+        seen: set[MCPServer] = set()
+        unique: list[MCPServer] = []
+        for server in servers:
+            if server not in seen:
+                seen.add(server)
+                unique.append(server)
+        return unique
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.mcp.manager.MCPServerManager.active_servers" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">active_servers</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>active_servers: list[MCPServer]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả lại máy chủ MCP đang hoạt động sau khi thử kết nối.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.mcp.manager.MCPServerManager.all_servers" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">all_servers</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>all_servers: list[MCPServer]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về tất cả các máy chủ MCP do phiên bản này quản lý.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.mcp.manager.MCPServerManager.failed_servers" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">failed_servers</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>failed_servers: list[MCPServer]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về ảnh chụp nhanh của máy chủ MCP có lỗi được ghi lại.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.mcp.manager.MCPServerManager.errors" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">lỗi</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>errors: dict[MCPServer, BaseException]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về ảnh chụp nhanh các lỗi máy chủ MCP đã ghi.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.mcp.manager.MCPServerManager.connect_timeout_seconds" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">connect_timeout_seconds</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+      <small class="doc doc-label doc-label-writable"><code>writable</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>connect_timeout_seconds: float | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về thời gian chờ kết nối vòng đời.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.mcp.manager.MCPServerManager.cleanup_timeout_seconds" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">cleanup_timeout_seconds</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+      <small class="doc doc-label doc-label-writable"><code>writable</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>cleanup_timeout_seconds: float | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về thời gian chờ dọn dẹp vòng đời.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.mcp.manager.MCPServerManager.connect_all" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">connect_all</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>connect_all() -&gt; list[MCPServer]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kết nối tất cả các máy chủ theo thứ tự và trả về danh sách hoạt động.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/mcp/manager.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def connect_all(self) -&gt; list[MCPServer]:
+    """Connect all servers in order and return the active list."""
+    if not await self._acquire_lifecycle_lock():
+        return self.active_servers
+    try:
+        return await self._connect_all()
+    finally:
+        self._lifecycle_lock.release()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.mcp.manager.MCPServerManager.reconnect" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">kết nối lại</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>reconnect(*, failed_only: bool = True) -&gt; list[MCPServer]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kết nối lại máy chủ và trả lại danh sách hoạt động.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>failed_only</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu Đúng, chỉ thử lại các máy chủ bị lỗi trước đó. Nếu sai, hãy dọn dẹp và thử lại tất cả các máy chủ.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/mcp/manager.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def reconnect(self, *, failed_only: bool = True) -&gt; list[MCPServer]:
+    """Reconnect servers and return the active list.
+
+    Args:
+        failed_only: If True, only retry servers that previously failed.
+            If False, cleanup and retry all servers.
+    """
+    if not await self._acquire_lifecycle_lock():
+        return self.active_servers
+    try:
+        return await self._reconnect(failed_only=failed_only)
+    finally:
+        self._lifecycle_lock.release()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.mcp.manager.MCPServerManager.cleanup_all" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">cleanup_all</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>cleanup_all() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Dọn dẹp tất cả các máy chủ theo thứ tự ngược lại.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/mcp/manager.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def cleanup_all(self) -&gt; None:
+    """Cleanup all servers in reverse order."""
+    if not await self._acquire_lifecycle_lock():
+        return
+    try:
+        await self._cleanup_all()
+    finally:
+        self._lifecycle_lock.release()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/mcp/manager/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/mcp/manager/">Bản nguồn đã dùng</a> · <a href="../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../ref/mcp/util/"><small>← Trang trước</small>Tiện ích MCP</a><a href="../../../ref/tracing/"><small>Trang tiếp →</small>Mô-đun theo dõi</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

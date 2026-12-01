@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SandboxSessionState · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Khi đưa công việc sang worker khác, cần đủ thông tin để tìm lại đúng phiên. Kiểm tra worker mới mở đúng bản nháp thay vì tạo môi trường trắng.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../../assets/aidex-robot.svg">
+<script src="../../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../../"><img src="../../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../../">Bài học</a><a href="../../../../../chuong/">Chương</a><a href="../../../../../ky-nang/">Kỹ năng</a><a href="../../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../../tai-lieu/">Tài liệu</a> / <a href="../../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent / Sandbox · 58 / 135</p><h1 id="sandboxsessionstate">SandboxSessionState</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../../muc-luc/#extensions">Extensions</a><a href="../../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Khi đưa công việc sang worker khác, cần đủ thông tin để tìm lại đúng phiên. Kiểm tra worker mới mở đúng bản nháp thay vì tạo môi trường trắng.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.sandbox.session.sandbox_session_state"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.session.sandbox_session_state.SandboxSessionState" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">SandboxSessionState</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>BaseModel</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/session/sandbox_session_state.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class SandboxSessionState(BaseModel):
+    model_config = ConfigDict(arbitrary_types_allowed=True, hide_input_in_errors=True)
+    type: str
+    session_id: uuid.UUID = Field(default_factory=uuid.uuid4)
+    snapshot: SerializeAsAny[SnapshotBase]
+    manifest: Manifest
+    exposed_ports: tuple[int, ...] = Field(default_factory=tuple)
+    snapshot_fingerprint: str | None = None
+    snapshot_fingerprint_version: str | None = None
+    workspace_root_ready: bool = False
+
+    _subclass_registry: ClassVar[dict[str, SessionStateClass]] = {}
+    _path_grants_require_rebind: tuple[str, ...] = PrivateAttr(default=())
+    _mount_authority_redacted: bool = PrivateAttr(default=False)
+    _mount_authority_rebound: bool = PrivateAttr(default=False)
+
+    @property
+    def path_grants_require_rebind(self) -&gt; tuple[str, ...]:
+        return self._path_grants_require_rebind
+
+    @property
+    def mount_authority_redacted(self) -&gt; bool:
+        return self._mount_authority_redacted
+
+    @property
+    def mount_authority_rebound(self) -&gt; bool:
+        """Whether persisted mount topology was rebound from current trusted configuration."""
+
+        return self._mount_authority_rebound
+
+    def _sanitize_persisted_provider_identity(
+        self,
+        data: dict[str, Any],
+        *,
+        mount_authority_redacted: bool,
+    ) -&gt; None:
+        """Remove provider identity when this state cannot safely reconnect it."""
+
+        _ = (data, mount_authority_redacted)
+
+    @classmethod
+    def __pydantic_init_subclass__(cls, **kwargs: Any) -&gt; None:
+        """Auto-register every subclass by its ``type`` field default."""
+        super().__pydantic_init_subclass__(**kwargs)
+
+        type_field = cls.model_fields.get("type")
+        if type_field is None:
+            return
+
+        annotation = type_field.annotation
+        if get_origin(annotation) is not Literal:
+            return
+
+        args = get_args(annotation)
+        if not args:
+            return
+
+        type_default = type_field.default
+        if not isinstance(type_default, str) or type_default == "":
+            return
+
+        SandboxSessionState._subclass_registry[type_default] = cls
+
+    @classmethod
+    def parse(cls, payload: object) -&gt; SandboxSessionState:
+        """Deserialize *payload* into the correct registered subclass.
+
+        Accepts a ``SandboxSessionState`` instance (returned as-is if already a
+        subclass, or upgraded via ``model_dump`` -&gt; registry lookup if it is a
+        bare base instance) or a plain ``dict``.
+        """
+        if isinstance(payload, SandboxSessionState):
+            if type(payload) is not SandboxSessionState:
+                return payload
+            payload = payload.model_dump()
+
+        if isinstance(payload, dict):
+            from ...exceptions import (
+                _raise_data_redacted_error,
+                _replace_data_redacted_process_control_error,
+            )
+            from .._mount_security import (
+                _redact_mount_state_validation_error,
+                sanitize_raw_session_state_mount_authority,
+            )
+
+            safe_error: BaseException | None = None
+            sanitized: object = None
+            state_type: object = None
+            subclass: SessionStateClass | None = None
+            try:
+                sanitized, _redacted = sanitize_raw_session_state_mount_authority(payload)
+                if not isinstance(sanitized, dict):
+                    raise ValueError("sandbox session state payload has an invalid shape")
+                payload = sanitized
+                state_type = payload.get("type")
+                if not isinstance(state_type, str):
+                    raise ValueError("sandbox session state payload must include a string `type`")
+
+                subclass = SandboxSessionState._subclass_registry.get(state_type)
+                if subclass is None:
+                    raise ValueError("unknown sandbox session state type")
+
+                return cls._mark_persisted_path_grants(
+                    subclass.model_validate(payload),
+                    payload=payload,
+                )
+            except BaseException as error:
+                payload.clear()
+                if isinstance(sanitized, dict):
+                    sanitized.clear()
+                safe_error = _replace_data_redacted_process_control_error(error)
+                if safe_error is None:
+                    safe_error = _redact_mount_state_validation_error(
+                        error,
+                        message="sandbox session state payload is invalid",
+                    )
+
+            payload = cast(Any, None)
+            sanitized = None
+            state_type = None
+            subclass = None
+            assert safe_error is not None
+            _raise_data_redacted_error(safe_error)
+
+        payload = cast(Any, None)
+        raise TypeError("session state payload must be a SandboxSessionState or dict")
+
+    @classmethod
+    def model_validate_json(
+        cls,
+        json_data: str | bytes | bytearray,
+        *,
+        strict: bool | None = None,
+        extra: Literal["allow", "ignore", "forbid"] | None = None,
+        context: Any | None = None,
+        by_alias: bool | None = None,
+        by_name: bool | None = None,
+    ) -&gt; Self:
+        """Validate JSON without retaining malformed input in a public error."""
+
+        from ...exceptions import (
+            _raise_data_redacted_error,
+            _replace_data_redacted_process_control_error,
+        )
+        from .._mount_security import _redact_mount_state_validation_error
+
+        decoded: object = None
+        safe_error: BaseException | None = None
+        try:
+            decoded = json.loads(json_data)
+        except BaseException as error:
+            safe_error = _replace_data_redacted_process_control_error(error)
+            if safe_error is None:
+                safe_error = _redact_mount_state_validation_error(
+                    error,
+                    message="sandbox session state JSON is invalid",
+                )
+
+        if safe_error is not None:
+            if isinstance(decoded, dict | list):
+                decoded.clear()
+            decoded = None
+            json_data = cast(Any, None)
+            _raise_data_redacted_error(safe_error)
+
+        decoded = None
+        try:
+            return super().model_validate_json(
+                json_data,
+                strict=strict,
+                extra=extra,
+                context=context,
+                by_alias=by_alias,
+                by_name=by_name,
+            )
+        except BaseException as error:
+            safe_error = _replace_data_redacted_process_control_error(error)
+            json_data = cast(Any, None)
+            if safe_error is not None:
+                _raise_data_redacted_error(safe_error)
+            if isinstance(error, Exception):
+                raise
+            safe_error = _redact_mount_state_validation_error(
+                error,
+                message="sandbox session state JSON is invalid",
+            )
+            _raise_data_redacted_error(safe_error)
+
+    @classmethod
+    def _mark_persisted_path_grants(
+        cls,
+        state: SandboxSessionState,
+        *,
+        payload: dict[str, object],
+    ) -&gt; SandboxSessionState:
+        from .._mount_security import REDACTED_MOUNT_AUTHORITY_KEY
+
+        redacted_value = payload.get(REDACTED_HOST_PATH_GRANT_PATHS_KEY)
+        marker_paths = (
+            tuple(path for path in redacted_value if isinstance(path, str))
+            if isinstance(redacted_value, list | tuple)
+            else ()
+        )
+        serialized_host_path_grant_paths = tuple(
+            grant.path for grant in state.manifest.extra_path_grants if grant.host_path is not None
+        )
+        persistent_grants = tuple(
+            grant for grant in state.manifest.extra_path_grants if grant.host_path is None
+        )
+        sanitized_manifest = state.manifest.model_copy(
+            update={"extra_path_grants": persistent_grants},
+        )
+        marked = state.model_copy(update={"manifest": sanitized_manifest})
+        marked._path_grants_require_rebind = tuple(
+            dict.fromkeys(
+                (
+                    *state.path_grants_require_rebind,
+                    *marker_paths,
+                    *serialized_host_path_grant_paths,
+                )
+            )
+        )
+        marked._mount_authority_redacted = bool(
+            state.mount_authority_redacted or payload.get(REDACTED_MOUNT_AUTHORITY_KEY) is True
+        )
+        return marked
+
+    def rebind_persisted_path_grants(
+        self,
+        trusted_manifest: Manifest | None,
+    ) -&gt; SandboxSessionState:
+        """Replace persisted path grants with grants from current trusted configuration."""
+
+        if not self.path_grants_require_rebind:
+            return self
+        if trusted_manifest is None:
+            raise ValueError(
+                "Sandbox session state contains path grants that require a current trusted "
+                "manifest before resume"
+            )
+
+        trusted_host_path_grant_paths = {
+            grant.path
+            for grant in trusted_manifest.extra_path_grants
+            if grant.host_path is not None
+        }
+        missing_host_paths = [
+            path
+            for path in self.path_grants_require_rebind
+            if path not in trusted_host_path_grant_paths
+        ]
+        if missing_host_paths:
+            raise ValueError(
+                "Sandbox session state requires current trusted host_path values for these "
+                f"path grants: {', '.join(missing_host_paths)}"
+            )
+
+        rebound_manifest = self.manifest.model_copy(
+            update={
+                "extra_path_grants": tuple(
+                    grant.model_copy() for grant in trusted_manifest.extra_path_grants
+                )
+            },
+        )
+        rebound = self.model_copy(update={"manifest": rebound_manifest})
+        rebound._path_grants_require_rebind = ()
+        return rebound
+
+    @redact_mount_error_data_sync
+    def rebind_persisted_mount_authority(
+        self,
+        trusted_manifest: Manifest | None,
+        *,
+        provider_backend_id: str,
+    ) -&gt; SandboxSessionState:
+        """Restore redacted mount authority from an exact current trusted manifest."""
+
+        if not self.mount_authority_redacted:
+            return self
+        if trusted_manifest is None:
+            raise ValueError(
+                "Sandbox session state contains redacted cloud mount credentials and requires "
+                "a current trusted manifest before resume"
+            )
+
+        from .._mount_security import rebind_manifest_mount_authority
+
+        rebound_manifest = rebind_manifest_mount_authority(
+            self.manifest,
+            trusted_manifest,
+            provider_backend_id=provider_backend_id,
+        )
+        rebound = self.model_copy(update={"manifest": rebound_manifest})
+        rebound._mount_authority_redacted = False
+        rebound._mount_authority_rebound = True
+        return rebound
+
+    @redact_mount_error_data_sync
+    def assert_path_grants_rebound(self) -&gt; None:
+        from .._mount_security import validate_manifest_mount_credential_boundaries
+
+        validate_manifest_mount_credential_boundaries(
+            self.manifest,
+            provider_backend_id=self.type,
+        )
+
+        if self.mount_authority_redacted:
+            raise ValueError(
+                "Sandbox session state with cloud mount credentials cannot be resumed; "
+                "resume through Runner with the current trusted manifest"
+            )
+        if not self.path_grants_require_rebind:
+            return
+        raise ValueError(
+            "Sandbox session state path grants must be rebound from a current trusted manifest "
+            "before resume; resume through Runner with SandboxRunConfig.manifest"
+        )
+
+    @model_serializer(mode="wrap")
+    def _serialize_always_include_defaults(self, handler: Any) -&gt; dict[str, Any]:
+        from ...exceptions import _raise_data_redacted_error
+        from .._mount_security import (
+            REDACTED_MOUNT_AUTHORITY_KEY,
+            _manifest_has_configured_mount_authority,
+            _manifest_mount_provenance_error,
+            _mark_mount_validation_error,
+            _redact_mount_serialization_error,
+            sanitize_raw_manifest_mount_authority,
+        )
+
+        data: dict[str, Any] | None = None
+        safe_error: BaseException | None = None
+        provenance_error = _manifest_mount_provenance_error(self.manifest)
+        if provenance_error is not None:
+            _mark_mount_validation_error(provenance_error)
+            safe_error = provenance_error
+        else:
+            try:
+                data = handler(self)
+                sanitized_manifest, mount_authority_redacted = (
+                    sanitize_raw_manifest_mount_authority(
+                        cast(dict[str, Any], data).get("manifest")
+                    )
+                )
+            except BaseException as error:
+                if not _manifest_has_configured_mount_authority(self.manifest):
+                    raise
+                safe_error = _redact_mount_serialization_error(error)
+
+        if safe_error is not None:
+            data = None
+            self = cast(Any, None)
+            _raise_data_redacted_error(safe_error)
+
+        assert data is not None
+        if "manifest" in data:
+            data["manifest"] = sanitized_manifest
+        requires_mount_authority_rebind = mount_authority_redacted or self.mount_authority_redacted
+        if requires_mount_authority_rebind:
+            data[REDACTED_MOUNT_AUTHORITY_KEY] = True
+        if self.type:
+            data["type"] = self.type
+        if self.session_id:
+            data["session_id"] = self.session_id
+        self._sanitize_persisted_provider_identity(
+            data,
+            mount_authority_redacted=requires_mount_authority_rebind,
+        )
+        return data
+
+    @model_validator(mode="wrap")
+    @classmethod
+    def _restore_mount_authority_marker(cls, value: Any, handler: Any) -&gt; SandboxSessionState:
+        from ...exceptions import (
+            _raise_data_redacted_error,
+            _replace_data_redacted_process_control_error,
+        )
+        from .._mount_security import (
+            REDACTED_MOUNT_AUTHORITY_KEY,
+            _manifest_has_configured_mount_authority,
+            _redact_mount_state_validation_error,
+            sanitize_raw_session_state_mount_authority,
+        )
+
+        marker = False
+        state: SandboxSessionState | None = None
+        sanitized: object = None
+        safe_error: BaseException | None = None
+        redact_failure = True
+        try:
+            if isinstance(value, Mapping):
+                marker = value.get(REDACTED_MOUNT_AUTHORITY_KEY) is True
+            if (
+                isinstance(value, Mapping)
+                and "manifest" in value
+                and not isinstance(value.get("manifest"), Manifest)
+            ):
+                sanitized, redacted = sanitize_raw_session_state_mount_authority(value)
+                marker = marker or redacted
+                redact_failure = marker
+                state = handler(sanitized)
+            else:
+                manifest = value.get("manifest") if isinstance(value, Mapping) else None
+                redact_failure = marker or (
+                    isinstance(manifest, Manifest)
+                    and _manifest_has_configured_mount_authority(manifest)
+                )
+                state = handler(value)
+        except BaseException as error:
+            safe_error = _replace_data_redacted_process_control_error(error)
+            if safe_error is None and not redact_failure:
+                raise
+            if isinstance(value, dict):
+                value.clear()
+            if isinstance(sanitized, dict):
+                sanitized.clear()
+            if safe_error is None:
+                safe_error = _redact_mount_state_validation_error(
+                    error,
+                    message="sandbox session state payload is invalid",
+                )
+
+        if safe_error is not None:
+            value = cast(Any, None)
+            sanitized = None
+            _raise_data_redacted_error(safe_error)
+
+        assert state is not None
+        if marker:
+            state._mount_authority_redacted = True
+        return state
+
+    @field_validator("snapshot", mode="before")
+    @classmethod
+    def _coerce_snapshot(cls, value: object) -&gt; SnapshotBase:
+        return SnapshotBase.parse(value)
+
+    @field_validator("exposed_ports", mode="before")
+    @classmethod
+    def _coerce_exposed_ports(cls, value: object) -&gt; tuple[int, ...]:
+        if value is None:
+            return ()
+        if isinstance(value, int):
+            ports: Iterable[object] = (value,)
+        elif isinstance(value, Iterable) and not isinstance(value, str | bytes | bytearray):
+            ports = value
+        else:
+            raise TypeError("exposed_ports must be an iterable of TCP port integers")
+
+        normalized: list[int] = []
+        seen: set[int] = set()
+        for port in ports:
+            if not isinstance(port, int):
+                raise TypeError("exposed_ports must contain integers")
+            if port &lt; 1 or port &gt; 65535:
+                raise ValueError("exposed_ports entries must be between 1 and 65535")
+            if port in seen:
+                continue
+            seen.add(port)
+            normalized.append(port)
+        return tuple(normalized)
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.session.sandbox_session_state.SandboxSessionState.mount_authority_rebound" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">mount_authority_rebound</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>mount_authority_rebound: bool
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Liệu cấu trúc liên kết gắn kết bền bỉ có được phục hồi từ cấu hình đáng tin cậy hiện tại hay không.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.session.sandbox_session_state.SandboxSessionState.__pydantic_init_subclass__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">__pydantic_init_subclass__</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>__pydantic_init_subclass__(**kwargs: Any) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tự động đăng ký mọi lớp con theo mặc định của trường <code>type</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/sandbox_session_state.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def __pydantic_init_subclass__(cls, **kwargs: Any) -&gt; None:
+    """Auto-register every subclass by its ``type`` field default."""
+    super().__pydantic_init_subclass__(**kwargs)
+
+    type_field = cls.model_fields.get("type")
+    if type_field is None:
+        return
+
+    annotation = type_field.annotation
+    if get_origin(annotation) is not Literal:
+        return
+
+    args = get_args(annotation)
+    if not args:
+        return
+
+    type_default = type_field.default
+    if not isinstance(type_default, str) or type_default == "":
+        return
+
+    SandboxSessionState._subclass_registry[type_default] = cls
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.session.sandbox_session_state.SandboxSessionState.parse" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">phân tích cú pháp</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>parse(payload: object) -&gt; SandboxSessionState
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải tuần tự hóa <em>tải trọng</em> vào đúng lớp con đã đăng ký.</p>
+<p>Chấp nhận phiên bản <code>SandboxSessionState</code> (được trả về nguyên trạng nếu đã là lớp con hoặc được nâng cấp qua <code>model_dump</code> -&gt; tra cứu sổ đăng ký nếu đó là phiên bản cơ sở trống) hoặc <code>dict</code> đơn giản.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/sandbox_session_state.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def parse(cls, payload: object) -&gt; SandboxSessionState:
+    """Deserialize *payload* into the correct registered subclass.
+
+    Accepts a ``SandboxSessionState`` instance (returned as-is if already a
+    subclass, or upgraded via ``model_dump`` -&gt; registry lookup if it is a
+    bare base instance) or a plain ``dict``.
+    """
+    if isinstance(payload, SandboxSessionState):
+        if type(payload) is not SandboxSessionState:
+            return payload
+        payload = payload.model_dump()
+
+    if isinstance(payload, dict):
+        from ...exceptions import (
+            _raise_data_redacted_error,
+            _replace_data_redacted_process_control_error,
+        )
+        from .._mount_security import (
+            _redact_mount_state_validation_error,
+            sanitize_raw_session_state_mount_authority,
+        )
+
+        safe_error: BaseException | None = None
+        sanitized: object = None
+        state_type: object = None
+        subclass: SessionStateClass | None = None
+        try:
+            sanitized, _redacted = sanitize_raw_session_state_mount_authority(payload)
+            if not isinstance(sanitized, dict):
+                raise ValueError("sandbox session state payload has an invalid shape")
+            payload = sanitized
+            state_type = payload.get("type")
+            if not isinstance(state_type, str):
+                raise ValueError("sandbox session state payload must include a string `type`")
+
+            subclass = SandboxSessionState._subclass_registry.get(state_type)
+            if subclass is None:
+                raise ValueError("unknown sandbox session state type")
+
+            return cls._mark_persisted_path_grants(
+                subclass.model_validate(payload),
+                payload=payload,
+            )
+        except BaseException as error:
+            payload.clear()
+            if isinstance(sanitized, dict):
+                sanitized.clear()
+            safe_error = _replace_data_redacted_process_control_error(error)
+            if safe_error is None:
+                safe_error = _redact_mount_state_validation_error(
+                    error,
+                    message="sandbox session state payload is invalid",
+                )
+
+        payload = cast(Any, None)
+        sanitized = None
+        state_type = None
+        subclass = None
+        assert safe_error is not None
+        _raise_data_redacted_error(safe_error)
+
+    payload = cast(Any, None)
+    raise TypeError("session state payload must be a SandboxSessionState or dict")
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.session.sandbox_session_state.SandboxSessionState.model_validate_json" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">model_validate_json</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>model_validate_json(
+    json_data: str | bytes | bytearray,
+    *,
+    strict: bool | None = None,
+    extra: Literal["allow", "ignore", "forbid"]
+    | None = None,
+    context: Any | None = None,
+    by_alias: bool | None = None,
+    by_name: bool | None = None,
+) -&gt; Self
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xác thực JSON mà không giữ lại dữ liệu đầu vào không đúng định dạng do lỗi công khai.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/sandbox_session_state.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def model_validate_json(
+    cls,
+    json_data: str | bytes | bytearray,
+    *,
+    strict: bool | None = None,
+    extra: Literal["allow", "ignore", "forbid"] | None = None,
+    context: Any | None = None,
+    by_alias: bool | None = None,
+    by_name: bool | None = None,
+) -&gt; Self:
+    """Validate JSON without retaining malformed input in a public error."""
+
+    from ...exceptions import (
+        _raise_data_redacted_error,
+        _replace_data_redacted_process_control_error,
+    )
+    from .._mount_security import _redact_mount_state_validation_error
+
+    decoded: object = None
+    safe_error: BaseException | None = None
+    try:
+        decoded = json.loads(json_data)
+    except BaseException as error:
+        safe_error = _replace_data_redacted_process_control_error(error)
+        if safe_error is None:
+            safe_error = _redact_mount_state_validation_error(
+                error,
+                message="sandbox session state JSON is invalid",
+            )
+
+    if safe_error is not None:
+        if isinstance(decoded, dict | list):
+            decoded.clear()
+        decoded = None
+        json_data = cast(Any, None)
+        _raise_data_redacted_error(safe_error)
+
+    decoded = None
+    try:
+        return super().model_validate_json(
+            json_data,
+            strict=strict,
+            extra=extra,
+            context=context,
+            by_alias=by_alias,
+            by_name=by_name,
+        )
+    except BaseException as error:
+        safe_error = _replace_data_redacted_process_control_error(error)
+        json_data = cast(Any, None)
+        if safe_error is not None:
+            _raise_data_redacted_error(safe_error)
+        if isinstance(error, Exception):
+            raise
+        safe_error = _redact_mount_state_validation_error(
+            error,
+            message="sandbox session state JSON is invalid",
+        )
+        _raise_data_redacted_error(safe_error)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.session.sandbox_session_state.SandboxSessionState.rebind_persisted_path_grants" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">rebind_persisted_path_grants</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>rebind_persisted_path_grants(
+    trusted_manifest: Manifest | None,
+) -&gt; SandboxSessionState
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thay thế các cấp phép đường dẫn liên tục bằng các cấp phép từ cấu hình đáng tin cậy hiện tại.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/sandbox_session_state.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def rebind_persisted_path_grants(
+    self,
+    trusted_manifest: Manifest | None,
+) -&gt; SandboxSessionState:
+    """Replace persisted path grants with grants from current trusted configuration."""
+
+    if not self.path_grants_require_rebind:
+        return self
+    if trusted_manifest is None:
+        raise ValueError(
+            "Sandbox session state contains path grants that require a current trusted "
+            "manifest before resume"
+        )
+
+    trusted_host_path_grant_paths = {
+        grant.path
+        for grant in trusted_manifest.extra_path_grants
+        if grant.host_path is not None
+    }
+    missing_host_paths = [
+        path
+        for path in self.path_grants_require_rebind
+        if path not in trusted_host_path_grant_paths
+    ]
+    if missing_host_paths:
+        raise ValueError(
+            "Sandbox session state requires current trusted host_path values for these "
+            f"path grants: {', '.join(missing_host_paths)}"
+        )
+
+    rebound_manifest = self.manifest.model_copy(
+        update={
+            "extra_path_grants": tuple(
+                grant.model_copy() for grant in trusted_manifest.extra_path_grants
+            )
+        },
+    )
+    rebound = self.model_copy(update={"manifest": rebound_manifest})
+    rebound._path_grants_require_rebind = ()
+    return rebound
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.session.sandbox_session_state.SandboxSessionState.rebind_persisted_mount_authority" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">rebind_persisted_mount_authority</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>rebind_persisted_mount_authority(
+    trusted_manifest: Manifest | None,
+    *,
+    provider_backend_id: str,
+) -&gt; SandboxSessionState
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Khôi phục quyền gắn kết đã được xử lý lại từ một bảng kê khai đáng tin cậy hiện tại.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/sandbox_session_state.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@redact_mount_error_data_sync
+def rebind_persisted_mount_authority(
+    self,
+    trusted_manifest: Manifest | None,
+    *,
+    provider_backend_id: str,
+) -&gt; SandboxSessionState:
+    """Restore redacted mount authority from an exact current trusted manifest."""
+
+    if not self.mount_authority_redacted:
+        return self
+    if trusted_manifest is None:
+        raise ValueError(
+            "Sandbox session state contains redacted cloud mount credentials and requires "
+            "a current trusted manifest before resume"
+        )
+
+    from .._mount_security import rebind_manifest_mount_authority
+
+    rebound_manifest = rebind_manifest_mount_authority(
+        self.manifest,
+        trusted_manifest,
+        provider_backend_id=provider_backend_id,
+    )
+    rebound = self.model_copy(update={"manifest": rebound_manifest})
+    rebound._mount_authority_redacted = False
+    rebound._mount_authority_rebound = True
+    return rebound
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/sandbox/session/sandbox_session_state/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/sandbox/session/sandbox_session_state/">Bản nguồn đã dùng</a> · <a href="../../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../../ref/sandbox/session/sandbox_session/"><small>← Trang trước</small>SandboxSession</a><a href="../../../../ref/sandbox/sandboxes/unix_local/"><small>Trang tiếp →</small>Sandbox Unix cục bộ</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

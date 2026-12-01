@@ -1,0 +1,2698 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cấu hình lần chạy · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Dùng một cấu hình chạy chung cho buổi đánh giá nhiều agent. Gắn cùng tên workflow để dễ đối chiếu các trace liên quan.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../tai-lieu/">Tài liệu</a> / <a href="../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent · 40 / 135</p><h1 id="run-config">Cấu hình lần chạy</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../muc-luc/#extensions">Extensions</a><a href="../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Dùng một cấu hình chạy chung cho buổi đánh giá nhiều agent. Gắn cùng tên workflow để dễ đối chiếu các trace liên quan.</p><pre tabindex="0"><code>from agents import RunConfig
+
+cau_hinh = RunConfig(workflow_name=&quot;Tra cứu đơn thử nghiệm&quot;)
+print(cau_hinh.workflow_name)</code></pre><p><strong>Quan sát.</strong> Chương trình in tên workflow. Truyền run_config=cau_hinh vào Runner khi muốn dùng cấu hình đó cho một lần chạy.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.run_config"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.run_config.ModelInputData" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ModelInputData</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Vùng chứa dữ liệu sẽ được gửi đến mô hình.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/run_config.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class ModelInputData:
+    """Container for the data that will be sent to the model."""
+
+    input: list[TResponseInputItem]
+    instructions: str | None
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.run_config.CallModelData" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">CallModelData</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>Generic[TContext]</code></p>
+
+
+
+        <p>Dữ liệu được chuyển tới <code>RunConfig.call_model_input_filter</code> trước lệnh gọi mô hình.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/run_config.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class CallModelData(Generic[TContext]):
+    """Data passed to `RunConfig.call_model_input_filter` prior to model call."""
+
+    model_data: ModelInputData
+    agent: Agent[TContext]
+    context: TContext | None
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.run_config.ToolErrorFormatterArgs" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ToolErrorFormatterArgs</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>Generic[TContext]</code></p>
+
+
+
+        <p>Dữ liệu được chuyển tới <code>RunConfig.tool_error_formatter</code> lệnh gọi lại.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/run_config.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class ToolErrorFormatterArgs(Generic[TContext]):
+    """Data passed to ``RunConfig.tool_error_formatter`` callbacks."""
+
+    kind: Literal["approval_rejected", "tool_not_found", "tool_exception"]
+    """The category of tool error being formatted."""
+
+    tool_type: Literal["function", "computer", "shell", "apply_patch", "custom"]
+    """The tool runtime that produced the error."""
+
+    tool_name: str
+    """The name of the tool that produced the error."""
+
+    call_id: str
+    """The unique tool call identifier."""
+
+    default_message: str
+    """The SDK default message for this error kind."""
+
+    run_context: RunContextWrapper[TContext]
+    """The active run context for the current execution."""
+
+    error: Exception | None = None
+    """The original exception for ``tool_exception``; otherwise ``None``.
+
+    This exception can contain sensitive data. Return only application-approved details;
+    the SDK does not include the original exception in handled-error traces for this policy.
+    """
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.ToolErrorFormatterArgs.kind" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">loại</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>kind: Literal[
+    "approval_rejected", "tool_not_found", "tool_exception"
+]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Loại lỗi công cụ đang được định dạng.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.ToolErrorFormatterArgs.tool_type" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_type</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_type: Literal[
+    "function", "computer", "shell", "apply_patch", "custom"
+]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thời gian chạy công cụ đã tạo ra lỗi.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.ToolErrorFormatterArgs.tool_name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_name</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_name: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tên của công cụ gây ra lỗi.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.ToolErrorFormatterArgs.call_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">call_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>call_id: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mã định danh cuộc gọi công cụ duy nhất.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.ToolErrorFormatterArgs.default_message" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">default_message</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>default_message: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông báo mặc định SDK cho loại lỗi này.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.ToolErrorFormatterArgs.run_context" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">run_context</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>run_context: RunContextWrapper[TContext]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Bối cảnh chạy hiện hoạt cho quá trình thực thi hiện tại.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.ToolErrorFormatterArgs.error" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">lỗi</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>error: Exception | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Ngoại lệ ban đầu cho <code>tool_exception</code>; nếu không thì <code>None</code>.</p>
+<p>Ngoại lệ này có thể chứa dữ liệu nhạy cảm. Chỉ trả lại các chi tiết đã được ứng dụng phê duyệt; SDK không đưa ngoại lệ ban đầu vào dấu vết lỗi được xử lý cho chính sách này.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.run_config.OutputGuardrailBlockedMessageArgs" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">OutputGuardrailBlockedMessageArgs</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>Generic[TContext]</code></p>
+
+
+
+        <p>Dữ liệu được chuyển tới các trình định dạng tin nhắn bị chặn ở quy tắc kiểm tra đầu ra.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/run_config.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class OutputGuardrailBlockedMessageArgs(Generic[TContext]):
+    """Data passed to output guardrail blocked-message formatters."""
+
+    default_message: str
+    """The SDK default data-free placeholder."""
+
+    guardrail_name: str
+    """The name of the output guardrail that triggered the tripwire."""
+
+    agent: Agent[Any]
+    """The agent whose final output was rejected."""
+
+    run_context: RunContextWrapper[TContext]
+    """The active run context wrapper."""
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.OutputGuardrailBlockedMessageArgs.default_message" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">default_message</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>default_message: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Phần giữ chỗ không có dữ liệu mặc định của SDK.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.OutputGuardrailBlockedMessageArgs.guardrail_name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">guardrail_name</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>guardrail_name: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tên của quy tắc kiểm tra bảo vệ đầu ra đã kích hoạt dây ba chân.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.OutputGuardrailBlockedMessageArgs.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent có đầu ra cuối cùng bị từ chối.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.OutputGuardrailBlockedMessageArgs.run_context" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">run_context</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>run_context: RunContextWrapper[TContext]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trình bao bọc bối cảnh chạy đang hoạt động.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.run_config.ToolExecutionConfig" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ToolExecutionConfig</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Cài đặt thực thi phía SDK được nhóm cho các lệnh gọi công cụ cục bộ.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/run_config.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class ToolExecutionConfig:
+    """Grouped SDK-side execution settings for local tool calls."""
+
+    max_function_tool_concurrency: int | None = None
+    """Maximum number of local function tool calls to execute concurrently.
+
+    Set to `None` to preserve the default behavior, which starts all function tool calls
+    emitted in a turn. This does not change provider-side `parallel_tool_calls` behavior.
+    """
+
+    pre_approval_tool_input_guardrails: bool = False
+    """Run function tool input guardrails before emitting a pending approval interruption.
+
+    The same guardrails still run again immediately before tool execution after approval.
+    """
+
+    def __post_init__(self) -&gt; None:
+        if self.max_function_tool_concurrency is not None and (
+            self.max_function_tool_concurrency &lt; 1
+        ):
+            raise ValueError("tool_execution.max_function_tool_concurrency must be at least 1")
+        if not isinstance(self.pre_approval_tool_input_guardrails, bool):
+            raise ValueError("tool_execution.pre_approval_tool_input_guardrails must be a bool")
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.ToolExecutionConfig.max_function_tool_concurrency" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">max_function_tool_concurrency</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>max_function_tool_concurrency: int | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Số lượng lệnh gọi công cụ chức năng cục bộ tối đa để thực thi đồng thời.</p>
+<p>Đặt thành <code>None</code> để duy trì hành vi mặc định, bắt đầu tất cả lệnh gọi công cụ chức năng được phát ra trong một lượt. Điều này không thay đổi hành vi <code>parallel_tool_calls</code> phía nhà cung cấp.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.ToolExecutionConfig.pre_approval_tool_input_guardrails" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">pre_approval_tool_input_guardrails</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>pre_approval_tool_input_guardrails: bool = False
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chạy các quy tắc kiểm tra đầu vào của công cụ chức năng trước khi phát ra sự gián đoạn đang chờ phê duyệt.</p>
+<p>Các quy tắc kiểm tra tương tự vẫn chạy lại ngay trước khi thực hiện công cụ sau khi được phê duyệt.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.run_config.SandboxConcurrencyLimits" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">SandboxConcurrencyLimits</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Giới hạn đồng thời cho công việc hiện thực hóa sandbox.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/run_config.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class SandboxConcurrencyLimits:
+    """Concurrency limits for sandbox materialization work."""
+
+    manifest_entries: int | None = DEFAULT_MAX_MANIFEST_ENTRY_CONCURRENCY
+    """Maximum number of manifest entries to materialize concurrently per sandbox session.
+
+    Set to `None` to disable this manifest entry limit.
+    """
+
+    local_dir_files: int | None = DEFAULT_MAX_LOCAL_DIR_FILE_CONCURRENCY
+    """Maximum number of files to copy concurrently for each local_dir manifest entry.
+
+    Set to `None` to disable this per-local-dir file copy limit.
+    """
+
+    def validate(self) -&gt; None:
+        if self.manifest_entries is not None and self.manifest_entries &lt; 1:
+            raise ValueError("concurrency_limits.manifest_entries must be at least 1")
+        if self.local_dir_files is not None and self.local_dir_files &lt; 1:
+            raise ValueError("concurrency_limits.local_dir_files must be at least 1")
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.SandboxConcurrencyLimits.manifest_entries" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">manifest_entries</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>manifest_entries: int | None = (
+    DEFAULT_MAX_MANIFEST_ENTRY_CONCURRENCY
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Số mục nhập tệp kê khai tối đa cần thực hiện đồng thời trên mỗi phiên sandbox.</p>
+<p>Đặt thành <code>None</code> để tắt giới hạn mục nhập tệp kê khai này.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.SandboxConcurrencyLimits.local_dir_files" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">local_dir_files</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>local_dir_files: int | None = (
+    DEFAULT_MAX_LOCAL_DIR_FILE_CONCURRENCY
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Số lượng tệp tối đa cần sao chép đồng thời cho mỗi mục nhập tệp kê khai local_dir.</p>
+<p>Đặt thành <code>None</code> để tắt giới hạn sao chép tệp trên mỗi thư mục cục bộ này.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.run_config.SandboxArchiveLimits" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">SandboxArchiveLimits</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Giới hạn tài nguyên để trích xuất kho lưu trữ sandbox.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/run_config.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class SandboxArchiveLimits:
+    """Resource limits for sandbox archive extraction."""
+
+    max_input_bytes: int | None = DEFAULT_MAX_ARCHIVE_INPUT_BYTES
+    """Maximum archive input bytes accepted by `BaseSandboxSession.extract()`.
+
+    Set to `None` to disable this input-size limit.
+    """
+
+    max_extracted_bytes: int | None = DEFAULT_MAX_ARCHIVE_EXTRACTED_BYTES
+    """Maximum declared bytes that an archive may extract.
+
+    Set to `None` to disable this extracted-size limit.
+    """
+
+    max_members: int | None = DEFAULT_MAX_ARCHIVE_MEMBERS
+    """Maximum number of extractable archive members.
+
+    Set to `None` to disable this member-count limit.
+    """
+
+    def __post_init__(self) -&gt; None:
+        self.validate()
+
+    def validate(self) -&gt; None:
+        if self.max_input_bytes is not None and self.max_input_bytes &lt; 1:
+            raise ValueError("archive_limits.max_input_bytes must be at least 1")
+        if self.max_extracted_bytes is not None and self.max_extracted_bytes &lt; 1:
+            raise ValueError("archive_limits.max_extracted_bytes must be at least 1")
+        if self.max_members is not None and self.max_members &lt; 1:
+            raise ValueError("archive_limits.max_members must be at least 1")
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.SandboxArchiveLimits.max_input_bytes" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">max_input_bytes</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>max_input_bytes: int | None = (
+    DEFAULT_MAX_ARCHIVE_INPUT_BYTES
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Số byte đầu vào lưu trữ tối đa được chấp nhận bởi <code>BaseSandboxSession.extract()</code>.</p>
+<p>Đặt thành <code>None</code> để tắt giới hạn kích thước đầu vào này.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.SandboxArchiveLimits.max_extracted_bytes" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">max_extracted_bytes</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>max_extracted_bytes: int | None = (
+    DEFAULT_MAX_ARCHIVE_EXTRACTED_BYTES
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Số byte khai báo tối đa mà kho lưu trữ có thể trích xuất.</p>
+<p>Đặt thành <code>None</code> để tắt giới hạn kích thước được trích xuất này.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.SandboxArchiveLimits.max_members" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">max_members</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>max_members: int | None = DEFAULT_MAX_ARCHIVE_MEMBERS
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Số lượng thành viên lưu trữ có thể trích xuất tối đa.</p>
+<p>Đặt thành <code>None</code> để tắt giới hạn số lượng thành viên này.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.run_config.SandboxRunConfig" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">SandboxRunConfig</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Cấu hình thời gian chạy sandbox được nhóm cho <code>Runner</code>.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/run_config.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class SandboxRunConfig:
+    """Grouped sandbox runtime configuration for `Runner`."""
+
+    client: BaseSandboxClient[Any] | None = None
+    """Sandbox client used to create or resume sandbox sessions."""
+
+    options: Any | None = None
+    """Sandbox-client-specific options used when creating a fresh session."""
+
+    session: BaseSandboxSession | None = None
+    """Live sandbox session override for the current process."""
+
+    session_state: SandboxSessionState | None = None
+    """Explicit sandbox session state to resume from when not using `RunState` payloads."""
+
+    manifest: Manifest | None = None
+    """Optional sandbox manifest override for fresh session creation.
+
+    Dictionary inputs cannot authorize local host sources or extra path grants. Configure
+    these on a trusted `Manifest` instance after validating the host paths in application code.
+    """
+
+    snapshot: SnapshotSpec | SnapshotBase | None = None
+    """Optional sandbox snapshot used for fresh session creation."""
+
+    concurrency_limits: SandboxConcurrencyLimits = field(default_factory=SandboxConcurrencyLimits)
+    """Concurrency limits for sandbox materialization work."""
+
+    archive_limits: SandboxArchiveLimits | None = None
+    """Resource limits for sandbox archive extraction.
+
+    Set to `None` to preserve the default behavior with no SDK archive resource limits.
+    Use `SandboxArchiveLimits()` to enable SDK defaults.
+    """
+
+    cwd: str | PurePath | None = None
+    """Optional model-facing working directory relative to the sandbox workspace root.
+
+    Relative paths used by the built-in `exec_command`, `view_image`, and `apply_patch` tools
+    resolve from this directory. Custom path-bearing capabilities must apply their bound
+    `SandboxWorkspaceScope` explicitly. The directory must exist and be accessible to the
+    configured sandbox user when the runner validates `cwd`; for a fresh session, the runner
+    materializes the manifest before that validation.
+    This setting changes relative-path resolution only. It does not confine the run to `cwd`,
+    prevent access to other paths allowed by the shared session's workspace policy, change
+    `Manifest.root`, or change direct `BaseSandboxSession` path behavior.
+    """
+
+    if TYPE_CHECKING:
+
+        def __init__(
+            self,
+            client: BaseSandboxClient[Any] | None = None,
+            options: Any | None = None,
+            session: BaseSandboxSession | None = None,
+            session_state: SandboxSessionState | None = None,
+            manifest: Manifest | dict[str, Any] | None = None,
+            snapshot: SnapshotSpec | SnapshotBase | dict[str, Any] | None = None,
+            concurrency_limits: SandboxConcurrencyLimits | dict[str, Any] = ...,
+            archive_limits: SandboxArchiveLimits | dict[str, Any] | None = None,
+            cwd: str | PurePath | None = None,
+        ) -&gt; None: ...
+
+    def __post_init__(self) -&gt; None:
+        if self.cwd is not None:
+            from .sandbox.workspace_paths import normalize_sandbox_cwd
+
+            self.cwd = normalize_sandbox_cwd(self.cwd).as_posix()
+        if isinstance(self.manifest, dict):
+            from .sandbox.manifest import _coerce_manifest
+
+            self.manifest = _coerce_manifest(self.manifest, parameter_name="sandbox.manifest")
+        if isinstance(self.snapshot, dict):
+            from .sandbox.snapshot import SnapshotBase, SnapshotSpecUnion
+
+            if "id" in self.snapshot:
+                self.snapshot = SnapshotBase.parse(self.snapshot)
+            else:
+                self.snapshot = TypeAdapter(SnapshotSpecUnion).validate_python(self.snapshot)
+        if isinstance(self.options, dict) and self.client is not None:
+            from .sandbox.session.sandbox_client import BaseSandboxClientOptions
+
+            options_type = BaseSandboxClientOptions._options_class_for_type(self.client.backend_id)
+            if options_type is not None:
+                options = self.options
+                explicit_type = options.get("type")
+                if explicit_type is not None and explicit_type != self.client.backend_id:
+                    raise ValueError(
+                        f"sandbox.options type `{explicit_type}` does not match selected "
+                        f"sandbox client backend `{self.client.backend_id}`"
+                    )
+                if "type" not in options:
+                    options = {
+                        **options,
+                        "type": options_type.model_fields["type"].default,
+                    }
+                self.options = coerce_pydantic_config(
+                    options,
+                    options_type,
+                    parameter_name="sandbox.options",
+                )
+            elif self.client.backend_id == "blaxel":
+                from .extensions.sandbox.blaxel.sandbox import (
+                    BlaxelSandboxClient,
+                    BlaxelSandboxClientOptions,
+                )
+
+                if isinstance(self.client, BlaxelSandboxClient):
+                    self.options = coerce_dataclass_config(
+                        self.options,
+                        BlaxelSandboxClientOptions,
+                        parameter_name="sandbox.options",
+                    )
+        self.concurrency_limits = coerce_dataclass_config(
+            self.concurrency_limits,
+            _declared_dataclass_type(
+                type(self),
+                "concurrency_limits",
+                SandboxConcurrencyLimits,
+            ),
+            parameter_name="sandbox.concurrency_limits",
+        )
+        if self.archive_limits is not None:
+            self.archive_limits = coerce_dataclass_config(
+                self.archive_limits,
+                _declared_dataclass_type(
+                    type(self),
+                    "archive_limits",
+                    SandboxArchiveLimits,
+                ),
+                parameter_name="sandbox.archive_limits",
+            )
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.SandboxRunConfig.client" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">khách hàng</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>client: BaseSandboxClient[Any] | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Ứng dụng khách sandbox được sử dụng để tạo hoặc tiếp tục các phiên sandbox.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.SandboxRunConfig.options" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tùy chọn</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>options: Any | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Các tùy chọn dành riêng cho máy khách Sandbox được sử dụng khi tạo phiên mới.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.SandboxRunConfig.session" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">phiên</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>session: BaseSandboxSession | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Ghi đè phiên sandbox trực tiếp cho quy trình hiện tại.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.SandboxRunConfig.session_state" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">session_state</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>session_state: SandboxSessionState | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trạng thái phiên sandbox rõ ràng sẽ tiếp tục khi không sử dụng tải trọng <code>RunState</code>.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.SandboxRunConfig.manifest" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">biểu hiện</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>manifest: Manifest | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Ghi đè bảng kê khai sandbox tùy chọn để tạo phiên mới.</p>
+<p>Đầu vào từ điển không thể ủy quyền các nguồn máy chủ cục bộ hoặc cấp đường dẫn bổ sung. Định cấu hình những thứ này trên phiên bản <code>Manifest</code> đáng tin cậy sau khi xác thực đường dẫn máy chủ trong mã ứng dụng.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.SandboxRunConfig.snapshot" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">ảnh chụp nhanh</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>snapshot: SnapshotSpec | SnapshotBase | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Ảnh chụp nhanh sandbox tùy chọn được sử dụng để tạo phiên mới.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.SandboxRunConfig.concurrency_limits" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">concurrency_limits</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>concurrency_limits: SandboxConcurrencyLimits = field(
+    default_factory=SandboxConcurrencyLimits
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giới hạn đồng thời cho công việc hiện thực hóa sandbox.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.SandboxRunConfig.archive_limits" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">archive_limits</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>archive_limits: SandboxArchiveLimits | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giới hạn tài nguyên để trích xuất kho lưu trữ sandbox.</p>
+<p>Đặt thành <code>None</code> để duy trì hành vi mặc định mà không có giới hạn tài nguyên lưu trữ SDK. Sử dụng <code>SandboxArchiveLimits()</code> để bật mặc định SDK.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.SandboxRunConfig.cwd" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">cwd</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>cwd: str | PurePath | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thư mục làm việc đối diện với mô hình tùy chọn liên quan đến thư mục gốc của không gian làm việc sandbox.</p>
+<p>Các đường dẫn tương đối được sử dụng bởi các công cụ <code>exec_command</code>, <code>view_image</code> và <code>apply_patch</code> tích hợp sẽ phân giải từ thư mục này. Các khả năng mang đường dẫn tùy chỉnh phải áp dụng ràng buộc <code>SandboxWorkspaceScope</code> của chúng một cách rõ ràng. Thư mục phải tồn tại và người dùng sandbox đã định cấu hình có thể truy cập được khi runner xác thực <code>cwd</code>; đối với một phiên mới, trình chạy sẽ cụ thể hóa bảng kê khai trước lần xác thực đó. Cài đặt này chỉ thay đổi độ phân giải đường dẫn tương đối. Nó không giới hạn việc chạy đến <code>cwd</code>, ngăn chặn quyền truy cập vào các đường dẫn khác được chính sách không gian làm việc của phiên chia sẻ cho phép, thay đổi <code>Manifest.root</code> hoặc thay đổi hành vi đường dẫn <code>BaseSandboxSession</code> trực tiếp.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.run_config.RunConfig" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RunConfig</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Định cấu hình cài đặt cho toàn bộ hoạt động của agent.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/run_config.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RunConfig:
+    """Configures settings for the entire agent run."""
+
+    model: str | Model | None = None
+    """The model to use for the entire agent run. If set, will override the model set on every
+    agent. The model_provider passed in below must be able to resolve this model name.
+    """
+
+    model_provider: ModelProvider = field(default_factory=MultiProvider)
+    """The model provider to use when looking up string model names. Defaults to OpenAI."""
+
+    model_settings: ModelSettings | None = None
+    """Configure global model settings. Any non-null values will override the agent-specific model
+    settings. Accepts a ``ModelSettings`` instance or a dictionary containing its fields.
+    """
+
+    handoff_input_filter: HandoffInputFilter | None = None
+    """A global input filter to apply to all handoffs. If `Handoff.input_filter` is set, then that
+    will take precedence. The input filter allows you to edit the inputs that are sent to the new
+    agent. See the documentation in `Handoff.input_filter` for more details. Server-managed
+    conversations (`conversation_id`, `previous_response_id`, or `auto_previous_response_id`)
+    do not support handoff input filters.
+    """
+
+    nest_handoff_history: bool = False
+    """Opt-in beta: compact prior run history into ordered assistant summary segments while
+    preserving lossless message items in their original positions. This is disabled by default
+    while we stabilize nested handoffs; set to True to enable the compacted transcript behavior.
+    Nesting does not redact sensitive data: tool arguments and outputs can remain in summary text.
+    An explicit `Handoff.input_filter` or `RunConfig.handoff_input_filter` replaces automatic
+    nesting, even when this setting is True. To filter and nest history, the custom filter must
+    call `agents.handoffs.nest_handoff_history` itself. Sanitize `input_history`,
+    `pre_handoff_items`, and `new_items` before that call, or sanitize its returned `input_history`.
+    The helper ignores an existing `input_items` override when building nested history.
+    Server-managed conversations
+    (`conversation_id`, `previous_response_id`, or `auto_previous_response_id`) automatically
+    disable this behavior with a warning.
+    """
+
+    handoff_history_mapper: HandoffHistoryMapper | None = None
+    """Optional function that receives the normalized transcript (history + handoff items) and
+    returns the input history that should be passed to the next agent. When left as `None`, the
+    runner uses ordered summary segments around lossless message items. When supplied, the
+    function's return value is used as the exact input history. This function only runs when
+    `nest_handoff_history` is True.
+    """
+
+    input_guardrails: list[InputGuardrail[Any]] | None = None
+    """A list of input guardrails to run on the initial run input."""
+
+    output_guardrails: list[OutputGuardrail[Any]] | None = None
+    """A list of output guardrails to run on the final output of the run."""
+
+    tracing_disabled: bool = False
+    """Whether tracing is disabled for the agent run. If disabled, we will not trace the agent run.
+    """
+
+    tracing: TracingConfig | None = None
+    """Tracing configuration for this run."""
+
+    trace_include_sensitive_data: bool = field(
+        default_factory=_default_trace_include_sensitive_data
+    )
+    """Whether we include potentially sensitive data (for example: inputs/outputs of tool calls or
+    LLM generations) in traces. If False, we'll still create spans for these events, but the
+    sensitive data will not be included.
+    """
+
+    workflow_name: str = "Agent workflow"
+    """The name of the run, used for tracing. Should be a logical name for the run, like
+    "Code generation workflow" or "Customer support agent".
+    """
+
+    trace_id: str | None = None
+    """A custom trace ID to use for tracing. If not provided, we will generate a new trace ID."""
+
+    group_id: str | None = None
+    """
+    A grouping identifier to use for tracing, to link multiple traces from the same conversation
+    or process. For example, you might use a chat thread ID.
+    """
+
+    trace_metadata: dict[str, Any] | None = None
+    """
+    An optional dictionary of additional metadata to include with the trace.
+    """
+
+    session_input_callback: SessionInputCallback | None = None
+    """Defines how to handle session history when new input is provided.
+    - `None` (default): The new input is appended to the session history.
+    - `SessionInputCallback`: A custom function that receives the history and new input, and
+      returns the desired combined list of items.
+    """
+
+    call_model_input_filter: CallModelInputFilter | None = None
+    """
+    Optional callback that is invoked immediately before calling the model. It receives the current
+    agent, context and the model input (instructions and input items), and must return a possibly
+    modified `ModelInputData` to use for the model call.
+
+    This allows you to edit the input sent to the model e.g. to stay within a token limit.
+    For example, you can use this to add a system prompt to the input.
+    """
+
+    tool_error_formatter: ToolErrorFormatter | None = None
+    """Optional callback that formats tool error messages returned to the model.
+
+    Returning ``None`` falls back to the SDK default message.
+
+    For ordinary function-tool exceptions, this callback applies only when the tool uses
+    the implicit default failure handler. Explicit per-tool handlers, including ``None``
+    (propagate errors), take precedence. Tools created by ``Agent.as_tool()`` and local MCP
+    factories retain their existing ``failure_error_function`` policies; this callback
+    does not format their exceptions. Timeouts, cancellation, and schema-backed
+    program-call failures retain their existing policies. A callback failure falls back
+    to the default message. Returned messages may enter model input, history, and traces;
+    return only application-approved details.
+    """
+
+    session_settings: SessionSettings | None = None
+    """Configure session settings. Any non-null values will override the session's default
+    settings. Used to control session behavior like the number of items to retrieve.
+    """
+
+    reasoning_item_id_policy: ReasoningItemIdPolicy | None = None
+    """Controls how reasoning items are converted to next-turn model input.
+
+    - ``None`` / ``"preserve"`` keeps reasoning item IDs as-is.
+    - ``"omit"`` strips reasoning item IDs from model input built by the runner.
+    """
+
+    sandbox: SandboxRunConfig | None = None
+    """Optional sandbox runtime configuration for `SandboxAgent` execution."""
+
+    tool_execution: ToolExecutionConfig | None = None
+    """Optional SDK-side execution settings for local tool calls."""
+
+    tool_not_found_behavior: ToolNotFoundBehavior = "raise_error"
+    """Controls unresolved function tool calls emitted by the model.
+
+    - ``"raise_error"`` preserves the default behavior and raises ``ModelBehaviorError``.
+    - ``"return_error_to_model"`` returns a model-visible ``function_call_output`` error and lets
+      the run continue.
+    """
+
+    tool_name_collision_policy: ToolNameCollisionPolicy = "warn"
+    """Controls collisions between function tool and handoff names.
+
+    - ``"warn"`` logs an actionable warning and exposes only the current dispatch winner.
+    - ``"error"`` raises ``UserError`` before the model is called.
+
+    Existing strict validation for namespaced and deferred-loading tools is unchanged.
+    """
+
+    output_guardrail_blocked_message: str | OutputGuardrailBlockedMessageFormatter | None = None
+    """Customize the data-free placeholder retained for terminal tool output rejected by an
+    output guardrail.
+
+    Pass a non-empty string or a synchronous formatter that receives safe run metadata. Returning
+    ``None`` or an invalid value, or raising from the formatter, uses the SDK default. The rejected
+    output and guardrail ``output_info`` are never passed to the formatter.
+    """
+
+    if TYPE_CHECKING:
+
+        def __init__(
+            self,
+            model: str | Model | None = None,
+            model_provider: ModelProvider = ...,
+            model_settings: ModelSettings | dict[str, Any] | None = None,
+            handoff_input_filter: HandoffInputFilter | None = None,
+            nest_handoff_history: bool = False,
+            handoff_history_mapper: HandoffHistoryMapper | None = None,
+            input_guardrails: list[InputGuardrail[Any]] | None = None,
+            output_guardrails: list[OutputGuardrail[Any]] | None = None,
+            tracing_disabled: bool = False,
+            tracing: TracingConfig | None = None,
+            trace_include_sensitive_data: bool = ...,
+            workflow_name: str = "Agent workflow",
+            trace_id: str | None = None,
+            group_id: str | None = None,
+            trace_metadata: dict[str, Any] | None = None,
+            session_input_callback: SessionInputCallback | None = None,
+            call_model_input_filter: CallModelInputFilter | None = None,
+            tool_error_formatter: ToolErrorFormatter | None = None,
+            session_settings: SessionSettings | dict[str, Any] | None = None,
+            reasoning_item_id_policy: ReasoningItemIdPolicy | None = None,
+            sandbox: SandboxRunConfig | dict[str, Any] | None = None,
+            tool_execution: ToolExecutionConfig | dict[str, Any] | None = None,
+            tool_not_found_behavior: ToolNotFoundBehavior = "raise_error",
+            tool_name_collision_policy: ToolNameCollisionPolicy = "warn",
+            output_guardrail_blocked_message: (
+                str | OutputGuardrailBlockedMessageFormatter | None
+            ) = None,
+        ) -&gt; None: ...
+
+    def __post_init__(self) -&gt; None:
+        if self.tool_name_collision_policy not in ("warn", "error"):
+            raise ValueError("tool_name_collision_policy must be either 'warn' or 'error'")
+        blocked_message = self.output_guardrail_blocked_message
+        if type(blocked_message) is str:
+            if not blocked_message:
+                raise ValueError("output_guardrail_blocked_message must be non-empty")
+        elif isinstance(blocked_message, str):
+            raise TypeError(
+                "output_guardrail_blocked_message must be a built-in string, callable, or None"
+            )
+        elif blocked_message is not None and not callable(blocked_message):
+            raise TypeError("output_guardrail_blocked_message must be a string, callable, or None")
+        elif inspect.iscoroutinefunction(blocked_message):
+            raise TypeError("output_guardrail_blocked_message formatter must be synchronous")
+        if self.model_settings is not None:
+            self.model_settings = _coerce_model_settings(
+                self.model_settings,
+                parameter_name="RunConfig model_settings",
+                model_settings_type=_declared_model_settings_type(type(self), "model_settings"),
+            )
+        if self.session_settings is not None:
+            self.session_settings = _coerce_session_settings(
+                self.session_settings,
+                settings_type=_declared_session_settings_type(type(self), "session_settings"),
+            )
+        if self.sandbox is not None:
+            self.sandbox = coerce_dataclass_config(
+                self.sandbox,
+                _declared_dataclass_type(type(self), "sandbox", SandboxRunConfig),
+                parameter_name="run_config.sandbox",
+            )
+        if self.tool_execution is not None:
+            self.tool_execution = coerce_dataclass_config(
+                self.tool_execution,
+                _declared_dataclass_type(
+                    type(self),
+                    "tool_execution",
+                    ToolExecutionConfig,
+                ),
+                parameter_name="run_config.tool_execution",
+            )
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.model" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">người mẫu</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>model: str | Model | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mô hình được sử dụng cho toàn bộ hoạt động của agent. Nếu được đặt, sẽ ghi đè bộ mô hình trên mọi agent. model_provider được truyền vào bên dưới phải có khả năng phân giải tên mô hình này.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.model_provider" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">model_provider</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>model_provider: ModelProvider = field(
+    default_factory=MultiProvider
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Nhà cung cấp mô hình sẽ sử dụng khi tra cứu tên mô hình chuỗi. Mặc định là OpenAI.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.model_settings" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">model_settings</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>model_settings: ModelSettings | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Định cấu hình cài đặt mô hình toàn cầu. Mọi giá trị không null sẽ ghi đè cài đặt mô hình dành riêng cho agent. Chấp nhận một phiên bản <code>ModelSettings</code> hoặc một từ điển chứa các trường của nó.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.handoff_input_filter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">handoff_input_filter</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>handoff_input_filter: HandoffInputFilter | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Bộ lọc đầu vào chung để áp dụng cho tất cả các chuyển giao. Nếu <code>Handoff.input_filter</code> được đặt thì điều đó sẽ được ưu tiên. Bộ lọc đầu vào cho phép bạn chỉnh sửa các đầu vào được gửi đến agent mới. Xem tài liệu ở <code>Handoff.input_filter</code> để biết thêm chi tiết. Các cuộc hội thoại do máy chủ quản lý (<code>conversation_id</code>, <code>previous_response_id</code> hoặc <code>auto_previous_response_id</code>) không hỗ trợ các bộ lọc đầu vào chuyển giao.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.nest_handoff_history" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">nest_handoff_history</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>nest_handoff_history: bool = False
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chọn tham gia phiên bản beta: thu gọn lịch sử chạy trước đó thành các phân đoạn tóm tắt trợ lý theo thứ tự trong khi vẫn giữ nguyên các mục tin nhắn không mất dữ liệu ở vị trí ban đầu. Tính năng này bị tắt theo mặc định trong khi chúng tôi ổn định các chuyển giao lồng nhau; được đặt thành True để kích hoạt hành vi của bản chép lại được nén. Việc lồng nhau không xử lý lại dữ liệu nhạy cảm: các đối số và kết quả đầu ra của công cụ có thể vẫn ở dạng văn bản tóm tắt. <code>Handoff.input_filter</code> hoặc <code>RunConfig.handoff_input_filter</code> rõ ràng sẽ thay thế việc lồng tự động, ngay cả khi cài đặt này là Đúng. Để lọc và lồng lịch sử, bộ lọc tùy chỉnh phải gọi chính <code>agents.handoffs.nest_handoff_history</code>. Khử trùng <code>input_history</code>, <code>pre_handoff_items</code> và <code>new_items</code> trước cuộc gọi đó hoặc vệ sinh <code>input_history</code> được trả về. Trình trợ giúp bỏ qua ghi đè <code>input_items</code> hiện có khi xây dựng lịch sử lồng nhau. Các cuộc trò chuyện do máy chủ quản lý (<code>conversation_id</code>, <code>previous_response_id</code> hoặc <code>auto_previous_response_id</code>) sẽ tự động vô hiệu hóa hành vi này kèm theo một cảnh báo.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.handoff_history_mapper" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">handoff_history_mapper</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>handoff_history_mapper: HandoffHistoryMapper | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Hàm tùy chọn nhận bản ghi đã chuẩn hóa (lịch sử + mục chuyển giao) và trả về lịch sử đầu vào sẽ được chuyển cho agent tiếp theo. Khi được để ở dạng <code>None</code>, trình chạy sẽ sử dụng các phân đoạn tóm tắt được sắp xếp xung quanh các mục tin nhắn không mất dữ liệu. Khi được cung cấp, giá trị trả về của hàm được sử dụng làm lịch sử đầu vào chính xác. Hàm này chỉ chạy khi <code>nest_handoff_history</code> là Đúng.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.input_guardrails" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">input_guardrails</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>input_guardrails: list[InputGuardrail[Any]] | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Danh sách các rào cản đầu vào để chạy trên đầu vào chạy lần đầu.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.output_guardrails" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">output_guardrails</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>output_guardrails: list[OutputGuardrail[Any]] | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Danh sách các quy tắc kiểm tra đầu ra sẽ chạy ở đầu ra cuối cùng của quá trình chạy.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.tracing_disabled" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tracing_disabled</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tracing_disabled: bool = False
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Việc theo dõi có bị vô hiệu hóa khi chạy agent hay không. Nếu bị tắt, chúng tôi sẽ không theo dõi hoạt động của agent.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.tracing" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">theo dõi lần chạy (tracing)</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tracing: TracingConfig | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Truy tìm cấu hình cho lần chạy này.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.trace_include_sensitive_data" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">trace_include_sensitive_data</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>trace_include_sensitive_data: bool = field(
+    default_factory=_default_trace_include_sensitive_data
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Liệu chúng tôi có đưa dữ liệu nhạy cảm tiềm ẩn (ví dụ: đầu vào/đầu ra của lệnh gọi công cụ hoặc tạo LLM) vào dấu vết hay không. Nếu Sai, chúng tôi vẫn sẽ tạo các khoảng cho những sự kiện này nhưng dữ liệu nhạy cảm sẽ không được đưa vào.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.workflow_name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">workflow_name</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>workflow_name: str = 'Agent workflow'
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tên của cuộc chạy, được sử dụng để theo dõi. Phải là tên logic cho lần chạy, chẳng hạn như "Quy trình tạo mã" hoặc "Nhân viên hỗ trợ khách hàng".</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.trace_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">trace_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>trace_id: str | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>ID theo dõi tùy chỉnh để sử dụng cho việc theo dõi. Nếu không được cung cấp, chúng tôi sẽ tạo ID theo dõi mới.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.group_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">group_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>group_id: str | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mã định danh nhóm dùng để theo dõi, liên kết nhiều dấu vết từ cùng một cuộc hội thoại hoặc quy trình. Ví dụ: bạn có thể sử dụng ID chuỗi trò chuyện.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.trace_metadata" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">trace_metadata</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>trace_metadata: dict[str, Any] | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Một từ điển tùy chọn chứa siêu dữ liệu bổ sung để đưa vào dấu vết.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.session_input_callback" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">session_input_callback</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>session_input_callback: SessionInputCallback | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xác định cách xử lý lịch sử phiên khi đầu vào mới được cung cấp. - <code>None</code> (mặc định): Đầu vào mới được thêm vào lịch sử phiên. - <code>SessionInputCallback</code>: Một hàm tùy chỉnh nhận lịch sử và dữ liệu đầu vào mới, đồng thời trả về danh sách các mục kết hợp mong muốn.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.call_model_input_filter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">call_model_input_filter</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>call_model_input_filter: CallModelInputFilter | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lệnh gọi lại tùy chọn được gọi ngay trước khi gọi mô hình. Nó nhận agent hiện tại, bối cảnh và đầu vào mô hình (hướng dẫn và mục đầu vào) và phải trả về <code>ModelInputData</code> có thể đã sửa đổi để sử dụng cho lệnh gọi mô hình.</p>
+<p>Điều này cho phép bạn chỉnh sửa dữ liệu đầu vào được gửi tới mô hình, ví dụ: để ở trong giới hạn mã thông báo. Ví dụ: bạn có thể sử dụng điều này để thêm lời nhắc hệ thống vào đầu vào.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.tool_error_formatter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_error_formatter</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_error_formatter: ToolErrorFormatter | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lệnh gọi lại tùy chọn định dạng các thông báo lỗi của công cụ được trả về mô hình.</p>
+<p>Việc trả về <code>None</code> sẽ quay trở lại thông báo mặc định của SDK.</p>
+<p>Đối với các trường hợp ngoại lệ của công cụ hàm thông thường, lệnh gọi lại này chỉ áp dụng khi công cụ sử dụng trình xử lý lỗi mặc định ngầm định. Trình xử lý rõ ràng cho mỗi công cụ, bao gồm <code>None</code> (lỗi truyền bá), được ưu tiên. Các công cụ do <code>Agent.as_tool()</code> và các nhà máy MCP địa phương tạo ra vẫn giữ nguyên các chính sách <code>failure_error_function</code> hiện có của họ; cuộc gọi lại này không định dạng ngoại lệ của họ. Hết thời gian chờ, hủy và lỗi lệnh gọi chương trình được hỗ trợ bằng lược đồ vẫn giữ nguyên các chính sách hiện có của chúng. Lỗi gọi lại sẽ quay lại thông báo mặc định. Tin nhắn trả về có thể nhập thông tin đầu vào, lịch sử và dấu vết của mô hình; chỉ trả lại chi tiết được ứng dụng phê duyệt.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.session_settings" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">session_settings</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>session_settings: SessionSettings | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Định cấu hình cài đặt phiên. Mọi giá trị không null sẽ ghi đè cài đặt mặc định của phiên. Được sử dụng để kiểm soát hành vi phiên như số lượng mục cần truy xuất.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.reasoning_item_id_policy" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">reasoning_item_id_policy</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>reasoning_item_id_policy: ReasoningItemIdPolicy | None = (
+    None
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kiểm soát cách chuyển đổi các mục lý luận thành đầu vào mô hình ở lượt tiếp theo.</p>
+<ul>
+<li><code>None</code> / <code>"preserve"</code> giữ nguyên ID mục lý luận.</li>
+<li><code>"omit"</code> loại bỏ ID mục lý luận khỏi đầu vào mô hình do trình chạy tạo.</li>
+</ul>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.sandbox" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">sandbox</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>sandbox: SandboxRunConfig | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Cấu hình thời gian chạy sandbox tùy chọn để thực thi <code>SandboxAgent</code>.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.tool_execution" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_execution</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_execution: ToolExecutionConfig | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Cài đặt thực thi phía SDK tùy chọn cho các lệnh gọi công cụ cục bộ.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.tool_not_found_behavior" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_not_found_behavior</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_not_found_behavior: ToolNotFoundBehavior = (
+    "raise_error"
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kiểm soát các lệnh gọi công cụ chức năng chưa được giải quyết do mô hình phát ra.</p>
+<ul>
+<li><code>"raise_error"</code> giữ nguyên hành vi mặc định và tăng <code>ModelBehaviorError</code>.</li>
+<li><code>"return_error_to_model"</code> trả về lỗi <code>function_call_output</code> hiển thị trên mô hình và cho phép quá trình chạy tiếp tục.</li>
+</ul>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.tool_name_collision_policy" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_name_collision_policy</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_name_collision_policy: ToolNameCollisionPolicy = "warn"
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kiểm soát xung đột giữa công cụ chức năng và tên chuyển giao.</p>
+<ul>
+<li><code>"warn"</code> ghi lại cảnh báo có thể thực hiện được và chỉ hiển thị người chiến thắng công văn hiện tại.</li>
+<li><code>"error"</code> tăng <code>UserError</code> trước khi mô hình được gọi.</li>
+</ul>
+<p>Xác thực nghiêm ngặt hiện tại đối với các công cụ tải chậm và không gian tên không thay đổi.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunConfig.output_guardrail_blocked_message" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">output_guardrail_blocked_message</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>output_guardrail_blocked_message: (
+    str | OutputGuardrailBlockedMessageFormatter | None
+) = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tùy chỉnh phần giữ chỗ không có dữ liệu được giữ lại cho đầu ra của công cụ đầu cuối bị thanh chắn đầu ra từ chối.</p>
+<p>Truyền một chuỗi không trống hoặc một trình định dạng đồng bộ để nhận siêu dữ liệu chạy an toàn. Trả về <code>None</code> hoặc giá trị không hợp lệ hoặc tăng từ trình định dạng, sử dụng mặc định SDK. Đầu ra bị từ chối và quy tắc kiểm tra bảo vệ <code>output_info</code> không bao giờ được chuyển tới bộ định dạng.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.run_config.RunOptions" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RunOptions</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Căn cứ: <code>TypedDict</code>, <code>Generic[TContext]</code></p>
+
+
+
+        <p>Đối số cho phương thức <code>AgentRunner</code>.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/run_config.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class RunOptions(TypedDict, Generic[TContext]):
+    """Arguments for ``AgentRunner`` methods."""
+
+    context: NotRequired[TContext | None]
+    """The context for the run."""
+
+    max_turns: NotRequired[int | None]
+    """The maximum number of turns to run for. Set to ``None`` to disable the limit."""
+
+    hooks: NotRequired[RunHooks[TContext] | None]
+    """Lifecycle hooks for the run."""
+
+    run_config: NotRequired[RunConfig | dict[str, Any] | None]
+    """Run configuration."""
+
+    previous_response_id: NotRequired[str | None]
+    """The ID of the previous response, if any."""
+
+    auto_previous_response_id: NotRequired[bool]
+    """Enable automatic response chaining for the first turn."""
+
+    conversation_id: NotRequired[str | None]
+    """The ID of the stored conversation, if any."""
+
+    session: NotRequired[Session | None]
+    """The session for the run."""
+
+    error_handlers: NotRequired[RunErrorHandlers[TContext] | None]
+    """Error handlers keyed by error kind."""
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunOptions.context" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">bối cảnh</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>context: NotRequired[TContext | None]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Bối cảnh của cuộc chạy.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunOptions.max_turns" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">max_turns</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>max_turns: NotRequired[int | None]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Số lượt tối đa để chạy. Đặt thành <code>None</code> để tắt giới hạn.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunOptions.hooks" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">móc</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>hooks: NotRequired[RunHooks[TContext] | None]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Móc vòng đời cho quá trình chạy.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunOptions.run_config" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">run_config</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>run_config: NotRequired[RunConfig | dict[str, Any] | None]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chạy cấu hình.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunOptions.previous_response_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">previous_response_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>previous_response_id: NotRequired[str | None]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>ID của phản hồi trước đó, nếu có.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunOptions.auto_previous_response_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">auto_previous_response_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>auto_previous_response_id: NotRequired[bool]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Bật chuỗi phản hồi tự động cho lượt đầu tiên.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunOptions.conversation_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">conversation_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>conversation_id: NotRequired[str | None]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>ID của cuộc trò chuyện được lưu trữ, nếu có.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunOptions.session" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">phiên</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>session: NotRequired[Session | None]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Phiên chạy.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.run_config.RunOptions.error_handlers" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">error_handlers</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>error_handlers: NotRequired[
+    RunErrorHandlers[TContext] | None
+]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trình xử lý lỗi được khóa theo loại lỗi.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/run_config/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/run_config/">Bản nguồn đã dùng</a> · <a href="../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../ref/run/"><small>← Trang trước</small>Runner</a><a href="../../ref/run_state/"><small>Trang tiếp →</small>Trạng thái lần chạy</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

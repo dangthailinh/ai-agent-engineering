@@ -1,0 +1,38 @@
+.sdk { overflow-wrap: anywhere; }
+.sdk h1 { line-height: 1.28; }
+.sdk-meta, .sdk-credit, .sdk-group small, #sdk-count { font-size: .87rem; color: var(--muted); }
+.sdk-meta { margin: .5rem 0; }
+.sdk a:not(.crumb a) { color: var(--accent); }
+.sdk a:hover { text-decoration: underline; }
+.sdk-bar { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; padding: .72rem 0; margin: .75rem 0 1.3rem; border-block: 1px solid var(--line); font-size: .91rem; }
+.sdk-example { background: var(--field); border-inline-start: 3px solid var(--accent); padding: .8rem 1rem; margin-bottom: 1.6rem; }
+.sdk-example h2 { font-size: 1.02rem; margin: 0 0 .35rem; }
+.sdk-example p, .sdk-text { font: 1.06rem/1.75 system-ui, sans-serif; }
+.sdk-text p, .sdk-text ul, .sdk-text ol { margin: 0 0 1rem; }
+.sdk-text ul, .sdk-text ol { padding-left: 1.5rem; }
+.sdk-text li + li { margin-top: .3rem; }
+.sdk-text h2, .sdk-text h3, .sdk-text h4 { line-height: 1.4; margin: 1.55rem 0 .55rem; }
+.sdk-text h2 { font-size: 1.45rem; }
+.sdk-text h3 { font-size: 1.19rem; }
+.sdk-text h4 { font-size: 1.05rem; }
+.sdk-text a { text-decoration: underline; }
+.sdk-text :not(pre) > code { padding: .04em .22em; background: var(--field); font-size: .9em; overflow-wrap: anywhere; }
+.sdk pre { margin: .7rem 0 1rem; padding: .85rem; overflow: auto; max-width: 100%; background: var(--field); font-size: .86rem; line-height: 1.55; border: 1px solid var(--line); }
+.sdk pre code { overflow-wrap: normal; }
+.sdk-text img { max-width: 100%; height: auto; }
+.sdk-text table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; margin: .6rem 0 1rem; font-size: .94rem; }
+.sdk-text td, .sdk-text th { text-align: left; vertical-align: top; padding: .45rem .65rem; border: 1px solid var(--line); }
+.sdk-text .highlighttable, .sdk-text .highlighttable tbody, .sdk-text .highlighttable tr, .sdk-text .highlighttable td { display: block; margin: 0; padding: 0; border: 0; }
+.sdk-text summary { cursor: pointer; color: var(--accent); }
+.sdk-text details { padding: .55rem .7rem; border-inline-start: 2px solid var(--line); margin: .65rem 0; }
+.sdk-text .doc-labels { font-size: .78rem; font-weight: normal; color: var(--muted); }
+.sdk-credit { padding: 1rem 0; border-top: 1px solid var(--line); margin-top: 1.4rem; }
+#sdk-find { margin: 1.3rem 0; }
+#sdk-find label { display: block; font-size: .92rem; margin-bottom: .35rem; }
+#sdk-q { width: 100%; background: var(--bg); color: var(--fg); border: 1px solid var(--muted); padding: .6rem; }
+#sdk-count { margin-top: .35rem; }
+.sdk-group { margin-bottom: 1.25rem; }
+.sdk-group h2 { font-size: 1.05rem; margin: .8rem 0 .45rem; }
+.sdk-group ul { list-style: none; padding: 0; }
+.sdk-group li { padding: .23rem 0; }
+@media (max-width: 560px) { .sdk-text { font-size: 1rem; } .sdk-group small { display: block; } }

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phiên được mã hóa · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Lưu cuộc trò chuyện của người dùng vào kho phiên qua lớp mã hóa. Kiểm tra ứng dụng có thể đọc lại khi dùng đúng khóa sau khi khởi động lại.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../tai-lieu/">Tài liệu</a> / <a href="../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn / Phiên hội thoại · 28 / 135</p><h1 id="encrypted-sessions">Phiên được mã hóa</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../muc-luc/#extensions">Extensions</a><a href="../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Lưu cuộc trò chuyện của người dùng vào kho phiên qua lớp mã hóa. Kiểm tra ứng dụng có thể đọc lại khi dùng đúng khóa sau khi khởi động lại.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p><code>EncryptedSession</code> cung cấp mã hóa minh bạch cho bất kỳ quá trình triển khai phiên nào, bảo mật dữ liệu cuộc hội thoại khi các mục cũ tự động hết hạn.</p>
+<h2 id="features">Tính năng</h2>
+<ul>
+<li><strong>Mã hóa minh bạch</strong>: Kết thúc mọi phiên bằng mã hóa Fernet</li>
+<li><strong>Khóa mỗi phiên</strong>: Sử dụng dẫn xuất khóa HKDF để mã hóa duy nhất mỗi phiên</li>
+<li><strong>Tự động hết hạn</strong>: Các mục cũ được âm thầm bỏ qua khi TTL hết hạn</li>
+<li><strong>Thay thế thả vào</strong>: Hoạt động với mọi triển khai phiên hiện có</li>
+</ul>
+<h2 id="installation">Cài đặt</h2>
+<p>Phiên được mã hóa yêu cầu thêm <code>encrypt</code>:</p>
+<div class="language-bash highlight"><pre><code>pip install 'openai-agents[encrypt]'
+</code></pre></div>
+<h2 id="quick-start">Bắt đầu nhanh</h2>
+<p>Ví dụ này sử dụng <code>SQLiteSession</code> trong bộ nhớ và tạo khóa mã hóa mới cho mỗi lần thực thi. Phiên tích hợp không yêu cầu trình điều khiển cơ sở dữ liệu riêng. Để lưu trữ liên tục, hãy làm theo <a href="#encryption-key">hướng dẫn khóa mã hóa</a> để giữ lại và sử dụng lại khóa trong quá trình khởi động lại quá trình.</p>
+<div class="language-python highlight"><pre><code>import asyncio
+from cryptography.fernet import Fernet
+from agents import Agent, Runner, SQLiteSession
+from agents.extensions.memory import EncryptedSession
+
+
+async def main():
+    agent = Agent("Assistant")
+    encryption_key = Fernet.generate_key().decode("ascii")
+
+    underlying_session = SQLiteSession("user-123")
+    try:
+        session = EncryptedSession(
+            session_id="user-123",
+            underlying_session=underlying_session,
+            encryption_key=encryption_key,
+            ttl=600,  # 10 minutes
+        )
+
+        result = await Runner.run(agent, "Hello", session=session)
+        print(result.final_output)
+    finally:
+        underlying_session.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+</code></pre></div>
+<h2 id="configuration">Cấu hình</h2>
+<h3 id="encryption-key">Khóa mã hóa</h3>
+<p>Sử dụng khóa chính có entropy cao, ngẫu nhiên về mặt mật mã, chẳng hạn như khóa được tạo bằng <a href="https://cryptography.io/en/latest/fernet/#cryptography.fernet.Fernet.generate_key"><code>Fernet.generate_key()</code></a> hoặc khóa bí mật ngẫu nhiên có entropy cao do hệ thống quản lý bí mật của ứng dụng của bạn cung cấp. Không sử dụng mật khẩu, cụm từ dễ nhớ hoặc giá trị mẫu được mã hóa cứng làm khóa mã hóa.</p>
+<div class="language-python highlight"><pre><code>from cryptography.fernet import Fernet
+
+# Generate once when provisioning a new key, then store the value securely.
+encryption_key = Fernet.generate_key().decode("ascii")
+</code></pre></div>
+<p>Để lưu trữ liên tục, hãy tạo khóa một lần và lưu giá trị vào trình quản lý bí mật hoặc kho lưu trữ bảo mật khác trước khi sử dụng khóa để mã hóa dữ liệu. Tải cùng một khóa trên mỗi lần bắt đầu quá trình. Các đoạn mã sau giả định rằng quá trình triển khai của bạn sẽ chèn khóa được lưu trữ dưới dạng <code>SESSION_ENCRYPTION_KEY</code>; tên biến môi trường là quy ước ứng dụng, không phải cài đặt SDK.</p>
+<div class="language-python highlight"><pre><code>import os
+from agents.extensions.memory import EncryptedSession
+
+encryption_key = os.environ["SESSION_ENCRYPTION_KEY"]
+session = EncryptedSession(
+    session_id="user-123",
+    underlying_session=underlying_session,
+    encryption_key=encryption_key,
+    ttl=600,
+)
+</code></pre></div>
+<p>Giữ bí mật khóa và tách biệt khỏi cơ sở dữ liệu phiên được mã hóa. Để đọc dữ liệu hiện có sau khi khởi động lại, hãy sử dụng cùng một khóa chính và cùng một <code>session_id</code>. Việc tạo khóa thay thế khi khởi động sẽ ngăn ứng dụng giải mã các bản ghi hiện có. Việc thay đổi <code>encryption_key</code> không mã hóa lại các bản ghi được lưu trữ; các bản ghi hiện tại vẫn yêu cầu khóa gốc và vẫn tuân theo TTL của chúng.</p>
+<p><code>EncryptedSession</code> tiếp tục chấp nhận chuỗi thô để tương thích ngược. Sự chấp nhận đó không phải là khuyến nghị sử dụng mật khẩu hoặc các bí mật có entropy thấp khác. SDK sử dụng HKDF để phái sinh khóa mỗi phiên chứ không phải tăng cường mật khẩu. Muối ID phiên tách biệt các khóa phiên nhưng không thêm entropy bí mật. Xem <a href="#key-derivation">Đạo hàm chính</a> bên dưới.</p>
+<h3 id="ttl-time-to-live">TTL (thời gian sống)</h3>
+<p>Đặt khoảng thời gian các mục được mã hóa có hiệu lực. Các đoạn mã này sử dụng lại <code>encryption_key</code> đã tải ở trên:</p>
+<div class="language-python highlight"><pre><code># Items expire after 1 hour
+session = EncryptedSession(
+    session_id="user-123",
+    underlying_session=underlying_session,
+    encryption_key=encryption_key,
+    ttl=3600,  # 1 hour in seconds
+)
+
+# Items expire after 1 day
+session = EncryptedSession(
+    session_id="user-123",
+    underlying_session=underlying_session,
+    encryption_key=encryption_key,
+    ttl=86400,  # 24 hours in seconds
+)
+</code></pre></div>
+<h2 id="usage-with-different-session-types">Cách sử dụng với các loại phiên khác nhau</h2>
+<h3 id="with-sqlite-sessions">Với phiên SQLite</h3>
+<div class="language-python highlight"><pre><code>import os
+from agents import SQLiteSession
+from agents.extensions.memory import EncryptedSession
+
+# Load the same securely stored key each time this database is opened.
+encryption_key = os.environ["SESSION_ENCRYPTION_KEY"]
+
+# Create encrypted SQLite session
+underlying = SQLiteSession("user-123", "conversations.db")
+
+session = EncryptedSession(
+    session_id="user-123", underlying_session=underlying, encryption_key=encryption_key
+)
+</code></pre></div>
+<h3 id="with-sqlalchemy-sessions">Với phiên SQLAlchemy</h3>
+<p>Cài đặt phần bổ sung <code>encrypt</code> và <code>sqlalchemy</code> cho ví dụ PostgreSQL bên dưới. Phần bổ sung <code>sqlalchemy</code> bao gồm trình điều khiển <code>asyncpg</code> được sử dụng bởi URL <code>postgresql+asyncpg://</code>.</p>
+<div class="language-bash highlight"><pre><code>pip install 'openai-agents[encrypt,sqlalchemy]'
+</code></pre></div>
+<div class="language-python highlight"><pre><code>import os
+from agents.extensions.memory import EncryptedSession, SQLAlchemySession
+
+# Load the same securely stored key each time this database is opened.
+encryption_key = os.environ["SESSION_ENCRYPTION_KEY"]
+
+# Create encrypted SQLAlchemy session
+underlying = SQLAlchemySession.from_url(
+    "user-123", url="postgresql+asyncpg://user:pass@localhost/db", create_tables=True
+)
+
+session = EncryptedSession(
+    session_id="user-123", underlying_session=underlying, encryption_key=encryption_key
+)
+</code></pre></div>
+<p>Ứng dụng có trách nhiệm xử lý động cơ được tạo bởi <code>SQLAlchemySession.from_url()</code>. Sau khi tất cả các phiên bản <code>SQLAlchemySession</code> sử dụng công cụ đó không còn cần thiết nữa, hãy gọi <code>await underlying.engine.dispose()</code> trong đường dẫn dọn dẹp của ứng dụng, ngay cả khi quá trình chạy không thành công.</p>
+<div class="admonition warning">
+<p class="admonition-title">Tính năng phiên nâng cao</p>
+<p>Khi sử dụng <code>EncryptedSession</code> với các triển khai phiên nâng cao như <code>AdvancedSQLiteSession</code>, hãy lưu ý rằng:</p>
+<ul>
+<li>Các phương thức như <code>find_turns_by_content()</code> sẽ không hoạt động hiệu quả vì nội dung tin nhắn đã được mã hóa</li>
+<li>Tìm kiếm dựa trên nội dung hoạt động trên dữ liệu được mã hóa, hạn chế tính hiệu quả của chúng</li>
+</ul>
+</div>
+<h2 id="key-derivation">Đạo hàm chính</h2>
+<p>EncryptedSession sử dụng HKDF (Chức năng dẫn xuất khóa dựa trên HMAC) để lấy các khóa mã hóa duy nhất cho mỗi phiên:</p>
+<ul>
+<li><strong>Chìa khóa chính</strong>: Khóa mã hóa được cung cấp của bạn</li>
+<li><strong>muối phiên</strong>: ID phiên</li>
+<li><strong>Chuỗi thông tin</strong>: <code>"agents.session-store.hkdf.v1"</code></li>
+<li><strong>đầu ra</strong>: Khóa Fernet 32 byte</li>
+</ul>
+<p>Với khóa chính có entropy cao, các ID phiên khác nhau sẽ tạo ra các khóa dẫn xuất khác nhau. Việc sử dụng lại cùng một khóa chính và ID phiên sẽ tạo ra cùng một khóa dẫn xuất, cho phép ứng dụng giải mã các mục chưa hết hạn được lưu trữ trước đó.</p>
+<p>HKDF không tạo ra một khóa chính yếu có khả năng chống lại việc đoán mật khẩu. ID phiên là muối không bí mật, không phải là tài liệu khóa bí mật bổ sung. Xem <a href="https://cryptography.io/en/latest/hazmat/primitives/key-derivation-functions/#hkdf">tài liệu mật mã HKDF</a> để biết sự khác biệt giữa dẫn xuất khóa và tăng cường mật khẩu.</p>
+<h2 id="automatic-expiration">Tự động hết hạn</h2>
+<p>Khi các mục vượt quá TTL, chúng sẽ tự động bị bỏ qua trong quá trình truy xuất:</p>
+<div class="language-python highlight"><pre><code># Items older than TTL are silently ignored
+items = await session.get_items()  # Only returns non-expired items
+
+# Expired items don't affect session behavior
+result = await Runner.run(agent, "Continue conversation", session=session)
+</code></pre></div>
+<h2 id="api-reference">Tham chiếu API</h2>
+<ul>
+<li><a class="autorefs autorefs-internal" href="../../ref/extensions/memory/encrypt_session/#agents.extensions.memory.encrypt_session.EncryptedSession"><code>EncryptedSession</code></a> - Lớp chính</li>
+<li><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session/#agents.memory.session.Session"><code>Session</code></a> - Giao thức phiên cơ sở</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/sessions/encrypted_session/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/sessions/encrypted_session/">Bản nguồn đã dùng</a> · <a href="../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../sessions/advanced_sqlite_session/"><small>← Trang trước</small>Phiên SQLite nâng cao</a><a href="../../context/"><small>Trang tiếp →</small>Quản lý ngữ cảnh</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

@@ -1,0 +1,1576 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quy tắc kiểm tra công cụ · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Trước khi công cụ ghi địa chỉ chạy, kiểm tra đối số có đúng phạm vi tài khoản. Sau khi nó chạy, kiểm tra dữ liệu trả về có phù hợp để đưa lại cho agent.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../tai-lieu/">Tài liệu</a> / <a href="../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent · 80 / 135</p><h1 id="tool-guardrails">Quy tắc kiểm tra công cụ</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../muc-luc/#extensions">Extensions</a><a href="../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Trước khi công cụ ghi địa chỉ chạy, kiểm tra đối số có đúng phạm vi tài khoản. Sau khi nó chạy, kiểm tra dữ liệu trả về có phù hợp để đưa lại cho agent.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.tool_guardrails"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.tool_guardrails.ToolInputGuardrailResult" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ToolInputGuardrailResult</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Kết quả của việc chạy quy tắc kiểm tra đầu vào công cụ.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/tool_guardrails.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class ToolInputGuardrailResult:
+    """The result of a tool input guardrail run."""
+
+    guardrail: ToolInputGuardrail[Any]
+    """The guardrail that was run."""
+
+    output: ToolGuardrailFunctionOutput
+    """The output of the guardrail function."""
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_guardrails.ToolInputGuardrailResult.guardrail" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">quy tắc kiểm tra</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>guardrail: ToolInputGuardrail[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Quy tắc kiểm tra đã được chạy.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_guardrails.ToolInputGuardrailResult.output" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">đầu ra</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>output: ToolGuardrailFunctionOutput
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đầu ra của chức năng quy tắc kiểm tra.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.tool_guardrails.ToolOutputGuardrailResult" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ToolOutputGuardrailResult</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Kết quả của việc chạy quy tắc kiểm tra bảo vệ đầu ra công cụ.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/tool_guardrails.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class ToolOutputGuardrailResult:
+    """The result of a tool output guardrail run."""
+
+    guardrail: ToolOutputGuardrail[Any]
+    """The guardrail that was run."""
+
+    output: ToolGuardrailFunctionOutput
+    """The output of the guardrail function."""
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_guardrails.ToolOutputGuardrailResult.guardrail" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">quy tắc kiểm tra</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>guardrail: ToolOutputGuardrail[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Quy tắc kiểm tra đã được chạy.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_guardrails.ToolOutputGuardrailResult.output" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">đầu ra</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>output: ToolGuardrailFunctionOutput
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đầu ra của chức năng quy tắc kiểm tra.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.tool_guardrails.RejectContentBehavior" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RejectContentBehavior</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>TypedDict</code></p>
+
+
+
+        <p>Từ chối lệnh gọi/đầu ra công cụ nhưng vẫn tiếp tục thực thi với một thông báo gửi tới mô hình.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/tool_guardrails.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class RejectContentBehavior(TypedDict):
+    """Rejects the tool call/output but continues execution with a message to the model."""
+
+    type: Literal["reject_content"]
+    message: str
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.tool_guardrails.RaiseExceptionBehavior" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RaiseExceptionBehavior</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>TypedDict</code></p>
+
+
+
+        <p>Đưa ra một ngoại lệ để tạm dừng thực thi.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/tool_guardrails.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class RaiseExceptionBehavior(TypedDict):
+    """Raises an exception to halt execution."""
+
+    type: Literal["raise_exception"]
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.tool_guardrails.AllowBehavior" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">AllowBehavior</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>TypedDict</code></p>
+
+
+
+        <p>Cho phép tiếp tục thực hiện công cụ bình thường.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/tool_guardrails.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class AllowBehavior(TypedDict):
+    """Allows normal tool execution to continue."""
+
+    type: Literal["allow"]
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.tool_guardrails.ToolGuardrailFunctionOutput" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ToolGuardrailFunctionOutput</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Đầu ra của chức năng quy tắc kiểm tra bảo vệ công cụ.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/tool_guardrails.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class ToolGuardrailFunctionOutput:
+    """The output of a tool guardrail function."""
+
+    output_info: Any
+    """
+    Optional data about checks performed. For example, the guardrail could include
+    information about the checks it performed and granular results.
+    """
+
+    behavior: RejectContentBehavior | RaiseExceptionBehavior | AllowBehavior = field(
+        default_factory=lambda: AllowBehavior(type="allow")
+    )
+    """
+    Defines how the system should respond when this guardrail result is processed.
+    - allow: Allow normal tool execution to continue without interference (default)
+    - reject_content: Reject the tool call/output but continue execution with a message to the model
+    - raise_exception: Halt execution by raising a ToolGuardrailTripwireTriggered exception
+    """
+
+    @classmethod
+    def allow(cls, output_info: Any = None) -&gt; ToolGuardrailFunctionOutput:
+        """Create a guardrail output that allows the tool execution to continue normally.
+
+        Args:
+            output_info: Optional data about checks performed.
+
+        Returns:
+            ToolGuardrailFunctionOutput configured to allow normal execution.
+        """
+        return cls(output_info=output_info, behavior=AllowBehavior(type="allow"))
+
+    @classmethod
+    def reject_content(cls, message: str, output_info: Any = None) -&gt; ToolGuardrailFunctionOutput:
+        """Create a guardrail output that rejects the tool call/output but continues execution.
+
+        Args:
+            message: Message to send to the model instead of the tool result.
+            output_info: Optional data about checks performed.
+
+        Returns:
+            ToolGuardrailFunctionOutput configured to reject the content.
+        """
+        return cls(
+            output_info=output_info,
+            behavior=RejectContentBehavior(type="reject_content", message=message),
+        )
+
+    @classmethod
+    def raise_exception(cls, output_info: Any = None) -&gt; ToolGuardrailFunctionOutput:
+        """Create a guardrail output that raises an exception to halt execution.
+
+        Args:
+            output_info: Optional data about checks performed.
+
+        Returns:
+            ToolGuardrailFunctionOutput configured to raise an exception.
+        """
+        return cls(output_info=output_info, behavior=RaiseExceptionBehavior(type="raise_exception"))
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_guardrails.ToolGuardrailFunctionOutput.output_info" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">output_info</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>output_info: Any
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Dữ liệu tùy chọn về các lần kiểm tra được thực hiện. Ví dụ: quy tắc kiểm tra có thể bao gồm thông tin về các lần kiểm tra mà nó đã thực hiện và kết quả chi tiết.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_guardrails.ToolGuardrailFunctionOutput.behavior" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">hành vi</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>behavior: (
+    RejectContentBehavior
+    | RaiseExceptionBehavior
+    | AllowBehavior
+) = field(
+    default_factory=lambda: AllowBehavior(type="allow")
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xác định cách hệ thống sẽ phản hồi khi kết quả quy tắc kiểm tra này được xử lý. - cho phép: Cho phép tiếp tục thực thi công cụ thông thường mà không bị can thiệp (mặc định) - reject_content: Từ chối lệnh gọi/đầu ra công cụ nhưng tiếp tục thực thi với một thông báo tới mô hình - raise_exception: Tạm dừng thực thi bằng cách đưa ra ngoại lệ ToolGuardrailTripwireTriggered</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tool_guardrails.ToolGuardrailFunctionOutput.allow" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">cho phép</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>allow(
+    output_info: Any = None,
+) -&gt; ToolGuardrailFunctionOutput
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo đầu ra quy tắc kiểm tra cho phép quá trình thực thi công cụ tiếp tục bình thường.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>output_info</code>
+            </td>
+            <td>
+                  <code>Any</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Dữ liệu tùy chọn về các lần kiểm tra được thực hiện.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="#agents.tool_guardrails.ToolGuardrailFunctionOutput">ToolGuardrailFunctionOutput</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ToolGuardrailFunctionOutput được định cấu hình để cho phép thực thi bình thường.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tool_guardrails.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def allow(cls, output_info: Any = None) -&gt; ToolGuardrailFunctionOutput:
+    """Create a guardrail output that allows the tool execution to continue normally.
+
+    Args:
+        output_info: Optional data about checks performed.
+
+    Returns:
+        ToolGuardrailFunctionOutput configured to allow normal execution.
+    """
+    return cls(output_info=output_info, behavior=AllowBehavior(type="allow"))
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tool_guardrails.ToolGuardrailFunctionOutput.reject_content" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">reject_content</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>reject_content(
+    message: str, output_info: Any = None
+) -&gt; ToolGuardrailFunctionOutput
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo đầu ra quy tắc kiểm tra từ chối lệnh gọi/đầu ra công cụ nhưng vẫn tiếp tục thực thi.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>message</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tin nhắn để gửi đến mô hình thay vì kết quả công cụ.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output_info</code>
+            </td>
+            <td>
+                  <code>Any</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Dữ liệu tùy chọn về các lần kiểm tra được thực hiện.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="#agents.tool_guardrails.ToolGuardrailFunctionOutput">ToolGuardrailFunctionOutput</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ToolGuardrailFunctionOutput được định cấu hình để từ chối nội dung.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tool_guardrails.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def reject_content(cls, message: str, output_info: Any = None) -&gt; ToolGuardrailFunctionOutput:
+    """Create a guardrail output that rejects the tool call/output but continues execution.
+
+    Args:
+        message: Message to send to the model instead of the tool result.
+        output_info: Optional data about checks performed.
+
+    Returns:
+        ToolGuardrailFunctionOutput configured to reject the content.
+    """
+    return cls(
+        output_info=output_info,
+        behavior=RejectContentBehavior(type="reject_content", message=message),
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tool_guardrails.ToolGuardrailFunctionOutput.raise_exception" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">raise_exception</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raise_exception(
+    output_info: Any = None,
+) -&gt; ToolGuardrailFunctionOutput
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo đầu ra quy tắc kiểm tra làm tăng ngoại lệ để tạm dừng thực thi.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>output_info</code>
+            </td>
+            <td>
+                  <code>Any</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Dữ liệu tùy chọn về các lần kiểm tra được thực hiện.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="#agents.tool_guardrails.ToolGuardrailFunctionOutput">ToolGuardrailFunctionOutput</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ToolGuardrailFunctionOutput được định cấu hình để đưa ra ngoại lệ.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tool_guardrails.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def raise_exception(cls, output_info: Any = None) -&gt; ToolGuardrailFunctionOutput:
+    """Create a guardrail output that raises an exception to halt execution.
+
+    Args:
+        output_info: Optional data about checks performed.
+
+    Returns:
+        ToolGuardrailFunctionOutput configured to raise an exception.
+    """
+    return cls(output_info=output_info, behavior=RaiseExceptionBehavior(type="raise_exception"))
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.tool_guardrails.ToolInputGuardrailData" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ToolInputGuardrailData</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Dữ liệu đầu vào được chuyển đến chức năng quy tắc kiểm tra đầu vào của công cụ.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/tool_guardrails.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class ToolInputGuardrailData:
+    """Input data passed to a tool input guardrail function."""
+
+    context: ToolContext[Any]
+    """
+    The tool context containing information about the current tool execution.
+    """
+
+    agent: Agent[Any]
+    """
+    The agent that is executing the tool.
+    """
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_guardrails.ToolInputGuardrailData.context" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">bối cảnh</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>context: ToolContext[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Bối cảnh công cụ chứa thông tin về việc thực thi công cụ hiện tại.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_guardrails.ToolInputGuardrailData.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent đang thực thi công cụ.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.tool_guardrails.ToolOutputGuardrailData" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ToolOutputGuardrailData</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.tool_guardrails.ToolInputGuardrailData">ToolInputGuardrailData</a></code></p>
+
+
+
+        <p>Dữ liệu đầu vào được chuyển đến chức năng quy tắc kiểm tra bảo vệ đầu ra của công cụ.</p>
+<p>Mở rộng dữ liệu đầu vào với đầu ra của công cụ.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/tool_guardrails.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class ToolOutputGuardrailData(ToolInputGuardrailData):
+    """Input data passed to a tool output guardrail function.
+
+    Extends input data with the tool's output.
+    """
+
+    output: Any
+    """
+    The output produced by the tool function.
+    """
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_guardrails.ToolOutputGuardrailData.output" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">đầu ra</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>output: Any
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đầu ra được tạo ra bởi chức năng công cụ.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_guardrails.ToolOutputGuardrailData.context" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">bối cảnh</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>context: ToolContext[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Bối cảnh công cụ chứa thông tin về việc thực thi công cụ hiện tại.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_guardrails.ToolOutputGuardrailData.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent đang thực thi công cụ.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.tool_guardrails.ToolInputGuardrail" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ToolInputGuardrail</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>Generic[TContext_co]</code></p>
+
+
+
+        <p>Một quy tắc kiểm tra chạy trước khi một công cụ chức năng được gọi.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/tool_guardrails.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class ToolInputGuardrail(Generic[TContext_co]):
+    """A guardrail that runs before a function tool is invoked."""
+
+    guardrail_function: Callable[
+        [ToolInputGuardrailData], MaybeAwaitable[ToolGuardrailFunctionOutput]
+    ]
+    """
+    The function that implements the guardrail logic.
+    """
+
+    name: str | None = None
+    """
+    Optional name for the guardrail. If not provided, uses the function name.
+    """
+
+    def get_name(self) -&gt; str:
+        return self.name or self.guardrail_function.__name__
+
+    async def run(self, data: ToolInputGuardrailData) -&gt; ToolGuardrailFunctionOutput:
+        if not callable(self.guardrail_function):
+            raise UserError(f"Guardrail function must be callable, got {self.guardrail_function}")
+
+        result = self.guardrail_function(data)
+        if inspect.isawaitable(result):
+            return await result
+        return result
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_guardrails.ToolInputGuardrail.guardrail_function" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">guardrail_function</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>guardrail_function: Callable[
+    [ToolInputGuardrailData],
+    MaybeAwaitable[ToolGuardrailFunctionOutput],
+]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Hàm thực hiện logic quy tắc kiểm tra.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_guardrails.ToolInputGuardrail.name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tên</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>name: str | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tên tùy chọn cho quy tắc kiểm tra. Nếu không được cung cấp, hãy sử dụng tên hàm.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.tool_guardrails.ToolOutputGuardrail" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ToolOutputGuardrail</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>Generic[TContext_co]</code></p>
+
+
+
+        <p>Một quy tắc kiểm tra chạy sau khi một công cụ chức năng được gọi.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/tool_guardrails.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class ToolOutputGuardrail(Generic[TContext_co]):
+    """A guardrail that runs after a function tool is invoked."""
+
+    guardrail_function: Callable[
+        [ToolOutputGuardrailData], MaybeAwaitable[ToolGuardrailFunctionOutput]
+    ]
+    """
+    The function that implements the guardrail logic.
+    """
+
+    name: str | None = None
+    """
+    Optional name for the guardrail. If not provided, uses the function name.
+    """
+
+    def get_name(self) -&gt; str:
+        return self.name or self.guardrail_function.__name__
+
+    async def run(self, data: ToolOutputGuardrailData) -&gt; ToolGuardrailFunctionOutput:
+        if not callable(self.guardrail_function):
+            raise UserError(f"Guardrail function must be callable, got {self.guardrail_function}")
+
+        result = self.guardrail_function(data)
+        if inspect.isawaitable(result):
+            return await result
+        return result
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_guardrails.ToolOutputGuardrail.guardrail_function" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">guardrail_function</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>guardrail_function: Callable[
+    [ToolOutputGuardrailData],
+    MaybeAwaitable[ToolGuardrailFunctionOutput],
+]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Hàm thực hiện logic quy tắc kiểm tra.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_guardrails.ToolOutputGuardrail.name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tên</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>name: str | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tên tùy chọn cho quy tắc kiểm tra. Nếu không được cung cấp, hãy sử dụng tên hàm.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.tool_guardrails.tool_input_guardrail" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">tool_input_guardrail</span>
+
+
+</h3>
+          <div class="doc-overloads">
+<div class="language-python doc-signature highlight"><pre><code>tool_input_guardrail(
+    func: _ToolInputFuncSync, *, name: str | None = None
+) -&gt; ToolInputGuardrail[Any]
+</code></pre></div><div class="language-python doc-signature highlight"><pre><code>tool_input_guardrail(
+    func: _ToolInputFuncAsync, *, name: str | None = None
+) -&gt; ToolInputGuardrail[Any]
+</code></pre></div><div class="language-python doc-signature highlight"><pre><code>tool_input_guardrail(
+    *, name: str | None = None
+) -&gt; Callable[
+    [_ToolInputFuncSync | _ToolInputFuncAsync],
+    ToolInputGuardrail[Any],
+]
+</code></pre></div>          </div>
+<div class="language-python doc-signature highlight"><pre><code>tool_input_guardrail(
+    func: _ToolInputFuncSync
+    | _ToolInputFuncAsync
+    | None = None,
+    *,
+    name: str | None = None,
+) -&gt; (
+    ToolInputGuardrail[Any]
+    | Callable[
+        [_ToolInputFuncSync | _ToolInputFuncAsync],
+        ToolInputGuardrail[Any],
+    ]
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trình trang trí để tạo ToolInputGuardrail từ một hàm.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tool_guardrails.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def tool_input_guardrail(
+    func: _ToolInputFuncSync | _ToolInputFuncAsync | None = None,
+    *,
+    name: str | None = None,
+) -&gt; (
+    ToolInputGuardrail[Any]
+    | Callable[[_ToolInputFuncSync | _ToolInputFuncAsync], ToolInputGuardrail[Any]]
+):
+    """Decorator to create a ToolInputGuardrail from a function."""
+
+    def decorator(f: _ToolInputFuncSync | _ToolInputFuncAsync) -&gt; ToolInputGuardrail[Any]:
+        return ToolInputGuardrail(guardrail_function=f, name=name or f.__name__)
+
+    if func is not None:
+        return decorator(func)
+    return decorator
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.tool_guardrails.tool_output_guardrail" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">tool_output_guardrail</span>
+
+
+</h3>
+          <div class="doc-overloads">
+<div class="language-python doc-signature highlight"><pre><code>tool_output_guardrail(
+    func: _ToolOutputFuncSync, *, name: str | None = None
+) -&gt; ToolOutputGuardrail[Any]
+</code></pre></div><div class="language-python doc-signature highlight"><pre><code>tool_output_guardrail(
+    func: _ToolOutputFuncAsync, *, name: str | None = None
+) -&gt; ToolOutputGuardrail[Any]
+</code></pre></div><div class="language-python doc-signature highlight"><pre><code>tool_output_guardrail(
+    *, name: str | None = None
+) -&gt; Callable[
+    [_ToolOutputFuncSync | _ToolOutputFuncAsync],
+    ToolOutputGuardrail[Any],
+]
+</code></pre></div>          </div>
+<div class="language-python doc-signature highlight"><pre><code>tool_output_guardrail(
+    func: _ToolOutputFuncSync
+    | _ToolOutputFuncAsync
+    | None = None,
+    *,
+    name: str | None = None,
+) -&gt; (
+    ToolOutputGuardrail[Any]
+    | Callable[
+        [_ToolOutputFuncSync | _ToolOutputFuncAsync],
+        ToolOutputGuardrail[Any],
+    ]
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trình trang trí để tạo ToolOutputGuardrail từ một hàm.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tool_guardrails.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def tool_output_guardrail(
+    func: _ToolOutputFuncSync | _ToolOutputFuncAsync | None = None,
+    *,
+    name: str | None = None,
+) -&gt; (
+    ToolOutputGuardrail[Any]
+    | Callable[[_ToolOutputFuncSync | _ToolOutputFuncAsync], ToolOutputGuardrail[Any]]
+):
+    """Decorator to create a ToolOutputGuardrail from a function."""
+
+    def decorator(f: _ToolOutputFuncSync | _ToolOutputFuncAsync) -&gt; ToolOutputGuardrail[Any]:
+        return ToolOutputGuardrail(guardrail_function=f, name=name or f.__name__)
+
+    if func is not None:
+        return decorator(func)
+    return decorator
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/tool_guardrails/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/tool_guardrails/">Bản nguồn đã dùng</a> · <a href="../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../ref/strict_schema/"><small>← Trang trước</small>Schema nghiêm ngặt</a><a href="../../ref/computer/"><small>Trang tiếp →</small>Giao diện điều khiển máy tính</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

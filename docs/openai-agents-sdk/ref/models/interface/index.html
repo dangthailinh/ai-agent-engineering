@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giao diện Model · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Muốn thay bộ máy suy luận nhưng giữ luồng agent cũ, adapter phải nhận và trả dữ liệu theo giao diện Model. Thử bằng một câu hỏi và một yêu cầu gọi công cụ.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../assets/aidex-robot.svg">
+<script src="../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../"><img src="../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../">Bài học</a><a href="../../../../chuong/">Chương</a><a href="../../../../ky-nang/">Kỹ năng</a><a href="../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../tai-lieu/">Tài liệu</a> / <a href="../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent · 84 / 135</p><h1 id="model-interface">Giao diện Model</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../muc-luc/#extensions">Extensions</a><a href="../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Muốn thay bộ máy suy luận nhưng giữ luồng agent cũ, adapter phải nhận và trả dữ liệu theo giao diện Model. Thử bằng một câu hỏi và một yêu cầu gọi công cụ.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.models.interface"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.models.interface.ModelTracing" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ModelTracing</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>Enum</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/models/interface.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class ModelTracing(enum.Enum):
+    DISABLED = 0
+    """Tracing is disabled entirely."""
+
+    ENABLED = 1
+    """Tracing is enabled, and all data is included."""
+
+    ENABLED_WITHOUT_DATA = 2
+    """Tracing is enabled, but inputs/outputs are not included."""
+
+    def is_disabled(self) -&gt; bool:
+        return self == ModelTracing.DISABLED
+
+    def include_data(self) -&gt; bool:
+        return self == ModelTracing.ENABLED
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.models.interface.ModelTracing.DISABLED" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">DISABLED</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>DISABLED = 0
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Truy tìm bị vô hiệu hóa hoàn toàn.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.models.interface.ModelTracing.ENABLED" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">ENABLED</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>ENABLED = 1
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tính năng theo dõi được bật và tất cả dữ liệu đều được bao gồm.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.models.interface.ModelTracing.ENABLED_WITHOUT_DATA" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">ENABLED_WITHOUT_DATA</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>ENABLED_WITHOUT_DATA = 2
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tính năng theo dõi được bật nhưng không bao gồm đầu vào/đầu ra.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.models.interface.Model" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Mô hình</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>ABC</code></p>
+
+
+
+        <p>Giao diện cơ bản để gọi LLM.</p>
+<p>Việc triển khai mô hình phải chỉ định ID cuộc gọi không trống cho mỗi lệnh gọi công cụ. ID cuộc gọi phải xác định một lệnh gọi chuẩn trong suốt thời gian chạy và dòng sơ yếu lý lịch được tuần tự hóa của nó; nó không được sử dụng lại để nhận dạng hoặc tải trọng công cụ đã thay đổi. Một bản phát lại hoàn chỉnh chính xác có thể bị bỏ qua trong thời gian chạy mà không thực hiện lại lệnh gọi. Đầu ra của công cụ phải giữ lại ID cuộc gọi để tương quan.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/models/interface.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class Model(abc.ABC):
+    """The base interface for calling an LLM.
+
+    Model implementations must assign a non-empty call ID to each tool invocation. A call ID must
+    identify one canonical invocation for the lifetime of the run and its serialized resume
+    lineage; it must not be reused for changed tool identity or payload. An exact completed replay
+    may be omitted by the runtime without re-executing the invocation. Tool outputs must retain the
+    call ID for correlation.
+    """
+
+    def get_default_model_settings(self) -&gt; ModelSettings | None:
+        """Return defaults for this model, or None to retain the agent's implicit defaults.
+
+        The default implementation recognizes adapters exposing a string ``model`` name.
+        Adapters with namespaced identifiers can override this using their canonical model name.
+        Explicit agent settings and explicit model selections take precedence over this hook.
+        """
+        from .default_models import get_default_model_settings
+
+        name = getattr(self, "model", None)
+        return get_default_model_settings(name) if isinstance(name, str) else None
+
+    def _get_request_settings(
+        self,
+        settings: ModelSettings,
+        *,
+        prompt: ResponsePromptParam | None,
+        has_tools: bool,
+        implicit_fields: set[str],
+    ) -&gt; ModelSettings:
+        """Adjust the inferred fields after the runner resolves explicit overrides."""
+        return settings
+
+    async def _cleanup_on_run_end(self, owner: object) -&gt; None:
+        """Release run-scoped resources after the runner finishes using this model."""
+        return None
+
+    async def close(self) -&gt; None:
+        """Release any resources held by the model.
+
+        Models that maintain persistent connections can override this. The default implementation
+        is a no-op.
+        """
+        return None
+
+    def get_retry_advice(self, request: ModelRetryAdviceRequest) -&gt; ModelRetryAdvice | None:
+        """Return provider-specific retry guidance for a failed model request.
+
+        Models can override this to surface transport- or provider-specific hints such as replay
+        safety, retry-after delays, or explicit server retry guidance.
+        """
+        return None
+
+    @abc.abstractmethod
+    async def get_response(
+        self,
+        system_instructions: str | None,
+        input: str | list[TResponseInputItem],
+        model_settings: ModelSettings,
+        tools: list[Tool],
+        output_schema: AgentOutputSchemaBase | None,
+        handoffs: list[Handoff],
+        tracing: ModelTracing,
+        *,
+        previous_response_id: str | None,
+        conversation_id: str | None,
+        prompt: ResponsePromptParam | None,
+    ) -&gt; ModelResponse:
+        """Get a response from the model.
+
+        Args:
+            system_instructions: The system instructions to use.
+            input: The input items to the model, in OpenAI Responses format.
+            model_settings: The model settings to use.
+            tools: The tools available to the model.
+            output_schema: The output schema to use.
+            handoffs: The handoffs available to the model.
+            tracing: Tracing configuration.
+            previous_response_id: the ID of the previous response. Generally not used by the model,
+                except for the OpenAI Responses API.
+            conversation_id: The ID of the stored conversation, if any.
+            prompt: The prompt config to use for the model.
+
+        Returns:
+            The full model response.
+        """
+        pass
+
+    @abc.abstractmethod
+    def stream_response(
+        self,
+        system_instructions: str | None,
+        input: str | list[TResponseInputItem],
+        model_settings: ModelSettings,
+        tools: list[Tool],
+        output_schema: AgentOutputSchemaBase | None,
+        handoffs: list[Handoff],
+        tracing: ModelTracing,
+        *,
+        previous_response_id: str | None,
+        conversation_id: str | None,
+        prompt: ResponsePromptParam | None,
+    ) -&gt; AsyncIterator[TResponseStreamEvent]:
+        """Stream a response from the model.
+
+        Args:
+            system_instructions: The system instructions to use.
+            input: The input items to the model, in OpenAI Responses format.
+            model_settings: The model settings to use.
+            tools: The tools available to the model.
+            output_schema: The output schema to use.
+            handoffs: The handoffs available to the model.
+            tracing: Tracing configuration.
+            previous_response_id: the ID of the previous response. Generally not used by the model,
+                except for the OpenAI Responses API.
+            conversation_id: The ID of the stored conversation, if any.
+            prompt: The prompt config to use for the model.
+
+        Returns:
+            An iterator of response stream events, in OpenAI Responses format.
+        """
+        pass
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.models.interface.Model.get_default_model_settings" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_default_model_settings</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>get_default_model_settings() -&gt; ModelSettings | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về giá trị mặc định cho mô hình này hoặc Không có để giữ lại giá trị mặc định ngầm của agent.</p>
+<p>Việc triển khai mặc định nhận dạng các bộ điều hợp hiển thị tên chuỗi <code>model</code>. Bộ điều hợp có mã định danh được đặt tên có thể ghi đè điều này bằng cách sử dụng tên mẫu chuẩn của chúng. Cài đặt agent rõ ràng và lựa chọn mô hình rõ ràng được ưu tiên hơn hook này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/interface.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def get_default_model_settings(self) -&gt; ModelSettings | None:
+    """Return defaults for this model, or None to retain the agent's implicit defaults.
+
+    The default implementation recognizes adapters exposing a string ``model`` name.
+    Adapters with namespaced identifiers can override this using their canonical model name.
+    Explicit agent settings and explicit model selections take precedence over this hook.
+    """
+    from .default_models import get_default_model_settings
+
+    name = getattr(self, "model", None)
+    return get_default_model_settings(name) if isinstance(name, str) else None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.models.interface.Model.close" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">đóng</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>close() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải phóng mọi tài nguyên do mô hình nắm giữ.</p>
+<p>Các mô hình duy trì kết nối liên tục có thể ghi đè điều này. Việc triển khai mặc định là không hoạt động.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/interface.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def close(self) -&gt; None:
+    """Release any resources held by the model.
+
+    Models that maintain persistent connections can override this. The default implementation
+    is a no-op.
+    """
+    return None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.models.interface.Model.get_retry_advice" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_retry_advice</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>get_retry_advice(
+    request: ModelRetryAdviceRequest,
+) -&gt; ModelRetryAdvice | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả lại hướng dẫn thử lại dành riêng cho nhà cung cấp đối với yêu cầu mô hình không thành công.</p>
+<p>Các mô hình có thể ghi đè điều này đối với các gợi ý dành riêng cho nhà cung cấp hoặc vận chuyển bề mặt, chẳng hạn như độ an toàn khi phát lại, độ trễ khi thử lại hoặc hướng dẫn thử lại máy chủ rõ ràng.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/interface.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def get_retry_advice(self, request: ModelRetryAdviceRequest) -&gt; ModelRetryAdvice | None:
+    """Return provider-specific retry guidance for a failed model request.
+
+    Models can override this to surface transport- or provider-specific hints such as replay
+    safety, retry-after delays, or explicit server retry guidance.
+    """
+    return None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.models.interface.Model.get_response" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_response</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>get_response(
+    system_instructions: str | None,
+    input: str | list[TResponseInputItem],
+    model_settings: ModelSettings,
+    tools: list[Tool],
+    output_schema: AgentOutputSchemaBase | None,
+    handoffs: list[Handoff],
+    tracing: ModelTracing,
+    *,
+    previous_response_id: str | None,
+    conversation_id: str | None,
+    prompt: ResponsePromptParam | None,
+) -&gt; ModelResponse
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Nhận phản hồi từ mô hình.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>system_instructions</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Hệ thống hướng dẫn sử dụng.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>input</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="list">list</span>[<a class="autorefs autorefs-internal" href="../../items/#agents.items.TResponseInputItem">TResponseInputItem</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Các mục đầu vào cho mô hình, ở định dạng Phản hồi OpenAI.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>model_settings</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../../model_settings/#agents.model_settings.ModelSettings">ModelSettings</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Các cài đặt mô hình sẽ sử dụng.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>tools</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="../../tool/#agents.tool.Tool">Tool</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Các công cụ có sẵn cho mô hình.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output_schema</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../../agent_output/#agents.agent_output.AgentOutputSchemaBase">AgentOutputSchemaBase</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Lược đồ đầu ra để sử dụng.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>handoffs</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="../../handoffs/#agents.handoffs.Handoff">Handoff</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Các chuyển giao có sẵn cho mô hình.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>tracing</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="#agents.models.interface.ModelTracing">ModelTracing</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cấu hình theo dõi.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>previous_response_id</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID của phản hồi trước đó. Nói chung không được mô hình sử dụng, ngoại trừ OpenAI Responses API.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>conversation_id</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID của cuộc trò chuyện được lưu trữ, nếu có.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>prompt</code>
+            </td>
+            <td>
+                  <code>ResponsePromptParam | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cấu hình nhắc để sử dụng cho mô hình.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../../items/#agents.items.ModelResponse">ModelResponse</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Phản hồi mô hình đầy đủ.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/interface.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+async def get_response(
+    self,
+    system_instructions: str | None,
+    input: str | list[TResponseInputItem],
+    model_settings: ModelSettings,
+    tools: list[Tool],
+    output_schema: AgentOutputSchemaBase | None,
+    handoffs: list[Handoff],
+    tracing: ModelTracing,
+    *,
+    previous_response_id: str | None,
+    conversation_id: str | None,
+    prompt: ResponsePromptParam | None,
+) -&gt; ModelResponse:
+    """Get a response from the model.
+
+    Args:
+        system_instructions: The system instructions to use.
+        input: The input items to the model, in OpenAI Responses format.
+        model_settings: The model settings to use.
+        tools: The tools available to the model.
+        output_schema: The output schema to use.
+        handoffs: The handoffs available to the model.
+        tracing: Tracing configuration.
+        previous_response_id: the ID of the previous response. Generally not used by the model,
+            except for the OpenAI Responses API.
+        conversation_id: The ID of the stored conversation, if any.
+        prompt: The prompt config to use for the model.
+
+    Returns:
+        The full model response.
+    """
+    pass
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.models.interface.Model.stream_response" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">stream_response</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>stream_response(
+    system_instructions: str | None,
+    input: str | list[TResponseInputItem],
+    model_settings: ModelSettings,
+    tools: list[Tool],
+    output_schema: AgentOutputSchemaBase | None,
+    handoffs: list[Handoff],
+    tracing: ModelTracing,
+    *,
+    previous_response_id: str | None,
+    conversation_id: str | None,
+    prompt: ResponsePromptParam | None,
+) -&gt; AsyncIterator[TResponseStreamEvent]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Truyền phát phản hồi từ mô hình.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>system_instructions</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Hệ thống hướng dẫn sử dụng.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>input</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="list">list</span>[<a class="autorefs autorefs-internal" href="../../items/#agents.items.TResponseInputItem">TResponseInputItem</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Các mục đầu vào cho mô hình, ở định dạng Phản hồi OpenAI.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>model_settings</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../../model_settings/#agents.model_settings.ModelSettings">ModelSettings</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Các cài đặt mô hình sẽ sử dụng.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>tools</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="../../tool/#agents.tool.Tool">Tool</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Các công cụ có sẵn cho mô hình.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output_schema</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../../agent_output/#agents.agent_output.AgentOutputSchemaBase">AgentOutputSchemaBase</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Lược đồ đầu ra để sử dụng.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>handoffs</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="../../handoffs/#agents.handoffs.Handoff">Handoff</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Các chuyển giao có sẵn cho mô hình.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>tracing</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="#agents.models.interface.ModelTracing">ModelTracing</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cấu hình theo dõi.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>previous_response_id</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID của phản hồi trước đó. Nói chung không được mô hình sử dụng, ngoại trừ OpenAI Responses API.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>conversation_id</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID của cuộc trò chuyện được lưu trữ, nếu có.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>prompt</code>
+            </td>
+            <td>
+                  <code>ResponsePromptParam | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cấu hình nhắc để sử dụng cho mô hình.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="collections.abc.AsyncIterator">AsyncIterator</span>[<a class="autorefs autorefs-internal" href="../../items/#agents.items.TResponseStreamEvent">TResponseStreamEvent</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Trình lặp các sự kiện luồng phản hồi ở định dạng Phản hồi OpenAI.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/interface.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+def stream_response(
+    self,
+    system_instructions: str | None,
+    input: str | list[TResponseInputItem],
+    model_settings: ModelSettings,
+    tools: list[Tool],
+    output_schema: AgentOutputSchemaBase | None,
+    handoffs: list[Handoff],
+    tracing: ModelTracing,
+    *,
+    previous_response_id: str | None,
+    conversation_id: str | None,
+    prompt: ResponsePromptParam | None,
+) -&gt; AsyncIterator[TResponseStreamEvent]:
+    """Stream a response from the model.
+
+    Args:
+        system_instructions: The system instructions to use.
+        input: The input items to the model, in OpenAI Responses format.
+        model_settings: The model settings to use.
+        tools: The tools available to the model.
+        output_schema: The output schema to use.
+        handoffs: The handoffs available to the model.
+        tracing: Tracing configuration.
+        previous_response_id: the ID of the previous response. Generally not used by the model,
+            except for the OpenAI Responses API.
+        conversation_id: The ID of the stored conversation, if any.
+        prompt: The prompt config to use for the model.
+
+    Returns:
+        An iterator of response stream events, in OpenAI Responses format.
+    """
+    pass
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.models.interface.ModelProvider" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ModelProvider</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>ABC</code></p>
+
+
+
+        <p>Giao diện cơ sở cho một nhà cung cấp mô hình.</p>
+<p>Nhà cung cấp mô hình có trách nhiệm tra cứu Mô hình theo tên.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/models/interface.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class ModelProvider(abc.ABC):
+    """The base interface for a model provider.
+
+    Model provider is responsible for looking up Models by name.
+    """
+
+    @abc.abstractmethod
+    def get_model(self, model_name: str | None) -&gt; Model:
+        """Get a model by name.
+
+        Args:
+            model_name: The name of the model to get.
+
+        Returns:
+            The model.
+        """
+
+    async def aclose(self) -&gt; None:
+        """Release any resources held by the provider.
+
+        Providers that cache persistent models or network connections can override this. The
+        default implementation is a no-op.
+        """
+        return None
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.models.interface.ModelProvider.get_model" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_model</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>get_model(model_name: str | None) -&gt; Model
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lấy một mô hình theo tên.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>model_name</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên của mô hình để có được.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="#agents.models.interface.Model">Model</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mô hình.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/interface.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+def get_model(self, model_name: str | None) -&gt; Model:
+    """Get a model by name.
+
+    Args:
+        model_name: The name of the model to get.
+
+    Returns:
+        The model.
+    """
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.models.interface.ModelProvider.aclose" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">đến gần</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>aclose() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải phóng mọi tài nguyên do nhà cung cấp nắm giữ.</p>
+<p>Các nhà cung cấp lưu trữ các mô hình liên tục hoặc kết nối mạng có thể ghi đè lên điều này. Việc triển khai mặc định là không hoạt động.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/interface.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def aclose(self) -&gt; None:
+    """Release any resources held by the provider.
+
+    Providers that cache persistent models or network connections can override this. The
+    default implementation is a no-op.
+    """
+    return None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/models/interface/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/models/interface/">Bản nguồn đã dùng</a> · <a href="../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../ref/function_schema/"><small>← Trang trước</small>Schema của hàm</a><a href="../../../ref/models/openai_chatcompletions/"><small>Trang tiếp →</small>Mô hình dùng Chat Completions</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

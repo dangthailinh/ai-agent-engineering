@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khai báo agent · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Một trợ lý thư viện có tên “Thủ thư”, chỉ dẫn trả lời ngắn và công cụ tìm sách. Khi đổi chỉ dẫn thành trả lời bằng tiếng Việt, chức năng tra sách vẫn dùng lại được.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/aidex-robot.svg">
+<script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/paper.css">
+<link rel="stylesheet" href="../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../"><img src="../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../">Bài học</a><a href="../../chuong/">Chương</a><a href="../../ky-nang/">Kỹ năng</a><a href="../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../tai-lieu/">Tài liệu</a> / <a href="../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn · 4 / 135</p><h1 id="agents">Khai báo agent</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../muc-luc/#extensions">Extensions</a><a href="../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Một trợ lý thư viện có tên “Thủ thư”, chỉ dẫn trả lời ngắn và công cụ tìm sách. Khi đổi chỉ dẫn thành trả lời bằng tiếng Việt, chức năng tra sách vẫn dùng lại được.</p><pre tabindex="0"><code>from agents import Agent
+
+thu_thu = Agent(name=&quot;Thủ thư&quot;, instructions=&quot;Tìm sách theo nhan đề hoặc tên tác giả.&quot;)
+print(thu_thu.name)
+print(thu_thu.instructions)</code></pre><p><strong>Quan sát.</strong> Đoạn này chỉ tạo cấu hình và in tên cùng chỉ dẫn. Chưa gọi mô hình và chưa cần khóa API.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p>Agent là khối xây dựng cốt lõi trong ứng dụng của bạn. Agent là một mô hình ngôn ngữ lớn (LLM) được định cấu hình với các hướng dẫn, công cụ và hành vi thời gian chạy tùy chọn như chuyển giao, quy tắc kiểm tra và đầu ra có cấu trúc.</p>
+<p>Sử dụng trang này khi bạn muốn xác định hoặc tùy chỉnh một cơ sở <code>Agent</code> thay vì <code>SandboxAgent</code>. Nếu bạn đang quyết định cách nhiều agent nên cộng tác, hãy đọc <a href="../multi_agent/">Điều phối nhiều agent</a>. Nếu agent phải chạy bên trong một không gian làm việc biệt lập với các tệp được xác định trong tệp kê khai và các khả năng gốc của sandbox, hãy đọc <a href="../sandbox/guide/">Khái niệm agent sandbox</a>.</p>
+<p>SDK sử dụng Responses API theo mặc định cho các mô hình OpenAI, nhưng điểm khác biệt ở đây là sự điều phối: <code>Agent</code> cộng với <code>Runner</code> cho phép SDK quản lý các lượt, công cụ, quy tắc kiểm tra, chuyển giao và phiên cho bạn. Nếu bạn muốn tự mình sở hữu vòng lặp đó, hãy sử dụng trực tiếp Responses API.</p>
+<h2 id="choose-the-next-guide">Chọn hướng dẫn tiếp theo</h2>
+<p>Sử dụng trang này làm trung tâm để định nghĩa agent. Chuyển sang hướng dẫn liền kề phù hợp với quyết định tiếp theo mà bạn cần thực hiện.</p>
+<table>
+<thead>
+<tr>
+<th>Nếu bạn muốn...</th>
+<th>Đọc tiếp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chọn thiết lập mô hình hoặc nhà cung cấp</td>
+<td><a href="../models/">Mô hình</a></td>
+</tr>
+<tr>
+<td>Thêm khả năng cho agent</td>
+<td><a href="../tools/">Công cụ</a></td>
+</tr>
+<tr>
+<td>Chạy một agent dựa trên kho lưu trữ thực, gói tài liệu hoặc không gian làm việc bị cô lập</td>
+<td><a href="../sandbox_agents/">Bắt đầu với agent trong sandbox</a></td>
+</tr>
+<tr>
+<td>Quyết định giữa việc điều phối và chuyển giao theo phong cách người quản lý</td>
+<td><a href="../multi_agent/">Điều phối nhiều agent</a></td>
+</tr>
+<tr>
+<td>Định cấu hình hành vi chuyển giao</td>
+<td><a href="../handoffs/">Chuyển giao</a></td>
+</tr>
+<tr>
+<td>Chạy theo lượt, phát trực tiếp sự kiện hoặc quản lý trạng thái cuộc trò chuyện</td>
+<td><a href="../running_agents/">Chạy agent</a></td>
+</tr>
+<tr>
+<td>Kiểm tra đầu ra cuối cùng, các mục đang chạy hoặc trạng thái có thể tiếp tục</td>
+<td><a href="../results/">Kết quả</a></td>
+</tr>
+<tr>
+<td>Chia sẻ các phần phụ thuộc cục bộ và trạng thái thời gian chạy</td>
+<td><a href="../context/">Quản lý ngữ cảnh</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="basic-configuration">Cấu hình cơ bản</h2>
+<p>Các thuộc tính phổ biến nhất của một agent là:</p>
+<table>
+<thead>
+<tr>
+<th>Tài sản</th>
+<th>Bắt buộc</th>
+<th>Mô tả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>vâng</td>
+<td>Tên agent mà con người có thể đọc được.</td>
+</tr>
+<tr>
+<td><code>instructions</code></td>
+<td>không</td>
+<td>Lời nhắc hệ thống hoặc lệnh gọi lại động. Rất khuyến khích. Xem <a href="#dynamic-instructions">Hướng dẫn động</a>.</td>
+</tr>
+<tr>
+<td><code>prompt</code></td>
+<td>không</td>
+<td>OpenAI Responses API cấu hình nhanh chóng. Chấp nhận một đối tượng nhắc nhở tĩnh hoặc một hàm. Xem <a href="#prompt-templates">Mẫu lời nhắc</a>.</td>
+</tr>
+<tr>
+<td><code>handoff_description</code></td>
+<td>không</td>
+<td>Mô tả ngắn gọn được hiển thị khi agent này được cung cấp dưới dạng mục tiêu chuyển giao.</td>
+</tr>
+<tr>
+<td><code>handoffs</code></td>
+<td>không</td>
+<td>Ủy quyền cuộc trò chuyện cho các agent chuyên gia. Xem <a href="../handoffs/">sự chuyển giao</a>.</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>không</td>
+<td>LLM nào để sử dụng. Xem <a href="../models/">Mô hình</a>.</td>
+</tr>
+<tr>
+<td><code>model_settings</code></td>
+<td>không</td>
+<td>Các tham số điều chỉnh mô hình như <code>temperature</code>, <code>top_p</code> và <code>tool_choice</code>.</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>không</td>
+<td>Công cụ mà agent có thể gọi. Xem <a href="../tools/">Công cụ</a>.</td>
+</tr>
+<tr>
+<td><code>mcp_servers</code></td>
+<td>không</td>
+<td>Máy chủ MCP cung cấp các công cụ hỗ trợ MCP cho agent. Xem <a href="../mcp/">hướng dẫn MCP</a>.</td>
+</tr>
+<tr>
+<td><code>mcp_config</code></td>
+<td>không</td>
+<td>Tinh chỉnh cách chuẩn bị các công cụ MCP, chẳng hạn như chuyển đổi lược đồ của chúng sang chế độ nghiêm ngặt và định dạng các lỗi MCP. Xem <a href="../mcp/#agent-level-mcp-configuration">hướng dẫn MCP</a>.</td>
+</tr>
+<tr>
+<td><code>input_guardrails</code></td>
+<td>không</td>
+<td>Các quy tắc kiểm tra chạy trên đầu vào đầu tiên của người dùng cho chuỗi agent này. Xem <a href="../guardrails/">Quy tắc kiểm tra</a>.</td>
+</tr>
+<tr>
+<td><code>output_guardrails</code></td>
+<td>không</td>
+<td>Các quy tắc kiểm tra chạy trên đầu ra cuối cùng cho agent này. Xem <a href="../guardrails/">Quy tắc kiểm tra</a>.</td>
+</tr>
+<tr>
+<td><code>output_type</code></td>
+<td>không</td>
+<td>Loại đầu ra có cấu trúc thay vì văn bản thuần túy. Xem <a href="#output-types">Các loại đầu ra</a>.</td>
+</tr>
+<tr>
+<td><code>hooks</code></td>
+<td>không</td>
+<td>Lệnh gọi lại trong phạm vi vòng đời của agent. Xem <a href="#lifecycle-events-hooks">Sự kiện vòng đời (móc)</a>.</td>
+</tr>
+<tr>
+<td><code>tool_use_behavior</code></td>
+<td>không</td>
+<td>Kiểm soát xem kết quả dao có lặp lại mô hình hay kết thúc quá trình chạy. Xem <a href="#tool-use-behavior">Hành vi sử dụng công cụ</a>.</td>
+</tr>
+<tr>
+<td><code>reset_tool_choice</code></td>
+<td>không</td>
+<td>Đặt lại <code>tool_choice</code> sau lệnh gọi công cụ (mặc định: <code>True</code>) để tránh vòng lặp sử dụng công cụ. Xem <a href="#forcing-tool-use">Buộc sử dụng công cụ</a>.</td>
+</tr>
+</tbody>
+</table>
+<div class="language-python highlight"><pre><code>from agents import Agent
+from agents.decorators import tool
+
+
+@tool
+def get_weather(city: str) -&gt; str:
+    """returns weather info for the specified city."""
+    return f"The weather in {city} is sunny"
+
+
+agent = Agent(
+    name="Haiku agent",
+    instructions="Always respond in haiku form",
+    model="gpt-5-nano",
+    tools=[get_weather],
+)
+</code></pre></div>
+<p>Mọi thứ trong phần này áp dụng cho <code>Agent</code>. <code>SandboxAgent</code> xây dựng dựa trên những ý tưởng tương tự, sau đó thêm <code>default_manifest</code>, <code>base_instructions</code>, <code>capabilities</code> và <code>run_as</code> cho các lần chạy trong phạm vi không gian làm việc. Xem <a href="../sandbox/guide/">Khái niệm agent sandbox</a>.</p>
+<h2 id="prompt-templates">Mẫu lời nhắc</h2>
+<p>Bạn có thể tham khảo mẫu lời nhắc được tạo trong nền tảng OpenAI bằng cách đặt <code>prompt</code>. Tính năng này hoạt động khi các mô hình OpenAI được truy cập thông qua Responses API.</p>
+<p>Để sử dụng nó, vui lòng:</p>
+<ol>
+<li>Truy cập https://platform.openai.com/playground/prompts</li>
+<li>Tạo một biến nhắc mới, <code>poem_style</code>.</li>
+<li>
+<p>Tạo lời nhắc hệ thống với nội dung:</p>
+<div class="language-text highlight"><pre><code>Write a poem in {{poem_style}}
+</code></pre></div>
+</li>
+<li>
+<p>Chạy ví dụ với cờ <code>--prompt-id</code>.</p>
+</li>
+</ol>
+<div class="language-python highlight"><pre><code>from agents import Agent
+
+agent = Agent(
+    name="Prompted assistant",
+    prompt={
+        "id": "pmpt_123",
+        "version": "1",
+        "variables": {"poem_style": "haiku"},
+    },
+)
+</code></pre></div>
+<p>Bạn cũng có thể tạo lời nhắc động trong thời gian chạy:</p>
+<div class="language-python highlight"><pre><code>from dataclasses import dataclass
+
+from agents import Agent, GenerateDynamicPromptData, Runner
+
+
+@dataclass
+class PromptContext:
+    prompt_id: str
+    poem_style: str
+
+
+async def build_prompt(data: GenerateDynamicPromptData):
+    ctx: PromptContext = data.context.context
+    return {
+        "id": ctx.prompt_id,
+        "version": "1",
+        "variables": {"poem_style": ctx.poem_style},
+    }
+
+
+agent = Agent(name="Prompted assistant", prompt=build_prompt)
+result = await Runner.run(
+    agent,
+    "Say hello",
+    context=PromptContext(prompt_id="pmpt_123", poem_style="limerick"),
+)
+</code></pre></div>
+<h2 id="context">Bối cảnh</h2>
+<p>Agent có chung loại <code>context</code>. Ngữ cảnh là một công cụ chèn phần phụ thuộc: đó là một đối tượng bạn tạo và chuyển tới <code>Runner.run()</code>, được chuyển cho mọi agent, công cụ, chuyển giao, v.v. và nó đóng vai trò như một túi chứa các phần phụ thuộc và trạng thái để chạy agent. Bạn có thể cung cấp bất kỳ đối tượng Python nào làm bối cảnh.</p>
+<p>Đọc <a href="../context/">hướng dẫn ngữ cảnh</a> để biết toàn bộ bề mặt <code>RunContextWrapper</code>, theo dõi việc sử dụng được chia sẻ, <code>tool_input</code> lồng nhau và cảnh báo tuần tự hóa.</p>
+<div class="language-python highlight"><pre><code>from dataclasses import dataclass
+
+
+@dataclass
+class Purchase:
+    id: str
+
+
+@dataclass
+class UserContext:
+    name: str
+    uid: str
+    is_pro_user: bool
+
+    async def fetch_purchases(self) -&gt; list[Purchase]:
+        # implement your logic here
+        return []
+
+
+agent = Agent[UserContext](
+    ...,
+)
+</code></pre></div>
+<h2 id="output-types">Các loại đầu ra</h2>
+<p>Theo mặc định, agent tạo ra kết quả đầu ra là văn bản thuần túy (tức là <code>str</code>). Nếu muốn agent tạo ra một loại đầu ra cụ thể, bạn có thể sử dụng tham số <code>output_type</code>. Một lựa chọn phổ biến là sử dụng các đối tượng <a href="https://docs.pydantic.dev/">Pydantic</a>, nhưng chúng tôi hỗ trợ bất kỳ loại nào có thể được gói trong Pydantic <a href="https://docs.pydantic.dev/latest/api/type_adapter/">TypeAdapter</a> - các lớp dữ liệu, danh sách, TypedDict, v.v.</p>
+<div class="language-python highlight"><pre><code>from pydantic import BaseModel
+from agents import Agent
+
+
+class CalendarEvent(BaseModel):
+    name: str
+    date: str
+    participants: list[str]
+
+
+agent = Agent(
+    name="Calendar extractor",
+    instructions="Extract calendar events from text",
+    output_type=CalendarEvent,
+)
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Lưu ý</p>
+<p>Khi bạn chuyển <code>output_type</code>, điều đó sẽ yêu cầu mô hình sử dụng <a href="https://platform.openai.com/docs/guides/structured-outputs">kết quả đầu ra có cấu trúc</a> thay vì phản hồi bằng văn bản thuần túy thông thường.</p>
+</div>
+<h2 id="multi-agent-system-design-patterns">Mẫu thiết kế hệ thống đa agent</h2>
+<p>Có nhiều cách để thiết kế hệ thống đa agent, nhưng chúng ta thường thấy hai mẫu có thể áp dụng rộng rãi:</p>
+<ol>
+<li>Người quản lý (agent làm công cụ): Người quản lý/người điều phối trung tâm gọi các agent phụ chuyên biệt làm công cụ và giữ quyền kiểm soát cuộc trò chuyện.</li>
+<li>Chuyển giao: Các agent ngang hàng chuyển giao quyền kiểm soát cho một agent chuyên biệt đảm nhận cuộc trò chuyện. Điều này được phân cấp.</li>
+</ol>
+<p>Xem <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">hướng dẫn thực tế của chúng tôi cho các agent xây dựng</a> để biết thêm chi tiết.</p>
+<h3 id="manager-agents-as-tools">Người quản lý (agent là công cụ)</h3>
+<p><code>customer_facing_agent</code> xử lý tất cả tương tác của người dùng và gọi các agent phụ chuyên biệt được hiển thị dưới dạng công cụ. Đọc thêm trong tài liệu <a href="../tools/#agents-as-tools">công cụ</a>.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent
+
+booking_agent = Agent(...)
+refund_agent = Agent(...)
+
+customer_facing_agent = Agent(
+    name="Customer-facing agent",
+    instructions=(
+        "Handle all direct user communication. "
+        "Call the relevant tools when specialized expertise is needed."
+    ),
+    tools=[
+        booking_agent.as_tool(
+            tool_name="booking_expert",
+            tool_description="Handles booking questions and requests.",
+        ),
+        refund_agent.as_tool(
+            tool_name="refund_expert",
+            tool_description="Handles refund questions and requests.",
+        ),
+    ],
+)
+</code></pre></div>
+<h3 id="handoffs">Chuyển giao</h3>
+<p>Mục tiêu chuyển giao đã định cấu hình là các agent phụ mà agent có thể ủy quyền. Khi quá trình chuyển giao diễn ra, agent được ủy quyền sẽ nhận được lịch sử hội thoại và tiếp quản cuộc hội thoại. Mẫu này cho phép các agent chuyên biệt, mô-đun thực hiện xuất sắc một nhiệm vụ duy nhất. Đọc thêm trong tài liệu <a href="../handoffs/">sự chuyển giao</a>.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent
+
+booking_agent = Agent(...)
+refund_agent = Agent(...)
+
+triage_agent = Agent(
+    name="Triage agent",
+    instructions=(
+        "Help the user with their questions. "
+        "If they ask about booking, hand off to the booking agent. "
+        "If they ask about refunds, hand off to the refund agent."
+    ),
+    handoffs=[booking_agent, refund_agent],
+)
+</code></pre></div>
+<h2 id="dynamic-instructions">Hướng dẫn động</h2>
+<p>Trong hầu hết các trường hợp, bạn có thể cung cấp hướng dẫn khi tạo agent. Tuy nhiên, bạn cũng có thể cung cấp hướng dẫn động thông qua một hàm. Hàm sẽ nhận agent và ngữ cảnh và phải trả về lời nhắc. Cả hai hàm thông thường và <code>async</code> đều được chấp nhận.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, RunContextWrapper
+
+
+def dynamic_instructions(context: RunContextWrapper[UserContext], agent: Agent[UserContext]) -&gt; str:
+    return f"The user's name is {context.context.name}. Help them with their questions."
+
+
+agent = Agent[UserContext](
+    name="Triage agent",
+    instructions=dynamic_instructions,
+)
+</code></pre></div>
+<h2 id="lifecycle-events-hooks">Sự kiện vòng đời (móc)</h2>
+<p>Đôi khi, bạn muốn quan sát vòng đời của một agent. Ví dụ: bạn có thể muốn ghi lại các sự kiện, tìm nạp trước dữ liệu hoặc ghi lại mức sử dụng khi một số sự kiện nhất định xảy ra.</p>
+<p>Có hai phạm vi móc:</p>
+<ul>
+<li><a class="autorefs autorefs-internal" href="../ref/lifecycle/#agents.lifecycle.RunHooks"><code>RunHooks</code></a> quan sát toàn bộ lệnh gọi <code>Runner.run(...)</code>, bao gồm cả việc chuyển giao cho các agent khác.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/lifecycle/#agents.lifecycle.AgentHooks"><code>AgentHooks</code></a> được gắn vào một phiên bản agent cụ thể thông qua <code>agent.hooks</code>.</li>
+</ul>
+<p>Bối cảnh gọi lại cũng thay đổi tùy theo sự kiện:</p>
+<ul>
+<li>Móc bắt đầu/kết thúc agent nhận <a class="autorefs autorefs-internal" href="../ref/run_context/#agents.run_context.AgentHookContext"><code>AgentHookContext</code></a>, bao bọc bối cảnh ban đầu của bạn và mang trạng thái sử dụng chạy chung.</li>
+<li>LLM, công cụ và móc chuyển giao nhận được <a class="autorefs autorefs-internal" href="../ref/run_context/#agents.run_context.RunContextWrapper"><code>RunContextWrapper</code></a>.</li>
+</ul>
+<p>Thời gian móc điển hình:</p>
+<ul>
+<li><code>on_agent_start</code>: khi một agent cụ thể bắt đầu chạy; <code>on_agent_end</code>: khi agent đó hoàn thành việc tạo ra đầu ra cuối cùng.</li>
+<li><code>on_llm_start</code> / <code>on_llm_end</code>: ngay lập tức xung quanh mỗi lệnh gọi mô hình.</li>
+<li><code>on_tool_start</code> / <code>on_tool_end</code>: xung quanh mỗi lệnh gọi công cụ cục bộ. Đối với các công cụ chức năng, móc <code>context</code> thường là <code>ToolContext</code>, vì vậy bạn có thể kiểm tra siêu dữ liệu lệnh gọi công cụ, chẳng hạn như <code>tool_call_id</code>.</li>
+<li><code>on_handoff</code>: khi quyền điều khiển chuyển từ agent này sang agent khác.</li>
+</ul>
+<p>Sử dụng <code>RunHooks</code> khi bạn muốn một người quan sát duy nhất cho toàn bộ quy trình làm việc và <code>AgentHooks</code> khi bạn muốn các cuộc gọi lại trong vòng đời trong phạm vi một agent cụ thể.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, RunHooks, Runner
+
+
+class LoggingHooks(RunHooks):
+    async def on_agent_start(self, context, agent):
+        print(f"Starting {agent.name}")
+
+    async def on_llm_end(self, context, agent, response):
+        print(f"{agent.name} produced {len(response.output)} output items")
+
+    async def on_agent_end(self, context, agent, output):
+        print(f"{agent.name} finished with usage: {context.usage}")
+
+
+agent = Agent(name="Assistant", instructions="Be concise.")
+result = await Runner.run(agent, "Explain quines", hooks=LoggingHooks())
+print(result.final_output)
+</code></pre></div>
+<p>Để biết bề mặt gọi lại đầy đủ, hãy xem <a href="../ref/lifecycle/">Tài liệu tham khảo API vòng đời</a>.</p>
+<h2 id="guardrails">Quy tắc kiểm tra</h2>
+<p>Guardrails cho phép bạn chạy kiểm tra/xác thực trên đầu vào của người dùng song song với agent đang chạy và trên đầu ra của agent sau khi nó được tạo. Ví dụ: bạn có thể sàng lọc mức độ liên quan của đầu vào của người dùng và đầu ra của agent. Đọc thêm trong tài liệu <a href="../guardrails/">quy tắc kiểm tra</a>.</p>
+<h2 id="cloningcopying-agents">Agent nhân bản/sao chép</h2>
+<p>Bằng cách sử dụng phương thức <code>clone()</code> trên agent, bạn có thể sao chép Agent và tùy ý thay đổi bất kỳ thuộc tính nào bạn muốn.</p>
+<div class="language-python highlight"><pre><code>pirate_agent = Agent(
+    name="Pirate",
+    instructions="Write like a pirate",
+    model="gpt-5.6-sol",
+)
+
+robot_agent = pirate_agent.clone(
+    name="Robot",
+    instructions="Write like a robot",
+)
+</code></pre></div>
+<p><code>clone()</code> sử dụng <code>dataclasses.replace</code> nên nó thực hiện một bản sao nông. Thuộc tính danh sách mà bạn không ghi đè, chẳng hạn như <code>tools</code>, <code>handoffs</code>, <code>mcp_servers</code>, <code>input_guardrails</code> hoặc <code>output_guardrails</code>, vẫn là danh sách chính xác do agent ban đầu nắm giữ. Do đó, việc thay đổi danh sách đó thông qua một trong hai agent sẽ ảnh hưởng đến cả hai agent. Để cung cấp cho bản sao một vùng chứa danh sách độc lập, hãy chuyển một danh sách mới, ví dụ: <code>pirate_agent.clone(tools=[*pirate_agent.tools, extra_tool])</code>. Các mục được sao chép vào danh sách mới đó vẫn giữ nguyên công cụ hoặc đối tượng chuyển giao trừ khi bạn cũng thay thế các mục đó.</p>
+<h2 id="forcing-tool-use">Buộc sử dụng công cụ</h2>
+<p>Việc cung cấp danh sách các công cụ không phải lúc nào cũng có nghĩa là LLM sẽ sử dụng một công cụ. Bạn có thể buộc sử dụng công cụ bằng cách cài đặt <a class="autorefs autorefs-internal" href="../ref/model_settings/#agents.model_settings.ModelSettings.tool_choice"><code>ModelSettings.tool_choice</code></a>. Các giá trị hợp lệ là:</p>
+<ol>
+<li><code>auto</code>, cho phép LLM quyết định có sử dụng công cụ hay không.</li>
+<li><code>required</code>, yêu cầu LLM sử dụng một công cụ và cho phép nó chọn trong số các công cụ có sẵn.</li>
+<li><code>none</code>, yêu cầu LLM phải <em>không</em> sử dụng một công cụ.</li>
+<li>Đặt một chuỗi cụ thể, ví dụ: <code>my_tool</code>, yêu cầu LLM sử dụng công cụ cụ thể đó.</li>
+</ol>
+<p>Đối với yêu cầu chỉ đọc, chỉ hiển thị các công cụ chỉ đọc. Ví dụ: nếu người dùng yêu cầu trạng thái của vé và các công cụ khả dụng duy nhất sẽ thêm nhận xét hoặc đóng yêu cầu, <code>required</code> có thể khiến lệnh gọi công cụ đầu tiên thay đổi vé. <code>Agent.reset_tool_choice</code> chỉ có hiệu lực sau khi agent đã sử dụng một công cụ. Sử dụng <code>auto</code> khi mô hình cũng có thể trả lời mà không cần gọi công cụ.</p>
+<p>Khi bạn đang sử dụng tìm kiếm công cụ Phản hồi OpenAI, các lựa chọn công cụ được đặt tên sẽ bị hạn chế hơn: bạn không thể nhắm mục tiêu các tên không gian tên trống hoặc các công cụ chỉ trì hoãn bằng <code>tool_choice</code> và <code>tool_choice="tool_search"</code> không nhắm mục tiêu <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ToolSearchTool"><code>ToolSearchTool</code></a>. Trong những trường hợp đó, hãy ưu tiên <code>auto</code> hoặc <code>required</code>. Xem <a href="../tools/#hosted-tool-search">Tìm kiếm công cụ được lưu trữ</a> để biết các ràng buộc dành riêng cho Phản hồi.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, ModelSettings
+from agents.decorators import tool
+
+
+@tool
+def get_weather(city: str) -&gt; str:
+    """Returns weather info for the specified city."""
+    return f"The weather in {city} is sunny"
+
+
+agent = Agent(
+    name="Weather Agent",
+    instructions="Retrieve weather details.",
+    tools=[get_weather],
+    model_settings=ModelSettings(tool_choice="get_weather"),
+)
+</code></pre></div>
+<h2 id="tool-use-behavior">Hành vi sử dụng công cụ</h2>
+<p>Tham số <code>tool_use_behavior</code> trong cấu hình <code>Agent</code> kiểm soát cách xử lý đầu ra của công cụ:</p>
+<ul>
+<li><code>"run_llm_again"</code>: Mặc định. Các công cụ được chạy và LLM xử lý kết quả để đưa ra phản hồi cuối cùng.</li>
+<li><code>"stop_on_first_tool"</code>: Đầu ra của lệnh gọi công cụ đầu tiên được sử dụng làm phản hồi cuối cùng mà không cần xử lý LLM thêm.</li>
+</ul>
+<div class="language-python highlight"><pre><code>from agents import Agent
+from agents.decorators import tool
+
+
+@tool
+def get_weather(city: str) -&gt; str:
+    """Returns weather info for the specified city."""
+    return f"The weather in {city} is sunny"
+
+
+agent = Agent(
+    name="Weather Agent",
+    instructions="Retrieve weather details.",
+    tools=[get_weather],
+    tool_use_behavior="stop_on_first_tool",
+)
+</code></pre></div>
+<ul>
+<li><code>StopAtTools(stop_at_tool_names=[...])</code>: Dừng nếu bất kỳ công cụ được chỉ định nào được gọi, sử dụng đầu ra của nó làm phản hồi cuối cùng.</li>
+</ul>
+<div class="language-python highlight"><pre><code>from agents import Agent
+from agents.agent import StopAtTools
+from agents.decorators import tool
+
+
+@tool
+def get_weather(city: str) -&gt; str:
+    """Returns weather info for the specified city."""
+    return f"The weather in {city} is sunny"
+
+
+@tool
+def sum_numbers(a: int, b: int) -&gt; int:
+    """Adds two numbers."""
+    return a + b
+
+
+agent = Agent(
+    name="Stop At Stock Agent",
+    instructions="Get weather or sum numbers.",
+    tools=[get_weather, sum_numbers],
+    tool_use_behavior=StopAtTools(stop_at_tool_names=["get_weather"]),
+)
+</code></pre></div>
+<ul>
+<li><code>ToolsToFinalOutputFunction</code>: Một chức năng tùy chỉnh xử lý kết quả của công cụ và quyết định xem nên kết thúc quá trình chạy với đầu ra cuối cùng hay tiếp tục xử lý bằng LLM.</li>
+</ul>
+<div class="language-python highlight"><pre><code>from agents import Agent, FunctionToolResult, RunContextWrapper
+from agents.agent import ToolsToFinalOutputResult
+from agents.decorators import tool
+from typing import List, Any
+
+
+@tool
+def get_weather(city: str) -&gt; str:
+    """Returns weather info for the specified city."""
+    return f"The weather in {city} is sunny"
+
+
+def custom_tool_handler(
+    context: RunContextWrapper[Any], tool_results: List[FunctionToolResult]
+) -&gt; ToolsToFinalOutputResult:
+    """Processes tool results to decide final output."""
+    for result in tool_results:
+        if result.output and "sunny" in result.output:
+            return ToolsToFinalOutputResult(
+                is_final_output=True, final_output=f"Final weather: {result.output}"
+            )
+    return ToolsToFinalOutputResult(is_final_output=False, final_output=None)
+
+
+agent = Agent(
+    name="Weather Agent",
+    instructions="Retrieve weather details.",
+    tools=[get_weather],
+    tool_use_behavior=custom_tool_handler,
+)
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Lưu ý</p>
+<p>Để ngăn vòng lặp vô hạn, khung tự động đặt lại <code>tool_choice</code> thành "tự động" sau lệnh gọi công cụ. Hành vi này có thể được cấu hình thông qua <a class="autorefs autorefs-internal" href="../ref/agent/#agents.agent.Agent.reset_tool_choice"><code>agent.reset_tool_choice</code></a>. Vòng lặp vô hạn là do kết quả công cụ được gửi đến LLM, sau đó LLM tạo ra một lệnh gọi công cụ khác vì <code>tool_choice</code>, ad infinitum.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/agents/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/agents/">Bản nguồn đã dùng</a> · <a href="../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../config/"><small>← Trang trước</small>Cấu hình</a><a href="../sandbox_agents/"><small>Trang tiếp →</small>Bắt đầu với agent trong sandbox</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

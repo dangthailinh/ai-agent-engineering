@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giới thiệu · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Anh hỏi “Đơn DH-17 đang ở đâu?”. Agent nhận câu hỏi, chọn công cụ tra đơn, đọc kết quả “đang giao” rồi trả lời. Mô hình chọn bước tiếp theo còn ứng dụng của anh thực sự chạy công cụ.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../assets/aidex-robot.svg">
+<script src="../assets/theme.js"></script><link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../"><img src="../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../">Bài học</a><a href="../chuong/">Chương</a><a href="../ky-nang/">Kỹ năng</a><a href="../tai-lieu/" aria-current="location">Tài liệu</a><a href="../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../tai-lieu/">Tài liệu</a> / <a href="muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Intro · 1 / 135</p><h1 id="openai-agents-sdk">Giới thiệu</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="muc-luc/#extensions">Extensions</a><a href="aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Anh hỏi “Đơn DH-17 đang ở đâu?”. Agent nhận câu hỏi, chọn công cụ tra đơn, đọc kết quả “đang giao” rồi trả lời. Mô hình chọn bước tiếp theo còn ứng dụng của anh thực sự chạy công cụ.</p><pre tabindex="0"><code>from agents import Agent, Runner
+
+thu_thu = Agent(name=&quot;Thủ thư&quot;, instructions=&quot;Trả lời ngắn bằng tiếng Việt.&quot;)
+ket_qua = Runner.run_sync(thu_thu, &quot;Giải thích mục lục sách bằng một câu.&quot;)
+print(ket_qua.final_output)</code></pre><p><strong>Quan sát.</strong> Chạy sau khi cài openai-agents và đặt OPENAI_API_KEY. Terminal in câu trả lời cuối của mô hình; cách diễn đạt có thể khác giữa các lần chạy.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p><a href="https://github.com/openai/openai-agents-python">OpenAI Agents SDK</a> là gói Python gọn nhẹ để xây ứng dụng AI có thể chọn và thực hiện các bước của một tác vụ. SDK kế thừa dự án thử nghiệm <a href="https://github.com/openai/swarm/tree/main">Swarm</a> của OpenAI và được thiết kế để dùng trong ứng dụng thực tế. Có ba khái niệm nền tảng:</p>
+<ul>
+<li><strong>Agent</strong> là mô hình ngôn ngữ được cấp chỉ dẫn và công cụ.</li>
+<li><strong>Dùng agent như công cụ hoặc chuyển giao</strong> cho phép một agent giao nhiệm vụ cụ thể cho agent khác.</li>
+<li><strong>Quy tắc kiểm tra</strong> giúp kiểm tra dữ liệu đầu vào và đầu ra của agent.</li>
+</ul>
+<p>Kết hợp các thành phần này với Python, bạn có thể mô tả cách nhiều agent và công cụ phối hợp trong một ứng dụng. SDK tích hợp sẵn chức năng <strong>theo dõi lần chạy (tracing)</strong> để xem lại quy trình, tìm lỗi và đánh giá kết quả. Dữ liệu thu được cũng có thể phục vụ việc tinh chỉnh mô hình cho ứng dụng.</p>
+<h2 id="why-use-the-agents-sdk">Vì sao dùng Agents SDK?</h2>
+<p>SDK có hai nguyên tắc thiết kế thúc đẩy:</p>
+<ol>
+<li>Cung cấp đủ tính năng để giải quyết công việc thực tế, với ít khái niệm cốt lõi để người mới có thể bắt đầu nhanh.</li>
+<li>Cấu hình mặc định dùng được ngay, đồng thời cho phép bạn điều chỉnh cách chạy khi cần.</li>
+</ol>
+<p>Dưới đây là các tính năng chính của SDK:</p>
+<ul>
+<li><strong>Agent</strong>: kết hợp chỉ dẫn, công cụ, quy tắc kiểm tra và chuyển giao trong một vòng lặp chạy đến khi tác vụ hoàn thành.</li>
+<li><strong>Agent trong môi trường cô lập</strong>: chạy agent chuyên trách trong vùng làm việc cô lập. Bạn có thể khai báo tệp bằng manifest, chọn client cho sandbox và tiếp tục phiên đang dở.</li>
+<li><strong>Agent thời gian thực</strong>: tạo trợ lý thoại với <code>gpt-realtime-2.1</code>, tự nhận biết khi người dùng ngắt lời, quản lý ngữ cảnh và kiểm tra dữ liệu.</li>
+<li><strong>Agent giọng nói</strong>: nối ba bước nhận dạng tiếng nói, xử lý yêu cầu bằng agent và đọc câu trả lời thành tiếng.</li>
+<li><strong>Ưu tiên cách viết Python</strong>: dùng trực tiếp các cấu trúc của Python để điều phối và nối nhiều agent với nhau.</li>
+<li><strong>Dùng agent như công cụ hoặc chuyển giao</strong>: phối hợp và phân công công việc giữa nhiều agent.</li>
+<li><strong>Quy tắc kiểm tra</strong>: có thể kiểm tra dữ liệu đầu vào song song với khi agent chạy và dừng sớm nếu kiểm tra thất bại.</li>
+<li><strong>Công cụ từ hàm Python</strong>: biến hàm Python thành công cụ; SDK sinh schema và dùng Pydantic để kiểm tra đối số.</li>
+<li><strong>Gọi công cụ qua máy chủ MCP</strong>: cung cấp các công cụ từ máy chủ MCP cho agent cùng với những công cụ viết bằng hàm Python.</li>
+<li><strong>Phiên hội thoại</strong>: lưu bền vững lịch sử làm việc để duy trì ngữ cảnh khi agent tiếp tục xử lý.</li>
+<li><strong>Con người tham gia phê duyệt</strong>: cho phép con người tham gia và đưa ra quyết định trong lúc agent chạy.</li>
+<li><strong>Theo dõi lần chạy</strong>: xem, gỡ lỗi và giám sát quy trình; kết hợp với các công cụ đánh giá, tinh chỉnh và chưng cất mô hình của OpenAI.</li>
+</ul>
+<h2 id="agents-sdk-or-responses-api">Khi nào dùng Agents SDK, khi nào dùng Responses API?</h2>
+<p>Với mô hình OpenAI, SDK mặc định gọi Responses API. Phía trên mỗi lần gọi, SDK cung cấp môi trường thực thi để điều phối cả tác vụ.</p>
+<p>Sử dụng trực tiếp Responses API khi:</p>
+<ul>
+<li>bạn muốn sở hữu vòng lặp, gửi công cụ và tự xử lý trạng thái</li>
+<li>quy trình làm việc của bạn chỉ tồn tại trong thời gian ngắn và chủ yếu là trả về phản hồi của mô hình</li>
+</ul>
+<p>Sử dụng Agents SDK khi:</p>
+<ul>
+<li>bạn muốn thời gian chạy quản lý các lượt, thực thi công cụ, rào cản, chuyển giao hoặc phiên</li>
+<li>agent của bạn phải tạo ra các đồ tạo tác hoặc hoạt động qua nhiều bước phối hợp</li>
+<li>bạn cần một không gian làm việc thực sự hoặc khả năng thực thi có thể tiếp tục thông qua <a href="sandbox_agents/">Agent trong môi trường cô lập</a></li>
+</ul>
+<p>Bạn có thể dùng cả hai trong một ứng dụng: dùng SDK cho quy trình cần điều phối và gọi Responses API trực tiếp ở những phần cần kiểm soát chi tiết.</p>
+<h2 id="installation">Cài đặt</h2>
+<div class="language-bash highlight"><pre><code>pip install openai-agents
+</code></pre></div>
+<h2 id="hello-world-example">Ví dụ đầu tiên</h2>
+<div class="language-python highlight"><pre><code>from agents import Agent, Runner
+
+agent = Agent(name="Assistant", instructions="You are a helpful assistant")
+
+result = Runner.run_sync(agent, "Write a haiku about recursion in programming.")
+print(result.final_output)
+
+# Code within the code,
+# Functions calling themselves,
+# Infinite loop's dance.
+</code></pre></div>
+<p>(<em>Nếu chạy cái này, hãy đảm bảo bạn đặt biến môi trường <code>OPENAI_API_KEY</code></em>)</p>
+<div class="language-bash highlight"><pre><code>export OPENAI_API_KEY=sk-...
+</code></pre></div>
+<h2 id="start-here">Bắt đầu từ đây</h2>
+<ul>
+<li>Xây dựng agent dựa trên văn bản đầu tiên của bạn với <a href="quickstart/">Bắt đầu nhanh</a>.</li>
+<li>Sau đó, quyết định cách bạn muốn chuyển trạng thái qua các lượt trong <a href="running_agents/#choose-a-memory-strategy">Chạy agent</a>.</li>
+<li>Nếu tác vụ phụ thuộc vào tệp thực, kho lưu trữ hoặc trạng thái không gian làm việc riêng biệt của mỗi agent, hãy đọc <a href="sandbox_agents/">Bắt đầu với agent trong sandbox</a>.</li>
+<li>Nếu bạn đang quyết định giữa việc chuyển giao và điều phối theo kiểu người quản lý, hãy đọc <a href="multi_agent/">Điều phối nhiều agent</a>.</li>
+</ul>
+<h2 id="choose-your-path">Chọn hướng học</h2>
+<p>Sử dụng bảng này khi bạn biết công việc mình muốn làm nhưng không biết trang nào giải thích công việc đó.</p>
+<table>
+<thead>
+<tr>
+<th>Mục tiêu</th>
+<th>Bắt đầu từ đây</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xây dựng agent văn bản đầu tiên và xem một lần chạy hoàn chỉnh</td>
+<td><a href="quickstart/">Bắt đầu nhanh</a></td>
+</tr>
+<tr>
+<td>Thêm các công cụ chức năng, công cụ được lưu trữ hoặc agent làm công cụ</td>
+<td><a href="tools/">Công cụ</a></td>
+</tr>
+<tr>
+<td>Chạy một agent mã hóa, đánh giá hoặc tài liệu bên trong một không gian làm việc biệt lập thực sự</td>
+<td><a href="sandbox_agents/">Bắt đầu với agent trong sandbox</a> và <a href="sandbox/clients/">Client cho sandbox</a></td>
+</tr>
+<tr>
+<td>Quyết định giữa chuyển giao và điều phối theo phong cách người quản lý</td>
+<td><a href="multi_agent/">Điều phối nhiều agent</a></td>
+</tr>
+<tr>
+<td>Giữ bộ nhớ qua các lượt</td>
+<td><a href="running_agents/#choose-a-memory-strategy">Chạy agent</a> và <a href="sessions/">Phiên hội thoại</a></td>
+</tr>
+<tr>
+<td>Sử dụng các mô hình OpenAI, vận chuyển websocket hoặc nhà cung cấp không phải OpenAI</td>
+<td><a href="models/">Mô hình</a></td>
+</tr>
+<tr>
+<td>Xem lại kết quả đầu ra, chạy mục, gián đoạn và trạng thái tiếp tục</td>
+<td><a href="results/">Kết quả</a></td>
+</tr>
+<tr>
+<td>Xây dựng agent thoại có độ trễ thấp với <code>gpt-realtime-2.1</code></td>
+<td><a href="realtime/quickstart/">Bắt đầu với agent thời gian thực</a> và <a href="realtime/transport/">Truyền dữ liệu thời gian thực</a></td>
+</tr>
+<tr>
+<td>Xây dựng quy trình chuyển giọng nói thành văn bản/nhân viên/văn bản thành giọng nói</td>
+<td><a href="voice/quickstart/">Bắt đầu nhanh đường dẫn thoại</a></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/">Bản nguồn đã dùng</a> · <a href="LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="quickstart/"><small>Trang tiếp →</small>Bắt đầu nhanh</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

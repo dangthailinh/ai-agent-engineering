@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quy tắc kiểm tra · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Trợ lý chỉ giải đáp câu hỏi về thư viện. Kiểm tra đầu vào xem yêu cầu có đúng phạm vi và kiểm tra đầu ra xem câu trả lời có chứa thông tin không được công bố.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/aidex-robot.svg">
+<script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/paper.css">
+<link rel="stylesheet" href="../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../"><img src="../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../">Bài học</a><a href="../../chuong/">Chương</a><a href="../../ky-nang/">Kỹ năng</a><a href="../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../tai-lieu/">Tài liệu</a> / <a href="../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn · 18 / 135</p><h1 id="guardrails">Quy tắc kiểm tra</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../muc-luc/#extensions">Extensions</a><a href="../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Trợ lý chỉ giải đáp câu hỏi về thư viện. Kiểm tra đầu vào xem yêu cầu có đúng phạm vi và kiểm tra đầu ra xem câu trả lời có chứa thông tin không được công bố.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p>Guardrails cho phép bạn thực hiện kiểm tra và xác thực đầu vào của người dùng và đầu ra của agent. Ví dụ: hãy tưởng tượng bạn có một agent sử dụng mô hình rất thông minh (và do đó chậm/đắt tiền) để trợ giúp các yêu cầu của khách hàng. Bạn sẽ không muốn những người dùng có ác ý yêu cầu mô hình giúp họ làm bài tập toán. Vì vậy, bạn có thể chạy quy tắc kiểm tra với mô hình nhanh/rẻ. Nếu quy tắc kiểm tra phát hiện hành vi sử dụng có mục đích xấu, nó có thể báo lỗi ngay lập tức, tiết kiệm thời gian và tiền bạc. Việc chặn thực thi đảm bảo rằng mô hình đắt tiền không khởi động được; với việc thực hiện song song, mô hình đắt tiền có thể đã bắt đầu trước khi quy tắc kiểm tra hoàn thành. Xem "Chế độ thực thi" bên dưới để biết chi tiết.</p>
+<p>Có hai loại quy tắc kiểm tra:</p>
+<ol>
+<li>Các rào cản đầu vào chạy trên đầu vào ban đầu của người dùng</li>
+<li>Quy tắc kiểm tra đầu ra chạy trên đầu ra agent cuối cùng</li>
+</ol>
+<h2 id="workflow-boundaries">Ranh giới quy trình làm việc</h2>
+<p>Các quy tắc kiểm tra được gắn vào các agent và công cụ nhưng không phải tất cả chúng đều chạy ở cùng một điểm trong quy trình làm việc:</p>
+<ul>
+<li><strong>Quy tắc kiểm tra đầu vào</strong> chỉ chạy cho agent đầu tiên trong chuỗi.</li>
+<li><strong>Quy tắc kiểm tra đầu ra</strong> chỉ chạy cho agent tạo ra đầu ra cuối cùng.</li>
+<li><strong>Quy tắc kiểm tra dụng cụ</strong> chạy trên mọi lệnh gọi công cụ chức năng được bảo vệ, bao gồm các công cụ MCP cục bộ khi máy chủ của họ định cấu hình các thanh chắn, với các thanh chắn đầu vào trước khi thực thi và các thanh chắn đầu ra sau khi thực thi.</li>
+</ul>
+<p>Nếu bạn cần kiểm tra trước và/hoặc sau mỗi lệnh gọi công cụ chức năng tùy chỉnh trong quy trình làm việc bao gồm người quản lý, người chuyển giao hoặc chuyên gia được ủy quyền, hãy sử dụng các biện pháp bảo vệ công cụ thay vì chỉ dựa vào các biện pháp bảo vệ đầu vào/đầu ra ở cấp agent.</p>
+<h2 id="input-guardrails">Quy tắc kiểm tra đầu vào</h2>
+<p>Quy tắc kiểm tra có thể gọi trực tiếp bộ phân loại bên ngoài; nó không cần phải chạy một agent khác. Để biết ví dụ về ứng dụng khách Quyết định OpenAI gốc, hãy xem <a href="../models/#decisions-api">API quyết định</a>.</p>
+<p>Quy tắc kiểm tra đầu vào chạy theo 3 bước:</p>
+<ol>
+<li>Đầu tiên, quy tắc kiểm tra nhận được thông tin đầu vào tương tự được chuyển đến agent.</li>
+<li>Tiếp theo, hàm quy tắc kiểm tra chạy để tạo ra <a class="autorefs autorefs-internal" href="../ref/guardrail/#agents.guardrail.GuardrailFunctionOutput"><code>GuardrailFunctionOutput</code></a>, sau đó được gói trong <a class="autorefs autorefs-internal" href="../ref/guardrail/#agents.guardrail.InputGuardrailResult"><code>InputGuardrailResult</code></a></li>
+<li>Cuối cùng, chúng tôi kiểm tra xem <a class="autorefs autorefs-internal" href="../ref/guardrail/#agents.guardrail.GuardrailFunctionOutput.tripwire_triggered"><code>.tripwire_triggered</code></a> có đúng không. Nếu đúng, một ngoại lệ <a class="autorefs autorefs-internal" href="../ref/exceptions/#agents.exceptions.InputGuardrailTripwireTriggered"><code>InputGuardrailTripwireTriggered</code></a> sẽ được đưa ra để bạn có thể phản hồi phù hợp với người dùng hoặc xử lý ngoại lệ đó.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Lưu ý</p>
+<p>Các biện pháp bảo vệ đầu vào nhằm mục đích chạy trên đầu vào của người dùng, do đó, các biện pháp bảo vệ của agent chỉ chạy nếu agent là agent <em>đầu tiên</em>. Bạn có thể thắc mắc, tại sao thuộc tính <code>guardrails</code> lại nằm trên agent thay vì được chuyển cho <code>Runner.run</code>? Đó là vì các quy tắc kiểm tra có xu hướng liên quan đến Agent thực tế - bạn sẽ chạy các quy tắc kiểm tra khác nhau cho các agent khác nhau, vì vậy việc định vị mã sẽ hữu ích để dễ đọc.</p>
+</div>
+<h3 id="execution-modes">Các chế độ thực hiện</h3>
+<p>Các rào cản đầu vào hỗ trợ hai chế độ thực thi:</p>
+<ul>
+<li>
+<p><strong>Thực thi song song</strong> (mặc định, <code>run_in_parallel=True</code>): Quy tắc kiểm tra chạy đồng thời với quá trình thực thi của agent. Điều này mang lại độ trễ tốt nhất vì cả hai đều bắt đầu cùng một lúc. Tuy nhiên, nếu dây ba chân của quy tắc kiểm tra được kích hoạt, agent có thể đã sử dụng mã thông báo và công cụ đã thực thi trước khi bị hủy.</p>
+</li>
+<li>
+<p><strong>Chặn thực thi</strong> (<code>run_in_parallel=False</code>): Quy tắc kiểm tra chạy và hoàn thành <em>trước đây</em> agent bắt đầu. Nếu dây ba chân quy tắc kiểm tra được kích hoạt, agent sẽ không bao giờ thực thi, ngăn chặn việc tiêu thụ mã thông báo và thực thi công cụ. Điều này lý tưởng để tối ưu hóa chi phí và khi bạn muốn tránh các tác dụng phụ tiềm ẩn từ việc gọi công cụ.</p>
+</li>
+</ul>
+<h2 id="output-guardrails">Quy tắc kiểm tra đầu ra</h2>
+<p>Quy tắc kiểm tra đầu ra chạy theo 3 bước:</p>
+<ol>
+<li>Đầu tiên, quy tắc kiểm tra nhận đầu ra do agent tạo ra.</li>
+<li>Tiếp theo, hàm quy tắc kiểm tra chạy để tạo ra <a class="autorefs autorefs-internal" href="../ref/guardrail/#agents.guardrail.GuardrailFunctionOutput"><code>GuardrailFunctionOutput</code></a>, sau đó được gói trong <a class="autorefs autorefs-internal" href="../ref/guardrail/#agents.guardrail.OutputGuardrailResult"><code>OutputGuardrailResult</code></a></li>
+<li>Cuối cùng, chúng tôi kiểm tra xem <a class="autorefs autorefs-internal" href="../ref/guardrail/#agents.guardrail.GuardrailFunctionOutput.tripwire_triggered"><code>.tripwire_triggered</code></a> có đúng không. Nếu đúng, một ngoại lệ <a class="autorefs autorefs-internal" href="../ref/exceptions/#agents.exceptions.OutputGuardrailTripwireTriggered"><code>OutputGuardrailTripwireTriggered</code></a> sẽ được đưa ra để bạn có thể phản hồi phù hợp với người dùng hoặc xử lý ngoại lệ đó.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Lưu ý</p>
+<p>Các quy tắc kiểm tra đầu ra nhằm mục đích chạy trên đầu ra agent cuối cùng, do đó, các quy tắc kiểm tra của agent chỉ chạy nếu agent là agent <em>cuối cùng</em>. Tương tự như các quy tắc kiểm tra đầu vào, chúng tôi thực hiện việc này vì các quy tắc kiểm tra bảo vệ có xu hướng liên quan đến Agent thực tế - bạn sẽ chạy các quy tắc kiểm tra khác nhau cho các agent khác nhau, vì vậy, việc định vị mã sẽ hữu ích để dễ đọc.</p>
+<p>Các thanh chắn đầu ra luôn chạy sau khi agent hoàn thành nên chúng không hỗ trợ tham số <code>run_in_parallel</code>.</p>
+</div>
+<p>Dây ba chân đầu ra và ngoại lệ được đưa ra bởi chức năng quy tắc kiểm tra có hành vi phiên khác nhau. Một tripwire từ chối đầu ra cuối cùng của ứng cử viên. Khi tripwire kích hoạt, trình chạy sẽ yêu cầu phiên đã định cấu hình để duy trì các mục đầu ra công cụ và lệnh gọi công cụ đã hoàn thành, cùng với bất kỳ bối cảnh lý do nào cần thiết để phát lại các lệnh gọi đó, đồng thời loại trừ đầu ra cuối cùng của ứng viên bị từ chối. Runner áp dụng quy tắc tripwire này cho cả các lần chạy phát trực tuyến và không phát trực tuyến. Khi chức năng quy tắc kiểm tra đưa ra một ngoại lệ thay vì trả về kết quả tripwire, runner coi phán quyết là không xác định và yêu cầu phiên được định cấu hình để duy trì các mục ở lượt cuối đã hoàn thành trước khi hiển thị ngoại lệ quy tắc kiểm tra. Nếu việc ghi phiên đó cũng không thành công thì lỗi ghi phiên đó sẽ được ưu tiên. Các lần chạy phát trực tuyến sử dụng thứ tự liên tục giống như các lần chạy không phát trực tuyến và tăng ngoại lệ đầu cuối từ <code>stream_events()</code>. Lệnh gọi <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming.cancel"><code>RunResultStreaming.cancel()</code></a> ngay lập tức trong khi quy tắc kiểm tra bảo vệ đầu ra đang chạy sẽ hủy quy tắc kiểm tra bảo vệ trong chuyến bay và không bắt đầu phiên ghi ở lượt cuối.</p>
+<p>Đầu ra của công cụ chức năng đầu cuối cần xử lý bổ sung vì công cụ này đã chạy trước khi thanh chắn đầu ra cấp agent kiểm tra giá trị. Khi <a class="autorefs autorefs-internal" href="../ref/agent/#agents.agent.Agent.tool_use_behavior"><code>Agent.tool_use_behavior</code></a> làm cho công cụ đó trở thành đầu ra cuối cùng và dây ba chân đầu ra từ chối nó, SDK chỉ giữ lại cặp lệnh gọi/đầu ra hàm hợp lệ phát lại khi SDK có thể xây dựng lại cặp này từ các trường đã xác thực. Tải trọng <code>function_call_output</code> được giữ lại được thay thế bằng văn bản mặc định <code>"Output withheld by an output guardrail."</code>; tải trọng đầu ra công cụ ban đầu không được giữ lại trong phiên, <code>RunState</code>, trạng thái kết quả được truyền trực tuyến hoặc đầu vào bộ nhớ sandbox. SDK giữ lại siêu dữ liệu lệnh gọi hàm đã được xác thực cần thiết để phát lại, bao gồm cả đối số hàm, để siêu dữ liệu có thể chứa dữ liệu cũng xuất hiện trong kết quả đầu ra bị từ chối. Các đối tượng <a class="autorefs autorefs-internal" href="../ref/guardrail/#agents.guardrail.OutputGuardrailResult"><code>OutputGuardrailResult</code></a> phản hồi hiện tại cũng thay thế <code>agent_output</code> bằng trình giữ chỗ đã giải quyết và xóa <code>output_info</code>. Các đối tượng phản hồi hiện tại <a class="autorefs autorefs-internal" href="../ref/tool_guardrails/#agents.tool_guardrails.ToolOutputGuardrailResult"><code>ToolOutputGuardrailResult</code></a> giữ nguyên loại hành vi cho phép/từ chối nhưng thay thế các thông báo từ chối mang tải trọng <code>output_info</code> và từ chối bằng cùng một trình giữ chỗ. Kết quả các lượt rẽ và quy tắc kiểm tra được chấp nhận trước đó vẫn không thay đổi. Nếu phản hồi chứa lý do hoặc hình dạng khác mà SDK không thể vệ sinh một cách an toàn thì SDK sẽ loại bỏ hậu tố phản hồi hiện tại hoàn chỉnh thay vì giữ lại trọng tải đầu ra bị từ chối. Hàm quy tắc kiểm tra đưa ra một ngoại lệ chưa trả về kết quả từ chối, do đó, lượt công cụ đầu cuối đã hoàn thành tuân theo hành vi duy trì ngoại lệ được mô tả ở trên.</p>
+<p>Đặt <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.RunConfig.output_guardrail_blocked_message"><code>RunConfig.output_guardrail_blocked_message</code></a> thành chuỗi không trống hoặc bộ định dạng đồng bộ khi ứng dụng của bạn cần một trình giữ chỗ không có dữ liệu khác. Trình định dạng nhận được <a class="autorefs autorefs-internal" href="../ref/run_config/#agents.run_config.OutputGuardrailBlockedMessageArgs"><code>OutputGuardrailBlockedMessageArgs</code></a> với mặc định SDK, tên quy tắc kiểm tra, agent và bối cảnh chạy đang hoạt động. Nó không bao giờ nhận được đầu ra hoặc thanh chắn công cụ bị từ chối <code>output_info</code>. Văn bản trả về vẫn được giữ nguyên và phát lại ở bất kỳ nơi nào SDK giữ lại lượt công cụ đầu cuối đã được làm sạch, vì vậy, hãy giữ cho văn bản đó không có dữ liệu nhạy cảm và không sao chép bí mật từ ngữ cảnh chạy. Nếu trình định dạng tăng lên, trả về <code>None</code>, trả về giá trị trống hoặc không phải chuỗi hoặc tạo ra giá trị có thể chờ, SDK sẽ sử dụng trình giữ chỗ mặc định. Các hàm định dạng không đồng bộ bị từ chối khi <code>RunConfig</code> được tạo.</p>
+<div class="language-python highlight"><pre><code>from agents import OutputGuardrailBlockedMessageArgs, RunConfig
+
+
+def blocked_message(args: OutputGuardrailBlockedMessageArgs[dict[str, str]]) -&gt; str:
+    return f"Output blocked by policy: {args.guardrail_name}."
+
+
+run_config = RunConfig(output_guardrail_blocked_message=blocked_message)
+</code></pre></div>
+<h2 id="tool-guardrails">Quy tắc kiểm tra dụng cụ</h2>
+<p>Các quy tắc kiểm tra bảo vệ công cụ bao bọc <strong><code>FunctionTool</code> trường hợp</strong> và cho phép bạn xác thực hoặc chặn lệnh gọi đến các công cụ đó trước và sau khi thực thi. Chúng được cấu hình trên chính công cụ đó và chạy mỗi khi công cụ đó được gọi.</p>
+<ul>
+<li>Các thanh chắn công cụ đầu vào chạy trước khi công cụ thực thi và có thể bỏ qua cuộc gọi, thay thế đầu ra bằng một tin nhắn hoặc nâng cao dây ba chân.</li>
+<li>Các thanh chắn công cụ đầu ra chạy sau khi công cụ thực thi và có thể thay thế đầu ra hoặc nâng dây ba chân.</li>
+<li>Nếu một công cụ chức năng yêu cầu phê duyệt, các quy tắc kiểm tra công cụ đầu vào thường chạy sau khi phê duyệt và ngay trước khi thực thi. Đặt <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.RunConfig.tool_execution"><code>RunConfig.tool_execution</code></a> thành <a class="autorefs autorefs-internal" href="../ref/run_config/#agents.run_config.ToolExecutionConfig"><code>ToolExecutionConfig(pre_approval_tool_input_guardrails=True)</code></a> khi bạn muốn các hoạt động kiểm tra đầu vào đó chạy trước khi phát ra gián đoạn phê duyệt đang chờ xử lý. Các cuộc gọi vượt qua bước kiểm tra phê duyệt trước này vẫn được kiểm tra lại sau khi phê duyệt trước khi công cụ thực thi.</li>
+<li>Các quy tắc kiểm tra công cụ sử dụng đường dẫn thực thi <code>FunctionTool</code>. Bạn có thể đính kèm chúng trực tiếp vào công cụ tùy chỉnh được tạo bằng <code>tool</code> hoặc <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.function_tool"><code>function_tool</code></a>. Bạn cũng có thể đặt <code>tool_input_guardrails</code> và <code>tool_output_guardrails</code> trên máy chủ MCP cục bộ; SDK đính kèm các danh sách đó vào mọi công cụ được máy chủ đó hiển thị. Quá trình chuyển giao chạy qua quy trình chuyển giao của SDK chứ không phải quy trình công cụ chức năng, do đó, các biện pháp bảo vệ công cụ không áp dụng cho chính lệnh gọi chuyển giao. Các công cụ được lưu trữ (<code>WebSearchTool</code>, <code>FileSearchTool</code>, <code>HostedMCPTool</code>, <code>CodeInterpreterTool</code>, <code>ImageGenerationTool</code>) và các công cụ thực thi tích hợp sẵn (<code>ComputerTool</code>, <code>ShellTool</code>, <code>ApplyPatchTool</code>, <code>LocalShellTool</code>) không sử dụng đường dẫn quy tắc kiểm tra này và <a class="autorefs autorefs-internal" href="../ref/agent/#agents.agent.Agent.as_tool"><code>Agent.as_tool()</code></a> hiện không lộ diện tùy chọn quy tắc kiểm tra công cụ trực tiếp. Xem <a href="../mcp/#tool-guardrails">Quy tắc kiểm tra bảo vệ công cụ máy chủ MCP</a> để biết cấu hình MCP cục bộ.</li>
+</ul>
+<p>Xem đoạn mã dưới đây để biết chi tiết.</p>
+<h2 id="tripwires">dây ba chân</h2>
+<p>Nếu đầu vào hoặc đầu ra của agent không đạt được quy tắc kiểm tra, quy tắc kiểm tra có thể báo hiệu điều này bằng dây ba chân. Runner ngay lập tức đưa ra ngoại lệ <code>InputGuardrailTripwireTriggered</code> hoặc <code>OutputGuardrailTripwireTriggered</code> và tạm dừng việc thực thi agent. Quy tắc kiểm tra công cụ sử dụng các ngoại lệ <code>ToolInputGuardrailTripwireTriggered</code> và <code>ToolOutputGuardrailTripwireTriggered</code> tương ứng.</p>
+<p>Đối với dây ba chân cấp agent, <code>guardrail_result</code> của ngoại lệ xác định quy tắc kiểm tra đã kích hoạt dây ba chân. Đối với dây ba chân đầu vào do runner nâng lên, <code>exception.run_data.input_guardrail_results</code> chứa mọi kết quả quy tắc kiểm tra đầu vào được hoàn thành trước khi quá trình chạy dừng lại, bao gồm cả kết quả đã kích hoạt dây ba chân. Dây ba chân đầu ra cung cấp kết quả tích lũy tương đương thông qua <code>exception.run_data.output_guardrail_results</code>.</p>
+<p>Thay vào đó, các trường hợp ngoại lệ về dây nối của công cụ sẽ hiển thị trực tiếp việc kích hoạt <code>guardrail</code> và <code>output</code>. Danh sách <code>run_data.tool_input_guardrail_results</code> và <code>run_data.tool_output_guardrail_results</code> của họ bảo toàn kết quả tích lũy từ các lượt đã hoàn thành trước khi thất bại; kết quả kích hoạt có sẵn thông qua <code>output</code> của ngoại lệ. Các lỗi do runner khác quản lý, chẳng hạn như <code>MaxTurnsExceeded</code>, cũng giữ nguyên kết quả quy tắc kiểm tra công cụ đã hoàn thành trong các danh sách này. Sau khi <code>stream_events()</code> đưa ra một ngoại lệ, kết quả truyền trực tuyến sẽ hiển thị cùng một danh sách kết quả quy tắc kiểm tra bảo vệ agent và công cụ tích lũy. <code>run_data</code> có thể là <code>None</code> khi một ngoại lệ được đưa ra bên ngoài đường dẫn thực thi do runner quản lý.</p>
+<h2 id="implementing-a-guardrail">Triển khai quy tắc kiểm tra</h2>
+<p>Bạn cần cung cấp một hàm nhận dữ liệu đầu vào và trả về <a class="autorefs autorefs-internal" href="../ref/guardrail/#agents.guardrail.GuardrailFunctionOutput"><code>GuardrailFunctionOutput</code></a>. Trong ví dụ này, chúng tôi sẽ thực hiện việc này bằng cách chạy một Agent một cách chuyên sâu.</p>
+<div class="language-python highlight"><pre><code>from pydantic import BaseModel
+from agents import (
+    Agent,
+    GuardrailFunctionOutput,
+    InputGuardrailTripwireTriggered,
+    RunContextWrapper,
+    Runner,
+    TResponseInputItem,
+)
+from agents.decorators import input_guardrail
+
+
+class MathHomeworkOutput(BaseModel):
+    is_math_homework: bool
+    reasoning: str
+
+
+guardrail_agent = Agent(  # (1)!
+    name="Guardrail check",
+    instructions="Check if the user is asking you to do their math homework.",
+    output_type=MathHomeworkOutput,
+)
+
+
+@input_guardrail
+async def math_guardrail(  # (2)!
+    ctx: RunContextWrapper[None], agent: Agent, input: str | list[TResponseInputItem]
+) -&gt; GuardrailFunctionOutput:
+    result = await Runner.run(guardrail_agent, input, context=ctx.context)
+
+    return GuardrailFunctionOutput(
+        output_info=result.final_output,  # (3)!
+        tripwire_triggered=result.final_output.is_math_homework,
+    )
+
+
+agent = Agent(  # (4)!
+    name="Customer support agent",
+    instructions="You are a customer support agent. You help customers with their questions.",
+    input_guardrails=[math_guardrail],
+)
+
+
+async def main():
+    # This should trip the guardrail
+    try:
+        await Runner.run(agent, "Hello, can you help me solve for x: 2x + 3 = 11?")
+        print("Guardrail didn't trip - this is unexpected")
+
+    except InputGuardrailTripwireTriggered:
+        print("Math homework guardrail tripped")
+</code></pre></div>
+<ol>
+<li>Chúng tôi sẽ sử dụng agent này trong chức năng quy tắc kiểm tra của chúng tôi.</li>
+<li>Đây là hàm quy tắc kiểm tra nhận đầu vào/ngữ cảnh của agent và trả về kết quả.</li>
+<li>Chúng tôi có thể đưa thêm thông tin vào kết quả quy tắc kiểm tra.</li>
+<li>Đây là agent thực tế xác định quy trình công việc.</li>
+</ol>
+<p>Quy tắc kiểm tra đầu ra cũng tương tự.</p>
+<div class="language-python highlight"><pre><code>from pydantic import BaseModel
+from agents import (
+    Agent,
+    GuardrailFunctionOutput,
+    OutputGuardrailTripwireTriggered,
+    RunContextWrapper,
+    Runner,
+)
+from agents.decorators import output_guardrail
+
+
+class MessageOutput(BaseModel):  # (1)!
+    response: str
+
+
+class MathOutput(BaseModel):  # (2)!
+    reasoning: str
+    is_math: bool
+
+
+guardrail_agent = Agent(
+    name="Guardrail check",
+    instructions="Check if the output includes any math.",
+    output_type=MathOutput,
+)
+
+
+@output_guardrail
+async def math_guardrail(  # (3)!
+    ctx: RunContextWrapper, agent: Agent, output: MessageOutput
+) -&gt; GuardrailFunctionOutput:
+    result = await Runner.run(guardrail_agent, output.response, context=ctx.context)
+
+    return GuardrailFunctionOutput(
+        output_info=result.final_output,
+        tripwire_triggered=result.final_output.is_math,
+    )
+
+
+agent = Agent(  # (4)!
+    name="Customer support agent",
+    instructions="You are a customer support agent. You help customers with their questions.",
+    output_guardrails=[math_guardrail],
+    output_type=MessageOutput,
+)
+
+
+async def main():
+    # This should trip the guardrail
+    try:
+        await Runner.run(agent, "Hello, can you help me solve for x: 2x + 3 = 11?")
+        print("Guardrail didn't trip - this is unexpected")
+
+    except OutputGuardrailTripwireTriggered:
+        print("Math output guardrail tripped")
+</code></pre></div>
+<ol>
+<li>Đây là loại đầu ra của agent thực tế.</li>
+<li>Đây là loại đầu ra của quy tắc kiểm tra.</li>
+<li>Đây là hàm quy tắc kiểm tra nhận đầu ra của agent và trả về kết quả.</li>
+<li>Đây là agent thực tế xác định quy trình công việc.</li>
+</ol>
+<p>Cuối cùng, đây là ví dụ về quy tắc kiểm tra bảo vệ dụng cụ.</p>
+<div class="language-python highlight"><pre><code>import json
+from agents import (
+    Agent,
+    Runner,
+    ToolGuardrailFunctionOutput,
+)
+from agents.decorators import tool, tool_input_guardrail, tool_output_guardrail
+
+
+@tool_input_guardrail
+def block_secrets(data):
+    args = json.loads(data.context.tool_arguments or "{}")
+    if "sk-" in json.dumps(args):
+        return ToolGuardrailFunctionOutput.reject_content(
+            "Remove secrets before calling this tool."
+        )
+    return ToolGuardrailFunctionOutput.allow()
+
+
+@tool_output_guardrail
+def redact_output(data):
+    text = str(data.output or "")
+    if "sk-" in text:
+        return ToolGuardrailFunctionOutput.reject_content("Output contained sensitive data.")
+    return ToolGuardrailFunctionOutput.allow()
+
+
+@tool(
+    tool_input_guardrails=[block_secrets],
+    tool_output_guardrails=[redact_output],
+)
+def classify_text(text: str) -&gt; str:
+    """Classify text for internal routing."""
+    return f"length:{len(text)}"
+
+
+agent = Agent(name="Classifier", tools=[classify_text])
+result = Runner.run_sync(agent, "hello world")
+print(result.final_output)
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/guardrails/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/guardrails/">Bản nguồn đã dùng</a> · <a href="../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../tools/"><small>← Trang trước</small>Công cụ</a><a href="../running_agents/"><small>Trang tiếp →</small>Chạy agent</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

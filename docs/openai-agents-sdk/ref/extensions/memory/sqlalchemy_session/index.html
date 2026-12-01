@@ -1,0 +1,1465 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phiên lưu bằng SQLAlchemy · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Hai lượt trò chuyện ở hai worker cần đọc cùng lịch sử. Dùng cùng cấu hình kho và mã phiên, sau đó xác nhận lượt thứ hai thấy tin nhắn đầu tiên.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../../assets/aidex-robot.svg">
+<script src="../../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../../"><img src="../../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../../">Bài học</a><a href="../../../../../chuong/">Chương</a><a href="../../../../../ky-nang/">Kỹ năng</a><a href="../../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../../tai-lieu/">Tài liệu</a> / <a href="../../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Phần mở rộng · 129 / 135</p><h1 id="sqlalchemysession">Phiên lưu bằng SQLAlchemy</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../../muc-luc/#extensions">Extensions</a><a href="../../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Hai lượt trò chuyện ở hai worker cần đọc cùng lịch sử. Dùng cùng cấu hình kho và mã phiên, sau đó xác nhận lượt thứ hai thấy tin nhắn đầu tiên.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-class">
+
+
+
+<a id="agents.extensions.memory.sqlalchemy_session.SQLAlchemySession"></a>
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session/#agents.memory.session.SessionABC">SessionABC</a></code></p>
+
+
+
+        <p>Triển khai SQLAlchemy của <a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session/#agents.memory.session.Session"><code>Session</code></a>.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/extensions/memory/sqlalchemy_session.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class SQLAlchemySession(SessionABC):
+    """SQLAlchemy implementation of [`Session`][agents.memory.session.Session]."""
+
+    _table_init_locks: ClassVar[dict[tuple[str, str, str], threading.Lock]] = {}
+    _table_init_locks_guard: ClassVar[threading.Lock] = threading.Lock()
+    # Keyed on id(engine.sync_engine) so two distinct engines that happen to compare equal
+    # never share a cache entry.  A weakref.finalize callback removes the entry when the sync
+    # engine is garbage collected, preventing stale id() values from being reused by a future
+    # engine that has not been configured yet.
+    _sqlite_configured_engines: ClassVar[set[int]] = set()
+    _sqlite_connection_locks: ClassVar[dict[int, threading.Lock]] = {}
+    _sqlite_configured_engines_guard: ClassVar[threading.Lock] = threading.Lock()
+    _SQLITE_BUSY_TIMEOUT_MS: ClassVar[int] = 5000
+    _SQLITE_LOCK_RETRY_DELAYS: ClassVar[tuple[float, ...]] = (0.05, 0.1, 0.2, 0.4, 0.8)
+    _metadata: MetaData
+    _sessions: Table
+    _messages: Table
+    session_settings: SessionSettings | None = None
+
+    @classmethod
+    def _get_table_init_lock(
+        cls, engine: AsyncEngine, sessions_table: str, messages_table: str
+    ) -&gt; threading.Lock:
+        lock_key = (
+            engine.url.render_as_string(hide_password=True),
+            sessions_table,
+            messages_table,
+        )
+        with cls._table_init_locks_guard:
+            lock = cls._table_init_locks.get(lock_key)
+            if lock is None:
+                lock = threading.Lock()
+                cls._table_init_locks[lock_key] = lock
+            return lock
+
+    @classmethod
+    def _configure_sqlite_engine(cls, engine: AsyncEngine) -&gt; None:
+        """Apply SQLite settings that reduce transient lock failures."""
+        if engine.dialect.name != "sqlite":
+            return
+
+        engine_key = id(engine.sync_engine)
+        with cls._sqlite_configured_engines_guard:
+            if engine_key in cls._sqlite_configured_engines:
+                return
+
+            @event.listens_for(engine.sync_engine, "connect")
+            def _configure_sqlite_connection(dbapi_connection: Any, _: Any) -&gt; None:
+                cursor = dbapi_connection.cursor()
+                try:
+                    cursor.execute(f"PRAGMA busy_timeout = {cls._SQLITE_BUSY_TIMEOUT_MS}")
+                    cursor.execute("PRAGMA journal_mode = WAL")
+                finally:
+                    cursor.close()
+
+            if isinstance(engine.pool, StaticPool):
+                # StaticPool shares one DBAPI connection across AsyncSessions. Its
+                # transactions, including read-context rollback, need one SDK owner.
+                cls._sqlite_connection_locks[engine_key] = threading.Lock()
+                weakref.finalize(
+                    engine.sync_engine, cls._sqlite_connection_locks.pop, engine_key, None
+                )
+            cls._sqlite_configured_engines.add(engine_key)
+            # Drop the entry once the sync engine goes away so a later engine allocated at the
+            # same address is still configured instead of being treated as already configured.
+            weakref.finalize(engine.sync_engine, cls._sqlite_configured_engines.discard, engine_key)
+
+    @staticmethod
+    def _is_sqlite_lock_error(exc: OperationalError) -&gt; bool:
+        return "database is locked" in str(exc).lower()
+
+    async def _run_sqlite_write_with_retry(self, operation: Callable[[], Awaitable[_T]]) -&gt; _T:
+        """Retry transient SQLite write lock failures with bounded backoff."""
+        if self._engine.dialect.name != "sqlite":
+            return await operation()
+
+        for attempt, delay in enumerate((0.0, *self._SQLITE_LOCK_RETRY_DELAYS)):
+            if delay:
+                await asyncio.sleep(delay)
+            try:
+                return await operation()
+            except OperationalError as exc:
+                if not self._is_sqlite_lock_error(exc):
+                    raise
+                if attempt == len(self._SQLITE_LOCK_RETRY_DELAYS):
+                    raise
+        raise AssertionError("SQLite write retry loop exited unexpectedly")
+
+    def __init__(
+        self,
+        session_id: str,
+        *,
+        engine: AsyncEngine,
+        create_tables: bool = False,
+        sessions_table: str = "agent_sessions",
+        messages_table: str = "agent_messages",
+        session_settings: SessionSettings | dict[str, Any] | None = None,
+        ensure_ascii: bool = True,
+    ):
+        """Initializes a new SQLAlchemySession.
+
+        Args:
+            session_id (str): Unique identifier for the conversation.
+            engine (AsyncEngine): A pre-configured SQLAlchemy async engine. The engine
+                must be created with an async driver (e.g., 'postgresql+asyncpg://',
+                'mysql+aiomysql://', or 'sqlite+aiosqlite://').
+            create_tables (bool, optional): Whether to automatically create the required
+                tables and indexes. Defaults to False for production use. Set to True for
+                development and testing when migrations aren't used.
+            sessions_table (str, optional): Override the default table name for sessions if needed.
+            messages_table (str, optional): Override the default table name for messages if needed.
+            session_settings (SessionSettings | None, optional): Session configuration settings
+            ensure_ascii (bool, optional): Whether to escape non-ASCII characters when serializing
+                session items to JSON. Defaults to True to preserve the historical storage format.
+        """
+        self.session_id = session_id
+        self.session_settings = (
+            coerce_session_settings(session_settings)
+            if session_settings is not None
+            else SessionSettings()
+        )
+        self._engine = engine
+        self._ensure_ascii = ensure_ascii
+        self._configure_sqlite_engine(engine)
+        self._connection_lock = self._sqlite_connection_locks.get(id(engine.sync_engine))
+        self._init_lock = (
+            self._get_table_init_lock(engine, sessions_table, messages_table)
+            if create_tables
+            else None
+        )
+
+        self._metadata = MetaData()
+        self._sessions = Table(
+            sessions_table,
+            self._metadata,
+            Column("session_id", String, primary_key=True),
+            Column(
+                "created_at",
+                TIMESTAMP(timezone=False),
+                server_default=sql_text("CURRENT_TIMESTAMP"),
+                nullable=False,
+            ),
+            Column(
+                "updated_at",
+                TIMESTAMP(timezone=False),
+                server_default=sql_text("CURRENT_TIMESTAMP"),
+                onupdate=sql_text("CURRENT_TIMESTAMP"),
+                nullable=False,
+            ),
+        )
+
+        self._messages = Table(
+            messages_table,
+            self._metadata,
+            Column("id", Integer, primary_key=True, autoincrement=True),
+            Column(
+                "session_id",
+                String,
+                ForeignKey(f"{sessions_table}.session_id", ondelete="CASCADE"),
+                nullable=False,
+            ),
+            Column("message_data", Text, nullable=False),
+            Column(
+                "created_at",
+                TIMESTAMP(timezone=False),
+                server_default=sql_text("CURRENT_TIMESTAMP"),
+                nullable=False,
+            ),
+            Index(
+                f"idx_{messages_table}_session_id",
+                "session_id",
+                "id",
+            ),
+            sqlite_autoincrement=True,
+        )
+
+        # Async session factory
+        self._session_factory = async_sessionmaker(self._engine, expire_on_commit=False)
+
+        self._create_tables = create_tables
+
+    # ---------------------------------------------------------------------
+    # Convenience constructors
+    # ---------------------------------------------------------------------
+    @classmethod
+    def from_url(
+        cls,
+        session_id: str,
+        *,
+        url: str,
+        engine_kwargs: dict[str, Any] | None = None,
+        session_settings: SessionSettings | dict[str, Any] | None = None,
+        **kwargs: Any,
+    ) -&gt; SQLAlchemySession:
+        """Create a session from a database URL string.
+
+        Args:
+            session_id (str): Conversation ID.
+            url (str): Any SQLAlchemy async URL, e.g. "postgresql+asyncpg://user:pass@host/db".
+            engine_kwargs (dict[str, Any] | None): Additional keyword arguments forwarded to
+                sqlalchemy.ext.asyncio.create_async_engine.
+            session_settings (SessionSettings | None): Session configuration settings including
+                default limit for retrieving items. If None, uses default SessionSettings().
+            **kwargs: Additional keyword arguments forwarded to the main constructor
+                (e.g., create_tables, custom table names, etc.).
+
+        Returns:
+            SQLAlchemySession: An instance of SQLAlchemySession connected to the specified database.
+        """
+        engine_kwargs = engine_kwargs or {}
+        engine = create_async_engine(url, **engine_kwargs)
+        return cls(session_id, engine=engine, session_settings=session_settings, **kwargs)
+
+    async def _serialize_item(self, item: TResponseInputItem) -&gt; str:
+        """Serialize an item to JSON string. Can be overridden by subclasses."""
+        return json.dumps(item, ensure_ascii=self._ensure_ascii, separators=(",", ":"))
+
+    async def _deserialize_item(self, item: str) -&gt; TResponseInputItem:
+        """Deserialize a JSON string to an item. Can be overridden by subclasses."""
+        return json.loads(item)  # type: ignore[no-any-return]
+
+    # ------------------------------------------------------------------
+    # Session protocol implementation
+    # ------------------------------------------------------------------
+    @asynccontextmanager
+    async def _connection_guard(self) -&gt; AsyncIterator[None]:
+        lock = self._connection_lock
+        if lock is None:
+            yield
+            return
+        while not lock.acquire(blocking=False):  # noqa: ASYNC110
+            # A threading lock also covers supported callers on different event loops.
+            # Polling avoids a cancelled worker acquiring and stranding the lock later.
+            await asyncio.sleep(0.01)
+        try:
+            yield
+        finally:
+            lock.release()
+
+    @asynccontextmanager
+    async def _session(self) -&gt; AsyncIterator[AsyncSession]:
+        async with self._connection_guard():
+            stack = AsyncExitStack()
+            try:
+                yield await stack.enter_async_context(self._session_factory())
+            finally:
+                # Read-context rollback also owns the shared connection. Repeated
+                # cancellation must not release the guard while close still runs.
+                await _await_mutation(stack.aclose())
+
+    async def _ensure_tables(self) -&gt; None:
+        """Ensure tables are created before any database operations."""
+        if not self._create_tables:
+            return
+
+        assert self._init_lock is not None
+        while not self._init_lock.acquire(blocking=False):  # noqa: ASYNC110
+            # Poll without handing lock acquisition to a background thread so
+            # cancellation cannot strand the shared init lock in the acquired state.
+            await asyncio.sleep(0.01)
+        try:
+            if not self._create_tables:
+                return
+
+            async def create_tables() -&gt; None:
+                async with self._connection_guard():
+                    async with self._engine.begin() as conn:
+                        await conn.run_sync(self._metadata.create_all)
+                    self._create_tables = False  # Only create once
+
+            await _await_mutation(create_tables())
+        finally:
+            self._init_lock.release()
+
+    async def get_items(self, limit: int | None = None) -&gt; list[TResponseInputItem]:
+        """Retrieve the conversation history for this session.
+
+        Args:
+            limit: Maximum number of items to retrieve. If None, uses session_settings.limit.
+                   When specified, returns the latest N items in chronological order.
+
+        Returns:
+            List of input items representing the conversation history
+        """
+        await self._ensure_tables()
+
+        session_limit = resolve_session_limit(limit, self.session_settings)
+
+        async def _decode_rows(rows: list[str]) -&gt; list[TResponseInputItem]:
+            items: list[TResponseInputItem] = []
+            for raw in rows:
+                try:
+                    items.append(await self._deserialize_item(raw))
+                except json.JSONDecodeError:
+                    # Skip corrupted rows
+                    continue
+            return items
+
+        def _latest_first_stmt(row_limit: int) -&gt; Select[tuple[str]]:
+            # Use DESC + LIMIT to get the latest N
+            # then reverse later for chronological order.
+            return (
+                select(self._messages.c.message_data)
+                .where(self._messages.c.session_id == self.session_id)
+                .order_by(self._messages.c.id.desc())
+                .limit(row_limit)
+            )
+
+        async with self._session() as sess:
+            if session_limit is None:
+                stmt = (
+                    select(self._messages.c.message_data)
+                    .where(self._messages.c.session_id == self.session_id)
+                    .order_by(self._messages.c.id.asc())
+                )
+                result = await sess.execute(stmt)
+                return await _decode_rows([row[0] for row in result.all()])
+
+            if session_limit &gt; 0:
+                # Expand the fetch window when corrupt rows sit among the newest entries so
+                # limit counts valid conversation items, matching pop_item and the SQLite
+                # backends.
+                window = session_limit
+                while True:
+                    result = await sess.execute(_latest_first_stmt(window))
+                    rows: list[str] = [row[0] for row in result.all()]
+                    items = await _decode_rows(rows[::-1])
+                    if len(items) &gt;= session_limit:
+                        return items[-session_limit:]
+                    if len(rows) &lt; window:
+                        return items
+                    window *= 2
+
+            # Preserve existing non-positive LIMIT semantics, which are dialect-defined.
+            result = await sess.execute(_latest_first_stmt(session_limit))
+            return await _decode_rows([row[0] for row in result.all()][::-1])
+
+    async def _lock_session(self, sess: AsyncSession, *, create: bool = False) -&gt; bool:
+        """Serialize mutations across instances before reading or changing message rows."""
+        if self._engine.dialect.name == "sqlite":
+            # A write reserves SQLite's writer even when a caller-configured engine
+            # already began the transaction; issuing BEGIN again would fail there.
+            await sess.execute(
+                update(self._sessions)
+                .where(self._sessions.c.session_id == self.session_id)
+                .values(updated_at=self._sessions.c.updated_at)
+            )
+        parent = select(self._sessions.c.session_id).where(
+            self._sessions.c.session_id == self.session_id
+        )
+        if create:
+            # Do not lock a missing MySQL key before inserting: concurrent gap locks
+            # would deadlock first writers. A new parent is owned by its insert.
+            existing = await sess.execute(parent)
+            if existing.scalar_one_or_none() is not None:
+                locked = await sess.execute(parent.with_for_update())
+                if locked.scalar_one_or_none() is not None:
+                    return True
+            try:
+                async with sess.begin_nested():
+                    await sess.execute(insert(self._sessions).values(session_id=self.session_id))
+            except IntegrityError:
+                locked = await sess.execute(parent.with_for_update())
+                if locked.scalar_one_or_none() is None:
+                    # A constraint failure is not proof that a competing writer won.
+                    raise
+            return True
+        locked = await sess.execute(parent.with_for_update())
+        return locked.scalar_one_or_none() is not None
+
+    async def _get_compaction_snapshot(
+        self,
+        limit: int,
+        *,
+        prune_prefix: Callable[[TResponseInputItem], bool] | None = None,
+    ) -&gt; _CompactionSnapshot | None:
+        # Overrides may transform history or maintain additional indexes.
+        if type(self) is not SQLAlchemySession or self._engine.dialect.name not in {
+            "sqlite",
+            "postgresql",
+            "mysql",
+            "mariadb",
+        }:
+            return None
+        await self._ensure_tables()
+        messages = self._messages
+        tail = (
+            select(messages.c.id, messages.c.message_data)
+            .where(messages.c.session_id == self.session_id)
+            .order_by(messages.c.id.desc())
+        )
+        async with self._session() as sess:
+            # One extra row determines completeness without materializing the prefix.
+            result = await sess.execute(tail.limit(limit + 1))
+            fetched = list(result.all())
+        complete = len(fetched) &lt;= limit
+        rows = fetched[:limit][::-1]
+        try:
+            items = [await self._deserialize_item(row.message_data) for row in rows]
+        except (json.JSONDecodeError, TypeError):
+            return None
+
+        async def replace_suffix(start: int, output: list[TResponseInputItem]) -&gt; bool:
+            expected = rows[start:]
+            if not expected:
+                return False
+            payload = [
+                {
+                    "session_id": self.session_id,
+                    "message_data": await self._serialize_item(item),
+                }
+                for item in output
+            ]
+
+            async def replace() -&gt; bool:
+                async with self._session() as sess:
+                    async with sess.begin():
+                        if not await self._lock_session(sess):
+                            return False
+                        current = await sess.execute(tail.limit(len(expected)).with_for_update())
+                        if list(current.all())[::-1] != expected:
+                            return False
+                        if prune_prefix is not None:
+                            while True:
+                                prefix = await sess.execute(
+                                    select(messages.c.id, messages.c.message_data)
+                                    .where(
+                                        messages.c.session_id == self.session_id,
+                                        messages.c.id &lt; expected[0].id,
+                                    )
+                                    .order_by(messages.c.id)
+                                    .limit(limit)
+                                    .with_for_update()
+                                )
+                                batch = list(prefix.all())
+                                expired_ids = []
+                                for row in batch:
+                                    try:
+                                        item = await self._deserialize_item(row.message_data)
+                                    except (json.JSONDecodeError, TypeError):
+                                        break
+                                    if not prune_prefix(item):
+                                        break
+                                    expired_ids.append(row.id)
+                                if not expired_ids:
+                                    break
+                                await sess.execute(
+                                    delete(messages).where(
+                                        messages.c.session_id == self.session_id,
+                                        messages.c.id.in_(expired_ids),
+                                    )
+                                )
+                                if len(expired_ids) &lt; limit:
+                                    break
+                        if payload:
+                            await sess.execute(insert(messages), payload)
+                        await sess.execute(
+                            delete(messages).where(
+                                messages.c.session_id == self.session_id,
+                                messages.c.id.in_([row.id for row in expected]),
+                            )
+                        )
+                        await sess.execute(
+                            update(self._sessions)
+                            .where(self._sessions.c.session_id == self.session_id)
+                            .values(updated_at=sql_text("CURRENT_TIMESTAMP"))
+                        )
+                        return True
+
+            return await _await_mutation(self._run_sqlite_write_with_retry(replace))
+
+        return _CompactionSnapshot(items, complete, replace_suffix)
+
+    async def add_items(self, items: list[TResponseInputItem]) -&gt; None:
+        """Add new items to the conversation history.
+
+        Args:
+            items: List of input items to add to the history
+        """
+        if not items:
+            return
+
+        await self._ensure_tables()
+        payload = [
+            {
+                "session_id": self.session_id,
+                "message_data": await self._serialize_item(item),
+            }
+            for item in items
+        ]
+
+        async def _write_items() -&gt; None:
+            async with self._session() as sess:
+                async with sess.begin():
+                    await self._lock_session(sess, create=True)
+
+                    # Insert messages in bulk
+                    await sess.execute(insert(self._messages), payload)
+
+                    # Touch updated_at column
+                    await sess.execute(
+                        update(self._sessions)
+                        .where(self._sessions.c.session_id == self.session_id)
+                        .values(updated_at=sql_text("CURRENT_TIMESTAMP"))
+                    )
+
+        await _await_mutation(self._run_sqlite_write_with_retry(_write_items))
+
+    async def pop_item(self) -&gt; TResponseInputItem | None:
+        """Remove the most recent item after its transaction settles."""
+        await self._ensure_tables()
+        return await _await_mutation(self._run_sqlite_write_with_retry(self._pop_item))
+
+    async def _pop_item(self) -&gt; TResponseInputItem | None:
+        """Remove and return the most recent item from the session.
+
+        Returns:
+            The most recent item if it exists, None if the session is empty
+        """
+        while True:
+            retry_claim = False
+            async with self._session() as sess:
+                async with sess.begin():
+                    if not await self._lock_session(sess):
+                        return None
+                    tail = (
+                        select(self._messages.c.id, self._messages.c.message_data)
+                        .where(self._messages.c.session_id == self.session_id)
+                        .order_by(self._messages.c.id.desc())
+                        .limit(1)
+                    )
+
+                    if self._engine.dialect.delete_returning:
+                        # DELETE ... RETURNING is the claim: only the transaction that
+                        # removes the current tail receives its payload. This avoids relying
+                        # on DBAPI rowcount, which some dialects report as unknown.
+                        result = await sess.execute(
+                            delete(self._messages)
+                            .where(
+                                self._messages.c.id
+                                == tail.with_only_columns(self._messages.c.id).scalar_subquery()
+                            )
+                            .returning(self._messages.c.message_data)
+                        )
+                        row = result.scalar_one_or_none()
+                        if row is None:
+                            # A concurrent DELETE can win the same tail between the
+                            # subquery read and this claim. Distinguish that race from
+                            # an empty session before retrying with a fresh transaction.
+                            remaining = await sess.execute(
+                                tail.with_only_columns(self._messages.c.id)
+                            )
+                            if remaining.scalar_one_or_none() is None:
+                                return None
+                            retry_claim = True
+                    else:
+                        # Dialects without DELETE ... RETURNING claim the row with a
+                        # transaction-scoped lock before deleting it. The lock, rather than
+                        # rowcount, establishes ownership of the returned payload.
+                        result = await sess.execute(tail.with_for_update())
+                        claimed = result.one_or_none()
+                        if claimed is None:
+                            return None
+                        row_id, row = claimed
+                        await sess.execute(
+                            delete(self._messages).where(self._messages.c.id == row_id)
+                        )
+
+            if retry_claim:
+                continue
+            assert row is not None
+            try:
+                return await self._deserialize_item(row)
+            except (json.JSONDecodeError, TypeError):
+                continue
+
+    async def clear_session(self) -&gt; None:
+        """Clear history after its transaction settles."""
+        await self._ensure_tables()
+        await _await_mutation(self._run_sqlite_write_with_retry(self._clear_session))
+
+    async def _clear_session(self) -&gt; None:
+        """Clear all items for this session."""
+        async with self._session() as sess:
+            async with sess.begin():
+                if not await self._lock_session(sess):
+                    return
+                await sess.execute(
+                    delete(self._messages).where(self._messages.c.session_id == self.session_id)
+                )
+                await sess.execute(
+                    delete(self._sessions).where(self._sessions.c.session_id == self.session_id)
+                )
+
+    @property
+    def engine(self) -&gt; AsyncEngine:
+        """Access the underlying SQLAlchemy AsyncEngine.
+
+        This property provides direct access to the engine for advanced use cases,
+        such as checking connection pool status, configuring engine settings,
+        or manually disposing the engine when needed.
+
+        Returns:
+            AsyncEngine: The SQLAlchemy async engine instance.
+        """
+        return self._engine
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.extensions.memory.sqlalchemy_session.SQLAlchemySession.engine" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">động cơ</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>engine: AsyncEngine
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Truy cập SQLAlchemy AsyncEngine cơ bản.</p>
+<p>Thuộc tính này cung cấp quyền truy cập trực tiếp vào công cụ cho các trường hợp sử dụng nâng cao, chẳng hạn như kiểm tra trạng thái nhóm kết nối, định cấu hình cài đặt công cụ hoặc xử lý công cụ theo cách thủ công khi cần.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Tên</th>          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>AsyncEngine</code></td>            <td>
+                  <code>AsyncEngine</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Phiên bản công cụ không đồng bộ SQLAlchemy.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.extensions.memory.sqlalchemy_session.SQLAlchemySession.__init__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">__init__</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>__init__(
+    session_id: str,
+    *,
+    engine: AsyncEngine,
+    create_tables: bool = False,
+    sessions_table: str = "agent_sessions",
+    messages_table: str = "agent_messages",
+    session_settings: SessionSettings
+    | dict[str, Any]
+    | None = None,
+    ensure_ascii: bool = True,
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Khởi tạo SQLAlchemySession mới.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>session_id</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mã định danh duy nhất cho cuộc trò chuyện.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>engine</code>
+            </td>
+            <td>
+                  <code>AsyncEngine</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Công cụ không đồng bộ SQLAlchemy được cấu hình sẵn. Công cụ phải được tạo bằng trình điều khiển không đồng bộ (ví dụ: 'postgresql+asyncpg://', ​​'mysql+aiomysql://' hoặc 'sqlite+aiosqlite://').</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>create_tables</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Có tự động tạo các bảng và chỉ mục cần thiết hay không. Mặc định là Sai để sử dụng trong sản xuất. Đặt thành True để phát triển và thử nghiệm khi không sử dụng di chuyển.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>sessions_table</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Ghi đè tên bảng mặc định cho các phiên nếu cần.</p>
+              </div>
+            </td>
+            <td>
+                  <code>'agent_sessions'</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>messages_table</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Ghi đè tên bảng mặc định cho tin nhắn nếu cần.</p>
+              </div>
+            </td>
+            <td>
+                  <code>'agent_messages'</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>session_settings</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session_settings/#agents.memory.session_settings.SessionSettings">SessionSettings</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cài đặt cấu hình phiên</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ensure_ascii</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Có thoát các ký tự không phải ASCII khi tuần tự hóa các mục phiên thành JSON hay không. Mặc định là True để giữ nguyên định dạng lưu trữ lịch sử.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/extensions/memory/sqlalchemy_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def __init__(
+    self,
+    session_id: str,
+    *,
+    engine: AsyncEngine,
+    create_tables: bool = False,
+    sessions_table: str = "agent_sessions",
+    messages_table: str = "agent_messages",
+    session_settings: SessionSettings | dict[str, Any] | None = None,
+    ensure_ascii: bool = True,
+):
+    """Initializes a new SQLAlchemySession.
+
+    Args:
+        session_id (str): Unique identifier for the conversation.
+        engine (AsyncEngine): A pre-configured SQLAlchemy async engine. The engine
+            must be created with an async driver (e.g., 'postgresql+asyncpg://',
+            'mysql+aiomysql://', or 'sqlite+aiosqlite://').
+        create_tables (bool, optional): Whether to automatically create the required
+            tables and indexes. Defaults to False for production use. Set to True for
+            development and testing when migrations aren't used.
+        sessions_table (str, optional): Override the default table name for sessions if needed.
+        messages_table (str, optional): Override the default table name for messages if needed.
+        session_settings (SessionSettings | None, optional): Session configuration settings
+        ensure_ascii (bool, optional): Whether to escape non-ASCII characters when serializing
+            session items to JSON. Defaults to True to preserve the historical storage format.
+    """
+    self.session_id = session_id
+    self.session_settings = (
+        coerce_session_settings(session_settings)
+        if session_settings is not None
+        else SessionSettings()
+    )
+    self._engine = engine
+    self._ensure_ascii = ensure_ascii
+    self._configure_sqlite_engine(engine)
+    self._connection_lock = self._sqlite_connection_locks.get(id(engine.sync_engine))
+    self._init_lock = (
+        self._get_table_init_lock(engine, sessions_table, messages_table)
+        if create_tables
+        else None
+    )
+
+    self._metadata = MetaData()
+    self._sessions = Table(
+        sessions_table,
+        self._metadata,
+        Column("session_id", String, primary_key=True),
+        Column(
+            "created_at",
+            TIMESTAMP(timezone=False),
+            server_default=sql_text("CURRENT_TIMESTAMP"),
+            nullable=False,
+        ),
+        Column(
+            "updated_at",
+            TIMESTAMP(timezone=False),
+            server_default=sql_text("CURRENT_TIMESTAMP"),
+            onupdate=sql_text("CURRENT_TIMESTAMP"),
+            nullable=False,
+        ),
+    )
+
+    self._messages = Table(
+        messages_table,
+        self._metadata,
+        Column("id", Integer, primary_key=True, autoincrement=True),
+        Column(
+            "session_id",
+            String,
+            ForeignKey(f"{sessions_table}.session_id", ondelete="CASCADE"),
+            nullable=False,
+        ),
+        Column("message_data", Text, nullable=False),
+        Column(
+            "created_at",
+            TIMESTAMP(timezone=False),
+            server_default=sql_text("CURRENT_TIMESTAMP"),
+            nullable=False,
+        ),
+        Index(
+            f"idx_{messages_table}_session_id",
+            "session_id",
+            "id",
+        ),
+        sqlite_autoincrement=True,
+    )
+
+    # Async session factory
+    self._session_factory = async_sessionmaker(self._engine, expire_on_commit=False)
+
+    self._create_tables = create_tables
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.extensions.memory.sqlalchemy_session.SQLAlchemySession.from_url" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">from_url</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>from_url(
+    session_id: str,
+    *,
+    url: str,
+    engine_kwargs: dict[str, Any] | None = None,
+    session_settings: SessionSettings
+    | dict[str, Any]
+    | None = None,
+    **kwargs: Any,
+) -&gt; SQLAlchemySession
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo phiên từ chuỗi URL cơ sở dữ liệu.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>session_id</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID cuộc trò chuyện.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>url</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Bất kỳ URL không đồng bộ SQLAlchemy nào, ví dụ: "postgresql+asyncpg://user:pass@host/db".</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>engine_kwargs</code>
+            </td>
+            <td>
+                  <code>dict[str, Any] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đối số từ khóa bổ sung được chuyển tiếp tới sqlalchemy.ext.asyncio.create_async_engine.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>session_settings</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session_settings/#agents.memory.session_settings.SessionSettings">SessionSettings</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cài đặt cấu hình phiên bao gồm giới hạn mặc định để truy xuất các mục. Nếu Không, hãy sử dụng SessionSettings() mặc định.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>**kwargs</code>
+            </td>
+            <td>
+                  <code>Any</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Các đối số từ khóa bổ sung được chuyển tiếp đến hàm tạo chính (ví dụ: create_tables, tên bảng tùy chỉnh, v.v.).</p>
+              </div>
+            </td>
+            <td>
+                  <code>{}</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Tên</th>          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>SQLAlchemySession</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" href="#agents.extensions.memory.sqlalchemy_session.SQLAlchemySession">SQLAlchemySession</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Một phiên bản SQLAlchemySession được kết nối với cơ sở dữ liệu đã chỉ định.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/extensions/memory/sqlalchemy_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def from_url(
+    cls,
+    session_id: str,
+    *,
+    url: str,
+    engine_kwargs: dict[str, Any] | None = None,
+    session_settings: SessionSettings | dict[str, Any] | None = None,
+    **kwargs: Any,
+) -&gt; SQLAlchemySession:
+    """Create a session from a database URL string.
+
+    Args:
+        session_id (str): Conversation ID.
+        url (str): Any SQLAlchemy async URL, e.g. "postgresql+asyncpg://user:pass@host/db".
+        engine_kwargs (dict[str, Any] | None): Additional keyword arguments forwarded to
+            sqlalchemy.ext.asyncio.create_async_engine.
+        session_settings (SessionSettings | None): Session configuration settings including
+            default limit for retrieving items. If None, uses default SessionSettings().
+        **kwargs: Additional keyword arguments forwarded to the main constructor
+            (e.g., create_tables, custom table names, etc.).
+
+    Returns:
+        SQLAlchemySession: An instance of SQLAlchemySession connected to the specified database.
+    """
+    engine_kwargs = engine_kwargs or {}
+    engine = create_async_engine(url, **engine_kwargs)
+    return cls(session_id, engine=engine, session_settings=session_settings, **kwargs)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.extensions.memory.sqlalchemy_session.SQLAlchemySession.get_items" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_items</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>get_items(
+    limit: int | None = None,
+) -&gt; list[TResponseInputItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Truy xuất lịch sử hội thoại cho phiên này.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>limit</code>
+            </td>
+            <td>
+                  <code>int | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Số lượng mục tối đa cần truy xuất. Nếu Không, hãy sử dụng session_settings.limit. Khi được chỉ định, trả về N mục mới nhất theo thứ tự thời gian.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="../../../items/#agents.items.TResponseInputItem">TResponseInputItem</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Danh sách các mục đầu vào đại diện cho lịch sử hội thoại</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/extensions/memory/sqlalchemy_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def get_items(self, limit: int | None = None) -&gt; list[TResponseInputItem]:
+    """Retrieve the conversation history for this session.
+
+    Args:
+        limit: Maximum number of items to retrieve. If None, uses session_settings.limit.
+               When specified, returns the latest N items in chronological order.
+
+    Returns:
+        List of input items representing the conversation history
+    """
+    await self._ensure_tables()
+
+    session_limit = resolve_session_limit(limit, self.session_settings)
+
+    async def _decode_rows(rows: list[str]) -&gt; list[TResponseInputItem]:
+        items: list[TResponseInputItem] = []
+        for raw in rows:
+            try:
+                items.append(await self._deserialize_item(raw))
+            except json.JSONDecodeError:
+                # Skip corrupted rows
+                continue
+        return items
+
+    def _latest_first_stmt(row_limit: int) -&gt; Select[tuple[str]]:
+        # Use DESC + LIMIT to get the latest N
+        # then reverse later for chronological order.
+        return (
+            select(self._messages.c.message_data)
+            .where(self._messages.c.session_id == self.session_id)
+            .order_by(self._messages.c.id.desc())
+            .limit(row_limit)
+        )
+
+    async with self._session() as sess:
+        if session_limit is None:
+            stmt = (
+                select(self._messages.c.message_data)
+                .where(self._messages.c.session_id == self.session_id)
+                .order_by(self._messages.c.id.asc())
+            )
+            result = await sess.execute(stmt)
+            return await _decode_rows([row[0] for row in result.all()])
+
+        if session_limit &gt; 0:
+            # Expand the fetch window when corrupt rows sit among the newest entries so
+            # limit counts valid conversation items, matching pop_item and the SQLite
+            # backends.
+            window = session_limit
+            while True:
+                result = await sess.execute(_latest_first_stmt(window))
+                rows: list[str] = [row[0] for row in result.all()]
+                items = await _decode_rows(rows[::-1])
+                if len(items) &gt;= session_limit:
+                    return items[-session_limit:]
+                if len(rows) &lt; window:
+                    return items
+                window *= 2
+
+        # Preserve existing non-positive LIMIT semantics, which are dialect-defined.
+        result = await sess.execute(_latest_first_stmt(session_limit))
+        return await _decode_rows([row[0] for row in result.all()][::-1])
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.extensions.memory.sqlalchemy_session.SQLAlchemySession.add_items" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">add_items</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>add_items(items: list[TResponseInputItem]) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thêm mục mới vào lịch sử hội thoại.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>items</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="../../../items/#agents.items.TResponseInputItem">TResponseInputItem</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Danh sách các mục đầu vào để thêm vào lịch sử</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/extensions/memory/sqlalchemy_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def add_items(self, items: list[TResponseInputItem]) -&gt; None:
+    """Add new items to the conversation history.
+
+    Args:
+        items: List of input items to add to the history
+    """
+    if not items:
+        return
+
+    await self._ensure_tables()
+    payload = [
+        {
+            "session_id": self.session_id,
+            "message_data": await self._serialize_item(item),
+        }
+        for item in items
+    ]
+
+    async def _write_items() -&gt; None:
+        async with self._session() as sess:
+            async with sess.begin():
+                await self._lock_session(sess, create=True)
+
+                # Insert messages in bulk
+                await sess.execute(insert(self._messages), payload)
+
+                # Touch updated_at column
+                await sess.execute(
+                    update(self._sessions)
+                    .where(self._sessions.c.session_id == self.session_id)
+                    .values(updated_at=sql_text("CURRENT_TIMESTAMP"))
+                )
+
+    await _await_mutation(self._run_sqlite_write_with_retry(_write_items))
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.extensions.memory.sqlalchemy_session.SQLAlchemySession.pop_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">pop_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>pop_item() -&gt; TResponseInputItem | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xóa mục gần đây nhất sau khi giao dịch của nó được giải quyết.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/extensions/memory/sqlalchemy_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def pop_item(self) -&gt; TResponseInputItem | None:
+    """Remove the most recent item after its transaction settles."""
+    await self._ensure_tables()
+    return await _await_mutation(self._run_sqlite_write_with_retry(self._pop_item))
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.extensions.memory.sqlalchemy_session.SQLAlchemySession.clear_session" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">clear_session</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>clear_session() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xóa lịch sử sau khi giao dịch của nó được giải quyết.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/extensions/memory/sqlalchemy_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def clear_session(self) -&gt; None:
+    """Clear history after its transaction settles."""
+    await self._ensure_tables()
+    await _await_mutation(self._run_sqlite_write_with_retry(self._clear_session))
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/extensions/memory/sqlalchemy_session/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/extensions/memory/sqlalchemy_session/">Bản nguồn đã dùng</a> · <a href="../../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../../ref/extensions/tool_output_trimmer/"><small>← Trang trước</small>Rút gọn đầu ra công cụ</a><a href="../../../../ref/extensions/memory/async_sqlite_session/"><small>Trang tiếp →</small>Phiên SQLite bất đồng bộ</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

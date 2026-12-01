@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client cấp sandbox · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Từ ứng dụng điều phối, yêu cầu client tạo một môi trường trống, ghi một tệp rồi đóng phiên. Chuỗi thao tác này kiểm tra kết nối độc lập với chất lượng mô hình.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../../assets/aidex-robot.svg">
+<script src="../../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../../"><img src="../../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../../">Bài học</a><a href="../../../../../chuong/">Chương</a><a href="../../../../../ky-nang/">Kỹ năng</a><a href="../../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../../tai-lieu/">Tài liệu</a> / <a href="../../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent / Sandbox · 56 / 135</p><h1 id="sandbox-clients">Client cấp sandbox</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../../muc-luc/#extensions">Extensions</a><a href="../../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Từ ứng dụng điều phối, yêu cầu client tạo một môi trường trống, ghi một tệp rồi đóng phiên. Chuỗi thao tác này kiểm tra kết nối độc lập với chất lượng mô hình.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.sandbox.session.sandbox_client"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.session.sandbox_client.BaseSandboxClient" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">BaseSandboxClient</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Căn cứ: <code>ABC</code>, <code>Generic[ClientOptionsT]</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/session/sandbox_client.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class BaseSandboxClient(abc.ABC, Generic[ClientOptionsT]):
+    backend_id: str
+    supports_default_options: bool = False
+    _dependencies: Dependencies | None = None
+
+    def _resolve_dependencies(self) -&gt; Dependencies | None:
+        if self._dependencies is None:
+            return None
+        # Sessions get clones instead of the shared template so per-session factory caches and
+        # owned resources do not leak across unrelated sandboxes.
+        return self._dependencies.clone()
+
+    def _wrap_session(
+        self,
+        inner: BaseSandboxSession,
+        *,
+        instrumentation: Instrumentation | None = None,
+    ) -&gt; SandboxSession:
+        # Always return the instrumented wrapper so callers get consistent events and dependency
+        # lifecycle handling regardless of which backend created the inner session.
+        return SandboxSession(
+            inner,
+            instrumentation=instrumentation,
+            dependencies=self._resolve_dependencies(),
+        )
+
+    def _validate_manifest_for_create(
+        self,
+        manifest: Manifest,
+    ) -&gt; Manifest:
+        from .._mount_security import validate_manifest_mount_credential_boundaries
+
+        validate_manifest_mount_credential_boundaries(
+            manifest,
+            provider_backend_id=self.backend_id,
+        )
+        return manifest
+
+    @abc.abstractmethod
+    async def create(
+        self,
+        *,
+        snapshot: SnapshotSpec | SnapshotBase | None = None,
+        manifest: Manifest | None = None,
+        options: ClientOptionsT,
+    ) -&gt; SandboxSession:
+        """Create a new session.
+
+        Args:
+            snapshot: Snapshot or spec used to create a snapshot instance for
+                the session. If omitted, the session uses a no-op snapshot.
+            manifest: Optional manifest to materialize into the workspace when
+                the session starts.
+            options: Sandbox-specific settings. For example, Docker expects
+                ``DockerSandboxClientOptions(image="...")``.
+        Returns:
+            A `SandboxSession` that can be entered with `async with` or closed explicitly with
+            `await session.aclose()`.
+        """
+
+    @abc.abstractmethod
+    async def delete(self, session: SandboxSession) -&gt; SandboxSession:
+        """Delete a session and release sandbox resources."""
+
+    @abc.abstractmethod
+    async def resume(
+        self,
+        state: SandboxSessionState,
+    ) -&gt; SandboxSession:
+        """Resume an owning session from a previously persisted `SandboxSessionState`.
+
+        Providers should first try to reattach to the backend sandbox identified
+        by `state`. If that resource still exists, including after unclean
+        process/client shutdown where `delete()` was never called, the returned
+        session should target the same backend sandbox and be able to clean it
+        up later.
+
+        If the original backend sandbox is unavailable, providers may create a
+        replacement and should hydrate its workspace from `state.snapshot`
+        during `SandboxSession.start()`.
+
+        The returned session owns its provider lifecycle; pass a live
+        `session=` when you want to reuse an already-running sandbox session.
+        """
+
+    @redact_mount_error_data_sync
+    def serialize_session_state(self, state: SandboxSessionState) -&gt; dict[str, object]:
+        """Serialize backend-specific sandbox state into a JSON-compatible payload."""
+        from ...exceptions import _raise_data_redacted_error
+        from .._mount_security import (
+            _manifest_has_configured_mount_authority,
+            _manifest_mount_provenance_error,
+            _mark_mount_validation_error,
+            _redact_mount_serialization_error,
+        )
+
+        provenance_error = _manifest_mount_provenance_error(state.manifest)
+        if provenance_error is not None:
+            _mark_mount_validation_error(provenance_error)
+            state = cast(Any, None)
+            _raise_data_redacted_error(provenance_error)
+
+        try:
+            return self._serialize_session_state(state)
+        except MountConfigError:
+            raise
+        except Exception as error:
+            if not _manifest_has_configured_mount_authority(state.manifest):
+                raise
+            raise _redact_mount_serialization_error(error) from None
+
+    def _serialize_session_state(self, state: SandboxSessionState) -&gt; dict[str, object]:
+        redacted_paths = set(state.path_grants_require_rebind)
+        persistent_grants = []
+        for grant in state.manifest.extra_path_grants:
+            if grant.host_path is not None:
+                redacted_paths.add(grant.path)
+                continue
+            persistent_grants.append(grant)
+
+        persistent_manifest = state.manifest.model_copy(
+            update={"extra_path_grants": tuple(persistent_grants)},
+        )
+        persistent_state = state.model_copy(update={"manifest": persistent_manifest})
+        payload = cast(dict[str, object], persistent_state.model_dump(mode="json"))
+        if redacted_paths:
+            payload[REDACTED_HOST_PATH_GRANT_PATHS_KEY] = sorted(redacted_paths)
+        return payload
+
+    @staticmethod
+    def _deserialize_session_state_payload(
+        payload: Mapping[str, object],
+        state_class: type[SandboxSessionState],
+    ) -&gt; SandboxSessionState:
+        from ...exceptions import _replace_data_redacted_process_control_error
+        from .._mount_security import (
+            _redact_mount_state_validation_error,
+            sanitize_raw_session_state_mount_authority,
+        )
+
+        safe_error: BaseException | None = None
+        persisted_payload: dict[str, object] | None = None
+        try:
+            sanitized, _redacted = sanitize_raw_session_state_mount_authority(payload)
+            if not isinstance(sanitized, dict):
+                raise TypeError("sandbox session state payload must be a mapping")
+            persisted_payload = sanitized
+            if isinstance(payload, dict):
+                payload.clear()
+                payload.update(sanitized)
+                persisted_payload = payload
+            state = state_class.model_validate(persisted_payload)
+        except BaseException as error:
+            safe_error = _replace_data_redacted_process_control_error(error)
+            if safe_error is None:
+                safe_error = _redact_mount_state_validation_error(
+                    error,
+                    message="sandbox session state payload is invalid",
+                )
+
+        if safe_error is not None:
+            if isinstance(payload, dict):
+                payload.clear()
+            sanitized = cast(Any, None)
+            persisted_payload = None
+            state_class = cast(Any, None)
+            _raise_data_redacted_error(safe_error)
+        assert persisted_payload is not None
+        return SandboxSessionState._mark_persisted_path_grants(state, payload=persisted_payload)
+
+    @abc.abstractmethod
+    def deserialize_session_state(self, payload: dict[str, object]) -&gt; SandboxSessionState:
+        """Deserialize backend-specific sandbox state from a JSON-compatible payload."""
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.session.sandbox_client.BaseSandboxClient.create" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">tạo ra</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>create(
+    *,
+    snapshot: SnapshotSpec | SnapshotBase | None = None,
+    manifest: Manifest | None = None,
+    options: ClientOptionsT,
+) -&gt; SandboxSession
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một phiên mới.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>snapshot</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../../snapshot/#agents.sandbox.snapshot.SnapshotSpec">SnapshotSpec</a> | <span title="agents.sandbox.snapshot.SnapshotBase">SnapshotBase</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Ảnh chụp nhanh hoặc thông số kỹ thuật được sử dụng để tạo phiên bản ảnh chụp nhanh cho phiên. Nếu bị bỏ qua, phiên sử dụng ảnh chụp nhanh không hoạt động.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>manifest</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../../manifest/#agents.sandbox.manifest.Manifest">Manifest</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tệp kê khai tùy chọn sẽ hiện thực hóa vào không gian làm việc khi phiên bắt đầu.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>options</code>
+            </td>
+            <td>
+                  <code>ClientOptionsT</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cài đặt dành riêng cho sandbox. Ví dụ: Docker mong đợi <code>DockerSandboxClientOptions(image="...")</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <p>Trả về: Một <code>SandboxSession</code> có thể được nhập bằng <code>async with</code> hoặc đóng rõ ràng bằng <code>await session.aclose()</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/sandbox_client.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+async def create(
+    self,
+    *,
+    snapshot: SnapshotSpec | SnapshotBase | None = None,
+    manifest: Manifest | None = None,
+    options: ClientOptionsT,
+) -&gt; SandboxSession:
+    """Create a new session.
+
+    Args:
+        snapshot: Snapshot or spec used to create a snapshot instance for
+            the session. If omitted, the session uses a no-op snapshot.
+        manifest: Optional manifest to materialize into the workspace when
+            the session starts.
+        options: Sandbox-specific settings. For example, Docker expects
+            ``DockerSandboxClientOptions(image="...")``.
+    Returns:
+        A `SandboxSession` that can be entered with `async with` or closed explicitly with
+        `await session.aclose()`.
+    """
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.session.sandbox_client.BaseSandboxClient.delete" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">xóa</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>delete(session: SandboxSession) -&gt; SandboxSession
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xóa phiên và giải phóng tài nguyên sandbox.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/sandbox_client.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+async def delete(self, session: SandboxSession) -&gt; SandboxSession:
+    """Delete a session and release sandbox resources."""
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.session.sandbox_client.BaseSandboxClient.resume" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">sơ yếu lý lịch</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>resume(state: SandboxSessionState) -&gt; SandboxSession
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tiếp tục phiên sở hữu từ <code>SandboxSessionState</code> đã tồn tại trước đó.</p>
+<p>Trước tiên, nhà cung cấp nên thử gắn lại vào sandbox phụ trợ được xác định bởi <code>state</code>. Nếu tài nguyên đó vẫn tồn tại, kể cả sau khi tắt máy khách/quy trình không sạch trong đó <code>delete()</code> chưa bao giờ được gọi, thì phiên trả về sẽ nhắm mục tiêu vào sandbox phụ trợ tương tự và có thể dọn sạch nó sau.</p>
+<p>Nếu sandbox phụ trợ ban đầu không có sẵn, nhà cung cấp có thể tạo một sandbox thay thế và nên điều chỉnh không gian làm việc của mình từ <code>state.snapshot</code> trong <code>SandboxSession.start()</code>.</p>
+<p>Phiên trả về sở hữu vòng đời của nhà cung cấp; chuyển trực tiếp <code>session=</code> khi bạn muốn sử dụng lại phiên sandbox đã chạy.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/sandbox_client.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+async def resume(
+    self,
+    state: SandboxSessionState,
+) -&gt; SandboxSession:
+    """Resume an owning session from a previously persisted `SandboxSessionState`.
+
+    Providers should first try to reattach to the backend sandbox identified
+    by `state`. If that resource still exists, including after unclean
+    process/client shutdown where `delete()` was never called, the returned
+    session should target the same backend sandbox and be able to clean it
+    up later.
+
+    If the original backend sandbox is unavailable, providers may create a
+    replacement and should hydrate its workspace from `state.snapshot`
+    during `SandboxSession.start()`.
+
+    The returned session owns its provider lifecycle; pass a live
+    `session=` when you want to reuse an already-running sandbox session.
+    """
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.session.sandbox_client.BaseSandboxClient.serialize_session_state" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">serialize_session_state</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>serialize_session_state(
+    state: SandboxSessionState,
+) -&gt; dict[str, object]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tuần tự hóa trạng thái sandbox dành riêng cho phần phụ trợ thành tải trọng tương thích với JSON.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/sandbox_client.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@redact_mount_error_data_sync
+def serialize_session_state(self, state: SandboxSessionState) -&gt; dict[str, object]:
+    """Serialize backend-specific sandbox state into a JSON-compatible payload."""
+    from ...exceptions import _raise_data_redacted_error
+    from .._mount_security import (
+        _manifest_has_configured_mount_authority,
+        _manifest_mount_provenance_error,
+        _mark_mount_validation_error,
+        _redact_mount_serialization_error,
+    )
+
+    provenance_error = _manifest_mount_provenance_error(state.manifest)
+    if provenance_error is not None:
+        _mark_mount_validation_error(provenance_error)
+        state = cast(Any, None)
+        _raise_data_redacted_error(provenance_error)
+
+    try:
+        return self._serialize_session_state(state)
+    except MountConfigError:
+        raise
+    except Exception as error:
+        if not _manifest_has_configured_mount_authority(state.manifest):
+            raise
+        raise _redact_mount_serialization_error(error) from None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.session.sandbox_client.BaseSandboxClient.deserialize_session_state" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">deserialize_session_state</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>deserialize_session_state(
+    payload: dict[str, object],
+) -&gt; SandboxSessionState
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải tuần tự hóa trạng thái sandbox dành riêng cho phần phụ trợ từ tải trọng tương thích với JSON.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/sandbox_client.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+def deserialize_session_state(self, payload: dict[str, object]) -&gt; SandboxSessionState:
+    """Deserialize backend-specific sandbox state from a JSON-compatible payload."""
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.session.sandbox_client.BaseSandboxClientOptions" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">BaseSandboxClientOptions</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>BaseModel</code></p>
+
+
+
+        <p>Cơ sở đa hình cho các tùy chọn máy khách sandbox cần các chuyến đi khứ hồi JSON.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/session/sandbox_client.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class BaseSandboxClientOptions(BaseModel):
+    """Polymorphic base for sandbox client options that need JSON round-trips."""
+
+    model_config = ConfigDict(arbitrary_types_allowed=True, frozen=True)
+
+    type: str
+    _subclass_registry: ClassVar[dict[str, SandboxClientOptionsClass]] = {}
+
+    def __init__(self, *args: Any, **kwargs: Any) -&gt; None:
+        if args:
+            positional_fields = [name for name in type(self).model_fields if name != "type"]
+            if len(args) &gt; len(positional_fields):
+                raise TypeError(
+                    f"{type(self).__name__}() takes at most {len(positional_fields)} positional "
+                    f"arguments but {len(args)} were given"
+                )
+            for field_name, value in zip(positional_fields, args, strict=False):
+                if field_name in kwargs:
+                    raise TypeError(
+                        f"{type(self).__name__}() got multiple values for argument {field_name!r}"
+                    )
+                kwargs[field_name] = value
+        super().__init__(**kwargs)
+
+    @classmethod
+    def __pydantic_init_subclass__(cls, **kwargs: object) -&gt; None:
+        super().__pydantic_init_subclass__(**kwargs)
+
+        type_field = cls.model_fields.get("type")
+        type_default = type_field.default if type_field is not None else None
+        if not isinstance(type_default, str) or type_default == "":
+            raise TypeError(f"{cls.__name__} must define a non-empty string default for `type`")
+
+        existing = BaseSandboxClientOptions._subclass_registry.get(type_default)
+        if (
+            existing is not None
+            and existing is not cls
+            and (existing.__module__, existing.__qualname__) != (cls.__module__, cls.__qualname__)
+        ):
+            raise TypeError(
+                f"sandbox client options type `{type_default}` is already registered by "
+                f"{existing.__name__}"
+            )
+        if existing is not None:
+            return
+        BaseSandboxClientOptions._subclass_registry[type_default] = cls
+
+    @classmethod
+    def parse(cls, payload: object) -&gt; BaseSandboxClientOptions:
+        if isinstance(payload, BaseSandboxClientOptions):
+            return payload
+
+        if isinstance(payload, dict):
+            options_type = payload.get("type")
+            if isinstance(options_type, str):
+                options_class = cls._options_class_for_type(options_type)
+                if options_class is not None:
+                    return options_class.model_validate(payload)
+
+            raise ValueError(f"unknown sandbox client options type `{options_type}`")
+
+        raise TypeError(
+            "sandbox client options payload must be a BaseSandboxClientOptions or object payload"
+        )
+
+    @model_serializer(mode="wrap")
+    def _serialize_always_include_type(self, handler: Any) -&gt; dict[str, Any]:
+        data = handler(self)
+        if isinstance(data, dict):
+            data["type"] = self.type
+        return cast(dict[str, Any], data)
+
+    @classmethod
+    def _options_class_for_type(
+        cls,
+        options_type: str,
+    ) -&gt; SandboxClientOptionsClass | None:
+        return BaseSandboxClientOptions._subclass_registry.get(options_type)
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/sandbox/session/sandbox_client/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/sandbox/session/sandbox_client/">Bản nguồn đã dùng</a> · <a href="../../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../../ref/sandbox/capabilities/compaction/"><small>← Trang trước</small>Khả năng nén ngữ cảnh</a><a href="../../../../ref/sandbox/session/sandbox_session/"><small>Trang tiếp →</small>SandboxSession</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

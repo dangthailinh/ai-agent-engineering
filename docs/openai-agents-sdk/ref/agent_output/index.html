@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiểu đầu ra của agent · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Với biểu mẫu hóa đơn, khai báo đầu ra gồm hai trường mã hóa đơn và tổng tiền. Ứng dụng lấy trực tiếp từng trường để điền biểu mẫu.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../tai-lieu/">Tài liệu</a> / <a href="../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent · 82 / 135</p><h1 id="agent-output">Kiểu đầu ra của agent</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../muc-luc/#extensions">Extensions</a><a href="../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Với biểu mẫu hóa đơn, khai báo đầu ra gồm hai trường mã hóa đơn và tổng tiền. Ứng dụng lấy trực tiếp từng trường để điền biểu mẫu.</p><pre tabindex="0"><code>from pydantic import BaseModel
+from agents import Agent
+
+class HoaDon(BaseModel):
+    ma: str
+    tong_vnd: int
+
+agent = Agent(name=&quot;Đọc hóa đơn&quot;, output_type=HoaDon)
+mau = HoaDon(ma=&quot;HD-17&quot;, tong_vnd=125000)
+print(mau.model_dump())</code></pre><p><strong>Quan sát.</strong> Ví dụ dựng kiểu đầu ra và kiểm tra một đối tượng mẫu trên máy. Khi agent chạy với kiểu này, ứng dụng có thể đọc trường tong_vnd thay vì tự tách một đoạn văn.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.agent_output"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.agent_output.AgentOutputSchemaBase" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">AgentOutputSchemaBase</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>ABC</code></p>
+
+
+
+        <p>Một đối tượng nắm bắt lược đồ JSON của đầu ra, cũng như xác thực/phân tích cú pháp JSON do LLM tạo thành loại đầu ra.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/agent_output.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class AgentOutputSchemaBase(abc.ABC):
+    """An object that captures the JSON schema of the output, as well as validating/parsing JSON
+    produced by the LLM into the output type.
+    """
+
+    @abc.abstractmethod
+    def is_plain_text(self) -&gt; bool:
+        """Whether the output type is plain text (versus a JSON object)."""
+        pass
+
+    @abc.abstractmethod
+    def name(self) -&gt; str:
+        """The name of the output type."""
+        pass
+
+    @abc.abstractmethod
+    def json_schema(self) -&gt; dict[str, Any]:
+        """Returns the JSON schema of the output. Will only be called if the output type is not
+        plain text.
+        """
+        pass
+
+    @abc.abstractmethod
+    def is_strict_json_schema(self) -&gt; bool:
+        """Whether the JSON schema is in strict mode. Strict mode constrains the JSON schema
+        features, but guarantees valid JSON. See here for details:
+        https://platform.openai.com/docs/guides/structured-outputs#supported-schemas
+        """
+        pass
+
+    @abc.abstractmethod
+    def validate_json(self, json_str: str) -&gt; Any:
+        """Validate a JSON string against the output type. You must return the validated object,
+        or raise a `ModelBehaviorError` if the JSON is invalid.
+        """
+        pass
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.agent_output.AgentOutputSchemaBase.is_plain_text" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">is_plain_text</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>is_plain_text() -&gt; bool
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Loại đầu ra có phải là văn bản thuần túy hay không (so với đối tượng JSON)</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/agent_output.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+def is_plain_text(self) -&gt; bool:
+    """Whether the output type is plain text (versus a JSON object)."""
+    pass
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.agent_output.AgentOutputSchemaBase.name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">tên</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>name() -&gt; str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tên của loại đầu ra.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/agent_output.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+def name(self) -&gt; str:
+    """The name of the output type."""
+    pass
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.agent_output.AgentOutputSchemaBase.json_schema" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">json_schema</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>json_schema() -&gt; dict[str, Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về lược đồ JSON của đầu ra. Sẽ chỉ được gọi nếu loại đầu ra không phải là văn bản thuần túy.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/agent_output.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+def json_schema(self) -&gt; dict[str, Any]:
+    """Returns the JSON schema of the output. Will only be called if the output type is not
+    plain text.
+    """
+    pass
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.agent_output.AgentOutputSchemaBase.is_strict_json_schema" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">is_strict_json_schema</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>is_strict_json_schema() -&gt; bool
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lược đồ JSON có ở chế độ nghiêm ngặt hay không. Chế độ nghiêm ngặt hạn chế các tính năng của lược đồ JSON nhưng đảm bảo JSON hợp lệ. Xem tại đây để biết chi tiết: https://platform.openai.com/docs/guides/structured-outputs#supported-schemas</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/agent_output.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+def is_strict_json_schema(self) -&gt; bool:
+    """Whether the JSON schema is in strict mode. Strict mode constrains the JSON schema
+    features, but guarantees valid JSON. See here for details:
+    https://platform.openai.com/docs/guides/structured-outputs#supported-schemas
+    """
+    pass
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.agent_output.AgentOutputSchemaBase.validate_json" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">validate_json</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>validate_json(json_str: str) -&gt; Any
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xác thực chuỗi JSON dựa trên loại đầu ra. Bạn phải trả về đối tượng đã được xác thực hoặc tăng <code>ModelBehaviorError</code> nếu JSON không hợp lệ.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/agent_output.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+def validate_json(self, json_str: str) -&gt; Any:
+    """Validate a JSON string against the output type. You must return the validated object,
+    or raise a `ModelBehaviorError` if the JSON is invalid.
+    """
+    pass
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.agent_output.AgentOutputSchema" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">AgentOutputSchema</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.agent_output.AgentOutputSchemaBase">AgentOutputSchemaBase</a></code></p>
+
+
+
+        <p>Một đối tượng nắm bắt lược đồ JSON của đầu ra, cũng như xác thực/phân tích cú pháp JSON do LLM tạo thành loại đầu ra.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/agent_output.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass(init=False)
+class AgentOutputSchema(AgentOutputSchemaBase):
+    """An object that captures the JSON schema of the output, as well as validating/parsing JSON
+    produced by the LLM into the output type.
+    """
+
+    output_type: type[Any]
+    """The type of the output."""
+
+    _type_adapter: TypeAdapter[Any]
+    """A type adapter that wraps the output type, so that we can validate JSON."""
+
+    _bare_root_adapter: TypeAdapter[Any] | None
+    """The original validator for previously supported bare non-object RootModel outputs."""
+
+    _is_wrapped: bool
+    """Whether the output type is wrapped in a dictionary. This is generally done if the base
+    output type cannot be represented as a JSON Schema object.
+    """
+
+    _output_schema: dict[str, Any]
+    """The JSON schema of the output."""
+
+    _strict_json_schema: bool
+    """Whether the JSON schema is in strict mode. We **strongly** recommend setting this to True,
+    as it increases the likelihood of correct JSON input.
+    """
+
+    def __init__(self, output_type: type[Any], strict_json_schema: bool = True):
+        """
+        Args:
+            output_type: The type of the output.
+            strict_json_schema: Whether the JSON schema is in strict mode. We **strongly** recommend
+                setting this to True, as it increases the likelihood of correct JSON input.
+        """
+        self.output_type = output_type
+        self._strict_json_schema = strict_json_schema
+        self._bare_root_adapter = None
+
+        if output_type is None or output_type is str:
+            self._is_wrapped = False
+            self._type_adapter = TypeAdapter(output_type)
+            self._output_schema = self._type_adapter.json_schema()
+            return
+
+        # We should wrap for things that are not plain text, and for things that would definitely
+        # not be a JSON Schema object.
+        self._is_wrapped = not _is_subclass_of_base_model_or_dict(output_type)
+
+        if not self._is_wrapped:
+            self._type_adapter = TypeAdapter(output_type)
+            self._output_schema = self._type_adapter.json_schema()
+            if (
+                self._strict_json_schema
+                and isinstance(output_type, type)
+                and issubclass(output_type, RootModel)
+            ):
+                # A RootModel exposes the JSON shape of its root, which may itself be a reference.
+                try:
+                    direct_schema, root_error = _prepare_strict_json_schema(self._output_schema)
+                except UserError as e:
+                    raise _invalid_strict_output_type() from e
+                if root_error is None:
+                    if _root_can_be_object(direct_schema):
+                        self._output_schema = direct_schema
+                        return
+                    # Custom providers may still return the bare value accepted before wrapping.
+                    self._bare_root_adapter = self._type_adapter
+                self._is_wrapped = True
+
+        if self._is_wrapped:
+            OutputType = TypedDict(
+                "OutputType",
+                {
+                    _WRAPPER_DICT_KEY: output_type,  # type: ignore
+                },
+            )
+            self._type_adapter = TypeAdapter(OutputType)
+            self._output_schema = self._type_adapter.json_schema()
+
+        if self._strict_json_schema:
+            try:
+                self._output_schema = ensure_strict_json_schema(self._output_schema)
+            except UserError as e:
+                raise _invalid_strict_output_type() from e
+
+    def is_plain_text(self) -&gt; bool:
+        """Whether the output type is plain text (versus a JSON object)."""
+        return self.output_type is None or self.output_type is str
+
+    def is_strict_json_schema(self) -&gt; bool:
+        """Whether the JSON schema is in strict mode."""
+        return self._strict_json_schema
+
+    def json_schema(self) -&gt; dict[str, Any]:
+        """The JSON schema of the output type."""
+        if self.is_plain_text():
+            raise UserError("Output type is plain text, so no JSON schema is available")
+        return self._output_schema
+
+    def validate_json(self, json_str: str) -&gt; Any:
+        """Validate a JSON string against the output type. Returns the validated object, or raises
+        a `ModelBehaviorError` if the JSON is invalid.
+        """
+        redacted_error: ModelBehaviorError | None = None
+        # An object must match the advertised envelope, even when bare scalar or list JSON is valid.
+        bare_adapter = (
+            self._bare_root_adapter
+            if self._bare_root_adapter is not None and not json_str.lstrip().startswith("{")
+            else None
+        )
+        try:
+            validated = _json.validate_json(
+                json_str,
+                bare_adapter or self._type_adapter,
+                partial=False,
+                strict=True if self._strict_json_schema else None,
+            )
+        except ModelBehaviorError as error:
+            if not _is_error_data_redacted(error):
+                raise
+            _detach_data_redacted_error_traceback(error)
+            redacted_error = error
+
+        if redacted_error is not None:
+            self = cast(Any, None)
+            bare_adapter = None
+            json_str = "&lt;redacted&gt;"
+            _raise_data_redacted_error(redacted_error)
+        if self._is_wrapped and bare_adapter is None:
+            if not isinstance(validated, dict):
+                _error_tracing.attach_error_to_current_span(
+                    SpanError(
+                        message="Invalid JSON",
+                        data={"details": f"Expected a dict, got {type(validated)}"},
+                    )
+                )
+                raise ModelBehaviorError(
+                    f"Expected a dict, got {type(validated)} for JSON: {json_str}"
+                )
+
+            if _WRAPPER_DICT_KEY not in validated:
+                _error_tracing.attach_error_to_current_span(
+                    SpanError(
+                        message="Invalid JSON",
+                        data={"details": f"Could not find key {_WRAPPER_DICT_KEY} in JSON"},
+                    )
+                )
+                raise ModelBehaviorError(
+                    f"Could not find key {_WRAPPER_DICT_KEY} in JSON: {json_str}"
+                )
+            return validated[_WRAPPER_DICT_KEY]
+        return validated
+
+    def name(self) -&gt; str:
+        """The name of the output type."""
+        return _type_to_str(self.output_type)
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.agent_output.AgentOutputSchema.output_type" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">output_type</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>output_type: type[Any] = output_type
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Loại đầu ra.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.agent_output.AgentOutputSchema.__init__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">__init__</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>__init__(
+    output_type: type[Any], strict_json_schema: bool = True
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>output_type</code>
+            </td>
+            <td>
+                  <code>type[Any]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Loại đầu ra.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>strict_json_schema</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Lược đồ JSON có ở chế độ nghiêm ngặt hay không. Chúng tôi <strong>mạnh mẽ</strong> khuyên bạn nên đặt giá trị này thành True vì nó làm tăng khả năng nhập JSON chính xác.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/agent_output.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def __init__(self, output_type: type[Any], strict_json_schema: bool = True):
+    """
+    Args:
+        output_type: The type of the output.
+        strict_json_schema: Whether the JSON schema is in strict mode. We **strongly** recommend
+            setting this to True, as it increases the likelihood of correct JSON input.
+    """
+    self.output_type = output_type
+    self._strict_json_schema = strict_json_schema
+    self._bare_root_adapter = None
+
+    if output_type is None or output_type is str:
+        self._is_wrapped = False
+        self._type_adapter = TypeAdapter(output_type)
+        self._output_schema = self._type_adapter.json_schema()
+        return
+
+    # We should wrap for things that are not plain text, and for things that would definitely
+    # not be a JSON Schema object.
+    self._is_wrapped = not _is_subclass_of_base_model_or_dict(output_type)
+
+    if not self._is_wrapped:
+        self._type_adapter = TypeAdapter(output_type)
+        self._output_schema = self._type_adapter.json_schema()
+        if (
+            self._strict_json_schema
+            and isinstance(output_type, type)
+            and issubclass(output_type, RootModel)
+        ):
+            # A RootModel exposes the JSON shape of its root, which may itself be a reference.
+            try:
+                direct_schema, root_error = _prepare_strict_json_schema(self._output_schema)
+            except UserError as e:
+                raise _invalid_strict_output_type() from e
+            if root_error is None:
+                if _root_can_be_object(direct_schema):
+                    self._output_schema = direct_schema
+                    return
+                # Custom providers may still return the bare value accepted before wrapping.
+                self._bare_root_adapter = self._type_adapter
+            self._is_wrapped = True
+
+    if self._is_wrapped:
+        OutputType = TypedDict(
+            "OutputType",
+            {
+                _WRAPPER_DICT_KEY: output_type,  # type: ignore
+            },
+        )
+        self._type_adapter = TypeAdapter(OutputType)
+        self._output_schema = self._type_adapter.json_schema()
+
+    if self._strict_json_schema:
+        try:
+            self._output_schema = ensure_strict_json_schema(self._output_schema)
+        except UserError as e:
+            raise _invalid_strict_output_type() from e
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.agent_output.AgentOutputSchema.is_plain_text" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">is_plain_text</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>is_plain_text() -&gt; bool
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Loại đầu ra có phải là văn bản thuần túy hay không (so với đối tượng JSON)</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/agent_output.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def is_plain_text(self) -&gt; bool:
+    """Whether the output type is plain text (versus a JSON object)."""
+    return self.output_type is None or self.output_type is str
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.agent_output.AgentOutputSchema.is_strict_json_schema" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">is_strict_json_schema</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>is_strict_json_schema() -&gt; bool
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lược đồ JSON có ở chế độ nghiêm ngặt hay không.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/agent_output.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def is_strict_json_schema(self) -&gt; bool:
+    """Whether the JSON schema is in strict mode."""
+    return self._strict_json_schema
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.agent_output.AgentOutputSchema.json_schema" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">json_schema</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>json_schema() -&gt; dict[str, Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lược đồ JSON của loại đầu ra.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/agent_output.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def json_schema(self) -&gt; dict[str, Any]:
+    """The JSON schema of the output type."""
+    if self.is_plain_text():
+        raise UserError("Output type is plain text, so no JSON schema is available")
+    return self._output_schema
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.agent_output.AgentOutputSchema.validate_json" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">validate_json</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>validate_json(json_str: str) -&gt; Any
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xác thực chuỗi JSON dựa trên loại đầu ra. Trả về đối tượng đã được xác thực hoặc tăng <code>ModelBehaviorError</code> nếu JSON không hợp lệ.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/agent_output.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def validate_json(self, json_str: str) -&gt; Any:
+    """Validate a JSON string against the output type. Returns the validated object, or raises
+    a `ModelBehaviorError` if the JSON is invalid.
+    """
+    redacted_error: ModelBehaviorError | None = None
+    # An object must match the advertised envelope, even when bare scalar or list JSON is valid.
+    bare_adapter = (
+        self._bare_root_adapter
+        if self._bare_root_adapter is not None and not json_str.lstrip().startswith("{")
+        else None
+    )
+    try:
+        validated = _json.validate_json(
+            json_str,
+            bare_adapter or self._type_adapter,
+            partial=False,
+            strict=True if self._strict_json_schema else None,
+        )
+    except ModelBehaviorError as error:
+        if not _is_error_data_redacted(error):
+            raise
+        _detach_data_redacted_error_traceback(error)
+        redacted_error = error
+
+    if redacted_error is not None:
+        self = cast(Any, None)
+        bare_adapter = None
+        json_str = "&lt;redacted&gt;"
+        _raise_data_redacted_error(redacted_error)
+    if self._is_wrapped and bare_adapter is None:
+        if not isinstance(validated, dict):
+            _error_tracing.attach_error_to_current_span(
+                SpanError(
+                    message="Invalid JSON",
+                    data={"details": f"Expected a dict, got {type(validated)}"},
+                )
+            )
+            raise ModelBehaviorError(
+                f"Expected a dict, got {type(validated)} for JSON: {json_str}"
+            )
+
+        if _WRAPPER_DICT_KEY not in validated:
+            _error_tracing.attach_error_to_current_span(
+                SpanError(
+                    message="Invalid JSON",
+                    data={"details": f"Could not find key {_WRAPPER_DICT_KEY} in JSON"},
+                )
+            )
+            raise ModelBehaviorError(
+                f"Could not find key {_WRAPPER_DICT_KEY} in JSON: {json_str}"
+            )
+        return validated[_WRAPPER_DICT_KEY]
+    return validated
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.agent_output.AgentOutputSchema.name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">tên</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>name() -&gt; str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tên của loại đầu ra.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/agent_output.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def name(self) -&gt; str:
+    """The name of the output type."""
+    return _type_to_str(self.output_type)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/agent_output/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/agent_output/">Bản nguồn đã dùng</a> · <a href="../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../ref/computer/"><small>← Trang trước</small>Giao diện điều khiển máy tính</a><a href="../../ref/function_schema/"><small>Trang tiếp →</small>Schema của hàm</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

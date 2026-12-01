@@ -1,0 +1,1674 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đối tượng Trace · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Gắn tên “tra cứu đơn” cho trace của một lần phục vụ khách. Mã trace cho phép tìm lại đúng lần đó giữa nhiều yêu cầu đồng thời.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../assets/aidex-robot.svg">
+<script src="../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../"><img src="../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../">Bài học</a><a href="../../../../chuong/">Chương</a><a href="../../../../ky-nang/">Kỹ năng</a><a href="../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../tai-lieu/">Tài liệu</a> / <a href="../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Theo dõi lần chạy · 94 / 135</p><h1 id="traces">Đối tượng Trace</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../muc-luc/#extensions">Extensions</a><a href="../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Gắn tên “tra cứu đơn” cho trace của một lần phục vụ khách. Mã trace cho phép tìm lại đúng lần đó giữa nhiều yêu cầu đồng thời.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.tracing.traces"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.tracing.traces.Trace" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Dấu vết</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>ABC</code></p>
+
+
+
+        <p>Quy trình làm việc hoàn chỉnh từ đầu đến cuối chứa các nhịp và siêu dữ liệu có liên quan.</p>
+<p>Dấu vết thể hiện một quy trình làm việc hoặc hoạt động logic (ví dụ: "Truy vấn dịch vụ khách hàng" hoặc "Tạo mã") và chứa tất cả các khoảng (hoạt động riêng lẻ) xảy ra trong quy trình công việc đó.</p>
+
+
+<details class="example" open>
+  <summary>Ví dụ</summary>
+  <div class="language-python highlight"><pre><code># Basic trace usage
+with trace("Order Processing") as t:
+    validation_result = await Runner.run(validator, order_data)
+    if validation_result.approved:
+        await Runner.run(processor, order_data)
+
+# Trace with metadata and grouping
+with trace(
+    "Customer Service",
+    group_id="chat_123",
+    metadata={"customer": "user_456"}
+) as t:
+    result = await Runner.run(support_agent, query)
+</code></pre></div>
+</details>
+
+<details class="notes" open>
+  <summary>Ghi chú</summary>
+  <ul>
+<li>Sử dụng tên quy trình làm việc mang tính mô tả</li>
+<li>Nhóm các dấu vết liên quan nhất quán group_ids</li>
+<li>Thêm siêu dữ liệu có liên quan để lọc/phân tích</li>
+<li>Sử dụng trình quản lý bối cảnh để dọn dẹp đáng tin cậy</li>
+<li>Xem xét quyền riêng tư khi thêm dữ liệu theo dõi</li>
+</ul>
+</details>
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/tracing/traces.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class Trace(abc.ABC):
+    """A complete end-to-end workflow containing related spans and metadata.
+
+    A trace represents a logical workflow or operation (e.g., "Customer Service Query"
+    or "Code Generation") and contains all the spans (individual operations) that occur
+    during that workflow.
+
+    Example:
+        ```python
+        # Basic trace usage
+        with trace("Order Processing") as t:
+            validation_result = await Runner.run(validator, order_data)
+            if validation_result.approved:
+                await Runner.run(processor, order_data)
+
+        # Trace with metadata and grouping
+        with trace(
+            "Customer Service",
+            group_id="chat_123",
+            metadata={"customer": "user_456"}
+        ) as t:
+            result = await Runner.run(support_agent, query)
+        ```
+
+    Notes:
+        - Use descriptive workflow names
+        - Group related traces with consistent group_ids
+        - Add relevant metadata for filtering/analysis
+        - Use context managers for reliable cleanup
+        - Consider privacy when adding trace data
+    """
+
+    @abc.abstractmethod
+    def __enter__(self) -&gt; Trace:
+        pass
+
+    @abc.abstractmethod
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        pass
+
+    @abc.abstractmethod
+    def start(self, mark_as_current: bool = False):
+        """Start the trace and optionally mark it as the current trace.
+
+        Args:
+            mark_as_current: If true, marks this trace as the current trace
+                in the execution context.
+
+        Notes:
+            - Must be called before any spans can be added
+            - Only one trace can be current at a time
+            - Thread-safe when using mark_as_current
+        """
+        pass
+
+    @abc.abstractmethod
+    def finish(self, reset_current: bool = False):
+        """Finish the trace and optionally reset the current trace.
+
+        Args:
+            reset_current: If true, resets the current trace to the previous
+                trace in the execution context.
+
+        Notes:
+            - Must be called to complete the trace
+            - Finalizes all open spans
+            - Thread-safe when using reset_current
+        """
+        pass
+
+    @property
+    @abc.abstractmethod
+    def trace_id(self) -&gt; str:
+        """Get the unique identifier for this trace.
+
+        Returns:
+            str: The trace's unique ID in the format 'trace_&lt;32_alphanumeric&gt;'
+
+        Notes:
+            - IDs are globally unique
+            - Used to link spans to their parent trace
+            - Can be used to look up traces in the dashboard
+        """
+        pass
+
+    @property
+    @abc.abstractmethod
+    def name(self) -&gt; str:
+        """Get the human-readable name of this workflow trace.
+
+        Returns:
+            str: The workflow name (e.g., "Customer Service", "Data Processing")
+
+        Notes:
+            - Should be descriptive and meaningful
+            - Used for grouping and filtering in the dashboard
+            - Helps identify the purpose of the trace
+        """
+        pass
+
+    @abc.abstractmethod
+    def export(self) -&gt; dict[str, Any] | None:
+        """Export the trace data as a serializable dictionary.
+
+        Returns:
+            dict | None: Dictionary containing trace data, or None if tracing is disabled.
+
+        Notes:
+            - Includes all spans and their data
+            - Used for sending traces to backends
+            - May include metadata and group ID
+        """
+        pass
+
+    @property
+    @abc.abstractmethod
+    def tracing_api_key(self) -&gt; str | None:
+        """The API key to use when exporting this trace and its spans."""
+        pass
+
+    def to_json(self, *, include_tracing_api_key: bool = False) -&gt; dict[str, Any] | None:
+        """Serialize trace metadata for persistence or transport.
+
+        Args:
+            include_tracing_api_key: When True, include the tracing API key. Defaults to False
+                to avoid persisting secrets unintentionally.
+        """
+        exported = self.export()
+        if exported is None:
+            return None
+        payload = dict(exported)
+        if include_tracing_api_key and self.tracing_api_key:
+            payload["tracing_api_key"] = self.tracing_api_key
+        return payload
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tracing.traces.Trace.trace_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">trace_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>trace_id: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lấy mã định danh duy nhất cho dấu vết này.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Tên</th>          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID duy nhất của dấu vết ở định dạng 'trace_&lt;32_alphanumeric&gt;'</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="notes" open>
+  <summary>Ghi chú</summary>
+  <ul>
+<li>ID là duy nhất trên toàn cầu</li>
+<li>Được sử dụng để liên kết các span với dấu vết gốc của chúng</li>
+<li>Có thể dùng để tra cứu dấu vết trong bảng điều khiển</li>
+</ul>
+</details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tracing.traces.Trace.name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tên</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>name: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lấy tên mà con người có thể đọc được của dấu vết quy trình làm việc này.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Tên</th>          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên quy trình làm việc (ví dụ: "Dịch vụ khách hàng", "Xử lý dữ liệu")</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="notes" open>
+  <summary>Ghi chú</summary>
+  <ul>
+<li>Phải mang tính mô tả và có ý nghĩa</li>
+<li>Được sử dụng để nhóm và lọc trong bảng điều khiển</li>
+<li>Giúp xác định mục đích của việc theo dõi</li>
+</ul>
+</details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tracing.traces.Trace.tracing_api_key" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tracing_api_key</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tracing_api_key: str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Khóa API để sử dụng khi xuất dấu vết này và các khoảng của nó.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tracing.traces.Trace.start" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">bắt đầu</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>start(mark_as_current: bool = False)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Bắt đầu theo dõi và tùy ý đánh dấu nó là dấu vết hiện tại.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>mark_as_current</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu đúng, hãy đánh dấu dấu vết này là dấu vết hiện tại trong ngữ cảnh thực thi.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="notes" open>
+  <summary>Ghi chú</summary>
+  <ul>
+<li>Phải được gọi trước khi có thể thêm bất kỳ nhịp nào</li>
+<li>Mỗi lần chỉ có thể có một dấu vết</li>
+<li>An toàn cho chủ đề khi sử dụng mark_as_current</li>
+</ul>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/traces.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+def start(self, mark_as_current: bool = False):
+    """Start the trace and optionally mark it as the current trace.
+
+    Args:
+        mark_as_current: If true, marks this trace as the current trace
+            in the execution context.
+
+    Notes:
+        - Must be called before any spans can be added
+        - Only one trace can be current at a time
+        - Thread-safe when using mark_as_current
+    """
+    pass
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tracing.traces.Trace.finish" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">kết thúc</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>finish(reset_current: bool = False)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kết thúc theo dõi và tùy ý đặt lại dấu vết hiện tại.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>reset_current</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu đúng, hãy đặt lại dấu vết hiện tại về dấu vết trước đó trong ngữ cảnh thực thi.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="notes" open>
+  <summary>Ghi chú</summary>
+  <ul>
+<li>Phải được gọi để hoàn thành việc theo dõi</li>
+<li>Hoàn thiện tất cả các nhịp mở</li>
+<li>An toàn cho luồng khi sử dụng reset_current</li>
+</ul>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/traces.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+def finish(self, reset_current: bool = False):
+    """Finish the trace and optionally reset the current trace.
+
+    Args:
+        reset_current: If true, resets the current trace to the previous
+            trace in the execution context.
+
+    Notes:
+        - Must be called to complete the trace
+        - Finalizes all open spans
+        - Thread-safe when using reset_current
+    """
+    pass
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tracing.traces.Trace.export" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">xuất khẩu</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>export() -&gt; dict[str, Any] | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xuất dữ liệu theo dõi dưới dạng từ điển có thể tuần tự hóa.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>dict[str, Any] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>chính tả | Không có: Từ điển chứa dữ liệu theo dõi hoặc Không có nếu tính năng theo dõi bị tắt.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="notes" open>
+  <summary>Ghi chú</summary>
+  <ul>
+<li>Bao gồm tất cả các nhịp và dữ liệu của chúng</li>
+<li>Được sử dụng để gửi dấu vết đến chương trình phụ trợ</li>
+<li>Có thể bao gồm siêu dữ liệu và ID nhóm</li>
+</ul>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/traces.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+def export(self) -&gt; dict[str, Any] | None:
+    """Export the trace data as a serializable dictionary.
+
+    Returns:
+        dict | None: Dictionary containing trace data, or None if tracing is disabled.
+
+    Notes:
+        - Includes all spans and their data
+        - Used for sending traces to backends
+        - May include metadata and group ID
+    """
+    pass
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tracing.traces.Trace.to_json" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_json</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_json(
+    *, include_tracing_api_key: bool = False
+) -&gt; dict[str, Any] | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tuần tự hóa siêu dữ liệu theo dõi để duy trì hoặc vận chuyển.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>include_tracing_api_key</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khi Đúng, hãy bao gồm khóa API theo dõi. Mặc định là Sai để tránh việc lưu giữ bí mật một cách vô ý.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/traces.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_json(self, *, include_tracing_api_key: bool = False) -&gt; dict[str, Any] | None:
+    """Serialize trace metadata for persistence or transport.
+
+    Args:
+        include_tracing_api_key: When True, include the tracing API key. Defaults to False
+            to avoid persisting secrets unintentionally.
+    """
+    exported = self.export()
+    if exported is None:
+        return None
+    payload = dict(exported)
+    if include_tracing_api_key and self.tracing_api_key:
+        payload["tracing_api_key"] = self.tracing_api_key
+    return payload
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.tracing.traces.TraceState" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">TraceState</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Siêu dữ liệu theo dõi có thể tuần tự hóa để duy trì trạng thái chạy liên tục.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/tracing/traces.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class TraceState:
+    """Serializable trace metadata for run state persistence."""
+
+    trace_id: str | None = None
+    workflow_name: str | None = None
+    group_id: str | None = None
+    metadata: dict[str, Any] | None = None
+    tracing_api_key: str | None = None
+    tracing_api_key_hash: str | None = None
+    object_type: str | None = None
+    extra: dict[str, Any] = field(default_factory=dict)
+
+    @classmethod
+    def from_trace(cls, trace: Trace | None) -&gt; TraceState | None:
+        if trace is None:
+            return None
+        payload = trace.to_json(include_tracing_api_key=True)
+        return cls.from_json(payload)
+
+    @classmethod
+    def from_json(cls, payload: Mapping[str, Any] | None) -&gt; TraceState | None:
+        if not payload:
+            return None
+        data = dict(payload)
+        object_type = data.pop("object", None)
+        trace_id = data.pop("id", None) or data.pop("trace_id", None)
+        workflow_name = data.pop("workflow_name", None)
+        group_id = data.pop("group_id", None)
+        metadata_value = data.pop("metadata", None)
+        metadata = metadata_value if isinstance(metadata_value, dict) else None
+        tracing_api_key = data.pop("tracing_api_key", None)
+        tracing_api_key_hash = data.pop("tracing_api_key_hash", None)
+        resolved_tracing_api_key = tracing_api_key if isinstance(tracing_api_key, str) else None
+        resolved_tracing_api_key_hash = _hash_tracing_api_key(resolved_tracing_api_key)
+        # Secure snapshots may strip the raw key, so keep the stored
+        # fingerprint for resume-time matching.
+        if resolved_tracing_api_key_hash is None and isinstance(tracing_api_key_hash, str):
+            resolved_tracing_api_key_hash = tracing_api_key_hash
+        return cls(
+            trace_id=trace_id if isinstance(trace_id, str) else None,
+            workflow_name=workflow_name if isinstance(workflow_name, str) else None,
+            group_id=group_id if isinstance(group_id, str) else None,
+            metadata=metadata,
+            tracing_api_key=resolved_tracing_api_key,
+            tracing_api_key_hash=resolved_tracing_api_key_hash,
+            object_type=object_type if isinstance(object_type, str) else None,
+            extra=data,
+        )
+
+    def to_json(self, *, include_tracing_api_key: bool = False) -&gt; dict[str, Any] | None:
+        if (
+            self.trace_id is None
+            and self.workflow_name is None
+            and self.group_id is None
+            and self.metadata is None
+            and self.tracing_api_key is None
+            and self.tracing_api_key_hash is None
+            and self.object_type is None
+            and not self.extra
+        ):
+            return None
+        payload: dict[str, Any] = {}
+        if self.object_type:
+            payload["object"] = self.object_type
+        if self.trace_id:
+            payload["id"] = self.trace_id
+        if self.workflow_name is not None:
+            payload["workflow_name"] = self.workflow_name
+        if self.group_id is not None:
+            payload["group_id"] = self.group_id
+        if self.metadata is not None:
+            payload["metadata"] = dict(self.metadata)
+        if include_tracing_api_key and self.tracing_api_key:
+            payload["tracing_api_key"] = self.tracing_api_key
+        if self.tracing_api_key_hash:
+            # Always persist the fingerprint so default RunState snapshots
+            # can still validate explicit resume keys.
+            payload["tracing_api_key_hash"] = self.tracing_api_key_hash
+        for key, value in self.extra.items():
+            if key not in payload:
+                payload[key] = value
+        return payload
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.tracing.traces.ReattachedTrace" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ReattachedTrace</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.tracing.traces.Trace">Trace</a></code></p>
+
+
+
+        <p>Bối cảnh theo dõi được xây dựng lại từ trạng thái liên tục mà không phát lại các sự kiện bắt đầu theo dõi.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/tracing/traces.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class ReattachedTrace(Trace):
+    """A trace context rebuilt from persisted state without re-emitting trace start events."""
+
+    __slots__ = (
+        "_name",
+        "_trace_id",
+        "_tracing_api_key",
+        "group_id",
+        "metadata",
+        "_prev_context_token",
+        "_started",
+    )
+
+    def __init__(
+        self,
+        *,
+        name: str,
+        trace_id: str,
+        group_id: str | None,
+        metadata: dict[str, Any] | None,
+        tracing_api_key: str | None,
+    ) -&gt; None:
+        self._name = name
+        self._trace_id = trace_id
+        self._tracing_api_key = tracing_api_key
+        self.group_id = group_id
+        self.metadata = metadata
+        self._prev_context_token: contextvars.Token[Trace | None] | None = None
+        self._started = False
+
+    @property
+    def trace_id(self) -&gt; str:
+        return self._trace_id
+
+    @property
+    def name(self) -&gt; str:
+        return self._name
+
+    @property
+    def tracing_api_key(self) -&gt; str | None:
+        return self._tracing_api_key
+
+    def start(self, mark_as_current: bool = False):
+        if self._started:
+            return
+
+        self._started = True
+        _mark_trace_id_started(self.trace_id)
+
+        if mark_as_current:
+            self._prev_context_token = Scope.set_current_trace(self)
+
+    def finish(self, reset_current: bool = False):
+        if not self._started:
+            return
+
+        if reset_current and self._prev_context_token is not None:
+            Scope.reset_current_trace(self._prev_context_token)
+            self._prev_context_token = None
+
+    def __enter__(self) -&gt; Trace:
+        if self._started:
+            if not self._prev_context_token:
+                logger.error("Trace already started but no context token set")
+            return self
+
+        self.start(mark_as_current=True)
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        if exc_type is GeneratorExit:
+            _finish_on_generator_exit(self)
+        else:
+            self.finish(reset_current=True)
+
+    def export(self) -&gt; dict[str, Any] | None:
+        return {
+            "object": "trace",
+            "id": self.trace_id,
+            "workflow_name": self.name,
+            "group_id": self.group_id,
+            "metadata": self.metadata,
+        }
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tracing.traces.ReattachedTrace.to_json" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_json</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_json(
+    *, include_tracing_api_key: bool = False
+) -&gt; dict[str, Any] | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tuần tự hóa siêu dữ liệu theo dõi để duy trì hoặc vận chuyển.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>include_tracing_api_key</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khi Đúng, hãy bao gồm khóa API theo dõi. Mặc định là Sai để tránh việc lưu giữ bí mật một cách vô ý.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/traces.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_json(self, *, include_tracing_api_key: bool = False) -&gt; dict[str, Any] | None:
+    """Serialize trace metadata for persistence or transport.
+
+    Args:
+        include_tracing_api_key: When True, include the tracing API key. Defaults to False
+            to avoid persisting secrets unintentionally.
+    """
+    exported = self.export()
+    if exported is None:
+        return None
+    payload = dict(exported)
+    if include_tracing_api_key and self.tracing_api_key:
+        payload["tracing_api_key"] = self.tracing_api_key
+    return payload
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.tracing.traces.NoOpTrace" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">NoOpTrace</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.tracing.traces.Trace">Trace</a></code></p>
+
+
+
+        <p>Việc triển khai Trace không hoạt động không ghi lại bất kỳ dữ liệu nào.</p>
+<p>Được sử dụng khi tính năng theo dõi bị vô hiệu hóa nhưng thao tác theo dõi vẫn cần hoạt động. Duy trì quản lý bối cảnh phù hợp nhưng không lưu trữ hoặc xuất bất kỳ dữ liệu nào.</p>
+
+
+<details class="example" open>
+  <summary>Ví dụ</summary>
+  <div class="language-python highlight"><pre><code># When tracing is disabled, traces become NoOpTrace
+with trace("Disabled Workflow") as t:
+    # Operations still work but nothing is recorded
+    await Runner.run(agent, "query")
+</code></pre></div>
+</details>
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/tracing/traces.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class NoOpTrace(Trace):
+    """A no-op implementation of Trace that doesn't record any data.
+
+    Used when tracing is disabled but trace operations still need to work.
+    Maintains proper context management but doesn't store or export any data.
+
+    Example:
+        ```python
+        # When tracing is disabled, traces become NoOpTrace
+        with trace("Disabled Workflow") as t:
+            # Operations still work but nothing is recorded
+            await Runner.run(agent, "query")
+        ```
+    """
+
+    def __init__(self):
+        self._started = False
+        self._prev_context_token: contextvars.Token[Trace | None] | None = None
+
+    def __enter__(self) -&gt; Trace:
+        if self._started:
+            if not self._prev_context_token:
+                logger.error("Trace already started but no context token set")
+            return self
+
+        self._started = True
+        self.start(mark_as_current=True)
+
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        if exc_type is GeneratorExit:
+            _finish_on_generator_exit(self)
+        else:
+            self.finish(reset_current=True)
+
+    def start(self, mark_as_current: bool = False):
+        if mark_as_current:
+            self._prev_context_token = Scope.set_current_trace(self)
+
+    def finish(self, reset_current: bool = False):
+        if reset_current and self._prev_context_token is not None:
+            Scope.reset_current_trace(self._prev_context_token)
+            self._prev_context_token = None
+
+    @property
+    def trace_id(self) -&gt; str:
+        """The trace's unique identifier.
+
+        Returns:
+            str: A unique ID for this trace.
+        """
+        return "no-op"
+
+    @property
+    def name(self) -&gt; str:
+        """The workflow name for this trace.
+
+        Returns:
+            str: Human-readable name describing this workflow.
+        """
+        return "no-op"
+
+    def export(self) -&gt; dict[str, Any] | None:
+        """Export the trace data as a dictionary.
+
+        Returns:
+            dict | None: Trace data in exportable format, or None if no data.
+        """
+        return None
+
+    @property
+    def tracing_api_key(self) -&gt; str | None:
+        return None
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tracing.traces.NoOpTrace.trace_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">trace_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>trace_id: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mã định danh duy nhất của dấu vết.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Tên</th>          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID duy nhất cho dấu vết này.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tracing.traces.NoOpTrace.name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tên</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>name: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tên quy trình công việc cho dấu vết này.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Tên</th>          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên mà con người có thể đọc được mô tả quy trình công việc này.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tracing.traces.NoOpTrace.export" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">xuất khẩu</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>export() -&gt; dict[str, Any] | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xuất dữ liệu theo dõi dưới dạng từ điển.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>dict[str, Any] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>chính tả | Không có: Theo dõi dữ liệu ở định dạng có thể xuất được hoặc Không có nếu không có dữ liệu.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/traces.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def export(self) -&gt; dict[str, Any] | None:
+    """Export the trace data as a dictionary.
+
+    Returns:
+        dict | None: Trace data in exportable format, or None if no data.
+    """
+    return None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tracing.traces.NoOpTrace.to_json" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_json</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_json(
+    *, include_tracing_api_key: bool = False
+) -&gt; dict[str, Any] | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tuần tự hóa siêu dữ liệu theo dõi để duy trì hoặc vận chuyển.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>include_tracing_api_key</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khi Đúng, hãy bao gồm khóa API theo dõi. Mặc định là Sai để tránh việc lưu giữ bí mật một cách vô ý.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/traces.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_json(self, *, include_tracing_api_key: bool = False) -&gt; dict[str, Any] | None:
+    """Serialize trace metadata for persistence or transport.
+
+    Args:
+        include_tracing_api_key: When True, include the tracing API key. Defaults to False
+            to avoid persisting secrets unintentionally.
+    """
+    exported = self.export()
+    if exported is None:
+        return None
+    payload = dict(exported)
+    if include_tracing_api_key and self.tracing_api_key:
+        payload["tracing_api_key"] = self.tracing_api_key
+    return payload
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.tracing.traces.TraceImpl" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">TraceImpl</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.tracing.traces.Trace">Trace</a></code></p>
+
+
+
+        <p>Một dấu vết sẽ được thư viện theo dõi ghi lại.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/tracing/traces.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class TraceImpl(Trace):
+    """
+    A trace that will be recorded by the tracing library.
+    """
+
+    __slots__ = (
+        "_name",
+        "_trace_id",
+        "_tracing_api_key",
+        "group_id",
+        "metadata",
+        "_prev_context_token",
+        "_processor",
+        "_started",
+    )
+
+    def __init__(
+        self,
+        name: str,
+        trace_id: str | None,
+        group_id: str | None,
+        metadata: dict[str, Any] | None,
+        processor: TracingProcessor,
+        tracing_api_key: str | None = None,
+    ):
+        self._name = name
+        self._trace_id = trace_id or util.gen_trace_id()
+        self._tracing_api_key = tracing_api_key
+        self.group_id = group_id
+        self.metadata = metadata
+        self._prev_context_token: contextvars.Token[Trace | None] | None = None
+        self._processor = processor
+        self._started = False
+
+    @property
+    def trace_id(self) -&gt; str:
+        return self._trace_id
+
+    @property
+    def name(self) -&gt; str:
+        return self._name
+
+    @property
+    def tracing_api_key(self) -&gt; str | None:
+        return self._tracing_api_key
+
+    def start(self, mark_as_current: bool = False):
+        if self._started:
+            return
+
+        self._started = True
+        self._processor.on_trace_start(self)
+        _mark_trace_id_started(self.trace_id)
+
+        if mark_as_current:
+            self._prev_context_token = Scope.set_current_trace(self)
+
+    def finish(self, reset_current: bool = False):
+        if not self._started:
+            return
+
+        self._processor.on_trace_end(self)
+
+        if reset_current and self._prev_context_token is not None:
+            Scope.reset_current_trace(self._prev_context_token)
+            self._prev_context_token = None
+
+    def __enter__(self) -&gt; Trace:
+        if self._started:
+            if not self._prev_context_token:
+                logger.error("Trace already started but no context token set")
+            return self
+
+        self.start(mark_as_current=True)
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        if exc_type is GeneratorExit:
+            _finish_on_generator_exit(self)
+        else:
+            self.finish(reset_current=True)
+
+    def export(self) -&gt; dict[str, Any] | None:
+        return {
+            "object": "trace",
+            "id": self.trace_id,
+            "workflow_name": self.name,
+            "group_id": self.group_id,
+            "metadata": self.metadata,
+        }
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tracing.traces.TraceImpl.to_json" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_json</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_json(
+    *, include_tracing_api_key: bool = False
+) -&gt; dict[str, Any] | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tuần tự hóa siêu dữ liệu theo dõi để duy trì hoặc vận chuyển.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>include_tracing_api_key</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khi Đúng, hãy bao gồm khóa API theo dõi. Mặc định là Sai để tránh việc lưu giữ bí mật một cách vô ý.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/traces.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_json(self, *, include_tracing_api_key: bool = False) -&gt; dict[str, Any] | None:
+    """Serialize trace metadata for persistence or transport.
+
+    Args:
+        include_tracing_api_key: When True, include the tracing API key. Defaults to False
+            to avoid persisting secrets unintentionally.
+    """
+    exported = self.export()
+    if exported is None:
+        return None
+    payload = dict(exported)
+    if include_tracing_api_key and self.tracing_api_key:
+        payload["tracing_api_key"] = self.tracing_api_key
+    return payload
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.tracing.traces.reattach_trace" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">reattach_trace</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>reattach_trace(
+    trace_state: TraceState,
+    *,
+    tracing_api_key: str | None = None,
+) -&gt; Trace | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xây dựng bối cảnh theo dõi trực tiếp từ trạng thái liên tục mà không cần thông báo cho bộ xử lý.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/traces.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def reattach_trace(trace_state: TraceState, *, tracing_api_key: str | None = None) -&gt; Trace | None:
+    """Build a live trace context from persisted state without notifying processors."""
+    if trace_state.trace_id is None:
+        return None
+    return ReattachedTrace(
+        name=trace_state.workflow_name or "Agent workflow",
+        trace_id=trace_state.trace_id,
+        group_id=trace_state.group_id,
+        metadata=dict(trace_state.metadata) if trace_state.metadata is not None else None,
+        tracing_api_key=(
+            trace_state.tracing_api_key
+            if trace_state.tracing_api_key is not None
+            else tracing_api_key
+        ),
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/tracing/traces/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/tracing/traces/">Bản nguồn đã dùng</a> · <a href="../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../ref/tracing/create/"><small>← Trang trước</small>Tạo trace và span</a><a href="../../../ref/tracing/spans/"><small>Trang tiếp →</small>Đối tượng Span</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

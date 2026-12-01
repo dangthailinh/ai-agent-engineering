@@ -7,6 +7,7 @@ from pathlib import Path
 
 from layout import icon, intro, shell
 from feed_page import feed_page
+from sdk_manual import build_manual
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
@@ -89,7 +90,8 @@ def catalog(section, active, title, description, items):
         spotlight = ""
         if active == "lessons" and idx == 0 and DATA.get("featured_lesson"):
             featured = LESSONS[NUM[DATA["featured_lesson"]]-1]
-            spotlight = ('<p class="video-feature"><a href="ban-tin/">Bản tin AI · Xem kiến thức mới từ nhiều nguồn →</a></p>'
+            spotlight = ('<p class="video-feature"><a href="openai-agents-sdk/">OpenAI Agents SDK · Đọc tài liệu tiếng Việt →</a></p>'
+                         '<p class="video-feature"><a href="ban-tin/">Bản tin AI · Xem kiến thức mới từ nhiều nguồn →</a></p>'
                          '<p class="video-feature"><a href="ky-nang/">Chọn bài theo kỹ năng →</a></p>'
                          f'<p class="video-feature"><a href="{lesson_url(featured)}">'
                          f'Video chuyên đề · {e(featured["title"])}</a></p>')
@@ -174,7 +176,9 @@ def library_page():
     index = (f'<details class="library-index"><summary>Chọn chương để đọc</summary>'
              f'<nav aria-label="Chọn tài liệu theo chương"><ol>{shortcuts}</ol></nav></details>')
     write("tai-lieu/", "library", "Thư viện tài liệu", description,
-          '<main class="wrap" id="main">' + intro("../", "Thư viện tài liệu", description) + index + ''.join(groups) + '</main>')
+          '<main class="wrap" id="main">' + intro("../", "Thư viện tài liệu", description) +
+          '<p class="video-feature"><a href="../openai-agents-sdk/muc-luc/">OpenAI Agents SDK tiếng Việt · Từ Intro đến Extensions →</a></p>' +
+          index + ''.join(groups) + '</main>')
 
 
 def video(item):
@@ -353,6 +357,7 @@ if __name__ == "__main__":
     chapters_page()
     skill_directory()
     library_page()
+    build_manual(write, ROOT)
     feed_page(write, ROOT)
     search_page()
     for lesson in LESSONS:

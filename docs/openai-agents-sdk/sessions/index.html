@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tổng quan về phiên hội thoại · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Lượt đầu người dùng nói tên là Lan, lượt sau hỏi “Tên tôi là gì?”. Chạy cả hai lượt với cùng một session; một người dùng khác cần session riêng.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/aidex-robot.svg">
+<script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/paper.css">
+<link rel="stylesheet" href="../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../"><img src="../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../">Bài học</a><a href="../../chuong/">Chương</a><a href="../../ky-nang/">Kỹ năng</a><a href="../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../tai-lieu/">Tài liệu</a> / <a href="../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn / Phiên hội thoại · 25 / 135</p><h1 id="sessions">Tổng quan về phiên hội thoại</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../muc-luc/#extensions">Extensions</a><a href="../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Lượt đầu người dùng nói tên là Lan, lượt sau hỏi “Tên tôi là gì?”. Chạy cả hai lượt với cùng một session; một người dùng khác cần session riêng.</p><pre tabindex="0"><code>import asyncio
+from agents import Agent, Runner, SQLiteSession
+
+async def main():
+    agent = Agent(name=&quot;Trợ lý&quot;, instructions=&quot;Trả lời ngắn bằng tiếng Việt.&quot;)
+    phien = SQLiteSession(&quot;ban-doc-17&quot;)
+    await Runner.run(agent, &quot;Tên tôi là Lan.&quot;, session=phien)
+    result = await Runner.run(agent, &quot;Tên tôi là gì?&quot;, session=phien)
+    print(result.final_output)
+
+asyncio.run(main())</code></pre><p><strong>Quan sát.</strong> Cả hai lượt dùng cùng phiên và đều gọi API. Câu trả lời lượt hai có thể dùng tên Lan từ lượt đầu. Đổi sang mã phiên mới để so sánh.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p>Agents SDK cung cấp bộ nhớ phiên tích hợp để tự động duy trì lịch sử hội thoại qua nhiều lần chạy tổng đài, loại bỏ nhu cầu xử lý thủ công <code>.to_input_list()</code> giữa các lượt.</p>
+<p>Phiên lưu trữ lịch sử hội thoại cho một phiên cụ thể, cho phép agent duy trì ngữ cảnh mà không yêu cầu quản lý bộ nhớ thủ công rõ ràng. Điều này đặc biệt hữu ích để xây dựng các ứng dụng trò chuyện hoặc cuộc trò chuyện nhiều lượt mà bạn muốn agent ghi nhớ các tương tác trước đó.</p>
+<p>Sử dụng phiên khi bạn muốn SDK quản lý bộ nhớ phía máy khách cho bạn. Trong cùng một lần chạy, không thể kết hợp một phiên với các tùy chọn tiếp tục ở cấp độ chạy <code>conversation_id</code>, <code>previous_response_id</code> hoặc <code>auto_previous_response_id</code>. Thay vào đó, nếu bạn muốn tiếp tục do máy chủ OpenAI quản lý, hãy chọn một trong các cơ chế đó thay vì xếp một phiên lên trên.</p>
+<h2 id="quick-start">Bắt đầu nhanh</h2>
+<div class="language-python highlight"><pre><code>from agents import Agent, Runner, SQLiteSession
+
+# Create agent
+agent = Agent(
+    name="Assistant",
+    instructions="Reply very concisely.",
+)
+
+# Create a session instance with a session ID
+session = SQLiteSession("conversation_123")
+
+# First turn
+result = await Runner.run(agent, "What city is the Golden Gate Bridge in?", session=session)
+print(result.final_output)  # "San Francisco"
+
+# Second turn - agent automatically remembers previous context
+result = await Runner.run(agent, "What state is it in?", session=session)
+print(result.final_output)  # "California"
+
+# Also works with synchronous runner
+result = Runner.run_sync(agent, "What's the population?", session=session)
+print(result.final_output)  # "Approximately 39 million"
+</code></pre></div>
+<h2 id="resuming-interrupted-runs-with-the-same-session">Tiếp tục các hoạt động bị gián đoạn trong cùng một phiên</h2>
+<p>Nếu quá trình chạy tạm dừng để phê duyệt, hãy tiếp tục hoạt động đó với cùng một phiên bản phiên (hoặc một phiên bản khác được định cấu hình có cùng ID phiên và cùng chương trình phụ trợ lưu trữ cơ bản) để lượt được tiếp tục tiếp tục cùng một lịch sử hội thoại được lưu trữ.</p>
+<div class="language-python highlight"><pre><code>result = await Runner.run(
+    agent, "Delete temporary files that are no longer needed.", session=session
+)
+
+if result.interruptions:
+    state = result.to_state()
+    for interruption in result.interruptions:
+        state.approve(interruption)
+    result = await Runner.run(agent, state, session=session)
+</code></pre></div>
+<h2 id="core-session-behavior">Hành vi phiên cốt lõi</h2>
+<p>Khi bộ nhớ phiên được bật:</p>
+<ol>
+<li><strong>Trước mỗi lần chạy</strong>: Runner tự động truy xuất lịch sử hội thoại của phiên và thêm nó vào các mục đầu vào.</li>
+<li><strong>Sau mỗi lần chạy</strong>: Tất cả các mục mới được tạo trong quá trình chạy (đầu vào của người dùng, phản hồi của trợ lý, lệnh gọi công cụ, v.v.) sẽ tự động được lưu trữ trong phiên.</li>
+<li><strong>Bảo toàn bối cảnh</strong>: Mỗi lần chạy tiếp theo trong cùng một phiên sẽ bao gồm toàn bộ lịch sử cuộc trò chuyện, cho phép agent duy trì ngữ cảnh.</li>
+</ol>
+<p>Điều này giúp loại bỏ nhu cầu gọi <code>.to_input_list()</code> theo cách thủ công và quản lý trạng thái hội thoại giữa các lần chạy.</p>
+<h2 id="control-how-history-and-new-input-merge">Kiểm soát cách hợp nhất lịch sử và đầu vào mới</h2>
+<p>Khi bạn vượt qua một phiên, runner thường chuẩn bị đầu vào mô hình như sau:</p>
+<ol>
+<li>Lịch sử phiên (được truy xuất từ <code>session.get_items(...)</code>)</li>
+<li>Đầu vào rẽ mới</li>
+</ol>
+<p>Sử dụng <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.RunConfig.session_input_callback"><code>RunConfig.session_input_callback</code></a> để tùy chỉnh bước hợp nhất đó trước lệnh gọi mô hình. Cuộc gọi lại nhận được hai danh sách:</p>
+<ul>
+<li><code>history</code>: Lịch sử phiên được truy xuất (đã được chuẩn hóa thành định dạng mục đầu vào)</li>
+<li><code>new_input</code>: Mục đầu vào mới của lượt hiện tại</li>
+</ul>
+<p>Trả về danh sách cuối cùng của các mục đầu vào sẽ được gửi đến mô hình.</p>
+<p>Cuộc gọi lại nhận bản sao của cả hai danh sách, vì vậy bạn có thể thay đổi chúng một cách an toàn. Danh sách trả về sẽ kiểm soát đầu vào mô hình cho lượt đó, nhưng SDK vẫn chỉ giữ lại các mục thuộc lượt mới. Do đó, việc sắp xếp lại hoặc lọc lịch sử cũ không khiến các mục phiên cũ được lưu lại dưới dạng đầu vào mới.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, RunConfig, Runner, SQLiteSession
+
+
+def keep_recent_history(history, new_input):
+    # Keep only the last 10 history items, then append the new turn.
+    return history[-10:] + new_input
+
+
+agent = Agent(name="Assistant")
+session = SQLiteSession("conversation_123")
+
+result = await Runner.run(
+    agent,
+    "Continue from the latest updates only.",
+    session=session,
+    run_config=RunConfig(session_input_callback=keep_recent_history),
+)
+</code></pre></div>
+<p>Sử dụng tính năng này khi bạn cần cắt bớt tùy chỉnh, sắp xếp lại hoặc đưa vào lịch sử có chọn lọc mà không thay đổi cách phiên lưu trữ các mục. Nếu bạn cần thẻ cuối cùng muộn hơn ngay trước lệnh gọi mô hình, hãy sử dụng <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.RunConfig.call_model_input_filter"><code>call_model_input_filter</code></a> từ <a href="../running_agents/">hướng dẫn điều hành agent</a>.</p>
+<h2 id="limiting-retrieved-history">Giới hạn lịch sử truy xuất</h2>
+<p>Sử dụng <a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session_settings/#agents.memory.session_settings.SessionSettings"><code>SessionSettings</code></a> để kiểm soát lượng lịch sử được tìm nạp trước mỗi lần chạy.</p>
+<ul>
+<li><code>SessionSettings(limit=None)</code> (mặc định): truy xuất tất cả các mục phiên có sẵn</li>
+<li><code>SessionSettings(limit=N)</code>: chỉ truy xuất các mục <code>N</code> gần đây nhất</li>
+</ul>
+<p>Bạn có thể áp dụng điều này cho mỗi lần chạy qua <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.RunConfig.session_settings"><code>RunConfig.session_settings</code></a>:</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, RunConfig, Runner, SessionSettings, SQLiteSession
+
+agent = Agent(name="Assistant")
+session = SQLiteSession("conversation_123")
+
+result = await Runner.run(
+    agent,
+    "Summarize our recent discussion.",
+    session=session,
+    run_config=RunConfig(session_settings=SessionSettings(limit=50)),
+)
+</code></pre></div>
+<p>Nếu việc triển khai phiên của bạn hiển thị cài đặt phiên mặc định thì mỗi giá trị không phải <code>None</code> trong <code>RunConfig.session_settings</code> sẽ ghi đè giá trị mặc định tương ứng cho lần chạy đó. Điều này hữu ích cho những cuộc trò chuyện dài mà bạn muốn giới hạn kích thước truy xuất mà không thay đổi hành vi mặc định của phiên.</p>
+<h2 id="memory-operations">Hoạt động bộ nhớ</h2>
+<h3 id="basic-operations">Các thao tác cơ bản</h3>
+<p>Phiên hỗ trợ một số thao tác để quản lý lịch sử hội thoại:</p>
+<div class="language-python highlight"><pre><code>from agents import SQLiteSession
+
+session = SQLiteSession("user_123", "conversations.db")
+
+# Get all items in a session
+items = await session.get_items()
+
+# Add new items to a session
+new_items = [{"role": "user", "content": "Hello"}, {"role": "assistant", "content": "Hi there!"}]
+await session.add_items(new_items)
+
+# Remove and return the most recent item
+last_item = await session.pop_item()
+print(last_item)  # {"role": "assistant", "content": "Hi there!"}
+
+# Clear all items from a session
+await session.clear_session()
+</code></pre></div>
+<h3 id="using-pop_item-for-corrections">Sử dụng pop_item để sửa</h3>
+<p>Phương thức <code>pop_item</code> đặc biệt hữu ích khi bạn muốn hoàn tác hoặc sửa đổi mục cuối cùng trong cuộc trò chuyện:</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, Runner, SQLiteSession
+
+agent = Agent(name="Assistant")
+session = SQLiteSession("correction_example")
+
+# Initial conversation
+result = await Runner.run(agent, "What's 2 + 2?", session=session)
+print(f"Agent: {result.final_output}")
+
+# User wants to correct their question
+assistant_item = await session.pop_item()  # Remove agent's response
+user_item = await session.pop_item()  # Remove user's question
+
+# Ask a corrected question
+result = await Runner.run(agent, "What's 2 + 3?", session=session)
+print(f"Agent: {result.final_output}")
+</code></pre></div>
+<h2 id="built-in-session-implementations">Triển khai phiên tích hợp</h2>
+<p>SDK cung cấp một số cách triển khai phiên cho các trường hợp sử dụng khác nhau:</p>
+<h3 id="choose-a-built-in-session-implementation">Chọn triển khai phiên tích hợp</h3>
+<p>Sử dụng bảng này để chọn điểm bắt đầu trước khi đọc các ví dụ chi tiết bên dưới.</p>
+<table>
+<thead>
+<tr>
+<th>Loại phiên</th>
+<th>Tốt nhất cho</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SQLiteSession</code></td>
+<td>Phát triển địa phương và các ứng dụng đơn giản</td>
+<td>Tích hợp, nhẹ, hỗ trợ tập tin hoặc trong bộ nhớ</td>
+</tr>
+<tr>
+<td><code>AsyncSQLiteSession</code></td>
+<td>SQLite không đồng bộ với <code>aiosqlite</code></td>
+<td>Phần phụ trợ mở rộng có hỗ trợ trình điều khiển không đồng bộ</td>
+</tr>
+<tr>
+<td><code>RedisSession</code></td>
+<td>Bộ nhớ dùng chung giữa các công nhân/dịch vụ</td>
+<td>Tốt cho việc triển khai phân tán có độ trễ thấp</td>
+</tr>
+<tr>
+<td><code>SQLAlchemySession</code></td>
+<td>Ứng dụng sản xuất với cơ sở dữ liệu hiện có</td>
+<td>Hoạt động với cơ sở dữ liệu được SQLAlchemy hỗ trợ</td>
+</tr>
+<tr>
+<td><code>MongoDBSession</code></td>
+<td>Ứng dụng đã sử dụng MongoDB hoặc cần lưu trữ nhiều quy trình</td>
+<td>Pymongo không đồng bộ; bộ đếm trình tự nguyên tử để đặt hàng</td>
+</tr>
+<tr>
+<td><code>DaprSession</code></td>
+<td>Triển khai trên nền tảng đám mây với sidecar Dapr</td>
+<td>Hỗ trợ nhiều cửa hàng trạng thái cộng với TTL và kiểm soát tính nhất quán</td>
+</tr>
+<tr>
+<td><code>OpenAIConversationsSession</code></td>
+<td>Lưu trữ do máy chủ quản lý trong OpenAI</td>
+<td>Lịch sử hỗ trợ API hội thoại OpenAI</td>
+</tr>
+<tr>
+<td><code>OpenAIResponsesCompactionSession</code></td>
+<td>Cuộc trò chuyện dài với tính năng nén tự động</td>
+<td>Bao bọc xung quanh một phiên phụ trợ khác</td>
+</tr>
+<tr>
+<td><code>AdvancedSQLiteSession</code></td>
+<td>SQLite cộng với phân nhánh/phân tích</td>
+<td>Bộ tính năng nặng hơn; xem trang chuyên dụng</td>
+</tr>
+<tr>
+<td><code>EncryptedSession</code></td>
+<td>Mã hóa + TTL ở đầu phiên khác</td>
+<td>Bao bì; trước tiên hãy chọn một chương trình phụ trợ cơ bản</td>
+</tr>
+</tbody>
+</table>
+<p>Một số triển khai có các trang dành riêng với các chi tiết bổ sung; chúng được liên kết nội tuyến trong các phần phụ của chúng.</p>
+<p>Nếu bạn đang triển khai máy chủ Python cho ChatKit, hãy sử dụng triển khai <code>chatkit.store.Store</code> cho tính bền vững của chuỗi và mục của ChatKit. Agents SDK các phiên như <code>SQLAlchemySession</code> quản lý lịch sử cuộc trò chuyện phía SDK nhưng chúng không phải là phiên thay thế tùy ý cho cửa hàng của ChatKit. Xem <a href="https://github.com/openai/chatkit-python/blob/main/docs/guides/respond-to-user-message.md#implement-your-chatkit-data-store"><code>chatkit-python</code> hướng dẫn triển khai kho dữ liệu ChatKit của bạn</a>.</p>
+<h3 id="openai-conversations-api-sessions">Phiên API hội thoại OpenAI</h3>
+<p>Sử dụng <a href="https://platform.openai.com/docs/api-reference/conversations">API hội thoại của OpenAI</a> đến <code>OpenAIConversationsSession</code>.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, Runner, OpenAIConversationsSession
+
+# Create agent
+agent = Agent(
+    name="Assistant",
+    instructions="Reply very concisely.",
+)
+
+# Create a new conversation
+session = OpenAIConversationsSession()
+
+# Optionally resume a previous conversation by passing a conversation ID
+# session = OpenAIConversationsSession(conversation_id="conv_123")
+
+# Start conversation
+result = await Runner.run(agent, "What city is the Golden Gate Bridge in?", session=session)
+print(result.final_output)  # "San Francisco"
+
+# Continue the conversation
+result = await Runner.run(agent, "What state is it in?", session=session)
+print(result.final_output)  # "California"
+</code></pre></div>
+<h3 id="openai-responses-compaction-sessions">Phiên nén Phản hồi OpenAI</h3>
+<p>Sử dụng <code>OpenAIResponsesCompactionSession</code> để thu gọn lịch sử cuộc trò chuyện được lưu trữ bằng Responses API (<code>responses.compact</code>). Nó kết thúc một phiên cơ bản và có thể tự động thu gọn sau mỗi lượt dựa trên <code>should_trigger_compaction</code>. Đừng quấn <code>OpenAIConversationsSession</code> với nó; hai tính năng đó quản lý lịch sử theo những cách khác nhau.</p>
+<h4 id="typical-usage-auto-compaction">Cách sử dụng điển hình (tự động nén)</h4>
+<div class="language-python highlight"><pre><code>from agents import Agent, Runner, SQLiteSession
+from agents.memory import OpenAIResponsesCompactionSession
+
+underlying = SQLiteSession("conversation_123")
+session = OpenAIResponsesCompactionSession(
+    session_id="conversation_123",
+    underlying_session=underlying,
+)
+
+agent = Agent(name="Assistant")
+result = await Runner.run(agent, "Hello", session=session)
+print(result.final_output)
+</code></pre></div>
+<p>Theo mặc định, sau mỗi lượt, SDK sẽ kiểm tra xem ứng viên nén có đáp ứng ngưỡng hay không và chỉ nén nếu có.</p>
+<p>Khi quá trình nén tự động chạy, SDK sẽ đợi trước khi <code>Runner.run(...)</code> trả về hoặc trình vòng lặp sự kiện được truyền trực tuyến đóng lại. Mức sử dụng được báo cáo bởi yêu cầu nén sẽ đóng góp vào tổng số <a href="../usage/"><code>Usage</code></a> của lần chạy đó. Theo mặc định, lệnh gọi <code>run_compaction()</code> thủ công được thực hiện sau không có ngữ cảnh chạy kèm theo và không cập nhật đối tượng sử dụng của lần chạy đã hoàn thành.</p>
+<p><code>compaction_mode="previous_response_id"</code> sử dụng Responses API ID phản hồi được giữ lại trong phiên nén và hoạt động tốt nhất trong khi chuỗi phản hồi đó vẫn khả dụng. <code>compaction_mode="input"</code> Thay vào đó, hãy xây dựng lại yêu cầu nén từ các mục phiên hiện tại, điều này rất hữu ích khi chuỗi phản hồi không có sẵn hoặc bạn muốn nội dung phiên là nguồn đáng tin cậy. <code>"auto"</code> mặc định chọn tùy chọn an toàn nhất hiện có.</p>
+<p>Nếu agent của bạn chạy với <code>ModelSettings(store=False)</code> thì Responses API sẽ không giữ lại phản hồi cuối cùng để tra cứu sau này. Trong thiết lập không trạng thái đó, chế độ <code>"auto"</code> mặc định sẽ quay trở lại quá trình nén dựa trên đầu vào thay vì dựa vào <code>previous_response_id</code>. Xem <a href="https://github.com/openai/openai-agents-python/tree/main/examples/memory/compaction_session_stateless_example.py"><code>examples/memory/compaction_session_stateless_example.py</code></a> để biết ví dụ đầy đủ.</p>
+<h4 id="auto-compaction-can-block-streaming">tự động nén có thể chặn phát trực tuyến</h4>
+<p>Quá trình nén sẽ xóa và ghi lại lịch sử phiên, do đó SDK đợi quá trình nén hoàn tất trước khi xem xét quá trình chạy hoàn tất. Ở chế độ phát trực tuyến, điều này có nghĩa là <code>run.stream_events()</code> có thể vẫn mở trong vài giây sau mã thông báo đầu ra cuối cùng nếu quá trình nén nặng.</p>
+<p><code>OpenAIResponsesCompactionSession.run_compaction()</code> xử lý thao tác xóa và ghi lại như một sự thay thế có thể phục hồi ở ranh giới trình bao bọc. Nếu việc thay thế không thành công hoặc bị hủy sau khi lịch sử cơ bản thay đổi, trình bao bọc sẽ cố gắng khôi phục lịch sử trước đó và đợi nỗ lực khôi phục đó được giải quyết trước khi ngoại lệ hoặc lệnh hủy ban đầu đến với người gọi. Nếu chương trình phụ trợ cơ bản cũng bị lỗi trong quá trình khôi phục thì lịch sử trước đó có thể vẫn chưa được khôi phục và SDK sẽ ghi lại lỗi khôi phục. Trình bao bọc tuần tự hóa <code>add_items()</code>, <code>pop_item()</code> và <code>clear_session()</code> với toàn bộ hoạt động nén, bao gồm yêu cầu từ xa và giai đoạn thay thế hoặc khôi phục. Đột biến trình bao bọc đồng thời chờ nén rồi áp dụng cho lịch sử kết quả thay vì bị ghi đè. Việc nén tự động cũng ghi lại việc tạo trình bao bọc nào thuộc về quá trình chạy; nếu một lần chạy khác thay đổi lịch sử trước khi quá trình nén đó bắt đầu, SDK sẽ bỏ qua quá trình nén cũ thay vì thay thế lịch sử mới hơn. Không thay đổi trực tiếp phiên cơ bản trong khi quá trình nén đang chạy vì các đột biến trực tiếp bỏ qua các đảm bảo về trình bao bọc này.</p>
+<p>Nếu bạn muốn phát trực tuyến có độ trễ thấp hoặc quay vòng nhanh, hãy tắt tính năng tự động nén và tự gọi <code>run_compaction()</code> giữa các lượt (hoặc trong thời gian rảnh). Bạn có thể quyết định thời điểm ép nén dựa trên tiêu chí của riêng bạn.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, Runner, SQLiteSession
+from agents.memory import OpenAIResponsesCompactionSession
+
+underlying = SQLiteSession("conversation_123")
+session = OpenAIResponsesCompactionSession(
+    session_id="conversation_123",
+    underlying_session=underlying,
+    # Disable triggering the auto compaction
+    should_trigger_compaction=lambda _: False,
+)
+
+agent = Agent(name="Assistant")
+result = await Runner.run(agent, "Hello", session=session)
+
+# Decide when to compact (e.g., on idle, every N turns, or size thresholds).
+await session.run_compaction({"force": True})
+</code></pre></div>
+<h3 id="sqlite-sessions">Phiên SQLite</h3>
+<p>Việc triển khai phiên nhẹ, mặc định bằng SQLite:</p>
+<div class="language-python highlight"><pre><code>from agents import SQLiteSession
+
+# In-memory database (lost when process ends)
+session = SQLiteSession("user_123")
+
+# Persistent file-based database
+session = SQLiteSession("user_123", "conversations.db")
+
+# Use the session
+result = await Runner.run(agent, "Hello", session=session)
+</code></pre></div>
+<h3 id="async-sqlite-sessions">Phiên SQLite không đồng bộ</h3>
+<p>Sử dụng <code>AsyncSQLiteSession</code> khi bạn muốn tính bền vững của SQLite được hỗ trợ bởi <code>aiosqlite</code>.</p>
+<div class="language-bash highlight"><pre><code>pip install aiosqlite
+</code></pre></div>
+<div class="language-python highlight"><pre><code>from agents import Agent, Runner
+from agents.extensions.memory import AsyncSQLiteSession
+
+agent = Agent(name="Assistant")
+session = AsyncSQLiteSession("user_123", db_path="conversations.db")
+result = await Runner.run(agent, "Hello", session=session)
+</code></pre></div>
+<h3 id="redis-sessions">Redis phiên</h3>
+<p>Sử dụng <code>RedisSession</code> cho bộ nhớ phiên được chia sẻ trên nhiều công nhân hoặc dịch vụ.</p>
+<div class="language-bash highlight"><pre><code>pip install openai-agents[redis]
+</code></pre></div>
+<div class="language-python highlight"><pre><code>from agents import Agent, Runner
+from agents.extensions.memory import RedisSession
+
+agent = Agent(name="Assistant")
+session = RedisSession.from_url(
+    "user_123",
+    url="redis://localhost:6379/0",
+)
+result = await Runner.run(agent, "Hello", session=session)
+await session.close()
+</code></pre></div>
+<p><code>from_url(...)</code> tạo và sở hữu ứng dụng khách Redis. Sau <code>close()</code>, phiên kết thúc và các hoạt động phiên tiếp theo tăng lên <code>RuntimeError</code>; các cuộc gọi <code>close()</code> lặp đi lặp lại hoặc đồng thời đều an toàn. Nếu ứng dụng của bạn đã quản lý ứng dụng khách Redis, hãy tạo <code>RedisSession(...)</code> trực tiếp với <code>redis_client=...</code>. Trong trường hợp đó, <code>close()</code> là không hoạt động và người gọi vẫn giữ cả quyền sở hữu của khách hàng và khả năng sử dụng phiên.</p>
+<h3 id="sqlalchemy-sessions">Phiên SQLAlchemy</h3>
+<p>Khả năng duy trì phiên Agents SDK sẵn sàng sản xuất bằng cách sử dụng bất kỳ cơ sở dữ liệu nào được hỗ trợ SQLAlchemy:</p>
+<div class="language-python highlight"><pre><code>from agents.extensions.memory import SQLAlchemySession
+
+# Using database URL
+session = SQLAlchemySession.from_url(
+    "user_123", url="postgresql+asyncpg://user:pass@localhost/db", create_tables=True
+)
+
+# Using existing engine
+from sqlalchemy.ext.asyncio import create_async_engine
+
+engine = create_async_engine("postgresql+asyncpg://user:pass@localhost/db")
+session = SQLAlchemySession("user_123", engine=engine, create_tables=True)
+</code></pre></div>
+<p>Xem <a href="sqlalchemy_session/">Phiên SQLAlchemy</a> để biết tài liệu chi tiết.</p>
+<h3 id="dapr-sessions">phiên Dapr</h3>
+<p>Sử dụng <code>DaprSession</code> khi bạn đã chạy Dapr sidecar hoặc muốn chuyển đổi phần phụ trợ lưu trữ trạng thái đã định cấu hình mà không thay đổi mã agent của mình.</p>
+<div class="language-bash highlight"><pre><code>pip install openai-agents[dapr]
+</code></pre></div>
+<div class="language-python highlight"><pre><code>from agents import Agent, Runner
+from agents.extensions.memory import DaprSession
+
+agent = Agent(name="Assistant")
+
+async with DaprSession.from_address(
+    "user_123",
+    state_store_name="statestore",
+    dapr_address="localhost:50001",
+) as session:
+    result = await Runner.run(agent, "Hello", session=session)
+    print(result.final_output)
+</code></pre></div>
+<p>Ghi chú:</p>
+<ul>
+<li><code>from_address(...)</code> tạo và sở hữu ứng dụng khách Dapr cho bạn. Nếu ứng dụng của bạn đã quản lý một ứng dụng, hãy tạo <code>DaprSession(...)</code> trực tiếp với <code>dapr_client=...</code>.</li>
+<li>Thoát khỏi ngữ cảnh hoặc gọi <code>close()</code> tạo một thiết bị đầu cuối phiên thuộc sở hữu của khách hàng; các hoạt động phiên tiếp theo tăng <code>RuntimeError</code>, trong khi các lệnh gọi <code>close()</code> lặp lại hoặc đồng thời vẫn an toàn. Với ứng dụng khách được tiêm, <code>close()</code> là không hoạt động và phiên vẫn có thể sử dụng được.</li>
+<li>Nếu kho lưu trữ trạng thái sao lưu hỗ trợ TTL, hãy chuyển <code>ttl=...</code> để nó tự động áp dụng thời hạn TTL cho dữ liệu phiên.</li>
+<li>Vượt qua <code>consistency=DAPR_CONSISTENCY_STRONG</code> để yêu cầu tính nhất quán cao về trạng thái ghi và xóa (phụ thuộc vào cửa hàng). Lưu ý rằng tính nhất quán khi đọc ở cấp độ dây yêu cầu hỗ trợ máy khách Dapr Python ngược dòng để thiết lập tính nhất quán trên <code>get_state</code>.</li>
+<li>Dapr Python SDK cũng kiểm tra điểm cuối HTTP sidecar. Trong quá trình phát triển cục bộ, hãy khởi động Dapr với <code>--dapr-http-port 3500</code> cũng như cổng gRPC được sử dụng trong <code>dapr_address</code>.</li>
+<li>Xem <a href="https://github.com/openai/openai-agents-python/tree/main/examples/memory/dapr_session_example.py"><code>examples/memory/dapr_session_example.py</code></a> để biết hướng dẫn thiết lập đầy đủ, bao gồm các thành phần cục bộ và cách khắc phục sự cố.</li>
+</ul>
+<h3 id="mongodb-sessions">Phiên MongoDB</h3>
+<p>Sử dụng <code>MongoDBSession</code> cho các ứng dụng đã sử dụng MongoDB hoặc cần lưu trữ phiên đa quy trình, có thể mở rộng theo chiều ngang.</p>
+<div class="language-bash highlight"><pre><code>pip install openai-agents[mongodb]
+</code></pre></div>
+<div class="language-python highlight"><pre><code>from agents import Agent, Runner
+from agents.extensions.memory import MongoDBSession
+
+agent = Agent(name="Assistant")
+
+# Create from URI — owns the client and closes it when session.close() is called
+session = MongoDBSession.from_uri(
+    "user-123",
+    uri="mongodb://localhost:27017",
+    database="agents",
+)
+result = await Runner.run(agent, "Hello", session=session)
+print(result.final_output)
+await session.close()
+</code></pre></div>
+<p>Ghi chú:</p>
+<ul>
+<li><code>from_uri(...)</code> tạo và sở hữu <code>AsyncMongoClient</code> và đóng nó trên <code>session.close()</code>. Phiên của khách hàng thuộc sở hữu sẽ kết thúc sau <code>close()</code> và các hoạt động của phiên tiếp theo sẽ tăng lên <code>RuntimeError</code>. Nếu ứng dụng của bạn đã quản lý một ứng dụng khách, hãy tạo <code>MongoDBSession(...)</code> trực tiếp với <code>client=...</code>; trong trường hợp đó, <code>session.close()</code> là không hoạt động, người gọi vẫn chịu trách nhiệm về vòng đời của ứng dụng khách và phiên vẫn có thể sử dụng được.</li>
+<li>Kết nối với <a href="https://www.mongodb.com/products/platform">Bản đồ MongoDB</a> bằng cách chuyển URI <code>mongodb+srv://user:password@cluster.example.mongodb.net</code> tới <code>from_uri(...)</code> mà không có thay đổi nào khác.</li>
+<li>Hai bộ sưu tập được sử dụng và cả hai tên đều có thể định cấu hình thông qua <code>sessions_collection=</code> (mặc định <code>agent_sessions</code>) và <code>messages_collection=</code> (mặc định <code>agent_messages</code>). Các chỉ mục được tạo tự động trong lần sử dụng đầu tiên. Mỗi lệnh gọi <code>add_items()</code> không trống sẽ ghi một tài liệu lô logic có mức tăng đơn điệu <code>seq</code> sắp xếp lô theo mục cuối cùng của nó; tài liệu tin nhắn cũ cho mỗi mục vẫn có thể đọc được. Lô logic phải vừa với giới hạn kích thước tài liệu đơn của MongoDB; một lô quá khổ bị lỗi về mặt nguyên tử nếu không lưu trữ một phần lô.</li>
+<li>Sử dụng <code>await session.ping()</code> để xác minh kết nối trước lần chạy đầu tiên của bạn.</li>
+</ul>
+<h3 id="advanced-sqlite-sessions">Phiên SQLite nâng cao</h3>
+<p>Phiên SQLite nâng cao với phân nhánh hội thoại, phân tích mức sử dụng và truy vấn có cấu trúc:</p>
+<div class="language-python highlight"><pre><code>from agents.extensions.memory import AdvancedSQLiteSession
+
+# Create with advanced features
+session = AdvancedSQLiteSession(
+    session_id="user_123", db_path="conversations.db", create_tables=True
+)
+
+# Automatic usage tracking
+result = await Runner.run(agent, "Hello", session=session)
+await session.store_run_usage(result)  # Track token usage
+
+# Conversation branching
+await session.create_branch_from_turn(2)  # Branch from turn 2
+</code></pre></div>
+<p>Xem <a href="advanced_sqlite_session/">Phiên SQLite nâng cao</a> để biết tài liệu chi tiết.</p>
+<h3 id="encrypted-sessions">Phiên được mã hóa</h3>
+<p>Trình bao bọc mã hóa minh bạch cho mọi triển khai phiên:</p>
+<div class="language-python highlight"><pre><code>from agents.extensions.memory import EncryptedSession, SQLAlchemySession
+
+# Create underlying session
+underlying_session = SQLAlchemySession.from_url(
+    "user_123", url="sqlite+aiosqlite:///conversations.db", create_tables=True
+)
+
+# Wrap with encryption and TTL
+session = EncryptedSession(
+    session_id="user_123",
+    underlying_session=underlying_session,
+    encryption_key="your-secret-key",
+    ttl=600,  # 10 minutes
+)
+
+result = await Runner.run(agent, "Hello", session=session)
+</code></pre></div>
+<p>Xem <a href="encrypted_session/">Phiên được mã hóa</a> để biết tài liệu chi tiết.</p>
+<h3 id="other-session-types">Các loại phiên khác</h3>
+<p>Có một số tùy chọn tích hợp khác. Vui lòng tham khảo <code>examples/memory/</code> và mã nguồn bên dưới <code>extensions/memory/</code>.</p>
+<h2 id="operational-patterns">Mô hình hoạt động</h2>
+<h3 id="session-id-naming">Đặt tên ID phiên</h3>
+<p>Sử dụng ID phiên có ý nghĩa giúp bạn tổ chức các cuộc hội thoại:</p>
+<ul>
+<li>Dựa trên người dùng: <code>"user_12345"</code></li>
+<li>Dựa trên chủ đề: <code>"thread_abc123"</code></li>
+<li>Dựa trên ngữ cảnh: <code>"support_ticket_456"</code></li>
+</ul>
+<h3 id="memory-persistence">Sự kiên trì của bộ nhớ</h3>
+<ul>
+<li>Sử dụng SQLite trong bộ nhớ (<code>SQLiteSession("session_id")</code>) cho các cuộc hội thoại tạm thời</li>
+<li>Sử dụng SQLite dựa trên tệp (<code>SQLiteSession("session_id", "path/to/db.sqlite")</code>) cho các cuộc hội thoại liên tục</li>
+<li>Sử dụng SQLite không đồng bộ (<code>AsyncSQLiteSession("session_id", db_path="...")</code>) khi bạn cần triển khai dựa trên <code>aiosqlite</code></li>
+<li>Sử dụng các phiên được Redis hỗ trợ (<code>RedisSession.from_url("session_id", url="redis://...")</code>) cho bộ nhớ phiên được chia sẻ, có độ trễ thấp</li>
+<li>Sử dụng các phiên do SQLAlchemy hỗ trợ (<code>SQLAlchemySession("session_id", engine=engine, create_tables=True)</code>) cho các hệ thống sản xuất có cơ sở dữ liệu hiện có được SQLAlchemy hỗ trợ</li>
+<li>Sử dụng phiên MongoDB (<code>MongoDBSession.from_uri("session_id", uri="mongodb://localhost:27017")</code>) cho các ứng dụng đã sử dụng MongoDB hoặc cần lưu trữ phiên đa quy trình, có thể mở rộng theo chiều ngang</li>
+<li>Sử dụng các phiên lưu trữ trạng thái Dapr (<code>DaprSession.from_address("session_id", state_store_name="statestore", dapr_address="localhost:50001")</code>) để triển khai sản xuất trên nền tảng đám mây với tính năng đo từ xa, theo dõi và cách ly dữ liệu được tích hợp sẵn cũng như hỗ trợ cho hơn 30 chương trình phụ trợ cơ sở dữ liệu</li>
+<li>Sử dụng bộ lưu trữ được lưu trữ trên máy chủ OpenAI (<code>OpenAIConversationsSession()</code>) khi bạn muốn lưu trữ lịch sử trong API hội thoại OpenAI</li>
+<li>Sử dụng các phiên được mã hóa (<code>EncryptedSession(session_id, underlying_session, encryption_key)</code>) để gói bất kỳ phiên nào bằng mã hóa minh bạch và hết hạn dựa trên TTL</li>
+<li>Xem xét triển khai phần phụ trợ phiên tùy chỉnh cho các hệ thống sản xuất khác (ví dụ: Django) cho các trường hợp sử dụng nâng cao hơn</li>
+</ul>
+<h3 id="sqlite-storage-trust-boundary">Ranh giới tin cậy lưu trữ SQLite</h3>
+<p><code>SQLiteSession</code> giả định rằng ứng dụng tin cậy cơ sở dữ liệu SQLite và bộ lưu trữ của nó. Phần phụ trợ không xác thực các hàng được lưu trữ hoặc phát hiện các chỉnh sửa bên ngoài, xóa, sắp xếp lại hoặc phát lại. ID phiên chọn lịch sử hội thoại; ID phiên không xác thực người dùng hoặc cấp quyền truy cập vào lịch sử đó.</p>
+<p>Khi <code>get_items()</code> đọc lịch sử, phương thức sẽ chọn các hàng theo <code>session_id</code>, sắp xếp các hàng theo ID chèn của chúng và giải mã <code>message_data</code> của mỗi hàng dưới dạng JSON. Do đó, những thay đổi được thực hiện trực tiếp với cơ sở dữ liệu có thể xuất hiện trong lịch sử được trả về ứng dụng và được sử dụng bởi lần chạy agent tiếp theo. Các hàng có <code>message_data</code> không thể giải mã được dưới dạng JSON sẽ bị bỏ qua mà không có lỗi toàn vẹn. Việc thay đổi giá trị <code>created_at</code> của hàng không làm thay đổi mục được trả về hoặc thứ tự của nó.</p>
+<p>Ứng dụng phải cấp quyền truy cập vào từng phiên và hạn chế quyền truy cập vào tệp cơ sở dữ liệu, bộ lưu trữ chứa nó và các bản sao lưu. Đối với các hoạt động triển khai yêu cầu phát hiện hành vi giả mạo trên bộ nhớ dùng chung hoặc không đáng tin cậy, hãy sử dụng các biện pháp kiểm soát bộ nhớ hoặc triển khai <a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session/#agents.memory.session.Session"><code>Session</code></a> tùy chỉnh để thực thi các đảm bảo tính toàn vẹn cần thiết. Trình bao bọc <a href="encrypted_session/"><code>EncryptedSession</code></a> cung cấp mã hóa nhưng không xác minh tính đầy đủ hoặc thứ tự của lịch sử hội thoại và chấp nhận các mục không được mã hóa; trình bao bọc không thể thay thế cho các biện pháp kiểm soát tính toàn vẹn đó.</p>
+<h3 id="multiple-sessions">Nhiều phiên</h3>
+<div class="language-python highlight"><pre><code>from agents import Agent, Runner, SQLiteSession
+
+agent = Agent(name="Assistant")
+
+# Different sessions maintain separate conversation histories
+session_1 = SQLiteSession("user_123", "conversations.db")
+session_2 = SQLiteSession("user_456", "conversations.db")
+
+result1 = await Runner.run(agent, "Help me with my account", session=session_1)
+result2 = await Runner.run(agent, "What are my charges?", session=session_2)
+</code></pre></div>
+<h3 id="session-sharing">Chia sẻ phiên</h3>
+<div class="language-python highlight"><pre><code># Different agents can share the same session
+support_agent = Agent(name="Support")
+billing_agent = Agent(name="Billing")
+session = SQLiteSession("user_123")
+
+# Both agents will see the same conversation history
+result1 = await Runner.run(support_agent, "Help me with my account", session=session)
+result2 = await Runner.run(billing_agent, "What are my charges?", session=session)
+</code></pre></div>
+<h2 id="complete-example">Ví dụ hoàn chỉnh</h2>
+<p>Đây là một ví dụ hoàn chỉnh cho thấy hoạt động của bộ nhớ phiên:</p>
+<div class="language-python highlight"><pre><code>import asyncio
+from agents import Agent, Runner, SQLiteSession
+
+
+async def main():
+    # Create an agent
+    agent = Agent(
+        name="Assistant",
+        instructions="Reply very concisely.",
+    )
+
+    # Create a session instance that will persist across runs
+    session = SQLiteSession("conversation_123", "conversation_history.db")
+
+    print("=== Sessions Example ===")
+    print("The agent will remember previous messages automatically.\n")
+
+    # First turn
+    print("First turn:")
+    print("User: What city is the Golden Gate Bridge in?")
+    result = await Runner.run(agent, "What city is the Golden Gate Bridge in?", session=session)
+    print(f"Assistant: {result.final_output}")
+    print()
+
+    # Second turn - the agent will remember the previous conversation
+    print("Second turn:")
+    print("User: What state is it in?")
+    result = await Runner.run(agent, "What state is it in?", session=session)
+    print(f"Assistant: {result.final_output}")
+    print()
+
+    # Third turn - continuing the conversation
+    print("Third turn:")
+    print("User: What's the population of that state?")
+    result = await Runner.run(agent, "What's the population of that state?", session=session)
+    print(f"Assistant: {result.final_output}")
+    print()
+
+    print("=== Conversation Complete ===")
+    print("Notice how the agent remembered the context from previous turns!")
+    print("Sessions automatically handles conversation history.")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+</code></pre></div>
+<h2 id="custom-session-implementations">Triển khai phiên tùy chỉnh</h2>
+<p>Bạn có thể triển khai bộ nhớ phiên của riêng mình bằng cách tạo một lớp có cấu trúc tuân theo giao thức <a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session/#agents.memory.session.Session"><code>Session</code></a>. Bạn không cần kế thừa từ <code>SessionABC</code>; xác định <code>session_id</code> và <code>session_settings</code> và triển khai trực tiếp bốn phương thức lịch sử:</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, Runner, SessionSettings
+from agents.items import TResponseInputItem
+
+
+class MyCustomSession:
+    """Custom session implementation following the Session protocol."""
+
+    session_settings: SessionSettings | None = None
+
+    def __init__(self, session_id: str) -&gt; None:
+        self.session_id = session_id
+        self.items: list[TResponseInputItem] = []
+
+    async def get_items(self, limit: int | None = None) -&gt; list[TResponseInputItem]:
+        if limit is None:
+            return list(self.items)
+        if limit &lt;= 0:
+            return []
+        return list(self.items[-limit:])
+
+    async def add_items(self, items: list[TResponseInputItem]) -&gt; None:
+        self.items.extend(items)
+
+    async def pop_item(self) -&gt; TResponseInputItem | None:
+        return self.items.pop() if self.items else None
+
+    async def clear_session(self) -&gt; None:
+        self.items.clear()
+
+
+# Use your custom session
+agent = Agent(name="Assistant")
+result = await Runner.run(agent, "Hello", session=MyCustomSession("my_session"))
+</code></pre></div>
+<h3 id="accessing-run-context-from-a-custom-session">Truy cập ngữ cảnh chạy từ phiên tùy chỉnh</h3>
+<p>Agents SDK có thể chuyển <a class="autorefs autorefs-internal" href="../ref/run_context/#agents.run_context.RunContextWrapper"><code>RunContextWrapper</code></a> đang hoạt động sang một phiên tùy chỉnh để định tuyến, ủy quyền đối tượng thuê hoặc các quyết định lưu trữ dành riêng cho ứng dụng khác. Để Agents SDK vượt qua trình bao bọc, hãy thêm tham số <code>wrapper</code> được đặt tên rõ ràng, tương thích với từ khóa vào tất cả bốn phương thức lịch sử:</p>
+<div class="language-python highlight"><pre><code>from typing import Any
+
+from agents import RunContextWrapper
+from agents.items import TResponseInputItem
+
+
+class ContextAwareSession:
+    async def get_items(
+        self,
+        limit: int | None = None,
+        *,
+        wrapper: RunContextWrapper[Any] | None = None,
+    ) -&gt; list[TResponseInputItem]: ...
+
+    async def add_items(
+        self,
+        items: list[TResponseInputItem],
+        *,
+        wrapper: RunContextWrapper[Any] | None = None,
+    ) -&gt; None: ...
+
+    async def pop_item(
+        self,
+        *,
+        wrapper: RunContextWrapper[Any] | None = None,
+    ) -&gt; TResponseInputItem | None: ...
+
+    async def clear_session(
+        self,
+        *,
+        wrapper: RunContextWrapper[Any] | None = None,
+    ) -&gt; None: ...
+</code></pre></div>
+<p>Agents SDK chỉ kích hoạt tính năng tích hợp này khi <code>get_items</code>, <code>add_items</code>, <code>pop_item</code> và <code>clear_session</code> đều khai báo <code>wrapper</code>. Tham số chung <code>**kwargs</code> không đáp ứng việc kiểm tra chữ ký này. Việc triển khai phiên hiện tại bỏ qua <code>wrapper</code> giữ nguyên hình dạng lệnh gọi đã phát hành và tiếp tục hoạt động mà không có thay đổi.</p>
+<h2 id="community-session-implementations">Triển khai phiên cộng đồng</h2>
+<p>Cộng đồng đã phát triển các triển khai phiên bổ sung:</p>
+<table>
+<thead>
+<tr>
+<th>Gói</th>
+<th>Mô tả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://pypi.org/project/openai-django-sessions/">phiên openai-django</a></td>
+<td>Phiên dựa trên ORM của Django cho mọi cơ sở dữ liệu được Django hỗ trợ (PostgreSQL, MySQL, SQLite, v.v.)</td>
+</tr>
+</tbody>
+</table>
+<p>Nếu bạn đã xây dựng triển khai phiên, vui lòng gửi tài liệu PR để thêm nó vào đây!</p>
+<h2 id="api-reference">Tham chiếu API</h2>
+<p>Để biết tài liệu API chi tiết, hãy xem:</p>
+<ul>
+<li><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session/#agents.memory.session.Session"><code>Session</code></a> - Giao diện giao thức</li>
+<li><a class="autorefs autorefs-internal" href="../ref/memory/#agents.memory.OpenAIConversationsSession"><code>OpenAIConversationsSession</code></a> - Triển khai API hội thoại OpenAI</li>
+<li><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/openai_responses_compaction_session/#agents.memory.openai_responses_compaction_session.OpenAIResponsesCompactionSession"><code>OpenAIResponsesCompactionSession</code></a> - Responses API giấy gói nén</li>
+<li><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/sqlite_session/#agents.memory.sqlite_session.SQLiteSession"><code>SQLiteSession</code></a> - Triển khai SQLite cơ bản</li>
+<li><a class="autorefs autorefs-internal" href="../ref/extensions/memory/async_sqlite_session/#agents.extensions.memory.async_sqlite_session.AsyncSQLiteSession"><code>AsyncSQLiteSession</code></a> - Triển khai SQLite không đồng bộ dựa trên <code>aiosqlite</code></li>
+<li><a class="autorefs autorefs-internal" href="../ref/extensions/memory/redis_session/#agents.extensions.memory.redis_session.RedisSession"><code>RedisSession</code></a> - Triển khai phiên được Redis hỗ trợ</li>
+<li><a class="autorefs autorefs-internal" href="../ref/extensions/memory/sqlalchemy_session/#agents.extensions.memory.sqlalchemy_session.SQLAlchemySession"><code>SQLAlchemySession</code></a> - Triển khai dựa trên SQLAlchemy</li>
+<li><a class="autorefs autorefs-internal" href="../ref/extensions/memory/mongodb_session/#agents.extensions.memory.mongodb_session.MongoDBSession"><code>MongoDBSession</code></a> - Triển khai phiên được hỗ trợ bởi MongoDB</li>
+<li><a class="autorefs autorefs-internal" href="../ref/extensions/memory/dapr_session/#agents.extensions.memory.dapr_session.DaprSession"><code>DaprSession</code></a> - Triển khai cửa hàng bang Dapr</li>
+<li><a class="autorefs autorefs-internal" href="../ref/extensions/memory/advanced_sqlite_session/#agents.extensions.memory.advanced_sqlite_session.AdvancedSQLiteSession"><code>AdvancedSQLiteSession</code></a> - SQLite nâng cao với khả năng phân nhánh và phân tích</li>
+<li><a class="autorefs autorefs-internal" href="../ref/extensions/memory/encrypt_session/#agents.extensions.memory.encrypt_session.EncryptedSession"><code>EncryptedSession</code></a> - Trình bao bọc được mã hóa cho bất kỳ phiên nào</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/sessions/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/sessions/">Bản nguồn đã dùng</a> · <a href="../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../human_in_the_loop/"><small>← Trang trước</small>Phê duyệt bởi người dùng</a><a href="../sessions/sqlalchemy_session/"><small>Trang tiếp →</small>Phiên dùng SQLAlchemy</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

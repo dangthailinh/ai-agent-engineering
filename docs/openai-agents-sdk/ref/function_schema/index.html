@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schema của hàm · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Hàm tính phí có tham số cân nặng dạng số. Đọc schema được sinh từ hàm và so với lời gọi mẫu để phát hiện chỗ tham số tên khác hoặc sai kiểu.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../tai-lieu/">Tài liệu</a> / <a href="../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent · 83 / 135</p><h1 id="function-schema">Schema của hàm</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../muc-luc/#extensions">Extensions</a><a href="../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Hàm tính phí có tham số cân nặng dạng số. Đọc schema được sinh từ hàm và so với lời gọi mẫu để phát hiện chỗ tham số tên khác hoặc sai kiểu.</p><pre tabindex="0"><code>from agents import function_tool
+
+@function_tool
+def phi_van_chuyen(kg: float) -&gt; float:
+    &quot;&quot;&quot;Tính phí mẫu theo khối lượng, đơn vị VND.&quot;&quot;&quot;
+    return kg * 12000
+
+schema = phi_van_chuyen.params_json_schema
+print(schema[&quot;properties&quot;][&quot;kg&quot;][&quot;type&quot;])
+print(schema[&quot;required&quot;])</code></pre><p><strong>Quan sát.</strong> Chạy ngoại tuyến, kết quả cho biết kg là number và nằm trong danh sách tham số bắt buộc.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.function_schema"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.function_schema.FuncSchema" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">FuncSchema</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Ghi lại lược đồ cho hàm python, để chuẩn bị gửi nó tới LLM dưới dạng công cụ.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/function_schema.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class FuncSchema:
+    """
+    Captures the schema for a python function, in preparation for sending it to an LLM as a tool.
+    """
+
+    name: str
+    """The name of the function."""
+    description: str | None
+    """The description of the function."""
+    params_pydantic_model: type[BaseModel]
+    """A Pydantic model that represents the function's parameters."""
+    params_json_schema: dict[str, Any]
+    """The JSON schema for the function's parameters, derived from the Pydantic model."""
+    signature: inspect.Signature
+    """The signature of the function."""
+    takes_context: bool = False
+    """Whether the function takes a RunContextWrapper argument (must be the first argument)."""
+    strict_json_schema: bool = True
+    """Whether the JSON schema is in strict mode. We **strongly** recommend setting this to True,
+    as it increases the likelihood of correct JSON input."""
+    return_annotation: Any = inspect.Signature.empty
+    """The resolved return annotation, including `Annotated` metadata when present."""
+
+    def to_call_args(self, data: BaseModel) -&gt; tuple[list[Any], dict[str, Any]]:
+        """
+        Converts validated data from the Pydantic model into (args, kwargs), suitable for calling
+        the original function.
+
+        Raises:
+            ModelBehaviorError: If the ``**kwargs`` payload carries a key that names one of the
+                function's own keyword-bindable parameters. The schema allows it, but no Python
+                call expresses it.
+        """
+        positional_args: list[Any] = []
+        keyword_args: dict[str, Any] = {}
+        seen_var_positional = False
+        # Read instance storage first so Pydantic properties such as ``model_extra``
+        # and ``model_fields_set`` do not shadow tool parameters of the same name.
+        # ``model_dump()`` is unsuitable here because it converts nested models to dicts.
+        instance_values = object.__getattribute__(data, "__dict__")
+
+        # Use enumerate() so we can skip the first parameter if it's context.
+        for idx, (name, param) in enumerate(self.signature.parameters.items()):
+            # If the function takes a RunContextWrapper and this is the first parameter, skip it.
+            if self.takes_context and idx == 0:
+                continue
+
+            value = instance_values[name] if name in instance_values else getattr(data, name, None)
+            if param.kind == param.VAR_POSITIONAL:
+                # e.g. *args: extend positional args and mark that *args is now seen
+                positional_args.extend(value or [])
+                seen_var_positional = True
+            elif param.kind == param.VAR_KEYWORD:
+                # e.g. **kwargs handling
+                var_keyword_values = value or {}
+                self._raise_on_var_keyword_collisions(name, var_keyword_values)
+                keyword_args.update(var_keyword_values)
+            elif param.kind in (param.POSITIONAL_ONLY, param.POSITIONAL_OR_KEYWORD):
+                # Before *args, add to positional args. After *args, add to keyword args.
+                if not seen_var_positional:
+                    positional_args.append(value)
+                else:
+                    keyword_args[name] = value
+            else:
+                # For KEYWORD_ONLY parameters, always use keyword args.
+                keyword_args[name] = value
+        return positional_args, keyword_args
+
+    def _raise_on_var_keyword_collisions(
+        self, var_keyword_name: str, var_keyword_values: dict[str, Any]
+    ) -&gt; None:
+        """Reject ``**kwargs`` keys that name a parameter the call already binds by name.
+
+        ``**kwargs`` is splatted last, so such a key either replaces the value the model
+        supplied for that parameter -- and Pydantic validated -- or makes the call fail with
+        "got multiple values for argument". Neither is what the schema promised, so treat it
+        as model misbehavior and say which keys clashed.
+
+        Positional-only parameters and ``*args`` are deliberately not reserved: for
+        ``def f(a, /, **kw)``, the call ``f(1, a=2)`` is legal and routes ``a=2`` into ``kw``.
+        The names below only ever reveal the tool's own signature, which the model already
+        has, so they are safe to name even when tool data is redacted.
+        """
+        reserved_names = {
+            name
+            for name, param in self.signature.parameters.items()
+            if param.kind in (param.POSITIONAL_OR_KEYWORD, param.KEYWORD_ONLY)
+        }
+        conflicts = sorted(reserved_names.intersection(var_keyword_values))
+        if not conflicts:
+            return
+
+        conflict_list = ", ".join(repr(conflict) for conflict in conflicts)
+        raise ModelBehaviorError(
+            f"Invalid arguments for tool {self.name}: {conflict_list} "
+            f"{'is' if len(conflicts) == 1 else 'are'} both a named parameter and a key in "
+            f"'{var_keyword_name}'. Pass each argument once, as a named parameter."
+        )
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.function_schema.FuncSchema.name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tên</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>name: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tên của chức năng.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.function_schema.FuncSchema.description" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">mô tả</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>description: str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mô tả chức năng.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.function_schema.FuncSchema.params_pydantic_model" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">params_pydantic_model</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>params_pydantic_model: type[BaseModel]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Một mô hình Pydantic đại diện cho các tham số của hàm.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.function_schema.FuncSchema.params_json_schema" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">params_json_schema</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>params_json_schema: dict[str, Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lược đồ JSON cho các tham số của hàm, bắt nguồn từ mô hình Pydantic.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.function_schema.FuncSchema.signature" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">chữ ký</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>signature: Signature
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chữ ký của hàm.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.function_schema.FuncSchema.takes_context" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">takes_context</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>takes_context: bool = False
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Liệu hàm có nhận đối số RunContextWrapper hay không (phải là đối số đầu tiên).</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.function_schema.FuncSchema.strict_json_schema" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">strict_json_schema</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>strict_json_schema: bool = True
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lược đồ JSON có ở chế độ nghiêm ngặt hay không. Chúng tôi <strong>mạnh mẽ</strong> khuyên bạn nên đặt giá trị này thành True vì nó làm tăng khả năng nhập JSON chính xác.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.function_schema.FuncSchema.return_annotation" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">return_annotation</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>return_annotation: Any = empty
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chú thích trả về đã được giải quyết, bao gồm siêu dữ liệu <code>Annotated</code> khi có.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.function_schema.FuncSchema.to_call_args" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_call_args</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_call_args(
+    data: BaseModel,
+) -&gt; tuple[list[Any], dict[str, Any]]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi dữ liệu đã được xác thực từ mô hình Pydantic thành (args, kwargs), phù hợp để gọi hàm ban đầu.</p>
+
+
+<p><span class="doc-section-title">Ngoại lệ</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../exceptions/#agents.exceptions.ModelBehaviorError">ModelBehaviorError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu tải trọng <code>**kwargs</code> mang một khóa đặt tên cho một trong các tham số có thể liên kết từ khóa của chính hàm. Lược đồ cho phép điều đó, nhưng không có lệnh gọi Python nào thể hiện điều đó.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/function_schema.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_call_args(self, data: BaseModel) -&gt; tuple[list[Any], dict[str, Any]]:
+    """
+    Converts validated data from the Pydantic model into (args, kwargs), suitable for calling
+    the original function.
+
+    Raises:
+        ModelBehaviorError: If the ``**kwargs`` payload carries a key that names one of the
+            function's own keyword-bindable parameters. The schema allows it, but no Python
+            call expresses it.
+    """
+    positional_args: list[Any] = []
+    keyword_args: dict[str, Any] = {}
+    seen_var_positional = False
+    # Read instance storage first so Pydantic properties such as ``model_extra``
+    # and ``model_fields_set`` do not shadow tool parameters of the same name.
+    # ``model_dump()`` is unsuitable here because it converts nested models to dicts.
+    instance_values = object.__getattribute__(data, "__dict__")
+
+    # Use enumerate() so we can skip the first parameter if it's context.
+    for idx, (name, param) in enumerate(self.signature.parameters.items()):
+        # If the function takes a RunContextWrapper and this is the first parameter, skip it.
+        if self.takes_context and idx == 0:
+            continue
+
+        value = instance_values[name] if name in instance_values else getattr(data, name, None)
+        if param.kind == param.VAR_POSITIONAL:
+            # e.g. *args: extend positional args and mark that *args is now seen
+            positional_args.extend(value or [])
+            seen_var_positional = True
+        elif param.kind == param.VAR_KEYWORD:
+            # e.g. **kwargs handling
+            var_keyword_values = value or {}
+            self._raise_on_var_keyword_collisions(name, var_keyword_values)
+            keyword_args.update(var_keyword_values)
+        elif param.kind in (param.POSITIONAL_ONLY, param.POSITIONAL_OR_KEYWORD):
+            # Before *args, add to positional args. After *args, add to keyword args.
+            if not seen_var_positional:
+                positional_args.append(value)
+            else:
+                keyword_args[name] = value
+        else:
+            # For KEYWORD_ONLY parameters, always use keyword args.
+            keyword_args[name] = value
+    return positional_args, keyword_args
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.function_schema.FuncDocumentation" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">FuncDocumentation</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Chứa siêu dữ liệu về hàm Python, được trích xuất từ ​​chuỗi tài liệu của nó.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/function_schema.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class FuncDocumentation:
+    """Contains metadata about a Python function, extracted from its docstring."""
+
+    name: str
+    """The name of the function, via `__name__`."""
+    description: str | None
+    """The description of the function, derived from the docstring."""
+    param_descriptions: dict[str, str] | None
+    """The parameter descriptions of the function, derived from the docstring."""
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.function_schema.FuncDocumentation.name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tên</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>name: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tên của hàm, thông qua <code>__name__</code>.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.function_schema.FuncDocumentation.description" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">mô tả</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>description: str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mô tả hàm, bắt nguồn từ chuỗi tài liệu.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.function_schema.FuncDocumentation.param_descriptions" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">param_descriptions</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>param_descriptions: dict[str, str] | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Các mô tả tham số của hàm, bắt nguồn từ chuỗi tài liệu.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.function_schema.generate_func_documentation" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">generate_func_documentation</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>generate_func_documentation(
+    func: Callable[..., Any],
+    style: DocstringStyle | None = None,
+) -&gt; FuncDocumentation
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trích xuất siêu dữ liệu từ chuỗi tài liệu hàm, để chuẩn bị gửi nó tới LLM dưới dạng công cụ.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>func</code>
+            </td>
+            <td>
+                  <code>Callable[..., Any]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Chức năng trích xuất tài liệu từ.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>style</code>
+            </td>
+            <td>
+                  <code>DocstringStyle | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Kiểu của chuỗi tài liệu được sử dụng để phân tích cú pháp. Nếu không được cung cấp, chúng tôi sẽ cố gắng tự động phát hiện kiểu đó.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="#agents.function_schema.FuncDocumentation">FuncDocumentation</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đối tượng FuncDocumentation chứa tên, mô tả và tham số của hàm</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="#agents.function_schema.FuncDocumentation">FuncDocumentation</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>descriptions.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/function_schema.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def generate_func_documentation(
+    func: Callable[..., Any], style: DocstringStyle | None = None
+) -&gt; FuncDocumentation:
+    """
+    Extracts metadata from a function docstring, in preparation for sending it to an LLM as a tool.
+
+    Args:
+        func: The function to extract documentation from.
+        style: The style of the docstring to use for parsing. If not provided, we will attempt to
+            auto-detect the style.
+
+    Returns:
+        A FuncDocumentation object containing the function's name, description, and parameter
+        descriptions.
+    """
+    name = func.__name__
+    doc = inspect.getdoc(func)
+    if not doc:
+        return FuncDocumentation(name=name, description=None, param_descriptions=None)
+
+    # Resolve the style against the original docstring before any normalization.
+    resolved_style = style or _detect_docstring_style(doc)
+    if resolved_style == "google":
+        doc = _ensure_blank_line_before_google_sections(doc)
+
+    with _suppress_griffe_logging():
+        # Griffe runs cleandoc again. A leading newline keeps the already-cleaned first
+        # line in its indentation calculation, preserving an initial Args: section's body.
+        docstring = Docstring("\n" + doc, lineno=1, parser=resolved_style)
+        parsed = docstring.parse()
+
+    description: str | None = next(
+        (section.value for section in parsed if section.kind == DocstringSectionKind.text), None
+    )
+
+    param_descriptions: dict[str, str] = {
+        # Google and NumPy style docstrings write variadic parameters with their
+        # stars ("*args:", "**kwargs:") and griffe returns those names verbatim.
+        # Strip the stars so lookups by the signature parameter name succeed.
+        param.name.lstrip("*"): param.description
+        for section in parsed
+        if section.kind == DocstringSectionKind.parameters
+        for param in section.value
+    }
+
+    return FuncDocumentation(
+        name=func.__name__,
+        description=description,
+        param_descriptions=param_descriptions or None,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.function_schema.function_schema" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">function_schema</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>function_schema(
+    func: Callable[..., Any],
+    docstring_style: DocstringStyle | None = None,
+    name_override: str | None = None,
+    description_override: str | None = None,
+    use_docstring_info: bool = True,
+    strict_json_schema: bool = True,
+) -&gt; FuncSchema
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đưa ra một hàm Python, trích xuất <code>FuncSchema</code> từ nó, ghi lại tên, mô tả, mô tả tham số và siêu dữ liệu khác.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>func</code>
+            </td>
+            <td>
+                  <code>Callable[..., Any]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Hàm trích xuất lược đồ từ đó.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>docstring_style</code>
+            </td>
+            <td>
+                  <code>DocstringStyle | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Kiểu của chuỗi tài liệu được sử dụng để phân tích cú pháp. Nếu không được cung cấp, chúng tôi sẽ cố gắng tự động phát hiện kiểu đó.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>name_override</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu được cung cấp, hãy sử dụng tên này thay vì <code>__name__</code> của hàm.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>description_override</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu được cung cấp, hãy sử dụng mô tả này thay vì mô tả bắt nguồn từ chuỗi tài liệu.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>use_docstring_info</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu Đúng, hãy sử dụng chuỗi tài liệu để tạo mô tả và mô tả tham số.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>strict_json_schema</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Lược đồ JSON có ở chế độ nghiêm ngặt hay không. Nếu Đúng, chúng tôi sẽ đảm bảo rằng lược đồ tuân thủ tiêu chuẩn "nghiêm ngặt" mà API OpenAI yêu cầu. Chúng tôi <strong>mạnh mẽ</strong> khuyên bạn nên đặt giá trị này thành True vì nó làm tăng khả năng LLM tạo ra dữ liệu đầu vào JSON chính xác.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="#agents.function_schema.FuncSchema">FuncSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đối tượng <code>FuncSchema</code> chứa tên hàm, mô tả, mô tả tham số,</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="#agents.function_schema.FuncSchema">FuncSchema</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>và siêu dữ liệu khác.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/function_schema.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def function_schema(
+    func: Callable[..., Any],
+    docstring_style: DocstringStyle | None = None,
+    name_override: str | None = None,
+    description_override: str | None = None,
+    use_docstring_info: bool = True,
+    strict_json_schema: bool = True,
+) -&gt; FuncSchema:
+    """
+    Given a Python function, extracts a `FuncSchema` from it, capturing the name, description,
+    parameter descriptions, and other metadata.
+
+    Args:
+        func: The function to extract the schema from.
+        docstring_style: The style of the docstring to use for parsing. If not provided, we will
+            attempt to auto-detect the style.
+        name_override: If provided, use this name instead of the function's `__name__`.
+        description_override: If provided, use this description instead of the one derived from the
+            docstring.
+        use_docstring_info: If True, uses the docstring to generate the description and parameter
+            descriptions.
+        strict_json_schema: Whether the JSON schema is in strict mode. If True, we'll ensure that
+            the schema adheres to the "strict" standard the OpenAI API expects. We **strongly**
+            recommend setting this to True, as it increases the likelihood of the LLM producing
+            correct JSON input.
+
+    Returns:
+        A `FuncSchema` object containing the function's name, description, parameter descriptions,
+        and other metadata.
+    """
+
+    return _build_function_schema(
+        func,
+        docstring_style,
+        name_override,
+        description_override,
+        use_docstring_info,
+        strict_json_schema,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/function_schema/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/function_schema/">Bản nguồn đã dùng</a> · <a href="../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../ref/agent_output/"><small>← Trang trước</small>Kiểu đầu ra của agent</a><a href="../../ref/models/interface/"><small>Trang tiếp →</small>Giao diện Model</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

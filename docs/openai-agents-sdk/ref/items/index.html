@@ -1,0 +1,4840 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Các mục của một lần chạy · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Đừng xem lịch sử như một trang văn bản duy nhất. Một mục có thể là thông điệp, một mục khác là yêu cầu gọi công cụ hoặc dữ liệu công cụ trả về.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../tai-lieu/">Tài liệu</a> / <a href="../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent · 72 / 135</p><h1 id="items">Các mục của một lần chạy</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../muc-luc/#extensions">Extensions</a><a href="../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Đừng xem lịch sử như một trang văn bản duy nhất. Một mục có thể là thông điệp, một mục khác là yêu cầu gọi công cụ hoặc dữ liệu công cụ trả về.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.items"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.items.TResponse" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">Phản hồi</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>TResponse = Response
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Bí danh loại cho loại Phản hồi từ SDK OpenAI.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.items.TResponseInputItem" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">TResponseInputItem</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>TResponseInputItem = ResponseInputItemParam
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Bí danh loại cho loại ResponseInputItemParam từ SDK OpenAI.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.items.TResponseOutputItem" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">TResponseOutputItem</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>TResponseOutputItem = ResponseOutputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Bí danh loại cho loại ResponseOutputItem từ SDK OpenAI.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.items.TResponseStreamEvent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">TResponseStreamEvent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>TResponseStreamEvent = ResponseStreamEvent
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Bí danh loại cho loại ResponseStreamEvent từ SDK OpenAI.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.items.ToolCallItemTypes" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">ToolCallItemTypes</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>ToolCallItemTypes: TypeAlias = (
+    ResponseFunctionToolCall
+    | ResponseComputerToolCall
+    | ResponseFileSearchToolCall
+    | ResponseFunctionWebSearch
+    | McpCall
+    | ResponseCodeInterpreterToolCall
+    | ImageGenerationCall
+    | LocalShellCall
+    | Program
+    | dict[str, Any]
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Một loại đại diện cho một mục gọi công cụ.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.items.RunItem" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">RunItem</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>RunItem: TypeAlias = (
+    InputItem
+    | MessageOutputItem
+    | ToolSearchCallItem
+    | ToolSearchOutputItem
+    | HandoffCallItem
+    | HandoffOutputItem
+    | ToolCallItem
+    | ToolCallOutputItem
+    | ReasoningItem
+    | MCPListToolsItem
+    | MCPApprovalRequestItem
+    | MCPApprovalResponseItem
+    | CompactionItem
+    | ToolApprovalItem
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Một mục được tạo bởi một agent.</p>
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.items.RunItemBase" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RunItemBase</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Căn cứ: <code>Generic[T]</code>, <code>ABC</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RunItemBase(Generic[T], abc.ABC):
+    agent: Agent[Any]
+    """The agent whose run caused this item to be generated."""
+
+    raw_item: T
+    """The raw Responses item from the run. This will always be either an output item (i.e.
+    `openai.types.responses.ResponseOutputItem` or an input item
+    (i.e. `openai.types.responses.ResponseInputItemParam`).
+    """
+
+    _agent_ref: weakref.ReferenceType[Agent[Any]] | None = field(
+        init=False,
+        repr=False,
+        default=None,
+    )
+
+    def __post_init__(self) -&gt; None:
+        # Store a weak reference so we can release the strong reference later if desired.
+        self._agent_ref = weakref.ref(self.agent)
+
+    def __getattribute__(self, name: str) -&gt; Any:
+        if name == "agent":
+            return self._get_agent_via_weakref("agent", "_agent_ref")
+        return super().__getattribute__(name)
+
+    def release_agent(self) -&gt; None:
+        """Release the strong reference to the agent while keeping a weak reference."""
+        if "agent" not in self.__dict__:
+            return
+        agent = self.__dict__["agent"]
+        if agent is None:
+            return
+        self._agent_ref = weakref.ref(agent) if agent is not None else None
+        # Set to None instead of deleting so dataclass repr/asdict keep working.
+        self.__dict__["agent"] = None
+
+    def _get_agent_via_weakref(self, attr_name: str, ref_name: str) -&gt; Any:
+        # Preserve the dataclass field so repr/asdict still read it, but lazily resolve the weakref
+        # when the stored value is None (meaning release_agent already dropped the strong ref).
+        # If the attribute was never overridden we fall back to the default descriptor chain.
+        data = object.__getattribute__(self, "__dict__")
+        value = data.get(attr_name, _MISSING_ATTR_SENTINEL)
+        if value is _MISSING_ATTR_SENTINEL:
+            return object.__getattribute__(self, attr_name)
+        if value is not None:
+            return value
+        ref = object.__getattribute__(self, ref_name)
+        if ref is not None:
+            agent = ref()
+            if agent is not None:
+                return agent
+        return None
+
+    def to_input_item(self) -&gt; TResponseInputItem:
+        """Converts this item into an input item suitable for passing to the model."""
+        return _output_item_to_input_item(self.raw_item)
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.RunItemBase.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent có hoạt động khiến mục này được tạo ra.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.RunItemBase.raw_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">raw_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raw_item: T
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mục Phản hồi thô từ quá trình chạy. Đây sẽ luôn là mục đầu ra (tức là <code>openai.types.responses.ResponseOutputItem</code> hoặc mục đầu vào (tức là <code>openai.types.responses.ResponseInputItemParam</code>).</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.RunItemBase.release_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">release_agent</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>release_agent() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải phóng tham chiếu mạnh cho agent trong khi vẫn giữ tham chiếu yếu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def release_agent(self) -&gt; None:
+    """Release the strong reference to the agent while keeping a weak reference."""
+    if "agent" not in self.__dict__:
+        return
+    agent = self.__dict__["agent"]
+    if agent is None:
+        return
+    self._agent_ref = weakref.ref(agent) if agent is not None else None
+    # Set to None instead of deleting so dataclass repr/asdict keep working.
+    self.__dict__["agent"] = None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.RunItemBase.to_input_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_input_item</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_input_item() -&gt; TResponseInputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi mục này thành mục đầu vào phù hợp để chuyển sang mô hình.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_input_item(self) -&gt; TResponseInputItem:
+    """Converts this item into an input item suitable for passing to the model."""
+    return _output_item_to_input_item(self.raw_item)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.items.InputItem" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">InputItem</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.items.RunItemBase">RunItemBase</a>[<a class="autorefs autorefs-internal" href="#agents.items.TResponseInputItem">TResponseInputItem</a>]</code></p>
+
+
+
+        <p>Thể hiện đầu vào được thừa nhận trong khi tiếp tục chạy.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class InputItem(RunItemBase[TResponseInputItem]):
+    """Represents input admitted while resuming a run."""
+
+    raw_item: TResponseInputItem
+    """The normalized input item admitted before the next model call."""
+
+    type: Literal["input_item"] = "input_item"
+
+    input_id: str = field(default_factory=lambda: uuid4().hex)
+    """A durable occurrence identifier used for exactly-once conversation tracking."""
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.InputItem.raw_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">raw_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raw_item: TResponseInputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mục đầu vào chuẩn hóa được thừa nhận trước lệnh gọi mô hình tiếp theo.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.InputItem.input_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">input_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>input_id: str = field(default_factory=lambda: hex)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mã định danh lần xuất hiện lâu dài được sử dụng để theo dõi cuộc trò chuyện chính xác một lần.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.InputItem.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent có hoạt động khiến mục này được tạo ra.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.InputItem.release_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">release_agent</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>release_agent() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải phóng tham chiếu mạnh cho agent trong khi vẫn giữ tham chiếu yếu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def release_agent(self) -&gt; None:
+    """Release the strong reference to the agent while keeping a weak reference."""
+    if "agent" not in self.__dict__:
+        return
+    agent = self.__dict__["agent"]
+    if agent is None:
+        return
+    self._agent_ref = weakref.ref(agent) if agent is not None else None
+    # Set to None instead of deleting so dataclass repr/asdict keep working.
+    self.__dict__["agent"] = None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.InputItem.to_input_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_input_item</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_input_item() -&gt; TResponseInputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi mục này thành mục đầu vào phù hợp để chuyển sang mô hình.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_input_item(self) -&gt; TResponseInputItem:
+    """Converts this item into an input item suitable for passing to the model."""
+    return _output_item_to_input_item(self.raw_item)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.items.MessageOutputItem" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">MessageOutputItem</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.items.RunItemBase">RunItemBase</a>[<span title="openai.types.responses.ResponseOutputMessage">ResponseOutputMessage</span>]</code></p>
+
+
+
+        <p>Đại diện cho một tin nhắn từ LLM.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class MessageOutputItem(RunItemBase[ResponseOutputMessage]):
+    """Represents a message from the LLM."""
+
+    raw_item: ResponseOutputMessage
+    """The raw response output message."""
+
+    type: Literal["message_output_item"] = "message_output_item"
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.MessageOutputItem.raw_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">raw_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raw_item: ResponseOutputMessage
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông báo đầu ra phản hồi thô.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.MessageOutputItem.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent có hoạt động khiến mục này được tạo ra.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.MessageOutputItem.release_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">release_agent</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>release_agent() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải phóng tham chiếu mạnh cho agent trong khi vẫn giữ tham chiếu yếu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def release_agent(self) -&gt; None:
+    """Release the strong reference to the agent while keeping a weak reference."""
+    if "agent" not in self.__dict__:
+        return
+    agent = self.__dict__["agent"]
+    if agent is None:
+        return
+    self._agent_ref = weakref.ref(agent) if agent is not None else None
+    # Set to None instead of deleting so dataclass repr/asdict keep working.
+    self.__dict__["agent"] = None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.MessageOutputItem.to_input_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_input_item</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_input_item() -&gt; TResponseInputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi mục này thành mục đầu vào phù hợp để chuyển sang mô hình.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_input_item(self) -&gt; TResponseInputItem:
+    """Converts this item into an input item suitable for passing to the model."""
+    return _output_item_to_input_item(self.raw_item)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.items.ToolSearchCallItem" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ToolSearchCallItem</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.items.RunItemBase">RunItemBase</a>[<span title="agents.items.ToolSearchCallRawItem">ToolSearchCallRawItem</span>]</code></p>
+
+
+
+        <p>Thể hiện yêu cầu tìm kiếm công cụ Responses API do mô hình phát ra.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class ToolSearchCallItem(RunItemBase[ToolSearchCallRawItem]):
+    """Represents a Responses API tool search request emitted by the model."""
+
+    raw_item: ToolSearchCallRawItem
+    """The raw tool search call item, preserving partial dict snapshots when needed."""
+
+    type: Literal["tool_search_call_item"] = "tool_search_call_item"
+
+    def to_input_item(self) -&gt; TResponseInputItem:
+        """Convert the tool search call into a replayable Responses input item."""
+        return _tool_search_item_to_input_item(self.raw_item)
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolSearchCallItem.raw_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">raw_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raw_item: ToolSearchCallRawItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mục cuộc gọi tìm kiếm công cụ thô, lưu giữ ảnh chụp nhanh một phần khi cần.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolSearchCallItem.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent có hoạt động khiến mục này được tạo ra.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ToolSearchCallItem.to_input_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_input_item</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_input_item() -&gt; TResponseInputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi lệnh gọi tìm kiếm công cụ thành mục đầu vào Phản hồi có thể phát lại.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_input_item(self) -&gt; TResponseInputItem:
+    """Convert the tool search call into a replayable Responses input item."""
+    return _tool_search_item_to_input_item(self.raw_item)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ToolSearchCallItem.release_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">release_agent</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>release_agent() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải phóng tham chiếu mạnh cho agent trong khi vẫn giữ tham chiếu yếu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def release_agent(self) -&gt; None:
+    """Release the strong reference to the agent while keeping a weak reference."""
+    if "agent" not in self.__dict__:
+        return
+    agent = self.__dict__["agent"]
+    if agent is None:
+        return
+    self._agent_ref = weakref.ref(agent) if agent is not None else None
+    # Set to None instead of deleting so dataclass repr/asdict keep working.
+    self.__dict__["agent"] = None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.items.ToolSearchOutputItem" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ToolSearchOutputItem</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.items.RunItemBase">RunItemBase</a>[<span title="agents.items.ToolSearchOutputRawItem">ToolSearchOutputRawItem</span>]</code></p>
+
+
+
+        <p>Thể hiện đầu ra của tìm kiếm công cụ Responses API.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class ToolSearchOutputItem(RunItemBase[ToolSearchOutputRawItem]):
+    """Represents the output of a Responses API tool search."""
+
+    raw_item: ToolSearchOutputRawItem
+    """The raw tool search output item, preserving partial dict snapshots when needed."""
+
+    type: Literal["tool_search_output_item"] = "tool_search_output_item"
+
+    def to_input_item(self) -&gt; TResponseInputItem:
+        """Convert the tool search output into a replayable Responses input item."""
+        return _tool_search_item_to_input_item(self.raw_item)
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolSearchOutputItem.raw_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">raw_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raw_item: ToolSearchOutputRawItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mục đầu ra tìm kiếm của công cụ thô, lưu giữ ảnh chụp nhanh một phần khi cần.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolSearchOutputItem.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent có hoạt động khiến mục này được tạo ra.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ToolSearchOutputItem.to_input_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_input_item</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_input_item() -&gt; TResponseInputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi đầu ra tìm kiếm của công cụ thành mục đầu vào Phản hồi có thể phát lại.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_input_item(self) -&gt; TResponseInputItem:
+    """Convert the tool search output into a replayable Responses input item."""
+    return _tool_search_item_to_input_item(self.raw_item)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ToolSearchOutputItem.release_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">release_agent</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>release_agent() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải phóng tham chiếu mạnh cho agent trong khi vẫn giữ tham chiếu yếu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def release_agent(self) -&gt; None:
+    """Release the strong reference to the agent while keeping a weak reference."""
+    if "agent" not in self.__dict__:
+        return
+    agent = self.__dict__["agent"]
+    if agent is None:
+        return
+    self._agent_ref = weakref.ref(agent) if agent is not None else None
+    # Set to None instead of deleting so dataclass repr/asdict keep working.
+    self.__dict__["agent"] = None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.items.HandoffCallItem" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">HandoffCallItem</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.items.RunItemBase">RunItemBase</a>[<span title="openai.types.responses.ResponseFunctionToolCall">ResponseFunctionToolCall</span>]</code></p>
+
+
+
+        <p>Thể hiện lời kêu gọi công cụ chuyển giao từ agent này sang agent khác.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class HandoffCallItem(RunItemBase[ResponseFunctionToolCall]):
+    """Represents a tool call for a handoff from one agent to another."""
+
+    raw_item: ResponseFunctionToolCall
+    """The raw response function tool call that represents the handoff."""
+
+    type: Literal["handoff_call_item"] = "handoff_call_item"
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.HandoffCallItem.raw_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">raw_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raw_item: ResponseFunctionToolCall
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lệnh gọi công cụ hàm phản hồi thô đại diện cho quá trình chuyển giao.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.HandoffCallItem.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent có hoạt động khiến mục này được tạo ra.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.HandoffCallItem.release_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">release_agent</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>release_agent() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải phóng tham chiếu mạnh cho agent trong khi vẫn giữ tham chiếu yếu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def release_agent(self) -&gt; None:
+    """Release the strong reference to the agent while keeping a weak reference."""
+    if "agent" not in self.__dict__:
+        return
+    agent = self.__dict__["agent"]
+    if agent is None:
+        return
+    self._agent_ref = weakref.ref(agent) if agent is not None else None
+    # Set to None instead of deleting so dataclass repr/asdict keep working.
+    self.__dict__["agent"] = None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.HandoffCallItem.to_input_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_input_item</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_input_item() -&gt; TResponseInputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi mục này thành mục đầu vào phù hợp để chuyển sang mô hình.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_input_item(self) -&gt; TResponseInputItem:
+    """Converts this item into an input item suitable for passing to the model."""
+    return _output_item_to_input_item(self.raw_item)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.items.HandoffOutputItem" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">HandoffOutputItem</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.items.RunItemBase">RunItemBase</a>[<a class="autorefs autorefs-internal" href="#agents.items.TResponseInputItem">TResponseInputItem</a>]</code></p>
+
+
+
+        <p>Đại diện cho đầu ra của một chuyển giao.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class HandoffOutputItem(RunItemBase[TResponseInputItem]):
+    """Represents the output of a handoff."""
+
+    raw_item: TResponseInputItem
+    """The raw input item that represents the handoff taking place."""
+
+    source_agent: Agent[Any]
+    """The agent that made the handoff."""
+
+    target_agent: Agent[Any]
+    """The agent that is being handed off to."""
+
+    type: Literal["handoff_output_item"] = "handoff_output_item"
+
+    _source_agent_ref: weakref.ReferenceType[Agent[Any]] | None = field(
+        init=False,
+        repr=False,
+        default=None,
+    )
+    _target_agent_ref: weakref.ReferenceType[Agent[Any]] | None = field(
+        init=False,
+        repr=False,
+        default=None,
+    )
+
+    def __post_init__(self) -&gt; None:
+        super().__post_init__()
+        # Maintain weak references so downstream code can release the strong references when safe.
+        self._source_agent_ref = weakref.ref(self.source_agent)
+        self._target_agent_ref = weakref.ref(self.target_agent)
+
+    def __getattribute__(self, name: str) -&gt; Any:
+        if name == "source_agent":
+            # Provide lazy weakref access like the base `agent` field so HandoffOutputItem
+            # callers keep seeing the original agent until GC occurs.
+            return self._get_agent_via_weakref("source_agent", "_source_agent_ref")
+        if name == "target_agent":
+            # Same as above but for the target of the handoff.
+            return self._get_agent_via_weakref("target_agent", "_target_agent_ref")
+        return super().__getattribute__(name)
+
+    def release_agent(self) -&gt; None:
+        super().release_agent()
+        if "source_agent" in self.__dict__:
+            source_agent = self.__dict__["source_agent"]
+            if source_agent is not None:
+                self._source_agent_ref = weakref.ref(source_agent)
+            # Preserve dataclass fields for repr/asdict while dropping strong refs.
+            self.__dict__["source_agent"] = None
+        if "target_agent" in self.__dict__:
+            target_agent = self.__dict__["target_agent"]
+            if target_agent is not None:
+                self._target_agent_ref = weakref.ref(target_agent)
+            # Preserve dataclass fields for repr/asdict while dropping strong refs.
+            self.__dict__["target_agent"] = None
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.HandoffOutputItem.raw_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">raw_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raw_item: TResponseInputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mục đầu vào thô đại diện cho quá trình chuyển giao đang diễn ra.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.HandoffOutputItem.source_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">source_agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>source_agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Người đại diện đã thực hiện việc chuyển giao.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.HandoffOutputItem.target_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">target_agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>target_agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Các agent đang được chuyển giao cho.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.HandoffOutputItem.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent có hoạt động khiến mục này được tạo ra.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.HandoffOutputItem.to_input_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_input_item</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_input_item() -&gt; TResponseInputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi mục này thành mục đầu vào phù hợp để chuyển sang mô hình.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_input_item(self) -&gt; TResponseInputItem:
+    """Converts this item into an input item suitable for passing to the model."""
+    return _output_item_to_input_item(self.raw_item)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.items.ToolCallItem" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ToolCallItem</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.items.RunItemBase">RunItemBase</a>[<span title="typing.Any">Any</span>]</code></p>
+
+
+
+        <p>Đại diện cho một cuộc gọi công cụ, ví dụ: một cuộc gọi chức năng hoặc cuộc gọi hành động máy tính.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class ToolCallItem(RunItemBase[Any]):
+    """Represents a tool call e.g. a function call or computer action call."""
+
+    raw_item: ToolCallItemTypes
+    """The raw tool call item."""
+
+    type: Literal["tool_call_item"] = "tool_call_item"
+
+    description: str | None = None
+    """Optional tool description if known at item creation time."""
+
+    title: str | None = None
+    """Optional short display label if known at item creation time."""
+
+    tool_origin: ToolOrigin | None = None
+    """Optional metadata describing the source of a function-tool-backed item."""
+
+    _resolved_tool_name: str | None = field(default=None, kw_only=True, repr=False)
+    """SDK-resolved tool name when the provider payload does not carry one."""
+
+    @property
+    def tool_name(self) -&gt; str | None:
+        """Return the tool name from the raw item, if available."""
+        if self._resolved_tool_name is not None:
+            return self._resolved_tool_name
+        if isinstance(self.raw_item, dict):
+            return self.raw_item.get("name")
+        return getattr(self.raw_item, "name", None)
+
+    @property
+    def call_id(self) -&gt; str | None:
+        """Return the call identifier from the raw item, if available."""
+        if isinstance(self.raw_item, dict):
+            return self.raw_item.get("call_id") or self.raw_item.get("id")
+        return getattr(self.raw_item, "call_id", None) or getattr(self.raw_item, "id", None)
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolCallItem.raw_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">raw_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raw_item: ToolCallItemTypes
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mục gọi công cụ thô.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolCallItem.description" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">mô tả</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>description: str | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mô tả công cụ tùy chọn nếu biết tại thời điểm tạo vật phẩm.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolCallItem.title" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tiêu đề</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>title: str | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Nhãn hiển thị ngắn tùy chọn nếu biết tại thời điểm tạo vật phẩm.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolCallItem.tool_origin" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_origin</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_origin: ToolOrigin | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Siêu dữ liệu tùy chọn mô tả nguồn của mục được hỗ trợ bởi công cụ chức năng.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolCallItem.tool_name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_name</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_name: str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về tên công cụ từ mục thô, nếu có.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolCallItem.call_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">call_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>call_id: str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về mã định danh cuộc gọi từ mục thô, nếu có.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolCallItem.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent có hoạt động khiến mục này được tạo ra.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ToolCallItem.release_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">release_agent</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>release_agent() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải phóng tham chiếu mạnh cho agent trong khi vẫn giữ tham chiếu yếu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def release_agent(self) -&gt; None:
+    """Release the strong reference to the agent while keeping a weak reference."""
+    if "agent" not in self.__dict__:
+        return
+    agent = self.__dict__["agent"]
+    if agent is None:
+        return
+    self._agent_ref = weakref.ref(agent) if agent is not None else None
+    # Set to None instead of deleting so dataclass repr/asdict keep working.
+    self.__dict__["agent"] = None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ToolCallItem.to_input_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_input_item</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_input_item() -&gt; TResponseInputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi mục này thành mục đầu vào phù hợp để chuyển sang mô hình.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_input_item(self) -&gt; TResponseInputItem:
+    """Converts this item into an input item suitable for passing to the model."""
+    return _output_item_to_input_item(self.raw_item)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.items.ToolCallOutputItem" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ToolCallOutputItem</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.items.RunItemBase">RunItemBase</a>[<span title="typing.Any">Any</span>]</code></p>
+
+
+
+        <p>Đại diện cho đầu ra của một lệnh gọi công cụ.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class ToolCallOutputItem(RunItemBase[Any]):
+    """Represents the output of a tool call."""
+
+    raw_item: ToolCallOutputTypes
+    """The raw item from the model."""
+
+    output: Any
+    """The output of the tool call. This is whatever the tool call returned; the `raw_item`
+    contains a string representation of the output.
+    """
+
+    type: Literal["tool_call_output_item"] = "tool_call_output_item"
+
+    tool_origin: ToolOrigin | None = None
+    """Optional metadata describing the source of a function-tool-backed item."""
+
+    custom_data: dict[str, Any] | None = None
+    """SDK-only custom data attached to this tool output.
+
+    This data is not part of ``raw_item`` and is not sent back to the model when the output item is
+    replayed as input. On a failed run, unfinished custom-data extraction may leave this unset.
+    """
+
+    @property
+    def call_id(self) -&gt; str | None:
+        """Return the call identifier from the raw item, if available."""
+        if isinstance(self.raw_item, dict):
+            cid = self.raw_item.get("call_id") or self.raw_item.get("id")
+            return str(cid) if cid is not None else None
+        return getattr(self.raw_item, "call_id", None) or getattr(self.raw_item, "id", None)
+
+    def to_input_item(self) -&gt; TResponseInputItem:
+        """Converts the tool output into an input item for the next model turn.
+
+        Hosted tool outputs (e.g. shell/apply_patch) carry a `status` field for the SDK's
+        book-keeping, but the Responses API does not yet accept that parameter. Strip it from the
+        payload we send back to the model while keeping the original raw item intact.
+        """
+
+        if isinstance(self.raw_item, dict):
+            payload = dict(self.raw_item)
+            payload_type = payload.get("type")
+            if payload_type == "shell_call_output":
+                payload = dict(payload)
+                payload.pop("status", None)
+                payload.pop("shell_output", None)
+                payload.pop("provider_data", None)
+                outputs = payload.get("output")
+                if isinstance(outputs, list):
+                    for entry in outputs:
+                        if not isinstance(entry, dict):
+                            continue
+                        outcome = entry.get("outcome")
+                        if isinstance(outcome, dict):
+                            if outcome.get("type") == "exit":
+                                entry["outcome"] = outcome
+            return _output_item_to_input_item(payload)
+
+        return super().to_input_item()
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolCallOutputItem.raw_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">raw_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raw_item: ToolCallOutputTypes
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Các mặt hàng thô từ mô hình.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolCallOutputItem.output" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">đầu ra</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>output: Any
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đầu ra của lệnh gọi công cụ. Đây là bất cứ điều gì mà lệnh gọi công cụ trả về; <code>raw_item</code> chứa biểu diễn chuỗi của đầu ra.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolCallOutputItem.tool_origin" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_origin</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_origin: ToolOrigin | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Siêu dữ liệu tùy chọn mô tả nguồn của mục được hỗ trợ bởi công cụ chức năng.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolCallOutputItem.custom_data" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">custom_data</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>custom_data: dict[str, Any] | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Dữ liệu tùy chỉnh chỉ SDK được đính kèm với đầu ra của công cụ này.</p>
+<p>Dữ liệu này không phải là một phần của <code>raw_item</code> và không được gửi trở lại mô hình khi mục đầu ra được phát lại làm đầu vào. Khi chạy không thành công, việc trích xuất dữ liệu tùy chỉnh chưa hoàn tất có thể không được đặt.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolCallOutputItem.call_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">call_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>call_id: str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về mã định danh cuộc gọi từ mục thô, nếu có.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolCallOutputItem.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent có hoạt động khiến mục này được tạo ra.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ToolCallOutputItem.to_input_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_input_item</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_input_item() -&gt; TResponseInputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi đầu ra của dao thành mục đầu vào cho lượt mô hình tiếp theo.</p>
+<p>Đầu ra của công cụ được lưu trữ (ví dụ: shell/apply_patch) mang trường <code>status</code> để ghi sổ của SDK, nhưng Responses API chưa chấp nhận tham số đó. Tách nó khỏi tải trọng mà chúng tôi gửi lại cho mô hình trong khi vẫn giữ nguyên mục thô ban đầu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_input_item(self) -&gt; TResponseInputItem:
+    """Converts the tool output into an input item for the next model turn.
+
+    Hosted tool outputs (e.g. shell/apply_patch) carry a `status` field for the SDK's
+    book-keeping, but the Responses API does not yet accept that parameter. Strip it from the
+    payload we send back to the model while keeping the original raw item intact.
+    """
+
+    if isinstance(self.raw_item, dict):
+        payload = dict(self.raw_item)
+        payload_type = payload.get("type")
+        if payload_type == "shell_call_output":
+            payload = dict(payload)
+            payload.pop("status", None)
+            payload.pop("shell_output", None)
+            payload.pop("provider_data", None)
+            outputs = payload.get("output")
+            if isinstance(outputs, list):
+                for entry in outputs:
+                    if not isinstance(entry, dict):
+                        continue
+                    outcome = entry.get("outcome")
+                    if isinstance(outcome, dict):
+                        if outcome.get("type") == "exit":
+                            entry["outcome"] = outcome
+        return _output_item_to_input_item(payload)
+
+    return super().to_input_item()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ToolCallOutputItem.release_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">release_agent</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>release_agent() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải phóng tham chiếu mạnh cho agent trong khi vẫn giữ tham chiếu yếu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def release_agent(self) -&gt; None:
+    """Release the strong reference to the agent while keeping a weak reference."""
+    if "agent" not in self.__dict__:
+        return
+    agent = self.__dict__["agent"]
+    if agent is None:
+        return
+    self._agent_ref = weakref.ref(agent) if agent is not None else None
+    # Set to None instead of deleting so dataclass repr/asdict keep working.
+    self.__dict__["agent"] = None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.items.ReasoningItem" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ReasoningItem</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.items.RunItemBase">RunItemBase</a>[<span title="openai.types.responses.response_reasoning_item.ResponseReasoningItem">ResponseReasoningItem</span>]</code></p>
+
+
+
+        <p>Đại diện cho một mục lý luận.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class ReasoningItem(RunItemBase[ResponseReasoningItem]):
+    """Represents a reasoning item."""
+
+    raw_item: ResponseReasoningItem
+    """The raw reasoning item."""
+
+    type: Literal["reasoning_item"] = "reasoning_item"
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ReasoningItem.raw_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">raw_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raw_item: ResponseReasoningItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mục lý luận thô.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ReasoningItem.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent có hoạt động khiến mục này được tạo ra.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ReasoningItem.release_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">release_agent</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>release_agent() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải phóng tham chiếu mạnh cho agent trong khi vẫn giữ tham chiếu yếu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def release_agent(self) -&gt; None:
+    """Release the strong reference to the agent while keeping a weak reference."""
+    if "agent" not in self.__dict__:
+        return
+    agent = self.__dict__["agent"]
+    if agent is None:
+        return
+    self._agent_ref = weakref.ref(agent) if agent is not None else None
+    # Set to None instead of deleting so dataclass repr/asdict keep working.
+    self.__dict__["agent"] = None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ReasoningItem.to_input_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_input_item</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_input_item() -&gt; TResponseInputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi mục này thành mục đầu vào phù hợp để chuyển sang mô hình.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_input_item(self) -&gt; TResponseInputItem:
+    """Converts this item into an input item suitable for passing to the model."""
+    return _output_item_to_input_item(self.raw_item)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.items.MCPListToolsItem" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">MCPListToolsItem</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.items.RunItemBase">RunItemBase</a>[<span title="openai.types.responses.response_output_item.McpListTools">McpListTools</span>]</code></p>
+
+
+
+        <p>Thể hiện cuộc gọi đến máy chủ MCP để liệt kê các công cụ.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class MCPListToolsItem(RunItemBase[McpListTools]):
+    """Represents a call to an MCP server to list tools."""
+
+    raw_item: McpListTools
+    """The raw MCP list tools call."""
+
+    type: Literal["mcp_list_tools_item"] = "mcp_list_tools_item"
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.MCPListToolsItem.raw_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">raw_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raw_item: McpListTools
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lệnh gọi công cụ danh sách MCP thô.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.MCPListToolsItem.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent có hoạt động khiến mục này được tạo ra.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.MCPListToolsItem.release_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">release_agent</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>release_agent() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải phóng tham chiếu mạnh cho agent trong khi vẫn giữ tham chiếu yếu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def release_agent(self) -&gt; None:
+    """Release the strong reference to the agent while keeping a weak reference."""
+    if "agent" not in self.__dict__:
+        return
+    agent = self.__dict__["agent"]
+    if agent is None:
+        return
+    self._agent_ref = weakref.ref(agent) if agent is not None else None
+    # Set to None instead of deleting so dataclass repr/asdict keep working.
+    self.__dict__["agent"] = None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.MCPListToolsItem.to_input_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_input_item</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_input_item() -&gt; TResponseInputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi mục này thành mục đầu vào phù hợp để chuyển sang mô hình.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_input_item(self) -&gt; TResponseInputItem:
+    """Converts this item into an input item suitable for passing to the model."""
+    return _output_item_to_input_item(self.raw_item)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.items.MCPApprovalRequestItem" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">MCPApprovalRequestItem</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.items.RunItemBase">RunItemBase</a>[<span title="openai.types.responses.response_output_item.McpApprovalRequest">McpApprovalRequest</span>]</code></p>
+
+
+
+        <p>Thể hiện yêu cầu phê duyệt MCP.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class MCPApprovalRequestItem(RunItemBase[McpApprovalRequest]):
+    """Represents a request for MCP approval."""
+
+    raw_item: McpApprovalRequest
+    """The raw MCP approval request."""
+
+    type: Literal["mcp_approval_request_item"] = "mcp_approval_request_item"
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.MCPApprovalRequestItem.raw_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">raw_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raw_item: McpApprovalRequest
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Yêu cầu phê duyệt MCP thô.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.MCPApprovalRequestItem.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent có hoạt động khiến mục này được tạo ra.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.MCPApprovalRequestItem.release_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">release_agent</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>release_agent() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải phóng tham chiếu mạnh cho agent trong khi vẫn giữ tham chiếu yếu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def release_agent(self) -&gt; None:
+    """Release the strong reference to the agent while keeping a weak reference."""
+    if "agent" not in self.__dict__:
+        return
+    agent = self.__dict__["agent"]
+    if agent is None:
+        return
+    self._agent_ref = weakref.ref(agent) if agent is not None else None
+    # Set to None instead of deleting so dataclass repr/asdict keep working.
+    self.__dict__["agent"] = None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.MCPApprovalRequestItem.to_input_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_input_item</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_input_item() -&gt; TResponseInputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi mục này thành mục đầu vào phù hợp để chuyển sang mô hình.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_input_item(self) -&gt; TResponseInputItem:
+    """Converts this item into an input item suitable for passing to the model."""
+    return _output_item_to_input_item(self.raw_item)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.items.MCPApprovalResponseItem" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">MCPApprovalResponseItem</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.items.RunItemBase">RunItemBase</a>[<span title="openai.types.responses.response_input_item_param.McpApprovalResponse">McpApprovalResponse</span>]</code></p>
+
+
+
+        <p>Thể hiện phản hồi đối với yêu cầu phê duyệt MCP.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class MCPApprovalResponseItem(RunItemBase[McpApprovalResponse]):
+    """Represents a response to an MCP approval request."""
+
+    raw_item: McpApprovalResponse
+    """The raw MCP approval response."""
+
+    type: Literal["mcp_approval_response_item"] = "mcp_approval_response_item"
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.MCPApprovalResponseItem.raw_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">raw_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raw_item: McpApprovalResponse
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Phản hồi phê duyệt MCP thô.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.MCPApprovalResponseItem.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent có hoạt động khiến mục này được tạo ra.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.MCPApprovalResponseItem.release_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">release_agent</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>release_agent() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải phóng tham chiếu mạnh cho agent trong khi vẫn giữ tham chiếu yếu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def release_agent(self) -&gt; None:
+    """Release the strong reference to the agent while keeping a weak reference."""
+    if "agent" not in self.__dict__:
+        return
+    agent = self.__dict__["agent"]
+    if agent is None:
+        return
+    self._agent_ref = weakref.ref(agent) if agent is not None else None
+    # Set to None instead of deleting so dataclass repr/asdict keep working.
+    self.__dict__["agent"] = None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.MCPApprovalResponseItem.to_input_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_input_item</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_input_item() -&gt; TResponseInputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi mục này thành mục đầu vào phù hợp để chuyển sang mô hình.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_input_item(self) -&gt; TResponseInputItem:
+    """Converts this item into an input item suitable for passing to the model."""
+    return _output_item_to_input_item(self.raw_item)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.items.CompactionItem" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">CompactionItem</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.items.RunItemBase">RunItemBase</a>[<a class="autorefs autorefs-internal" href="#agents.items.TResponseInputItem">TResponseInputItem</a>]</code></p>
+
+
+
+        <p>Đại diện cho một mục nén từresponse.compact.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class CompactionItem(RunItemBase[TResponseInputItem]):
+    """Represents a compaction item from responses.compact."""
+
+    type: Literal["compaction_item"] = "compaction_item"
+
+    def to_input_item(self) -&gt; TResponseInputItem:
+        """Converts this item into an input item suitable for passing to the model."""
+        return self.raw_item
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.CompactionItem.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent có hoạt động khiến mục này được tạo ra.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.CompactionItem.raw_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">raw_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raw_item: T
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mục Phản hồi thô từ quá trình chạy. Đây sẽ luôn là mục đầu ra (tức là <code>openai.types.responses.ResponseOutputItem</code> hoặc mục đầu vào (tức là <code>openai.types.responses.ResponseInputItemParam</code>).</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.CompactionItem.to_input_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_input_item</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_input_item() -&gt; TResponseInputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi mục này thành mục đầu vào phù hợp để chuyển sang mô hình.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_input_item(self) -&gt; TResponseInputItem:
+    """Converts this item into an input item suitable for passing to the model."""
+    return self.raw_item
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.CompactionItem.release_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">release_agent</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>release_agent() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải phóng tham chiếu mạnh cho agent trong khi vẫn giữ tham chiếu yếu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def release_agent(self) -&gt; None:
+    """Release the strong reference to the agent while keeping a weak reference."""
+    if "agent" not in self.__dict__:
+        return
+    agent = self.__dict__["agent"]
+    if agent is None:
+        return
+    self._agent_ref = weakref.ref(agent) if agent is not None else None
+    # Set to None instead of deleting so dataclass repr/asdict keep working.
+    self.__dict__["agent"] = None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.items.ToolApprovalItem" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ToolApprovalItem</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.items.RunItemBase">RunItemBase</a>[<span title="typing.Any">Any</span>]</code></p>
+
+
+
+        <p>Lệnh gọi công cụ yêu cầu phê duyệt trước khi thực hiện.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class ToolApprovalItem(RunItemBase[Any]):
+    """Tool call that requires approval before execution."""
+
+    raw_item: ToolApprovalRawItem
+    """Raw tool call awaiting approval (function, hosted, shell, etc.)."""
+
+    tool_name: str | None = None
+    """Tool name for approval tracking; falls back to raw_item.name when absent."""
+
+    _allow_bare_name_alias: bool = field(default=False, kw_only=True, repr=False)
+    """Whether permanent approval decisions should also be recorded under the bare tool name."""
+
+    # Keep `type` ahead of `tool_namespace` to preserve the historical 4-argument positional
+    # constructor shape: `(agent, raw_item, tool_name, type)`.
+    type: Literal["tool_approval_item"] = "tool_approval_item"
+
+    tool_namespace: str | None = None
+    """Optional Responses API namespace for function-tool approvals."""
+
+    tool_origin: ToolOrigin | None = None
+    """Optional metadata describing where the approved tool call came from."""
+
+    tool_lookup_key: FunctionToolLookupKey | None = field(
+        default=None,
+        kw_only=True,
+        repr=False,
+    )
+    """Canonical function-tool lookup metadata when the approval targets a function tool."""
+
+    def __post_init__(self) -&gt; None:
+        """Populate tool_name from the raw item if not provided."""
+        if self.tool_name is None:
+            # Extract name from raw_item - handle different types
+            if isinstance(self.raw_item, dict):
+                self.tool_name = self.raw_item.get("name")
+            elif hasattr(self.raw_item, "name"):
+                self.tool_name = self.raw_item.name
+            else:
+                self.tool_name = None
+        if self.tool_namespace is None:
+            if isinstance(self.raw_item, dict):
+                namespace = self.raw_item.get("namespace")
+            else:
+                namespace = getattr(self.raw_item, "namespace", None)
+            self.tool_namespace = namespace if isinstance(namespace, str) else None
+        if self.tool_lookup_key is None:
+            if isinstance(self.raw_item, dict):
+                raw_type = self.raw_item.get("type")
+            else:
+                raw_type = getattr(self.raw_item, "type", None)
+            if (
+                raw_type == "function_call"
+                and self.tool_name is not None
+                and (self.tool_namespace is None or self.tool_namespace != self.tool_name)
+            ):
+                self.tool_lookup_key = get_function_tool_lookup_key(
+                    self.tool_name,
+                    self.tool_namespace,
+                )
+
+    def __hash__(self) -&gt; int:
+        """Hash by object identity to keep distinct approvals separate."""
+        return object.__hash__(self)
+
+    def __eq__(self, other: object) -&gt; bool:
+        """Equality is based on object identity."""
+        return self is other
+
+    @property
+    def name(self) -&gt; str | None:
+        """Return the tool name from tool_name or raw_item (backwards compatible)."""
+        if self.tool_name:
+            return self.tool_name
+        if isinstance(self.raw_item, dict):
+            candidate = self.raw_item.get("name") or self.raw_item.get("tool_name")
+        else:
+            candidate = getattr(self.raw_item, "name", None) or getattr(
+                self.raw_item, "tool_name", None
+            )
+        return str(candidate) if candidate is not None else None
+
+    @property
+    def qualified_name(self) -&gt; str | None:
+        """Return a display-friendly tool name, collapsing synthetic deferred namespaces."""
+        if self.tool_name is None:
+            return None
+        return tool_trace_name(self.tool_name, self.tool_namespace) or self.tool_name
+
+    @property
+    def arguments(self) -&gt; str | None:
+        """Return tool call arguments if present on the raw item."""
+        candidate: Any | None = None
+        if isinstance(self.raw_item, dict):
+            candidate = self.raw_item.get("arguments")
+            if candidate is None:
+                candidate = self.raw_item.get("params") or self.raw_item.get("input")
+        elif hasattr(self.raw_item, "arguments"):
+            candidate = self.raw_item.arguments
+        elif hasattr(self.raw_item, "params") or hasattr(self.raw_item, "input"):
+            candidate = getattr(self.raw_item, "params", None) or getattr(
+                self.raw_item, "input", None
+            )
+        if candidate is None:
+            return None
+        if isinstance(candidate, str):
+            return candidate
+        try:
+            return json.dumps(candidate)
+        except (TypeError, ValueError):
+            return str(candidate)
+
+    def _extract_call_id(self) -&gt; str | None:
+        """Return call identifier from the raw item."""
+        if isinstance(self.raw_item, dict):
+            return self.raw_item.get("call_id") or self.raw_item.get("id")
+        return getattr(self.raw_item, "call_id", None) or getattr(self.raw_item, "id", None)
+
+    @property
+    def call_id(self) -&gt; str | None:
+        """Return call identifier from the raw item."""
+        return self._extract_call_id()
+
+    def to_input_item(self) -&gt; TResponseInputItem:
+        """ToolApprovalItem should never be sent as input; raise to surface misuse."""
+        raise AgentsException(
+            "ToolApprovalItem cannot be converted to an input item. "
+            "These items should be filtered out before preparing input for the API."
+        )
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolApprovalItem.raw_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">raw_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raw_item: ToolApprovalRawItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Cuộc gọi công cụ thô đang chờ phê duyệt (chức năng, được lưu trữ, shell, v.v.).</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolApprovalItem.tool_name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_name</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_name: str | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tên công cụ theo dõi phê duyệt; quay trở lại raw_item.name khi vắng mặt.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolApprovalItem.tool_namespace" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_namespace</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_namespace: str | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Không gian tên Responses API tùy chọn để phê duyệt công cụ chức năng.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolApprovalItem.tool_origin" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_origin</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_origin: ToolOrigin | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Siêu dữ liệu tùy chọn mô tả nơi xuất phát lệnh gọi công cụ được phê duyệt.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolApprovalItem.tool_lookup_key" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_lookup_key</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_lookup_key: FunctionToolLookupKey | None = field(
+    default=None, kw_only=True, repr=False
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Siêu dữ liệu tra cứu công cụ chức năng chuẩn mực khi phê duyệt nhắm vào một công cụ chức năng.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolApprovalItem.name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tên</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>name: str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về tên công cụ từ tool_name hoặc raw_item (tương thích ngược).</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolApprovalItem.qualified_name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">qualified_name</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>qualified_name: str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về tên công cụ thân thiện với hiển thị, thu gọn các không gian tên trì hoãn tổng hợp.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolApprovalItem.arguments" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">lý lẽ</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>arguments: str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về các đối số lệnh gọi công cụ nếu có trên mục thô.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolApprovalItem.call_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">call_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>call_id: str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả lại số nhận dạng cuộc gọi từ mục thô.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ToolApprovalItem.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent có hoạt động khiến mục này được tạo ra.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ToolApprovalItem.__post_init__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">__post_init__</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>__post_init__() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Điền tool_name từ mục thô nếu không được cung cấp.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def __post_init__(self) -&gt; None:
+    """Populate tool_name from the raw item if not provided."""
+    if self.tool_name is None:
+        # Extract name from raw_item - handle different types
+        if isinstance(self.raw_item, dict):
+            self.tool_name = self.raw_item.get("name")
+        elif hasattr(self.raw_item, "name"):
+            self.tool_name = self.raw_item.name
+        else:
+            self.tool_name = None
+    if self.tool_namespace is None:
+        if isinstance(self.raw_item, dict):
+            namespace = self.raw_item.get("namespace")
+        else:
+            namespace = getattr(self.raw_item, "namespace", None)
+        self.tool_namespace = namespace if isinstance(namespace, str) else None
+    if self.tool_lookup_key is None:
+        if isinstance(self.raw_item, dict):
+            raw_type = self.raw_item.get("type")
+        else:
+            raw_type = getattr(self.raw_item, "type", None)
+        if (
+            raw_type == "function_call"
+            and self.tool_name is not None
+            and (self.tool_namespace is None or self.tool_namespace != self.tool_name)
+        ):
+            self.tool_lookup_key = get_function_tool_lookup_key(
+                self.tool_name,
+                self.tool_namespace,
+            )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ToolApprovalItem.__hash__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">__hash__</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>__hash__() -&gt; int
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Băm theo danh tính đối tượng để tách biệt các phê duyệt riêng biệt.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def __hash__(self) -&gt; int:
+    """Hash by object identity to keep distinct approvals separate."""
+    return object.__hash__(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ToolApprovalItem.__eq__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">__eq__</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>__eq__(other: object) -&gt; bool
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sự bình đẳng dựa trên nhận dạng đối tượng.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def __eq__(self, other: object) -&gt; bool:
+    """Equality is based on object identity."""
+    return self is other
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ToolApprovalItem.to_input_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_input_item</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_input_item() -&gt; TResponseInputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>ToolApprovalItem không bao giờ được gửi làm đầu vào; nâng lên mức lạm dụng bề mặt.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_input_item(self) -&gt; TResponseInputItem:
+    """ToolApprovalItem should never be sent as input; raise to surface misuse."""
+    raise AgentsException(
+        "ToolApprovalItem cannot be converted to an input item. "
+        "These items should be filtered out before preparing input for the API."
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ToolApprovalItem.release_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">release_agent</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>release_agent() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải phóng tham chiếu mạnh cho agent trong khi vẫn giữ tham chiếu yếu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def release_agent(self) -&gt; None:
+    """Release the strong reference to the agent while keeping a weak reference."""
+    if "agent" not in self.__dict__:
+        return
+    agent = self.__dict__["agent"]
+    if agent is None:
+        return
+    self._agent_ref = weakref.ref(agent) if agent is not None else None
+    # Set to None instead of deleting so dataclass repr/asdict keep working.
+    self.__dict__["agent"] = None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.items.ModelResponse" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ModelResponse</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@pydantic.dataclasses.dataclass
+class ModelResponse:
+    output: list[TResponseOutputItem]
+    """A list of outputs (messages, tool calls, etc) generated by the model"""
+
+    usage: Usage
+    """The usage information for the response."""
+
+    response_id: str | None
+    """An ID for the response which can be used to refer to the response in subsequent calls to the
+    model. Not supported by all model providers.
+    If using OpenAI models via the Responses API, this is the `response_id` parameter, and it can
+    be passed to `Runner.run`.
+    """
+
+    request_id: str | None = None
+    """The transport request ID for this model call, if provided by the model SDK."""
+
+    raw_usage: dict[str, Any] | None = None
+    """A JSON-compatible snapshot of the provider usage payload, when preservation is enabled.
+
+    The snapshot is captured only while the unnormalized provider payload is available, before the
+    Agents SDK normalizes missing usage fields. It is ``None`` when preservation is disabled, no
+    usage payload reaches the model adapter, or upstream normalization has already discarded
+    field-presence information.
+    """
+
+    def to_input_items(self) -&gt; list[TResponseInputItem]:
+        """Convert the output into a list of input items suitable for passing to the model."""
+        # Most output items can be replayed via a direct model_dump, but several types (tool
+        # search, apply_patch/shell calls, and tool-call outputs) carry output-only metadata
+        # such as `created_by` that is not part of the input schema, so they go through the
+        # replay sanitizer that strips it before the items are sent back to the model.
+        return [_output_item_to_input_item(it) for it in self.output]
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ModelResponse.output" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">đầu ra</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>output: list[TResponseOutputItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Danh sách đầu ra (tin nhắn, lệnh gọi công cụ, v.v.) do mô hình tạo ra</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ModelResponse.usage" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">cách sử dụng</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>usage: Usage
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông tin sử dụng cho phản hồi.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ModelResponse.response_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">response_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>response_id: str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>ID cho phản hồi có thể được sử dụng để tham chiếu đến phản hồi trong các lệnh gọi tiếp theo tới mô hình. Không được hỗ trợ bởi tất cả các nhà cung cấp mô hình. Nếu sử dụng mô hình OpenAI thông qua Responses API thì đây là tham số <code>response_id</code> và có thể được chuyển đến <code>Runner.run</code>.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ModelResponse.request_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">request_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>request_id: str | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>ID yêu cầu truyền tải cho lệnh gọi mô hình này, nếu được SDK mô hình cung cấp.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.items.ModelResponse.raw_usage" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">raw_usage</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raw_usage: dict[str, Any] | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Ảnh chụp nhanh tương thích với JSON về tải trọng sử dụng của nhà cung cấp khi tính năng bảo toàn được bật.</p>
+<p>Ảnh chụp nhanh chỉ được chụp khi có tải trọng của nhà cung cấp không chuẩn hóa, trước khi Agents SDK chuẩn hóa các trường sử dụng bị thiếu. Đó là <code>None</code> khi tính năng bảo quản bị vô hiệu hóa, không có tải trọng sử dụng nào đến được bộ điều hợp mô hình hoặc quá trình chuẩn hóa ngược dòng đã loại bỏ thông tin hiện diện tại trường.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ModelResponse.to_input_items" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_input_items</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_input_items() -&gt; list[TResponseInputItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi đầu ra thành danh sách các mục đầu vào phù hợp để chuyển sang mô hình.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_input_items(self) -&gt; list[TResponseInputItem]:
+    """Convert the output into a list of input items suitable for passing to the model."""
+    # Most output items can be replayed via a direct model_dump, but several types (tool
+    # search, apply_patch/shell calls, and tool-call outputs) carry output-only metadata
+    # such as `created_by` that is not part of the input schema, so they go through the
+    # replay sanitizer that strips it before the items are sent back to the model.
+    return [_output_item_to_input_item(it) for it in self.output]
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.items.ItemHelpers" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ItemHelpers</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class ItemHelpers:
+    @classmethod
+    def extract_last_content(cls, message: TResponseOutputItem) -&gt; str:
+        """Extracts the last text content or refusal from a message."""
+        if not isinstance(message, ResponseOutputMessage):
+            return ""
+
+        if not message.content:
+            return ""
+        last_content = message.content[-1]
+        if isinstance(last_content, ResponseOutputText):
+            # ``last_content.text`` is typed as ``str`` per the Responses API schema,
+            # but provider gateways (e.g. LiteLLM) and ``model_construct`` paths during
+            # streaming have been observed surfacing ``None``. Coerce so callers relying
+            # on the ``-&gt; str`` return type don't see a ``None``. Same rationale as
+            # ``extract_text`` below.
+            return last_content.text or ""
+        elif isinstance(last_content, ResponseOutputRefusal):
+            # Unlike output text, supported provider paths only create refusal parts after
+            # receiving refusal text. A ``None`` value requires bypassing model validation
+            # with ``model_construct``, so this intentionally does not mirror the fallback
+            # above.
+            return last_content.refusal
+        else:
+            raise ModelBehaviorError(f"Unexpected content type: {type(last_content)}")
+
+    @classmethod
+    def extract_last_text(cls, message: TResponseOutputItem) -&gt; str | None:
+        """Extracts the last text content from a message, if any. Ignores refusals."""
+        if isinstance(message, ResponseOutputMessage):
+            if not message.content:
+                return None
+            last_content = message.content[-1]
+            if isinstance(last_content, ResponseOutputText):
+                return last_content.text
+
+        return None
+
+    @classmethod
+    def extract_text(cls, message: TResponseOutputItem) -&gt; str | None:
+        """Extracts all text content from a message, if any. Ignores refusals."""
+        if not isinstance(message, ResponseOutputMessage):
+            return None
+
+        text = ""
+        for content_item in message.content:
+            if isinstance(content_item, ResponseOutputText):
+                # ``content_item.text`` is typed as ``str`` per the Responses
+                # API schema, but provider gateways (e.g. LiteLLM) and
+                # ``model_construct`` paths during streaming have been
+                # observed surfacing ``None``. Coerce so callers — including
+                # the SDK's own ``execute_tools_and_side_effects`` — don't
+                # crash with ``TypeError: can only concatenate str (not
+                # "NoneType") to str``.
+                text += content_item.text or ""
+
+        return text or None
+
+    @classmethod
+    def extract_refusal(cls, message: TResponseOutputItem) -&gt; str | None:
+        """Extracts refusal content from a message, if any."""
+        if not isinstance(message, ResponseOutputMessage):
+            return None
+
+        refusal = ""
+        for content_item in message.content:
+            if isinstance(content_item, ResponseOutputRefusal):
+                refusal += content_item.refusal or ""
+
+        return refusal or None
+
+    @classmethod
+    def input_to_new_input_list(
+        cls, input: str | list[TResponseInputItem]
+    ) -&gt; list[TResponseInputItem]:
+        """Converts a string or list of input items into a list of input items."""
+        if isinstance(input, str):
+            return [
+                {
+                    "content": input,
+                    "role": "user",
+                }
+            ]
+        return cast(list[TResponseInputItem], _to_dump_compatible(input))
+
+    @classmethod
+    def text_message_outputs(cls, items: list[RunItem]) -&gt; str:
+        """Concatenates all the text content from a list of message output items."""
+        text = ""
+        for item in items:
+            if isinstance(item, MessageOutputItem):
+                text += cls.text_message_output(item)
+        return text
+
+    @classmethod
+    def text_message_output(cls, message: MessageOutputItem) -&gt; str:
+        """Extracts all the text content from a single message output item."""
+        text = ""
+        for item in message.raw_item.content:
+            if isinstance(item, ResponseOutputText):
+                text += item.text or ""
+        return text
+
+    @classmethod
+    def tool_call_output_item(
+        cls,
+        tool_call: ResponseFunctionToolCall,
+        output: Any,
+        *,
+        output_json_schema: dict[str, Any] | None = None,
+        output_type_adapter: pydantic.TypeAdapter[Any] | None = None,
+    ) -&gt; FunctionCallOutput:
+        """Creates a tool call output item from a tool call and its output.
+
+        Accepts either plain values (stringified) or structured outputs using
+        input_text/input_image/input_file shapes. Structured outputs may be
+        provided as Pydantic models or dicts, or an iterable of such items.
+        """
+
+        converted_output: str | ResponseFunctionCallOutputItemListParam
+        if output_type_adapter is not None:
+            try:
+                validated_output = (
+                    output_type_adapter.validate_json(output)
+                    if isinstance(output, str)
+                    else output_type_adapter.validate_python(output)
+                )
+            except pydantic.ValidationError as error:
+                raise UserError(
+                    "Function tool output does not match its declared output schema."
+                ) from error
+            dumped_output = output_type_adapter.dump_python(
+                validated_output,
+                mode="json",
+                by_alias=True,
+            )
+            if not isinstance(dumped_output, Mapping):
+                raise UserError("Function tool output schema requires a JSON object.")
+            converted_output = json.dumps(
+                dict(dumped_output),
+                ensure_ascii=False,
+                separators=(",", ":"),
+            )
+        elif output_json_schema is not None:
+            if isinstance(output, str):
+                try:
+                    dumped_output = json.loads(output)
+                except json.JSONDecodeError as error:
+                    raise UserError(
+                        "Function tool output schema requires a JSON object."
+                    ) from error
+            else:
+                dumped_output = _JSON_OUTPUT_ADAPTER.dump_python(output, mode="json")
+            if not isinstance(dumped_output, Mapping):
+                raise UserError("Function tool output schema requires a JSON object.")
+            converted_output = json.dumps(
+                dict(dumped_output),
+                ensure_ascii=False,
+                separators=(",", ":"),
+            )
+        elif isinstance(output, str):
+            converted_output = output
+        elif _is_programmatic_tool_call(tool_call):
+            structured_output = cls._convert_tool_output_as_structured(output)
+            if structured_output is not None:
+                converted_output = structured_output
+            else:
+                try:
+                    converted_output = _JSON_OUTPUT_ADAPTER.dump_json(output).decode("utf-8")
+                except Exception as error:
+                    raise UserError(
+                        "Programmatic function tool outputs must be strings, structured tool "
+                        "outputs, or JSON-serializable values."
+                    ) from error
+        else:
+            converted_output = cls._convert_tool_output(output)
+
+        output_item: FunctionCallOutput = {
+            "call_id": tool_call.call_id,
+            "output": converted_output,
+            "type": "function_call_output",
+        }
+        return cast(FunctionCallOutput, cls.copy_tool_call_caller(tool_call, output_item))
+
+    @classmethod
+    def copy_tool_call_caller(
+        cls,
+        tool_call: Any,
+        output_item: Any,
+    ) -&gt; Any:
+        """Copy a program caller relationship from a tool call to its output item."""
+        caller = (
+            tool_call.get("caller")
+            if isinstance(tool_call, Mapping)
+            else getattr(tool_call, "caller", None)
+        )
+        if caller is not None:
+            model_dump = getattr(caller, "model_dump", None)
+            output_item["caller"] = (
+                model_dump(mode="json", exclude_none=True)
+                if callable(model_dump)
+                else _to_dump_compatible(caller)
+            )
+        return output_item
+
+    @classmethod
+    def _convert_tool_output(cls, output: Any) -&gt; str | ResponseFunctionCallOutputItemListParam:
+        """Converts a tool return value into an output acceptable by the Responses API."""
+
+        structured_output = cls._convert_tool_output_as_structured(output)
+        return structured_output if structured_output is not None else str(output)
+
+    @classmethod
+    def _convert_tool_output_as_structured(
+        cls,
+        output: Any,
+    ) -&gt; ResponseFunctionCallOutputItemListParam | None:
+        """Convert known structured tool outputs without stringifying other values."""
+
+        # If the output is either a single or list of the known structured output types, convert to
+        # ResponseFunctionCallOutputItemListParam.
+        if isinstance(output, list | tuple):
+            parts: list[str | ValidToolOutputPydanticModels] = []
+            for item in output:
+                # Both ToolOutputText fields are already valid for these plain dictionaries.
+                # Keep just the immutable text until the whole list qualifies.
+                if type(item) is dict and len(item) == 2:
+                    kind, text = item.get("type"), item.get("text")
+                    if type(kind) is str and kind == "text" and type(text) is str:
+                        parts.append(text)
+                        continue
+                structured = cls._maybe_get_output_as_structured_function_output(item)
+                if structured is None:
+                    return None
+                parts.append(structured)
+
+            if not parts:
+                return None
+            return [
+                {"type": "input_text", "text": part}
+                if isinstance(part, str)
+                else cls._convert_single_tool_output_pydantic_model(part)
+                for part in parts
+            ]
+
+        maybe_converted_output = cls._maybe_get_output_as_structured_function_output(output)
+        if maybe_converted_output is not None:
+            return [cls._convert_single_tool_output_pydantic_model(maybe_converted_output)]
+        return None
+
+    @classmethod
+    def _maybe_get_output_as_structured_function_output(
+        cls, output: Any
+    ) -&gt; ValidToolOutputPydanticModels | None:
+        if isinstance(output, ValidToolOutputPydanticModels):
+            return output
+        elif isinstance(output, dict):
+            # Require explicit 'type' field in dict to be considered a structured output
+            if "type" not in output:
+                return None
+            try:
+                return ValidToolOutputPydanticModelsTypeAdapter.validate_python(output)
+            except pydantic.ValidationError:
+                logger.debug("dict was not a valid tool output pydantic model")
+                return None
+
+        return None
+
+    @classmethod
+    def _convert_single_tool_output_pydantic_model(
+        cls, output: ValidToolOutputPydanticModels
+    ) -&gt; ResponseFunctionCallOutputItemParam:
+        if isinstance(output, ToolOutputText):
+            return {"type": "input_text", "text": output.text}
+        elif isinstance(output, ToolOutputImage):
+            # Forward all provided optional fields so the Responses API receives
+            # the correct identifiers and settings for the image resource.
+            result: ResponseInputImageContentParam = {"type": "input_image"}
+            if output.image_url is not None:
+                result["image_url"] = output.image_url
+            if output.file_id is not None:
+                result["file_id"] = output.file_id
+            if output.detail is not None:
+                result["detail"] = output.detail
+            return result
+        elif isinstance(output, ToolOutputFileContent):
+            # Forward all provided optional fields so the Responses API receives
+            # the correct identifiers and metadata for the file resource.
+            result_file: ResponseInputFileContentParam = {"type": "input_file"}
+            if output.file_data is not None:
+                result_file["file_data"] = output.file_data
+            if output.file_url is not None:
+                result_file["file_url"] = output.file_url
+            if output.file_id is not None:
+                result_file["file_id"] = output.file_id
+            if output.filename is not None:
+                result_file["filename"] = output.filename
+            return result_file
+        else:
+            assert_never(output)
+            raise ValueError(f"Unexpected tool output type: {output}")
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ItemHelpers.extract_last_content" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">extract_last_content</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>extract_last_content(message: TResponseOutputItem) -&gt; str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trích xuất nội dung văn bản cuối cùng hoặc từ chối từ tin nhắn.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def extract_last_content(cls, message: TResponseOutputItem) -&gt; str:
+    """Extracts the last text content or refusal from a message."""
+    if not isinstance(message, ResponseOutputMessage):
+        return ""
+
+    if not message.content:
+        return ""
+    last_content = message.content[-1]
+    if isinstance(last_content, ResponseOutputText):
+        # ``last_content.text`` is typed as ``str`` per the Responses API schema,
+        # but provider gateways (e.g. LiteLLM) and ``model_construct`` paths during
+        # streaming have been observed surfacing ``None``. Coerce so callers relying
+        # on the ``-&gt; str`` return type don't see a ``None``. Same rationale as
+        # ``extract_text`` below.
+        return last_content.text or ""
+    elif isinstance(last_content, ResponseOutputRefusal):
+        # Unlike output text, supported provider paths only create refusal parts after
+        # receiving refusal text. A ``None`` value requires bypassing model validation
+        # with ``model_construct``, so this intentionally does not mirror the fallback
+        # above.
+        return last_content.refusal
+    else:
+        raise ModelBehaviorError(f"Unexpected content type: {type(last_content)}")
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ItemHelpers.extract_last_text" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">extract_last_text</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>extract_last_text(
+    message: TResponseOutputItem,
+) -&gt; str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trích xuất nội dung văn bản cuối cùng từ tin nhắn, nếu có. Bỏ qua những lời từ chối.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def extract_last_text(cls, message: TResponseOutputItem) -&gt; str | None:
+    """Extracts the last text content from a message, if any. Ignores refusals."""
+    if isinstance(message, ResponseOutputMessage):
+        if not message.content:
+            return None
+        last_content = message.content[-1]
+        if isinstance(last_content, ResponseOutputText):
+            return last_content.text
+
+    return None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ItemHelpers.extract_text" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">extract_text</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>extract_text(message: TResponseOutputItem) -&gt; str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trích xuất tất cả nội dung văn bản từ tin nhắn, nếu có. Bỏ qua những lời từ chối.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def extract_text(cls, message: TResponseOutputItem) -&gt; str | None:
+    """Extracts all text content from a message, if any. Ignores refusals."""
+    if not isinstance(message, ResponseOutputMessage):
+        return None
+
+    text = ""
+    for content_item in message.content:
+        if isinstance(content_item, ResponseOutputText):
+            # ``content_item.text`` is typed as ``str`` per the Responses
+            # API schema, but provider gateways (e.g. LiteLLM) and
+            # ``model_construct`` paths during streaming have been
+            # observed surfacing ``None``. Coerce so callers — including
+            # the SDK's own ``execute_tools_and_side_effects`` — don't
+            # crash with ``TypeError: can only concatenate str (not
+            # "NoneType") to str``.
+            text += content_item.text or ""
+
+    return text or None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ItemHelpers.extract_refusal" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">extract_refusal</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>extract_refusal(message: TResponseOutputItem) -&gt; str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trích xuất nội dung từ chối từ tin nhắn, nếu có.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def extract_refusal(cls, message: TResponseOutputItem) -&gt; str | None:
+    """Extracts refusal content from a message, if any."""
+    if not isinstance(message, ResponseOutputMessage):
+        return None
+
+    refusal = ""
+    for content_item in message.content:
+        if isinstance(content_item, ResponseOutputRefusal):
+            refusal += content_item.refusal or ""
+
+    return refusal or None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ItemHelpers.input_to_new_input_list" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">input_to_new_input_list</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>input_to_new_input_list(
+    input: str | list[TResponseInputItem],
+) -&gt; list[TResponseInputItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi một chuỗi hoặc danh sách các mục đầu vào thành danh sách các mục đầu vào.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def input_to_new_input_list(
+    cls, input: str | list[TResponseInputItem]
+) -&gt; list[TResponseInputItem]:
+    """Converts a string or list of input items into a list of input items."""
+    if isinstance(input, str):
+        return [
+            {
+                "content": input,
+                "role": "user",
+            }
+        ]
+    return cast(list[TResponseInputItem], _to_dump_compatible(input))
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ItemHelpers.text_message_outputs" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">text_message_outputs</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>text_message_outputs(items: list[RunItem]) -&gt; str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Nối tất cả nội dung văn bản từ danh sách các mục đầu ra của tin nhắn.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def text_message_outputs(cls, items: list[RunItem]) -&gt; str:
+    """Concatenates all the text content from a list of message output items."""
+    text = ""
+    for item in items:
+        if isinstance(item, MessageOutputItem):
+            text += cls.text_message_output(item)
+    return text
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ItemHelpers.text_message_output" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">text_message_output</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>text_message_output(message: MessageOutputItem) -&gt; str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trích xuất tất cả nội dung văn bản từ một mục đầu ra tin nhắn.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def text_message_output(cls, message: MessageOutputItem) -&gt; str:
+    """Extracts all the text content from a single message output item."""
+    text = ""
+    for item in message.raw_item.content:
+        if isinstance(item, ResponseOutputText):
+            text += item.text or ""
+    return text
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ItemHelpers.tool_call_output_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">tool_call_output_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_call_output_item(
+    tool_call: ResponseFunctionToolCall,
+    output: Any,
+    *,
+    output_json_schema: dict[str, Any] | None = None,
+    output_type_adapter: TypeAdapter[Any] | None = None,
+) -&gt; FunctionCallOutput
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo mục đầu ra lệnh gọi công cụ từ lệnh gọi công cụ và đầu ra của nó.</p>
+<p>Chấp nhận các giá trị đơn giản (được xâu chuỗi) hoặc đầu ra có cấu trúc bằng cách sử dụng các hình dạng input_text/input_image/input_file. Các kết quả đầu ra có cấu trúc có thể được cung cấp dưới dạng mô hình hoặc lệnh Pydantic hoặc có thể lặp lại các mục đó.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def tool_call_output_item(
+    cls,
+    tool_call: ResponseFunctionToolCall,
+    output: Any,
+    *,
+    output_json_schema: dict[str, Any] | None = None,
+    output_type_adapter: pydantic.TypeAdapter[Any] | None = None,
+) -&gt; FunctionCallOutput:
+    """Creates a tool call output item from a tool call and its output.
+
+    Accepts either plain values (stringified) or structured outputs using
+    input_text/input_image/input_file shapes. Structured outputs may be
+    provided as Pydantic models or dicts, or an iterable of such items.
+    """
+
+    converted_output: str | ResponseFunctionCallOutputItemListParam
+    if output_type_adapter is not None:
+        try:
+            validated_output = (
+                output_type_adapter.validate_json(output)
+                if isinstance(output, str)
+                else output_type_adapter.validate_python(output)
+            )
+        except pydantic.ValidationError as error:
+            raise UserError(
+                "Function tool output does not match its declared output schema."
+            ) from error
+        dumped_output = output_type_adapter.dump_python(
+            validated_output,
+            mode="json",
+            by_alias=True,
+        )
+        if not isinstance(dumped_output, Mapping):
+            raise UserError("Function tool output schema requires a JSON object.")
+        converted_output = json.dumps(
+            dict(dumped_output),
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+    elif output_json_schema is not None:
+        if isinstance(output, str):
+            try:
+                dumped_output = json.loads(output)
+            except json.JSONDecodeError as error:
+                raise UserError(
+                    "Function tool output schema requires a JSON object."
+                ) from error
+        else:
+            dumped_output = _JSON_OUTPUT_ADAPTER.dump_python(output, mode="json")
+        if not isinstance(dumped_output, Mapping):
+            raise UserError("Function tool output schema requires a JSON object.")
+        converted_output = json.dumps(
+            dict(dumped_output),
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+    elif isinstance(output, str):
+        converted_output = output
+    elif _is_programmatic_tool_call(tool_call):
+        structured_output = cls._convert_tool_output_as_structured(output)
+        if structured_output is not None:
+            converted_output = structured_output
+        else:
+            try:
+                converted_output = _JSON_OUTPUT_ADAPTER.dump_json(output).decode("utf-8")
+            except Exception as error:
+                raise UserError(
+                    "Programmatic function tool outputs must be strings, structured tool "
+                    "outputs, or JSON-serializable values."
+                ) from error
+    else:
+        converted_output = cls._convert_tool_output(output)
+
+    output_item: FunctionCallOutput = {
+        "call_id": tool_call.call_id,
+        "output": converted_output,
+        "type": "function_call_output",
+    }
+    return cast(FunctionCallOutput, cls.copy_tool_call_caller(tool_call, output_item))
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.items.ItemHelpers.copy_tool_call_caller" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">copy_tool_call_caller</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>copy_tool_call_caller(
+    tool_call: Any, output_item: Any
+) -&gt; Any
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sao chép mối quan hệ người gọi chương trình từ lệnh gọi công cụ đến mục đầu ra của nó.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def copy_tool_call_caller(
+    cls,
+    tool_call: Any,
+    output_item: Any,
+) -&gt; Any:
+    """Copy a program caller relationship from a tool call to its output item."""
+    caller = (
+        tool_call.get("caller")
+        if isinstance(tool_call, Mapping)
+        else getattr(tool_call, "caller", None)
+    )
+    if caller is not None:
+        model_dump = getattr(caller, "model_dump", None)
+        output_item["caller"] = (
+            model_dump(mode="json", exclude_none=True)
+            if callable(model_dump)
+            else _to_dump_compatible(caller)
+        )
+    return output_item
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.items.coerce_tool_search_call_raw_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">coerce_tool_search_call_raw_item</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>coerce_tool_search_call_raw_item(
+    raw_item: Any,
+) -&gt; ToolSearchCallRawItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Ưu tiên mô hình lệnh gọi tool_search SDK đã nhập trong khi chấp nhận ảnh chụp nhanh một phần.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def coerce_tool_search_call_raw_item(raw_item: Any) -&gt; ToolSearchCallRawItem:
+    """Prefer the typed SDK tool_search call model while tolerating partial snapshots."""
+    if isinstance(raw_item, ResponseToolSearchCall):
+        return raw_item
+    if isinstance(raw_item, Mapping):
+        copied = _copy_tool_search_mapping(raw_item)
+        if copied.get("type") != "tool_search_call":
+            raise AgentsException(f"Unexpected tool search call item type: {copied.get('type')!r}")
+        try:
+            return ResponseToolSearchCall.model_validate(copied)
+        except pydantic.ValidationError:
+            return copied
+    raise AgentsException(f"Unexpected tool search call item type: {type(raw_item)}")
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.items.coerce_tool_search_output_raw_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">coerce_tool_search_output_raw_item</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>coerce_tool_search_output_raw_item(
+    raw_item: Any,
+) -&gt; ToolSearchOutputRawItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Ưu tiên mô hình đầu ra SDK tool_search đã nhập trong khi chấp nhận ảnh chụp nhanh một phần.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/items.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def coerce_tool_search_output_raw_item(raw_item: Any) -&gt; ToolSearchOutputRawItem:
+    """Prefer the typed SDK tool_search output model while tolerating partial snapshots."""
+    if isinstance(raw_item, ResponseToolSearchOutputItem):
+        return raw_item
+    if isinstance(raw_item, Mapping):
+        copied = _copy_tool_search_mapping(raw_item)
+        if copied.get("type") != "tool_search_output":
+            raise AgentsException(
+                f"Unexpected tool search output item type: {copied.get('type')!r}"
+            )
+        try:
+            return ResponseToolSearchOutputItem.model_validate(copied)
+        except pydantic.ValidationError:
+            return copied
+    raise AgentsException(f"Unexpected tool search output item type: {type(raw_item)}")
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/items/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/items/">Bản nguồn đã dùng</a> · <a href="../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../ref/lifecycle/"><small>← Trang trước</small>Hook vòng đời</a><a href="../../ref/run_context/"><small>Trang tiếp →</small>Ngữ cảnh chạy</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

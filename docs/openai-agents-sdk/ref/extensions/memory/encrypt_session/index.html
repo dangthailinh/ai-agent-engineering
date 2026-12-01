@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phiên có mã hóa · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Bao một kho phiên bằng lớp mã hóa trước khi ghi. Thử đọc lại với đúng khóa và kiểm tra cách ứng dụng xử lý nếu khóa không còn dùng được.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../../assets/aidex-robot.svg">
+<script src="../../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../../"><img src="../../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../../">Bài học</a><a href="../../../../../chuong/">Chương</a><a href="../../../../../ky-nang/">Kỹ năng</a><a href="../../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../../tai-lieu/">Tài liệu</a> / <a href="../../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Phần mở rộng · 134 / 135</p><h1 id="encryptedsession">Phiên có mã hóa</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../../muc-luc/#extensions">Extensions</a><a href="../../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Bao một kho phiên bằng lớp mã hóa trước khi ghi. Thử đọc lại với đúng khóa và kiểm tra cách ứng dụng xử lý nếu khóa không còn dùng được.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-class">
+
+
+
+<a id="agents.extensions.memory.encrypt_session.EncryptedSession"></a>
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session/#agents.memory.session.SessionABC">SessionABC</a></code></p>
+
+
+
+        <p>Trình bao bọc được mã hóa để triển khai Phiên hết hạn dựa trên TTL.</p>
+<p>Lớp này bao bọc mọi triển khai SessionABC để cung cấp mã hóa/giải mã minh bạch các mục được lưu trữ bằng cách sử dụng mã hóa Fernet với dẫn xuất khóa mỗi phiên và tự động hết hạn dữ liệu cũ.</p>
+<p>Chỉ những phong bì được mã hóa đã được xác thực, chưa hết hạn mới được trả về dưới dạng lịch sử. Các bản ghi văn bản gốc và các phong bì không đầy đủ sẽ bị bỏ qua, không được di chuyển. Để nhập lịch sử cũ, ứng dụng phải xác thực nguồn của nó và ghi rõ ràng các mục đáng tin cậy thông qua <code>add_items</code>.</p>
+<p>Khi các mục hết hạn (vượt quá TTL), chúng sẽ được âm thầm bỏ qua trong quá trình truy xuất. Hồ sơ hết hạn vẫn còn trong cửa hàng cơ bản. Theo mặc định, việc tìm kiếm các mục hợp lệ có thể đọc toàn bộ lịch sử được giữ lại. Đặt <code>max_scan_items</code> để giới hạn số lượng mục tích lũy được truy xuất và mở gói cho mỗi lệnh gọi <code>get_items</code>; đếm lại các cửa sổ chèn lấp chồng chéo. Điều này không ràng buộc kích thước byte của mục, công việc phụ trợ nội bộ, thời gian đã trôi qua hoặc công việc <code>pop_item</code>. Quá trình nén tự động thành công trên các cửa hàng SQLite và SQLAlchemy gốc sẽ lấy lại tiền tố liền kề của các phong bì đã hết hạn được xác thực theo lô giới hạn.</p>
+<p>Lưu ý: Mã thông báo hết hạn bị từ chối dựa trên đồng hồ hệ thống của máy chủ ứng dụng. Để tránh các mã thông báo hợp lệ bị từ chối do lệch đồng hồ, hãy đảm bảo tất cả các máy chủ trong môi trường của bạn được đồng bộ hóa bằng NTP.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/extensions/memory/encrypt_session.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class EncryptedSession(SessionABC):
+    """Encrypted wrapper for Session implementations with TTL-based expiration.
+
+    This class wraps any SessionABC implementation to provide transparent
+    encryption/decryption of stored items using Fernet encryption with
+    per-session key derivation and automatic expiration of old data.
+
+    Only authenticated, unexpired encrypted envelopes are returned as history.
+    Plaintext records and incomplete envelopes are skipped, not migrated. To
+    import legacy history, the application must validate its source and explicitly
+    write trusted items through ``add_items``.
+
+    When items expire (exceed TTL), they are silently skipped during retrieval.
+    Expired records remain in the underlying store. By default, finding valid
+    items may read the entire retained history. Set ``max_scan_items`` to bound
+    the cumulative number of items retrieved and unwrapped per ``get_items`` call;
+    overlapping backfill windows count again. This does not bound item byte size,
+    backend-internal work, elapsed time, or ``pop_item`` work.
+    Successful automatic compaction on native SQLite and SQLAlchemy stores reclaims a
+    contiguous prefix of authenticated expired envelopes in bounded batches.
+
+    Note: Expired tokens are rejected based on the system clock of the application server.
+    To avoid valid tokens being rejected due to clock drift, ensure all servers in
+    your environment are synchronized using NTP.
+    """
+
+    def __init__(
+        self,
+        session_id: str,
+        underlying_session: SessionABC,
+        encryption_key: str,
+        ttl: int = 600,
+        max_scan_items: int | None = None,
+    ):
+        """
+        Args:
+            session_id: ID for this session
+            underlying_session: The real session store (e.g. SQLiteSession, SQLAlchemySession)
+            encryption_key: High-entropy master key, such as
+                Fernet.generate_key().decode("ascii"), or a securely provisioned
+                random secret. Keep the key secret and reuse the same key and
+                session_id to read persisted data after a restart. Raw strings
+                remain accepted for compatibility, but passwords and other
+                low-entropy secrets are unsuitable: HKDF does not harden passwords,
+                and the session ID salt does not add secret entropy.
+            ttl: Token time-to-live in seconds (default 10 min)
+            max_scan_items: Positive per-read item budget, or None for unlimited
+                work (the default). The underlying store must honor requested
+                limits. Raises RuntimeError when a complete result cannot be
+                established within the budget, even if a full final window is
+                actually the entire store. Increase the budget or manage retained
+                history in the underlying store before retrying. When a budget is
+                set, negative effective retrieval limits raise ValueError before
+                reading storage; use zero to request no history.
+
+        Raises:
+            ValueError: If max_scan_items is not positive.
+        """
+        if max_scan_items is not None and max_scan_items &lt;= 0:
+            raise ValueError("max_scan_items must be positive or None")
+        self.max_scan_items = max_scan_items
+        self.session_id = session_id
+        self.underlying_session = underlying_session
+        self.ttl = ttl
+
+        master = _ensure_fernet_key_bytes(encryption_key)
+        self.cipher = _derive_session_fernet_key(master, session_id)
+        self._kid = "hkdf-v1"
+        self._ver = 1
+        # One-use read budget for envelopes omitted by the latest history read.
+        # This is not evidence of completeness or permission to replace history.
+        self._compaction_read_overhead = 0
+
+    def __getattr__(self, name: str) -&gt; Any:
+        # Expose compaction only when the underlying session actually supports it.
+        if isinstance(self.underlying_session, OpenAIResponsesCompactionSession):
+            if name == "run_compaction":
+                return self._run_compaction
+            if name == "_defer_compaction":
+                return self._defer_encrypted_compaction
+        return getattr(self.underlying_session, name)
+
+    async def _run_compaction(
+        self,
+        args: OpenAIResponsesCompactionArgs | None = None,
+        *,
+        wrapper: RunContextWrapper[Any] | None = None,
+    ) -&gt; None:
+        session = cast(OpenAIResponsesCompactionSession, self.underlying_session)
+        await session._run_compaction(
+            args,
+            wrapper=wrapper,
+            read_items=lambda limit: self._read_compaction_items(limit, wrapper=wrapper),
+            prepare_items=self._encrypt_items,
+            read_snapshot=self._get_compaction_snapshot,
+        )
+
+    async def _defer_encrypted_compaction(
+        self,
+        response_id: str,
+        store: bool | None = None,
+        *,
+        wrapper: RunContextWrapper[Any] | None = None,
+    ) -&gt; None:
+        session = cast(OpenAIResponsesCompactionSession, self.underlying_session)
+        await session._defer_compaction(
+            response_id,
+            store,
+            read_items=lambda limit: self._read_compaction_items(limit, wrapper=wrapper),
+        )
+
+    async def _get_compaction_snapshot(self, limit: int) -&gt; _CompactionSnapshot | None:
+        backend: Session = self.underlying_session
+        if isinstance(backend, OpenAIResponsesCompactionSession):
+            backend = backend.underlying_session
+        reader = getattr(backend, "_get_compaction_snapshot", None)
+        if reader is None:
+            return None
+        # Authenticate timestamps before authorizing deletion; InvalidToken alone
+        # can also mean a wrong key, corruption or a future timestamp.
+        expired_before = int(time.time()) - self.ttl
+        cipher = self.cipher
+
+        def is_expired(item: TResponseInputItem) -&gt; bool:
+            if not _is_encrypted_envelope(item):
+                return False
+            try:
+                return cipher.extract_timestamp(item["payload"]) &lt; expired_before
+            except (InvalidToken, TypeError):
+                return False
+
+        raw: _CompactionSnapshot | None = await reader(limit, prune_prefix=is_expired)
+        if raw is None:
+            return None
+        items: list[TResponseInputItem] = []
+        positions: list[int] = []
+        retained_boundary = 0
+        for index, encrypted_item in enumerate(raw.items):
+            item = self._unwrap(encrypted_item)
+            if item is not None:
+                items.append(item)
+                positions.append(index)
+            elif not is_expired(encrypted_item):
+                # An unreadable envelope is not necessarily expired. Keep it and
+                # everything before it outside the eligible replacement suffix.
+                retained_boundary = index + 1
+                items.clear()
+                positions.clear()
+
+        async def replace_suffix(start: int, output: list[TResponseInputItem]) -&gt; bool:
+            # Observed expired rows may be part of the selected raw suffix.
+            # The transaction separately reclaims the authenticated expired prefix.
+            raw_start = retained_boundary if start == 0 else positions[start]
+            return await raw.replace_suffix(raw_start, self._encrypt_items(output))
+
+        return _CompactionSnapshot(items, raw.complete and retained_boundary == 0, replace_suffix)
+
+    async def _read_compaction_items(
+        self, limit: int | None, *, wrapper: RunContextWrapper[Any] | None = None
+    ) -&gt; tuple[list[TResponseInputItem], bool]:
+        if limit is None:
+            # A default-limited policy read must not discard overhead already
+            # observed by a larger model-history read.
+            overhead = self._compaction_read_overhead
+            items = await _call_session_method(
+                self.get_items, wrapper=_get_session_wrapper(self, wrapper)
+            )
+            self._compaction_read_overhead = max(overhead, self._compaction_read_overhead)
+            return items, False
+        # Reuse only overhead already observed during ordinary history retrieval.
+        # Consume it before I/O; current raw completeness and plaintext visibility
+        # still decide whether compaction can replace the stored history.
+        raw_limit = limit + self._compaction_read_overhead
+        self._compaction_read_overhead = 0
+        items = cast(
+            list[TResponseInputItem],
+            await _call_session_method(
+                self.underlying_session.get_items,
+                raw_limit,
+                wrapper=_get_session_wrapper(self.underlying_session, wrapper),
+            ),
+        )
+        if len(items) &gt;= raw_limit:
+            return [], False
+        return self._unwrap_valid_items(items), True
+
+    @property
+    def session_settings(self) -&gt; SessionSettings | None:
+        """Get session settings from the underlying session."""
+        return self.underlying_session.session_settings
+
+    @session_settings.setter
+    def session_settings(self, value: SessionSettings | None) -&gt; None:
+        """Set session settings on the underlying session."""
+        self.underlying_session.session_settings = value
+
+    def _wrap(self, item: TResponseInputItem) -&gt; EncryptedEnvelope:
+        if isinstance(item, dict):
+            payload = item
+        elif hasattr(item, "model_dump"):
+            payload = item.model_dump()
+        elif hasattr(item, "__dict__"):
+            payload = item.__dict__
+        else:
+            payload = dict(item)
+
+        token = self.cipher.encrypt(_to_json_bytes(payload)).decode("utf-8")
+        return {"__enc__": 1, "v": self._ver, "kid": self._kid, "payload": token}
+
+    def _unwrap(self, item: TResponseInputItem | EncryptedEnvelope) -&gt; TResponseInputItem | None:
+        if not _is_encrypted_envelope(item):
+            return None
+
+        try:
+            token = item["payload"].encode("utf-8")
+            plaintext = self.cipher.decrypt(token, ttl=self.ttl)
+            return cast(TResponseInputItem, _from_json_bytes(plaintext))
+        except (InvalidToken, KeyError):
+            return None
+
+    def _unwrap_valid_items(
+        self, encrypted_items: list[TResponseInputItem]
+    ) -&gt; list[TResponseInputItem]:
+        valid_items: list[TResponseInputItem] = []
+        for enc in encrypted_items:
+            item = self._unwrap(enc)
+            if item is not None:
+                valid_items.append(item)
+        return valid_items
+
+    async def get_items(
+        self,
+        limit: int | None = None,
+        *,
+        wrapper: RunContextWrapper[Any] | None = None,
+    ) -&gt; list[TResponseInputItem]:
+        self._compaction_read_overhead = 0
+        wrapper = _get_session_wrapper(self.underlying_session, wrapper)
+        effective_limit = resolve_session_limit(limit, self.session_settings)
+        remaining = self.max_scan_items
+        if remaining is not None and effective_limit is not None and effective_limit &lt; 0:
+            raise ValueError("limit must be non-negative when max_scan_items is set")
+        positive_limit = effective_limit is not None and effective_limit &gt; 0
+        if positive_limit or (remaining is not None and effective_limit is None):
+            window = effective_limit if positive_limit else remaining
+            assert window is not None
+            if remaining is not None:
+                window = min(window, remaining)
+            while True:
+                encrypted_items = cast(
+                    list[TResponseInputItem],
+                    await _call_session_method(
+                        self.underlying_session.get_items,
+                        window,
+                        wrapper=wrapper,
+                    ),
+                )
+                valid_items = self._unwrap_valid_items(encrypted_items)
+                self._compaction_read_overhead = len(encrypted_items) - len(valid_items)
+                if (
+                    positive_limit
+                    and effective_limit is not None
+                    and len(valid_items) &gt;= effective_limit
+                ):
+                    return valid_items[-effective_limit:]
+                if len(encrypted_items) &lt; window:
+                    return valid_items
+                next_window = window * 2
+                if remaining is not None:
+                    remaining -= len(encrypted_items)
+                    next_window = min(next_window, remaining)
+                    if next_window &lt;= window:
+                        raise RuntimeError(
+                            "EncryptedSession max_scan_items exhausted before a complete "
+                            "history result could be established; increase max_scan_items "
+                            "or reduce retained history."
+                        )
+                window = next_window
+
+        encrypted_items = cast(
+            list[TResponseInputItem],
+            await _call_session_method(
+                self.underlying_session.get_items,
+                limit,
+                wrapper=wrapper,
+            ),
+        )
+        valid_items = self._unwrap_valid_items(encrypted_items)
+        self._compaction_read_overhead = len(encrypted_items) - len(valid_items)
+        return valid_items
+
+    def _encrypt_items(self, items: list[TResponseInputItem]) -&gt; list[TResponseInputItem]:
+        return cast(list[TResponseInputItem], [self._wrap(item) for item in items])
+
+    async def add_items(
+        self,
+        items: list[TResponseInputItem],
+        *,
+        wrapper: RunContextWrapper[Any] | None = None,
+    ) -&gt; None:
+        wrapper = _get_session_wrapper(self.underlying_session, wrapper)
+        await _call_session_method(
+            self.underlying_session.add_items,
+            self._encrypt_items(items),
+            wrapper=wrapper,
+        )
+
+    async def pop_item(
+        self,
+        *,
+        wrapper: RunContextWrapper[Any] | None = None,
+    ) -&gt; TResponseInputItem | None:
+        """Remove the latest readable item, skipping expired or non-envelope items.
+
+        With native ``SQLiteSession`` pops, authentication runs inside the SQLite
+        transaction. An ``InvalidToken`` failure leaves the unauthenticated item's
+        ciphertext and position unchanged, including when its TTL has expired.
+
+        Other backends, wrappers, and subclasses overriding ``pop_item`` retain
+        their existing delegation behavior. They do not provide this atomic
+        authentication guarantee; use the correct encryption key before popping
+        because unreadable encrypted items can be removed by that legacy path.
+        """
+        underlying = self.underlying_session
+        wrapper = _get_session_wrapper(underlying, wrapper)
+
+        def authenticate(item: TResponseInputItem) -&gt; None:
+            if _is_encrypted_envelope(item):
+                # Verify without TTL so authenticated expired items still drain.
+                self.cipher.extract_timestamp(item["payload"].encode("utf-8"))
+
+        while True:
+            if (
+                isinstance(underlying, SQLiteSession)
+                and type(underlying).pop_item is SQLiteSession.pop_item
+            ):
+                enc = await underlying._pop_item_with_validation(authenticate)
+            else:
+                enc = await _call_session_method(underlying.pop_item, wrapper=wrapper)
+            if not enc:
+                return None
+            item = self._unwrap(enc)
+            if item is not None:
+                return item
+
+    async def clear_session(
+        self,
+        *,
+        wrapper: RunContextWrapper[Any] | None = None,
+    ) -&gt; None:
+        wrapper = _get_session_wrapper(self.underlying_session, wrapper)
+        await _call_session_method(
+            self.underlying_session.clear_session,
+            wrapper=wrapper,
+        )
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.extensions.memory.encrypt_session.EncryptedSession.session_settings" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">session_settings</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+      <small class="doc doc-label doc-label-writable"><code>writable</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>session_settings: SessionSettings | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Nhận cài đặt phiên từ phiên cơ bản.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.extensions.memory.encrypt_session.EncryptedSession.__init__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">__init__</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>__init__(
+    session_id: str,
+    underlying_session: SessionABC,
+    encryption_key: str,
+    ttl: int = 600,
+    max_scan_items: int | None = None,
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>session_id</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID cho phiên này</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>underlying_session</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session/#agents.memory.session.SessionABC">SessionABC</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Kho lưu trữ phiên thực (ví dụ: SQLiteSession, SQLAlchemySession)</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>encryption_key</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khóa chính có entropy cao, chẳng hạn như Fernet.generate_key().decode("ascii") hoặc bí mật ngẫu nhiên được cung cấp an toàn. Giữ bí mật khóa và sử dụng lại cùng khóa và session_id để đọc dữ liệu liên tục sau khi khởi động lại. Các chuỗi thô vẫn được chấp nhận về khả năng tương thích, nhưng mật khẩu và các bí mật có entropy thấp khác không phù hợp: HKDF không tăng cường mật khẩu và muối ID phiên không thêm entropy bí mật.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ttl</code>
+            </td>
+            <td>
+                  <code>int</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Thời gian tồn tại của mã thông báo tính bằng giây (mặc định là 10 phút)</p>
+              </div>
+            </td>
+            <td>
+                  <code>600</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>max_scan_items</code>
+            </td>
+            <td>
+                  <code>int | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Ngân sách dương cho mỗi mục đọc hoặc Không có cho công việc không giới hạn (mặc định). Cửa hàng cơ bản phải tôn trọng các giới hạn được yêu cầu. Tăng RuntimeError khi không thể thiết lập kết quả hoàn chỉnh trong phạm vi ngân sách, ngay cả khi cửa sổ cuối cùng đầy đủ thực sự là toàn bộ cửa hàng. Tăng ngân sách hoặc quản lý lịch sử được giữ lại trong cửa hàng cơ bản trước khi thử lại. Khi ngân sách được đặt, giới hạn truy xuất hiệu quả âm sẽ tăng ValueError trước khi đọc bộ nhớ; sử dụng số 0 để không yêu cầu lịch sử.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Ngoại lệ</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>ValueError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu max_scan_items không dương.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/extensions/memory/encrypt_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def __init__(
+    self,
+    session_id: str,
+    underlying_session: SessionABC,
+    encryption_key: str,
+    ttl: int = 600,
+    max_scan_items: int | None = None,
+):
+    """
+    Args:
+        session_id: ID for this session
+        underlying_session: The real session store (e.g. SQLiteSession, SQLAlchemySession)
+        encryption_key: High-entropy master key, such as
+            Fernet.generate_key().decode("ascii"), or a securely provisioned
+            random secret. Keep the key secret and reuse the same key and
+            session_id to read persisted data after a restart. Raw strings
+            remain accepted for compatibility, but passwords and other
+            low-entropy secrets are unsuitable: HKDF does not harden passwords,
+            and the session ID salt does not add secret entropy.
+        ttl: Token time-to-live in seconds (default 10 min)
+        max_scan_items: Positive per-read item budget, or None for unlimited
+            work (the default). The underlying store must honor requested
+            limits. Raises RuntimeError when a complete result cannot be
+            established within the budget, even if a full final window is
+            actually the entire store. Increase the budget or manage retained
+            history in the underlying store before retrying. When a budget is
+            set, negative effective retrieval limits raise ValueError before
+            reading storage; use zero to request no history.
+
+    Raises:
+        ValueError: If max_scan_items is not positive.
+    """
+    if max_scan_items is not None and max_scan_items &lt;= 0:
+        raise ValueError("max_scan_items must be positive or None")
+    self.max_scan_items = max_scan_items
+    self.session_id = session_id
+    self.underlying_session = underlying_session
+    self.ttl = ttl
+
+    master = _ensure_fernet_key_bytes(encryption_key)
+    self.cipher = _derive_session_fernet_key(master, session_id)
+    self._kid = "hkdf-v1"
+    self._ver = 1
+    # One-use read budget for envelopes omitted by the latest history read.
+    # This is not evidence of completeness or permission to replace history.
+    self._compaction_read_overhead = 0
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.extensions.memory.encrypt_session.EncryptedSession.pop_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">pop_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>pop_item(
+    *, wrapper: RunContextWrapper[Any] | None = None
+) -&gt; TResponseInputItem | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Loại bỏ mục mới nhất có thể đọc được, bỏ qua các mục đã hết hạn hoặc không có phong bì.</p>
+<p>Với cửa sổ bật lên <code>SQLiteSession</code> gốc, quá trình xác thực sẽ chạy bên trong giao dịch SQLite. Lỗi <code>InvalidToken</code> khiến văn bản mã hóa và vị trí của mục không được xác thực không thay đổi, kể cả khi TTL của nó đã hết hạn.</p>
+<p>Các phần phụ trợ, trình bao bọc và lớp con ghi đè <code>pop_item</code> khác vẫn giữ nguyên hành vi ủy quyền hiện có của chúng. Họ không cung cấp bảo đảm xác thực nguyên tử này; sử dụng khóa mã hóa chính xác trước khi bật lên vì các mục được mã hóa không đọc được có thể bị xóa bằng đường dẫn cũ đó.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/extensions/memory/encrypt_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def pop_item(
+    self,
+    *,
+    wrapper: RunContextWrapper[Any] | None = None,
+) -&gt; TResponseInputItem | None:
+    """Remove the latest readable item, skipping expired or non-envelope items.
+
+    With native ``SQLiteSession`` pops, authentication runs inside the SQLite
+    transaction. An ``InvalidToken`` failure leaves the unauthenticated item's
+    ciphertext and position unchanged, including when its TTL has expired.
+
+    Other backends, wrappers, and subclasses overriding ``pop_item`` retain
+    their existing delegation behavior. They do not provide this atomic
+    authentication guarantee; use the correct encryption key before popping
+    because unreadable encrypted items can be removed by that legacy path.
+    """
+    underlying = self.underlying_session
+    wrapper = _get_session_wrapper(underlying, wrapper)
+
+    def authenticate(item: TResponseInputItem) -&gt; None:
+        if _is_encrypted_envelope(item):
+            # Verify without TTL so authenticated expired items still drain.
+            self.cipher.extract_timestamp(item["payload"].encode("utf-8"))
+
+    while True:
+        if (
+            isinstance(underlying, SQLiteSession)
+            and type(underlying).pop_item is SQLiteSession.pop_item
+        ):
+            enc = await underlying._pop_item_with_validation(authenticate)
+        else:
+            enc = await _call_session_method(underlying.pop_item, wrapper=wrapper)
+        if not enc:
+            return None
+        item = self._unwrap(enc)
+        if item is not None:
+            return item
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/extensions/memory/encrypt_session/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/extensions/memory/encrypt_session/">Bản nguồn đã dùng</a> · <a href="../../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../../ref/extensions/memory/dapr_session/"><small>← Trang trước</small>Phiên dùng Dapr</a><a href="../../../../ref/extensions/memory/advanced_sqlite_session/"><small>Trang tiếp →</small>Phiên SQLite nâng cao</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

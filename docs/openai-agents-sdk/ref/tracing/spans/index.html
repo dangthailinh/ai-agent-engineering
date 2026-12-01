@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đối tượng Span · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Đánh dấu thời điểm bắt đầu và kết thúc bước truy vấn dữ liệu. Một span lỗi cho biết bước nào thất bại ngay cả khi ứng dụng đã trả thông báo thân thiện.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../assets/aidex-robot.svg">
+<script src="../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../"><img src="../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../">Bài học</a><a href="../../../../chuong/">Chương</a><a href="../../../../ky-nang/">Kỹ năng</a><a href="../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../tai-lieu/">Tài liệu</a> / <a href="../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Theo dõi lần chạy · 95 / 135</p><h1 id="spans">Đối tượng Span</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../muc-luc/#extensions">Extensions</a><a href="../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Đánh dấu thời điểm bắt đầu và kết thúc bước truy vấn dữ liệu. Một span lỗi cho biết bước nào thất bại ngay cả khi ứng dụng đã trả thông báo thân thiện.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.tracing.spans"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.tracing.spans.Span" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Khoảng cách</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Căn cứ: <code>ABC</code>, <code>Generic[TSpanData]</code></p>
+
+
+
+        <p>Lớp cơ sở để biểu diễn các hoạt động có thể theo dõi theo thời gian và ngữ cảnh.</p>
+<p>Một khoảng thể hiện một thao tác đơn lẻ trong một dấu vết (ví dụ: lệnh gọi LLM, thực thi công cụ hoặc chạy agent). Mở rộng thời gian theo dõi, mối quan hệ giữa các hoạt động và dữ liệu dành riêng cho hoạt động.</p>
+
+
+<p>
+      <span class="doc-section-title">Tham số loại lớp:</span>
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Ràng buộc hoặc ràng buộc</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>TSpanData</code>
+            </td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Loại dữ liệu theo từng khoảng cụ thể mà khoảng này chứa.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="example" open>
+  <summary>Ví dụ</summary>
+  <div class="language-python highlight"><pre><code># Creating a custom span
+with custom_span("database_query", {
+    "operation": "SELECT",
+    "table": "users"
+}) as span:
+    results = await db.query("SELECT * FROM users")
+    span.span_data.data["output"] = {"count": len(results)}
+
+# Handling errors in spans
+with custom_span("risky_operation") as span:
+    try:
+        result = perform_risky_operation()
+    except Exception as e:
+        span.set_error({
+            "message": str(e),
+            "data": {"operation": "risky_operation"}
+        })
+        raise
+</code></pre></div>
+<p>Lưu ý: - Các khoảng tự động lồng vào dấu vết hiện tại - Sử dụng trình quản lý bối cảnh để bắt đầu/kết thúc đáng tin cậy - Bao gồm dữ liệu liên quan nhưng tránh thông tin nhạy cảm - Xử lý lỗi đúng cách bằng cách sử dụng set_error()</p>
+</details>
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/tracing/spans.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class Span(abc.ABC, Generic[TSpanData]):
+    """Base class for representing traceable operations with timing and context.
+
+    A span represents a single operation within a trace (e.g., an LLM call, tool execution,
+    or agent run). Spans track timing, relationships between operations, and operation-specific
+    data.
+
+    Type Args:
+        TSpanData: The type of span-specific data this span contains.
+
+    Example:
+        ```python
+        # Creating a custom span
+        with custom_span("database_query", {
+            "operation": "SELECT",
+            "table": "users"
+        }) as span:
+            results = await db.query("SELECT * FROM users")
+            span.span_data.data["output"] = {"count": len(results)}
+
+        # Handling errors in spans
+        with custom_span("risky_operation") as span:
+            try:
+                result = perform_risky_operation()
+            except Exception as e:
+                span.set_error({
+                    "message": str(e),
+                    "data": {"operation": "risky_operation"}
+                })
+                raise
+        ```
+
+        Notes:
+        - Spans automatically nest under the current trace
+        - Use context managers for reliable start/finish
+        - Include relevant data but avoid sensitive information
+        - Handle errors properly using set_error()
+    """
+
+    @property
+    @abc.abstractmethod
+    def trace_id(self) -&gt; str:
+        """The ID of the trace this span belongs to.
+
+        Returns:
+            str: Unique identifier of the parent trace.
+        """
+        pass
+
+    @property
+    @abc.abstractmethod
+    def span_id(self) -&gt; str:
+        """Unique identifier for this span.
+
+        Returns:
+            str: The span's unique ID within its trace.
+        """
+        pass
+
+    @property
+    @abc.abstractmethod
+    def span_data(self) -&gt; TSpanData:
+        """Operation-specific data for this span.
+
+        Returns:
+            TSpanData: Data specific to this type of span (e.g., LLM generation data).
+        """
+        pass
+
+    @abc.abstractmethod
+    def start(self, mark_as_current: bool = False):
+        """
+        Start the span.
+
+        Args:
+            mark_as_current: If true, the span will be marked as the current span.
+        """
+        pass
+
+    @abc.abstractmethod
+    def finish(self, reset_current: bool = False) -&gt; None:
+        """
+        Finish the span.
+
+        Args:
+            reset_current: If true, the span will be reset as the current span.
+        """
+        pass
+
+    @abc.abstractmethod
+    def __enter__(self) -&gt; Span[TSpanData]:
+        pass
+
+    @abc.abstractmethod
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        pass
+
+    @property
+    @abc.abstractmethod
+    def parent_id(self) -&gt; str | None:
+        """ID of the parent span, if any.
+
+        Returns:
+            str | None: The parent span's ID, or None if this is a root span.
+        """
+        pass
+
+    @abc.abstractmethod
+    def set_error(self, error: SpanError) -&gt; None:
+        pass
+
+    @property
+    @abc.abstractmethod
+    def error(self) -&gt; SpanError | None:
+        """Any error that occurred during span execution.
+
+        Returns:
+            SpanError | None: Error details if an error occurred, None otherwise.
+        """
+        pass
+
+    @abc.abstractmethod
+    def export(self) -&gt; dict[str, Any] | None:
+        pass
+
+    @property
+    @abc.abstractmethod
+    def started_at(self) -&gt; str | None:
+        """When the span started execution.
+
+        Returns:
+            str | None: ISO format timestamp of span start, None if not started.
+        """
+        pass
+
+    @property
+    @abc.abstractmethod
+    def ended_at(self) -&gt; str | None:
+        """When the span finished execution.
+
+        Returns:
+            str | None: ISO format timestamp of span end, None if not finished.
+        """
+        pass
+
+    @property
+    @abc.abstractmethod
+    def tracing_api_key(self) -&gt; str | None:
+        """The API key to use when exporting this span."""
+        pass
+
+    @property
+    def trace_metadata(self) -&gt; dict[str, Any] | None:
+        """Trace-level metadata inherited by this span, if available."""
+        return None
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tracing.spans.Span.trace_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">trace_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>trace_id: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>ID của dấu vết mà khoảng này thuộc về.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Tên</th>          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mã định danh duy nhất của dấu vết gốc.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tracing.spans.Span.span_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">span_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>span_id: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mã định danh duy nhất cho khoảng này.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Tên</th>          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>str</code></td>            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID duy nhất của nhịp trong dấu vết của nó.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tracing.spans.Span.span_data" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">span_data</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>span_data: TSpanData
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Dữ liệu hoạt động cụ thể cho khoảng thời gian này.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Tên</th>          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>TSpanData</code></td>            <td>
+                  <code>TSpanData</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Dữ liệu cụ thể cho loại khoảng này (ví dụ: dữ liệu tạo LLM).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tracing.spans.Span.parent_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">parent_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>parent_id: str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>ID của khoảng cha mẹ, nếu có.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>str | Không có: ID của nhịp chính hoặc Không có nếu đây là nhịp gốc.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tracing.spans.Span.error" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">lỗi</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>error: SpanError | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Bất kỳ lỗi nào xảy ra trong quá trình thực hiện span.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../#agents.tracing.SpanError">SpanError</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>SpanError | Không có: Chi tiết lỗi nếu xảy ra lỗi, Không có nếu không.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tracing.spans.Span.started_at" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">started_at</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>started_at: str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Khi span bắt đầu thực hiện.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>str | Không có: Dấu thời gian định dạng ISO của khoảng thời gian bắt đầu, Không có nếu không bắt đầu.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tracing.spans.Span.ended_at" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">ended_at</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>ended_at: str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Khi span thực hiện xong.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>str | Không có: Dấu thời gian định dạng ISO của thời điểm kết thúc nhịp, Không có nếu chưa kết thúc.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tracing.spans.Span.tracing_api_key" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tracing_api_key</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tracing_api_key: str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Khóa API sẽ sử dụng khi xuất khoảng này.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tracing.spans.Span.trace_metadata" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">trace_metadata</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>trace_metadata: dict[str, Any] | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Siêu dữ liệu cấp độ theo dõi được kế thừa theo khoảng này, nếu có.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tracing.spans.Span.start" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">bắt đầu</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>start(mark_as_current: bool = False)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Bắt đầu nhịp.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>mark_as_current</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu đúng, khoảng này sẽ được đánh dấu là khoảng hiện tại.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/spans.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+def start(self, mark_as_current: bool = False):
+    """
+    Start the span.
+
+    Args:
+        mark_as_current: If true, the span will be marked as the current span.
+    """
+    pass
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tracing.spans.Span.finish" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">kết thúc</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>finish(reset_current: bool = False) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kết thúc nhịp.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>reset_current</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu đúng, nhịp sẽ được đặt lại thành nhịp hiện tại.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/spans.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+def finish(self, reset_current: bool = False) -&gt; None:
+    """
+    Finish the span.
+
+    Args:
+        reset_current: If true, the span will be reset as the current span.
+    """
+    pass
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.tracing.spans.NoOpSpan" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">NoOpSpan</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.tracing.spans.Span">Span</a>[<span title="agents.tracing.spans.TSpanData">TSpanData</span>]</code></p>
+
+
+
+        <p>Việc triển khai Span không hoạt động không ghi lại bất kỳ dữ liệu nào.</p>
+<p>Được sử dụng khi việc theo dõi bị vô hiệu hóa nhưng các thao tác mở rộng vẫn cần hoạt động.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>span_data</code>
+            </td>
+            <td>
+                  <code>TSpanData</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Dữ liệu dành riêng cho hoạt động cho khoảng thời gian này.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/tracing/spans.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class NoOpSpan(Span[TSpanData]):
+    """A no-op implementation of Span that doesn't record any data.
+
+    Used when tracing is disabled but span operations still need to work.
+
+    Args:
+        span_data: The operation-specific data for this span.
+    """
+
+    __slots__ = ("_span_data", "_prev_span_token")
+
+    def __init__(self, span_data: TSpanData):
+        self._span_data = span_data
+        self._prev_span_token: contextvars.Token[Span[TSpanData] | None] | None = None
+
+    @property
+    def trace_id(self) -&gt; str:
+        return "no-op"
+
+    @property
+    def span_id(self) -&gt; str:
+        return "no-op"
+
+    @property
+    def span_data(self) -&gt; TSpanData:
+        return self._span_data
+
+    @property
+    def parent_id(self) -&gt; str | None:
+        return None
+
+    def start(self, mark_as_current: bool = False):
+        if mark_as_current:
+            self._prev_span_token = Scope.set_current_span(self)
+
+    def finish(self, reset_current: bool = False) -&gt; None:
+        if reset_current and self._prev_span_token is not None:
+            Scope.reset_current_span(self._prev_span_token)
+            self._prev_span_token = None
+
+    def __enter__(self) -&gt; Span[TSpanData]:
+        self.start(mark_as_current=True)
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        if exc_type is GeneratorExit:
+            _finish_on_generator_exit(self)
+        else:
+            self.finish(reset_current=True)
+
+    def set_error(self, error: SpanError) -&gt; None:
+        pass
+
+    @property
+    def error(self) -&gt; SpanError | None:
+        return None
+
+    def export(self) -&gt; dict[str, Any] | None:
+        return None
+
+    @property
+    def started_at(self) -&gt; str | None:
+        return None
+
+    @property
+    def ended_at(self) -&gt; str | None:
+        return None
+
+    @property
+    def tracing_api_key(self) -&gt; str | None:
+        return None
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tracing.spans.NoOpSpan.trace_metadata" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">trace_metadata</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>trace_metadata: dict[str, Any] | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Siêu dữ liệu cấp độ theo dõi được kế thừa theo khoảng này, nếu có.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.tracing.spans.SpanImpl" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">SpanImpl</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.tracing.spans.Span">Span</a>[<span title="agents.tracing.spans.TSpanData">TSpanData</span>]</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/tracing/spans.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class SpanImpl(Span[TSpanData]):
+    __slots__ = (
+        "_trace_id",
+        "_span_id",
+        "_parent_id",
+        "_started_at",
+        "_ended_at",
+        "_error",
+        "_prev_span_token",
+        "_processor",
+        "_span_data",
+        "_tracing_api_key",
+        "_trace_metadata",
+    )
+
+    def __init__(
+        self,
+        trace_id: str,
+        span_id: str | None,
+        parent_id: str | None,
+        processor: TracingProcessor,
+        span_data: TSpanData,
+        tracing_api_key: str | None,
+        trace_metadata: dict[str, Any] | None = None,
+    ):
+        self._trace_id = trace_id
+        self._span_id = span_id or util.gen_span_id()
+        self._parent_id = parent_id
+        self._started_at: str | None = None
+        self._ended_at: str | None = None
+        self._processor = processor
+        self._error: SpanError | None = None
+        self._prev_span_token: contextvars.Token[Span[TSpanData] | None] | None = None
+        self._span_data = span_data
+        self._tracing_api_key = tracing_api_key
+        self._trace_metadata = trace_metadata
+
+    @property
+    def trace_id(self) -&gt; str:
+        return self._trace_id
+
+    @property
+    def span_id(self) -&gt; str:
+        return self._span_id
+
+    @property
+    def span_data(self) -&gt; TSpanData:
+        return self._span_data
+
+    @property
+    def parent_id(self) -&gt; str | None:
+        return self._parent_id
+
+    def start(self, mark_as_current: bool = False):
+        if self.started_at is not None:
+            logger.warning("Span already started")
+            return
+
+        self._started_at = util.time_iso()
+        self._processor.on_span_start(self)
+        if mark_as_current:
+            self._prev_span_token = Scope.set_current_span(self)
+
+    def finish(self, reset_current: bool = False) -&gt; None:
+        if self.ended_at is not None:
+            logger.warning("Span already finished")
+            return
+
+        self._ended_at = util.time_iso()
+        self._processor.on_span_end(self)
+        if reset_current and self._prev_span_token is not None:
+            Scope.reset_current_span(self._prev_span_token)
+            self._prev_span_token = None
+
+    def __enter__(self) -&gt; Span[TSpanData]:
+        self.start(mark_as_current=True)
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        if exc_type is GeneratorExit:
+            _finish_on_generator_exit(self)
+        else:
+            self.finish(reset_current=True)
+
+    def set_error(self, error: SpanError) -&gt; None:
+        self._error = error
+
+    @property
+    def error(self) -&gt; SpanError | None:
+        return self._error
+
+    @property
+    def started_at(self) -&gt; str | None:
+        return self._started_at
+
+    @property
+    def ended_at(self) -&gt; str | None:
+        return self._ended_at
+
+    @property
+    def tracing_api_key(self) -&gt; str | None:
+        return self._tracing_api_key
+
+    @property
+    def trace_metadata(self) -&gt; dict[str, Any] | None:
+        return self._trace_metadata
+
+    def export(self) -&gt; dict[str, Any] | None:
+        payload = {
+            "object": "trace.span",
+            "id": self.span_id,
+            "trace_id": self.trace_id,
+            "parent_id": self._parent_id,
+            "started_at": self._started_at,
+            "ended_at": self._ended_at,
+            "span_data": self.span_data.export(),
+            "error": self._error,
+        }
+        metadata: dict[str, Any] = {}
+        if self._trace_metadata is not None:
+            metadata.update(
+                {
+                    key: self._trace_metadata[key]
+                    for key in _SPAN_METADATA_ROUTING_KEYS
+                    if key in self._trace_metadata
+                }
+            )
+        span_data_metadata = getattr(self.span_data, "metadata", None)
+        if isinstance(span_data_metadata, dict):
+            metadata.update(
+                {key: value for key, value in span_data_metadata.items() if key not in metadata}
+            )
+        if metadata:
+            payload["metadata"] = metadata
+        return payload
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/tracing/spans/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/tracing/spans/">Bản nguồn đã dùng</a> · <a href="../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../ref/tracing/traces/"><small>← Trang trước</small>Đối tượng Trace</a><a href="../../../ref/tracing/processor_interface/"><small>Trang tiếp →</small>Giao diện bộ xử lý trace</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

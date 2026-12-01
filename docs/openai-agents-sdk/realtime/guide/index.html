@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng dẫn agent thời gian thực · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Khi người dùng hỏi thời tiết rồi đính chính địa điểm, giao diện cần hiển thị sự kiện mới và xử lý âm thanh đang phát. Ghi thứ tự sự kiện để phân biệt lượt cũ với lượt vừa đính chính.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../tai-lieu/">Tài liệu</a> / <a href="../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn / Agent thời gian thực · 12 / 135</p><h1 id="realtime-agents-guide">Hướng dẫn agent thời gian thực</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../muc-luc/#extensions">Extensions</a><a href="../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Khi người dùng hỏi thời tiết rồi đính chính địa điểm, giao diện cần hiển thị sự kiện mới và xử lý âm thanh đang phát. Ghi thứ tự sự kiện để phân biệt lượt cũ với lượt vừa đính chính.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p>Hướng dẫn này giải thích cách lớp thời gian thực của OpenAI Agents SDK ánh xạ lên API thời gian thực của OpenAI và hành vi bổ sung mà Python SDK bổ sung lên trên.</p>
+<div class="admonition note">
+<p class="admonition-title">Bắt đầu từ đây</p>
+<p>Nếu bạn muốn đường dẫn Python mặc định, trước tiên hãy đọc <a href="../quickstart/">bắt đầu nhanh</a>. Nếu bạn đang quyết định xem ứng dụng của mình nên sử dụng WebSocket hay SIP phía máy chủ, hãy đọc <a href="../transport/">Truyền dữ liệu thời gian thực</a>. Việc truyền tải WebRTC của trình duyệt không phải là một phần của Python SDK.</p>
+</div>
+<h2 id="overview">Tổng quan</h2>
+<p>Agent thời gian thực duy trì kết nối lâu dài mở với API thời gian thực để mô hình có thể xử lý văn bản và âm thanh tăng dần, truyền phát âm thanh đầu ra, công cụ gọi và xử lý tình trạng gián đoạn mà không cần khởi động lại yêu cầu mới mỗi lần.</p>
+<p>Các thành phần SDK chính là:</p>
+<ul>
+<li><strong>RealtimeAgent</strong>: Hướng dẫn, công cụ, quy tắc kiểm tra đầu ra và chuyển giao cho một chuyên gia thời gian thực</li>
+<li><strong>RealtimeRunner</strong>: Nhà máy phiên kết nối agent khởi đầu với phương thức vận chuyển thời gian thực</li>
+<li><strong>RealtimeSession</strong>: Phiên trực tiếp gửi đầu vào, nhận sự kiện, theo dõi lịch sử và thực thi các công cụ</li>
+<li><strong>RealtimeModel</strong>: Sự trừu tượng hóa vận chuyển. Mặc định là triển khai WebSocket phía máy chủ của OpenAI.</li>
+</ul>
+<h2 id="session-lifecycle">Vòng đời phiên</h2>
+<p>Một phiên thời gian thực điển hình trông như thế này:</p>
+<ol>
+<li>Tạo một hoặc nhiều <code>RealtimeAgent</code>s.</li>
+<li>Tạo <code>RealtimeRunner</code> với agent ban đầu.</li>
+<li>Gọi <code>await runner.run()</code> để nhận <code>RealtimeSession</code>.</li>
+<li>Tham gia phiên với <code>async with session:</code> hoặc <code>await session.enter()</code>.</li>
+<li>Gửi thông tin đầu vào của người dùng bằng <code>send_message()</code> hoặc <code>send_audio()</code>.</li>
+<li>Lặp lại các sự kiện trong phiên cho đến khi cuộc trò chuyện kết thúc.</li>
+</ol>
+<p>Không giống như các thao tác chỉ chạy bằng văn bản, <code>runner.run()</code> không tạo ra kết quả cuối cùng ngay lập tức. Nó trả về một đối tượng phiên trực tiếp lưu giữ lịch sử cục bộ, thực thi công cụ nền, trạng thái quy tắc kiểm tra và cấu hình agent hoạt động đồng bộ hóa với lớp vận chuyển.</p>
+<p>Theo mặc định, <code>RealtimeRunner</code> sử dụng <code>OpenAIRealtimeWebSocketModel</code>, vì vậy đường dẫn Python mặc định là kết nối WebSocket phía máy chủ với API thời gian thực. Nếu bạn vượt qua <code>RealtimeModel</code> khác, vòng đời phiên tương tự và các tính năng của agent vẫn được áp dụng, trong khi cơ chế kết nối có thể thay đổi.</p>
+<p>Khi máy chủ API thời gian thực đóng kết nối WebSocket mặc định một cách bình thường, quá trình truyền tải mô hình sẽ phát ra <code>disconnected</code> <a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/realtime/model_events/#agents.realtime.model_events.RealtimeModelConnectionStatusEvent"><code>RealtimeModelConnectionStatusEvent</code></a> theo sau là <a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/realtime/model_events/#agents.realtime.model_events.RealtimeModelEndOfStreamEvent"><code>RealtimeModelEndOfStreamEvent</code></a>. <code>RealtimeSession</code> chuyển tiếp cả hai bên trong <code>raw_model_event</code>, loại bỏ các sự kiện đã được xếp hàng đợi và sau đó kết thúc quá trình lặp không đồng bộ mà không đưa ra ngoại lệ. <code>session.close()</code> do người gọi khởi tạo không tổng hợp các sự kiện ngắt kết nối máy chủ này. Lỗi WebSocket không mong muốn tiếp tục xảy ra thông qua đường dẫn ngoại lệ của phiên thay vì kết thúc quá trình lặp lại khi đóng máy chủ thông thường.</p>
+<h2 id="agent-and-session-configuration">Cấu hình agent và phiên</h2>
+<p><code>RealtimeAgent</code> được cố ý thu hẹp hơn loại <code>Agent</code> thông thường:</p>
+<ul>
+<li>Lựa chọn mô hình được định cấu hình ở cấp phiên chứ không phải cho mỗi agent.</li>
+<li>Kết quả đầu ra có cấu trúc không được hỗ trợ.</li>
+<li>Giọng nói có thể được định cấu hình nhưng không thể thay đổi sau khi phiên đã tạo ra âm thanh giọng nói.</li>
+<li>Các hướng dẫn, công cụ chức năng, chuyển giao, móc nối và quy tắc kiểm tra đầu ra đều vẫn hoạt động.</li>
+</ul>
+<p><code>RealtimeSessionModelSettings</code> hỗ trợ cả cấu hình <code>audio</code> lồng nhau mới hơn và các bí danh phẳng cũ hơn. Ưu tiên hình dạng lồng nhau cho mã mới và bắt đầu bằng <code>gpt-realtime-2.1</code> cho các agent thời gian thực mới:</p>
+<div class="language-python highlight"><pre><code>runner = RealtimeRunner(
+    starting_agent=agent,
+    config={
+        "model_settings": {
+            "model_name": "gpt-realtime-2.1",
+            "audio": {
+                "input": {
+                    "format": "pcm16",
+                    "transcription": {"model": "gpt-4o-mini-transcribe"},
+                    "turn_detection": {"type": "semantic_vad", "interrupt_response": True},
+                },
+                "output": {"format": "pcm16", "voice": "ash"},
+            },
+            "tool_choice": "auto",
+        }
+    },
+)
+</code></pre></div>
+<p>Cài đặt cấp phiên hữu ích bao gồm:</p>
+<ul>
+<li><code>audio.input.format</code>, <code>audio.output.format</code></li>
+<li><code>audio.input.transcription</code></li>
+<li><code>audio.input.noise_reduction</code></li>
+<li><code>audio.input.turn_detection</code></li>
+<li><code>audio.output.voice</code>, <code>audio.output.speed</code></li>
+<li><code>output_modalities</code></li>
+<li><code>tool_choice</code></li>
+<li><code>prompt</code></li>
+<li><code>tracing</code></li>
+</ul>
+<p>Cài đặt cấp độ chạy hữu ích trên <code>RealtimeRunner(config=...)</code> bao gồm:</p>
+<ul>
+<li><code>async_tool_calls</code></li>
+<li><code>output_guardrails</code></li>
+<li><code>guardrails_settings.debounce_text_length</code></li>
+<li><code>tool_error_formatter</code></li>
+<li><code>tracing_disabled</code></li>
+</ul>
+<p>Xem <a class="autorefs autorefs-internal" href="../../ref/realtime/config/#agents.realtime.config.RealtimeRunConfig"><code>RealtimeRunConfig</code></a> và <a class="autorefs autorefs-internal" href="../../ref/realtime/config/#agents.realtime.config.RealtimeSessionModelSettings"><code>RealtimeSessionModelSettings</code></a> để biết bề mặt được đánh máy đầy đủ.</p>
+<h3 id="input-transcription-settings">Cài đặt phiên âm đầu vào</h3>
+<p>Định cấu hình phiên âm đầu vào trong <code>audio.input.transcription</code>. Sử dụng <code>gpt-live-transcribe</code> cho bản ghi tăng dần có độ trễ thấp hoặc sử dụng <code>gpt-transcribe</code> trên WebSocket khi quá trình chép lời sẽ bắt đầu sau khi chuyển âm thanh được cam kết hoặc khi ứng dụng của bạn cần đầu ra ngôn ngữ được phát hiện. Agents SDK chuyển tiếp cài đặt phiên mã GA dành riêng cho mô hình trong cấu hình phiên lồng nhau:</p>
+<div class="language-python highlight"><pre><code>runner = RealtimeRunner(
+    starting_agent=agent,
+    config={
+        "model_settings": {
+            "audio": {
+                "input": {
+                    "transcription": {
+                        "model": "gpt-live-transcribe",
+                        "prompt": "A support call about the OpenAI Agents SDK.",
+                        "keywords": ["RunState", "MCPServerManager"],
+                        "languages": ["en", "ja"],
+                    },
+                    "turn_detection": None,
+                }
+            }
+        }
+    },
+)
+</code></pre></div>
+<p>Đối với <code>gpt-live-transcribe</code>, <code>prompt</code> cung cấp ngữ cảnh ghi dạng tự do, <code>keywords</code> liệt kê các thuật ngữ theo nghĩa đen có thể xuất hiện trong âm thanh và <code>languages</code> liệt kê các ngôn ngữ nhập dự kiến. Mô hình này sử dụng số nhiều <code>languages</code> thay vì số ít <code>language</code>; không gửi cả hai lĩnh vực.</p>
+<p>Phiên bản máy khách OpenAI được SDK này ghim chỉ hỗ trợ <code>delay</code> với <code>gpt-realtime-whisper</code>. Định cấu hình sự cân bằng độ trễ và độ chính xác của mô hình đó như sau:</p>
+<div class="language-python highlight"><pre><code>runner = RealtimeRunner(
+    starting_agent=agent,
+    config={
+        "model_settings": {
+            "audio": {
+                "input": {
+                    "transcription": {
+                        "model": "gpt-realtime-whisper",
+                        "delay": "low",
+                    },
+                    "turn_detection": None,
+                }
+            }
+        }
+    },
+)
+</code></pre></div>
+<p>Cài đặt <code>delay</code> chấp nhận <code>minimal</code>, <code>low</code>, <code>medium</code>, <code>high</code> hoặc <code>xhigh</code>. Giá trị thấp hơn có thể tạo ra một phần văn bản sớm hơn, trong khi giá trị cao hơn mang lại cho mô hình phiên âm nhiều ngữ cảnh âm thanh hơn và có thể cải thiện độ chính xác của nhận dạng. Điểm chuẩn âm thanh đại diện thay vì giả định thời gian cố định cho mọi cấp độ.</p>
+<p>Chỉ sử dụng <code>gpt-transcribe</code> trong phiên Thời gian thực qua WebSocket khi quá trình phiên âm sẽ bắt đầu sau một lần chuyển âm thanh đã cam kết hoặc ứng dụng cần đầu ra ngôn ngữ được phát hiện. Mô hình này tự động sử dụng các lượt được phiên âm trước đó làm ngữ cảnh. Sự kiện hoàn thành <code>gpt-transcribe</code> báo cáo các ngôn ngữ đã phát hiện trong trường đầu ra <code>languages</code> của nó. Trường đầu ra này khác với trường đầu vào ngôn ngữ dự kiến ​​<code>gpt-live-transcribe</code> được hiển thị ở trên.</p>
+<p>Đặt <code>audio.input.turn_detection</code> thành <code>None</code> sẽ tắt tính năng phát hiện rẽ tự động. Sau đó, ứng dụng phải cam kết chuyển âm thanh và kiểm soát việc tạo phản hồi như được mô tả trong <a href="#manual-response-control">Kiểm soát phản hồi thủ công</a>. Xem API OpenAI <a href="https://developers.openai.com/api/docs/guides/realtime-transcription">Hướng dẫn phiên âm theo thời gian thực</a> để biết hành vi của mô hình, quy tắc xác thực và hướng dẫn về độ trễ.</p>
+<h2 id="inputs-and-outputs">Đầu vào và đầu ra</h2>
+<h3 id="text-and-structured-user-messages">Tin nhắn văn bản và cấu trúc của người dùng</h3>
+<p>Sử dụng <a class="autorefs autorefs-internal" href="../../ref/realtime/session/#agents.realtime.session.RealtimeSession.send_message"><code>session.send_message()</code></a> cho tin nhắn văn bản thuần túy hoặc tin nhắn thời gian thực có cấu trúc.</p>
+<div class="language-python highlight"><pre><code>from agents.realtime import RealtimeUserInputMessage
+
+await session.send_message("Summarize what we discussed so far.")
+
+message: RealtimeUserInputMessage = {
+    "type": "message",
+    "role": "user",
+    "content": [
+        {"type": "input_text", "text": "Describe this image."},
+        {"type": "input_image", "image_url": image_data_url, "detail": "high"},
+    ],
+}
+await session.send_message(message)
+</code></pre></div>
+<p>Tin nhắn có cấu trúc là cách chính để đưa hình ảnh đầu vào vào cuộc trò chuyện theo thời gian thực. Bản demo web mẫu trong <a href="https://github.com/openai/openai-agents-python/tree/main/examples/realtime/app/server.py"><code>examples/realtime/app/server.py</code></a> chuyển tiếp tin nhắn <code>input_image</code> theo cách này.</p>
+<h3 id="audio-input">Đầu vào âm thanh</h3>
+<p>Sử dụng <a class="autorefs autorefs-internal" href="../../ref/realtime/session/#agents.realtime.session.RealtimeSession.send_audio"><code>session.send_audio()</code></a> để truyền phát byte âm thanh thô:</p>
+<div class="language-python highlight"><pre><code>await session.send_audio(audio_bytes)
+</code></pre></div>
+<p>Nếu tính năng phát hiện rẽ phía máy chủ bị tắt, bạn có trách nhiệm đánh dấu ranh giới rẽ. Sự tiện lợi ở mức độ cao là:</p>
+<div class="language-python highlight"><pre><code>await session.send_audio(audio_bytes, commit=True)
+</code></pre></div>
+<p>Nếu cần kiểm soát cấp thấp hơn, bạn cũng có thể gửi các sự kiện ứng dụng khách API thời gian thực như <code>input_audio_buffer.commit</code> trực tiếp thông qua quá trình vận chuyển mô hình cơ bản.</p>
+<h3 id="manual-response-control">Kiểm soát phản hồi thủ công</h3>
+<p><code>session.send_message()</code> gửi thông tin đầu vào của người dùng bằng đường dẫn cấp cao và bắt đầu phản hồi cho bạn. Trong một số cấu hình, bộ đệm âm thanh thô sẽ tự động thực hiện <strong>không</strong> tương tự.</p>
+<p>Ở cấp API thời gian thực, điều khiển rẽ thủ công có nghĩa là gửi sự kiện <code>session.update</code> đặt <code>turn_detection</code> thành <code>null</code>, sau đó gửi <code>input_audio_buffer.commit</code> và <code>response.create</code> cho chính bạn.</p>
+<p>Nếu bạn đang quản lý lượt theo cách thủ công, bạn có thể gửi các sự kiện khách hàng thô thông qua việc vận chuyển mô hình:</p>
+<div class="language-python highlight"><pre><code>from agents.realtime.model_inputs import RealtimeModelSendRawMessage
+
+await session.model.send_event(
+    RealtimeModelSendRawMessage(
+        message={
+            "type": "response.create",
+        }
+    )
+)
+</code></pre></div>
+<p>Mẫu này hữu ích khi:</p>
+<ul>
+<li><code>turn_detection</code> bị tắt và bạn muốn quyết định thời điểm mô hình sẽ phản hồi</li>
+<li>bạn muốn kiểm tra hoặc kiểm soát đầu vào của người dùng trước khi kích hoạt phản hồi</li>
+<li>bạn cần lời nhắc tùy chỉnh cho phản hồi ngoài phạm vi</li>
+</ul>
+<p>Ví dụ SIP trong <a href="https://github.com/openai/openai-agents-python/tree/main/examples/realtime/twilio_sip/server.py"><code>examples/realtime/twilio_sip/server.py</code></a> sử dụng <code>response.create</code> thô để bắt đầu lời chào mở đầu.</p>
+<h2 id="events-history-and-interruptions">Sự kiện, lịch sử và sự gián đoạn</h2>
+<p><code>RealtimeSession</code> phát ra các sự kiện SDK cấp cao hơn trong khi vẫn chuyển tiếp các sự kiện mô hình thô khi bạn cần chúng.</p>
+<p>Các sự kiện phiên có giá trị cao bao gồm:</p>
+<ul>
+<li><code>audio</code>, <code>audio_end</code>, <code>audio_interrupted</code></li>
+<li><code>agent_start</code>, <code>agent_end</code></li>
+<li><code>tool_start</code>, <code>tool_end</code>, <code>tool_approval_required</code></li>
+<li><code>handoff</code></li>
+<li><code>history_added</code>, <code>history_updated</code></li>
+<li><code>guardrail_tripped</code></li>
+<li><code>input_audio_timeout_triggered</code></li>
+<li><code>error</code></li>
+<li><code>raw_model_event</code></li>
+</ul>
+<p>Các sự kiện hữu ích nhất cho trạng thái giao diện người dùng thường là <code>history_added</code> và <code>history_updated</code>. Chúng hiển thị lịch sử cục bộ của phiên dưới dạng đối tượng <code>RealtimeItem</code>, bao gồm tin nhắn của người dùng, tin nhắn trợ lý và lệnh gọi công cụ.</p>
+<h3 id="usage-accounting">Kế toán sử dụng</h3>
+<p>Khi phản hồi mô hình hoàn chỉnh bao gồm cả việc sử dụng, quá trình vận chuyển OpenAI <code>RealtimeModel</code> của SDK sẽ phát ra <a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/realtime/model_events/#agents.realtime.model_events.RealtimeModelUsageEvent"><code>RealtimeModelUsageEvent</code></a> bên trong <code>raw_model_event</code>. Trường <code>usage</code> của nó chứa số lượng mã thông báo cho phản hồi đó, trong khi <code>input_tokens_details</code> và <code>output_tokens_details</code> cung cấp các phân tích phương thức tùy chọn.</p>
+<p>Phiên này cũng thêm cách sử dụng của từng phản hồi vào <a class="autorefs autorefs-internal" href="../../ref/run_context/#agents.run_context.RunContextWrapper.usage"><code>RunContextWrapper.usage</code></a> được chia sẻ. Đọc nó từ <code>event.info.context.usage</code> trong sự kiện cấp cao tiếp theo, chẳng hạn như <code>agent_end</code> để kiểm tra mức sử dụng tích lũy cho phiên trực tiếp.</p>
+<div class="language-python highlight"><pre><code>from agents.realtime import RealtimeModelUsageEvent
+
+async for event in session:
+    if event.type == "raw_model_event" and isinstance(event.data, RealtimeModelUsageEvent):
+        response_usage = event.data.usage
+        print("Response tokens:", response_usage.total_tokens)
+        print("Input modalities:", event.data.input_tokens_details)
+        print("Output modalities:", event.data.output_tokens_details)
+    elif event.type == "agent_end":
+        session_usage = event.info.context.usage
+        print("Session tokens:", session_usage.total_tokens)
+</code></pre></div>
+<p>Việc sử dụng chỉ được báo cáo khi nhà cung cấp mô hình đưa nó vào phản hồi hoàn chỉnh. Giá trị tích lũy bao gồm các phản hồi nhận được bởi <code>RealtimeSession</code> đó; nó không phải là tổng số giữa các phiên.</p>
+<h3 id="interruptions-and-playback-tracking">Gián đoạn và theo dõi phát lại</h3>
+<p>Khi người dùng làm gián đoạn trợ lý, phiên sẽ phát ra <code>audio_interrupted</code> và cập nhật lịch sử để cuộc trò chuyện phía máy chủ luôn phù hợp với những gì người dùng thực sự nghe được.</p>
+<p>Khi phát lại cục bộ có độ trễ thấp, trình theo dõi phát lại mặc định thường là đủ. Trong các tình huống phát lại từ xa hoặc bị trì hoãn, đặc biệt là qua điện thoại, hãy sử dụng <a class="autorefs autorefs-internal" href="../../ref/realtime/model/#agents.realtime.model.RealtimePlaybackTracker"><code>RealtimePlaybackTracker</code></a> để phản hồi bị gián đoạn bị cắt bớt ở vị trí phát lại thực tế thay vì cho rằng tất cả âm thanh được tạo đã được nghe thấy.</p>
+<p>Ví dụ Twilio trong <a href="https://github.com/openai/openai-agents-python/tree/main/examples/realtime/twilio/twilio_handler.py"><code>examples/realtime/twilio/twilio_handler.py</code></a> hiển thị mẫu này.</p>
+<h2 id="tools-approvals-handoffs-and-guardrails">Công cụ, phê duyệt, chuyển giao và quy tắc kiểm tra</h2>
+<h3 id="function-tools">Công cụ từ hàm Python</h3>
+<p>Các công cụ chức năng hỗ trợ agent thời gian thực trong các cuộc trò chuyện trực tiếp:</p>
+<div class="language-python highlight"><pre><code>from agents.decorators import tool
+
+
+@tool
+def get_weather(city: str) -&gt; str:
+    """Get current weather for a city."""
+    return f"The weather in {city} is sunny, 72F."
+
+
+agent = RealtimeAgent(
+    name="Assistant",
+    instructions="You can answer weather questions.",
+    tools=[get_weather],
+)
+</code></pre></div>
+<h3 id="tool-approvals">Phê duyệt công cụ</h3>
+<p>Các công cụ chức năng có thể yêu cầu sự chấp thuận của con người trước khi thực hiện. Khi điều đó xảy ra, phiên sẽ phát ra <code>tool_approval_required</code> và tạm dừng chạy công cụ cho đến khi bạn gọi <code>approve_tool_call()</code> hoặc <code>reject_tool_call()</code>.</p>
+<p>Nếu công cụ cũng có các quy tắc kiểm tra đầu vào thì các quy tắc kiểm tra đó sẽ chạy ngay trước khi thực thi sau khi được phê duyệt. Để chạy chúng trước khi sự kiện phê duyệt được phát ra, hãy tạo trình chạy với <code>RealtimeRunner(..., config={"tool_execution": {"pre_approval_tool_input_guardrails": True}})</code>. Các cuộc gọi vượt qua bước kiểm tra phê duyệt trước này vẫn được kiểm tra lại sau khi phê duyệt trước khi thực hiện.</p>
+<div class="language-python highlight"><pre><code>async for event in session:
+    if event.type == "tool_approval_required":
+        await session.approve_tool_call(event.call_id)
+</code></pre></div>
+<p>Để biết vòng lặp phê duyệt phía máy chủ cụ thể, hãy xem <a href="https://github.com/openai/openai-agents-python/tree/main/examples/realtime/app/server.py"><code>examples/realtime/app/server.py</code></a>. Các tài liệu về con người trong vòng lặp cũng chỉ ra luồng này trong <a href="../../human_in_the_loop/">Con người tham gia phê duyệt</a>.</p>
+<h3 id="handoffs">Chuyển giao</h3>
+<p>Chuyển giao theo thời gian thực cho phép một agent chuyển cuộc trò chuyện trực tiếp sang một chuyên gia khác:</p>
+<div class="language-python highlight"><pre><code>from agents.realtime import RealtimeAgent, realtime_handoff
+
+billing_agent = RealtimeAgent(
+    name="Billing Support",
+    instructions="You specialize in billing issues.",
+)
+
+main_agent = RealtimeAgent(
+    name="Customer Service",
+    instructions="Triage the request and hand off when needed.",
+    handoffs=[
+        realtime_handoff(
+            billing_agent,
+            tool_description_override="Transfer to billing support",
+        )
+    ],
+)
+</code></pre></div>
+<p><code>RealtimeAgent</code> các đối tượng được sử dụng trực tiếp dưới dạng chuyển giao sẽ được tự động gói và <code>realtime_handoff(...)</code> cho phép bạn tùy chỉnh tên, mô tả, xác thực, gọi lại và tính khả dụng. Chuyển giao theo thời gian thực <strong>không</strong> hỗ trợ chuyển giao thông thường <code>input_filter</code>.</p>
+<h3 id="guardrails">Quy tắc kiểm tra</h3>
+<p>Agent thời gian thực hỗ trợ các rào cản đầu ra đối với các phản hồi của agent và các rào cản đầu vào đối với các lệnh gọi công cụ chức năng. Kiểm tra quy tắc kiểm tra đầu ra được gỡ bỏ: mỗi kiểm tra chạy trên vùng đồng bằng văn bản đầu ra và bản ghi âm thanh tích lũy thay vì trên mỗi vùng đồng bằng một phần và phát ra <code>guardrail_tripped</code> thay vì đưa ra một ngoại lệ. Một delta duy nhất lên lịch tối đa một lần kiểm tra. Nếu vùng đồng bằng đó vượt qua nhiều ranh giới <code>debounce_text_length</code>, SDK sẽ tiến tới ranh giới tiếp theo vượt qua tất cả các ranh giới đó thay vì lên lịch kiểm tra bắt kịp sau các vùng đồng bằng nhỏ sau này.</p>
+<div class="language-python highlight"><pre><code>from agents.guardrail import GuardrailFunctionOutput, OutputGuardrail
+
+
+def sensitive_data_check(context, agent, output):
+    return GuardrailFunctionOutput(
+        tripwire_triggered="password" in output,
+        output_info=None,
+    )
+
+
+agent = RealtimeAgent(
+    name="Assistant",
+    instructions="...",
+    output_guardrails=[OutputGuardrail(guardrail_function=sensitive_data_check)],
+)
+</code></pre></div>
+<p>Khi một quy tắc kiểm tra bảo vệ đầu ra theo thời gian thực xuất hiện trên bản ghi âm thanh, phiên sẽ làm gián đoạn phản hồi đang hoạt động, buộc <code>response.cancel</code>, phát ra <code>guardrail_tripped</code> và gửi thông báo người dùng tiếp theo nêu tên cho quy tắc kiểm tra bảo vệ được kích hoạt để mô hình có thể tạo ra phản hồi thay thế. Trình phát âm thanh của bạn vẫn phải nghe <code>audio_interrupted</code> và dừng phát lại cục bộ ngay lập tức vì một số âm thanh có thể đã được lưu vào bộ đệm khi dây ba chân kích hoạt. Với phương thức vận chuyển OpenAI Realtime tích hợp sẵn, nếu quá trình kiểm tra quy tắc kiểm tra kết thúc sau khi phản hồi mà nó đang kiểm tra kết thúc, thì phiên sẽ chỉ làm gián đoạn quá trình phát lại trong bộ đệm của phản hồi đó và không hủy bất kỳ phản hồi nào bắt đầu sau đó. Đối với đầu ra chỉ có văn bản, thay vào đó, phiên sẽ gửi phạm vi phản hồi <code>response.cancel</code>; nó không phát ra <code>audio_interrupted</code> vì không có âm thanh nào để dừng phát lại. Sự kiện <code>guardrail_tripped</code> tương tự và thông báo người dùng tiếp theo được phát ra cho đường dẫn chỉ có văn bản khi sử dụng các mô hình Thời gian thực OpenAI tích hợp sẵn.</p>
+<p>Việc truyền tải <code>RealtimeModel</code> tùy chỉnh phải tôn trọng <code>RealtimeModelSendInterrupt.response_id</code> và <code>playback_only</code> để cung cấp hành vi gián đoạn âm thanh tương tự ở phạm vi nguồn. Họ cũng phải ghi đè <code>RealtimeModel.send_event_if()</code> để hỗ trợ thông báo khôi phục cho đường dẫn đầu ra chỉ có văn bản. Việc triển khai phải kiểm tra lại điều kiện được cung cấp tại ranh giới cam kết sự kiện thực tế của phương tiện vận chuyển hoặc tuần tự hóa việc kiểm tra điều kiện cùng với cam kết sự kiện. Việc triển khai mặc định sẽ bỏ qua thông báo khôi phục một cách an toàn vì nếu nó kiểm tra điều kiện một lần rồi gửi sự kiện riêng biệt thì một phản hồi khác có thể bắt đầu giữa lần kiểm tra đó và cam kết sự kiện; việc hủy phản hồi và sự kiện <code>guardrail_tripped</code> vẫn xảy ra.</p>
+<h2 id="sip-and-telephony">SIP và điện thoại</h2>
+<p>SDK Python bao gồm luồng đính kèm SIP hạng nhất thông qua <a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/realtime/openai_realtime/#agents.realtime.openai_realtime.OpenAIRealtimeSIPModel"><code>OpenAIRealtimeSIPModel</code></a>.</p>
+<p>Sử dụng nó khi có cuộc gọi đến thông qua API cuộc gọi thời gian thực và bạn muốn đính kèm phiên agent vào <code>call_id</code> kết quả:</p>
+<div class="language-python highlight"><pre><code>from agents.realtime import RealtimeRunner
+from agents.realtime.openai_realtime import OpenAIRealtimeSIPModel
+
+runner = RealtimeRunner(starting_agent=agent, model=OpenAIRealtimeSIPModel())
+
+async with await runner.run(
+    model_config={
+        "call_id": call_id_from_webhook,
+    }
+) as session:
+    async for event in session:
+        ...
+</code></pre></div>
+<p>Nếu bạn cần chấp nhận cuộc gọi trước và muốn tải trọng chấp nhận khớp với cấu hình phiên do agent bắt nguồn, hãy sử dụng <code>OpenAIRealtimeSIPModel.build_initial_session_payload(...)</code>. Luồng hoàn chỉnh được hiển thị trong <a href="https://github.com/openai/openai-agents-python/tree/main/examples/realtime/twilio_sip/server.py"><code>examples/realtime/twilio_sip/server.py</code></a>.</p>
+<h2 id="low-level-access-and-custom-endpoints">Quyền truy cập cấp thấp và điểm cuối tùy chỉnh</h2>
+<p>Bạn có thể truy cập đối tượng vận chuyển cơ bản thông qua <code>session.model</code>.</p>
+<p>Hãy sử dụng cái này khi bạn cần:</p>
+<ul>
+<li>người nghe tùy chỉnh qua <code>session.model.add_listener(...)</code></li>
+<li>các sự kiện khách hàng thô như <code>response.create</code> hoặc <code>session.update</code></li>
+<li>xử lý <code>url</code>, <code>headers</code> hoặc <code>api_key</code> tùy chỉnh thông qua <code>model_config</code></li>
+<li><code>call_id</code> đính kèm vào cuộc gọi thời gian thực hiện có</li>
+</ul>
+<p><code>RealtimeModelConfig</code> hỗ trợ:</p>
+<ul>
+<li><code>api_key</code></li>
+<li><code>url</code></li>
+<li><code>headers</code></li>
+<li><code>initial_model_settings</code></li>
+<li><code>playback_tracker</code></li>
+<li><code>call_id</code></li>
+</ul>
+<p>Ví dụ <code>call_id</code> của kho lưu trữ này là SIP. API thời gian thực rộng hơn cũng sử dụng <code>call_id</code> cho một số luồng điều khiển phía máy chủ, nhưng những luồng này không được đóng gói dưới dạng ví dụ Python ở đây.</p>
+<p>Khi kết nối với Azure OpenAI, hãy chuyển URL điểm cuối GA Realtime và các tiêu đề rõ ràng. Ví dụ:</p>
+<div class="language-python highlight"><pre><code>session = await runner.run(
+    model_config={
+        "url": "wss://&lt;your-resource&gt;.openai.azure.com/openai/v1/realtime?model=&lt;deployment-name&gt;",
+        "headers": {"api-key": "&lt;your-azure-api-key&gt;"},
+    }
+)
+</code></pre></div>
+<p>Để xác thực dựa trên mã thông báo, hãy sử dụng mã thông báo mang trong <code>headers</code>:</p>
+<div class="language-python highlight"><pre><code>session = await runner.run(
+    model_config={
+        "url": "wss://&lt;your-resource&gt;.openai.azure.com/openai/v1/realtime?model=&lt;deployment-name&gt;",
+        "headers": {"authorization": f"Bearer {token}"},
+    }
+)
+</code></pre></div>
+<p>Nếu bạn vượt qua <code>headers</code>, SDK sẽ không tự động thêm <code>Authorization</code>. Tránh đường dẫn beta cũ (<code>/openai/realtime?api-version=...</code>) với các agent thời gian thực.</p>
+<h2 id="further-reading">Đọc thêm</h2>
+<ul>
+<li><a href="../transport/">Truyền dữ liệu thời gian thực</a></li>
+<li><a href="../quickstart/">Bắt đầu nhanh</a></li>
+<li><a href="https://developers.openai.com/api/docs/guides/realtime-conversations/">Cuộc trò chuyện thời gian thực OpenAI</a></li>
+<li><a href="https://developers.openai.com/api/docs/guides/realtime-server-controls/">Điều khiển phía máy chủ thời gian thực OpenAI</a></li>
+<li><a href="https://github.com/openai/openai-agents-python/tree/main/examples/realtime"><code>examples/realtime</code></a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/realtime/guide/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/realtime/guide/">Bản nguồn đã dùng</a> · <a href="../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../realtime/transport/"><small>← Trang trước</small>Truyền dữ liệu thời gian thực</a><a href="../../voice/quickstart/"><small>Trang tiếp →</small>Bắt đầu với agent giọng nói</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

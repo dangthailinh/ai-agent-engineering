@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manifest của sandbox · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Một bài tập cần tệp orders.csv và thư mục output. Khai báo nội dung ban đầu trong manifest rồi kiểm tra agent nhìn thấy đúng hai vị trí khi phiên mới bắt đầu.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../assets/aidex-robot.svg">
+<script src="../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../"><img src="../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../">Bài học</a><a href="../../../../chuong/">Chương</a><a href="../../../../ky-nang/">Kỹ năng</a><a href="../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../tai-lieu/">Tài liệu</a> / <a href="../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent / Sandbox · 45 / 135</p><h1 id="manifest">Manifest của sandbox</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../muc-luc/#extensions">Extensions</a><a href="../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Một bài tập cần tệp orders.csv và thư mục output. Khai báo nội dung ban đầu trong manifest rồi kiểm tra agent nhìn thấy đúng hai vị trí khi phiên mới bắt đầu.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.sandbox.manifest"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.manifest.Manifest" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Bản kê khai</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>BaseModel</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/manifest.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class Manifest(BaseModel):
+    version: Literal[1] = 1
+    root: str = Field(default="/workspace")
+    entries: dict[str | Path, BaseEntry] = Field(default_factory=dict)
+    environment: Environment = Field(default_factory=Environment)
+    users: list[User] = Field(default_factory=list)
+    groups: list[Group] = Field(default_factory=list)
+    extra_path_grants: tuple[SandboxPathGrant, ...] = Field(default_factory=tuple)
+    remote_mount_command_allowlist: list[str] = Field(
+        default_factory=lambda: list(DEFAULT_REMOTE_MOUNT_COMMAND_ALLOWLIST)
+    )
+    _mount_credential_exposure_policy: _MountCredentialExposurePolicy = PrivateAttr(
+        default_factory=_MountCredentialExposurePolicy
+    )
+
+    @model_validator(mode="before")
+    @classmethod
+    def _reject_mount_credential_exposure_policy_input(cls, value: object) -&gt; object:
+        if isinstance(value, Mapping) and _MOUNT_CREDENTIAL_EXPOSURE_POLICY_KEYS.intersection(
+            value
+        ):
+            raise TypeError(
+                "In-container mount credential exposure must be configured on a trusted "
+                "Manifest instance, not in manifest input."
+            )
+        return value
+
+    @field_validator("entries", mode="before")
+    @classmethod
+    def _parse_entries(cls, value: object) -&gt; dict[str | Path, BaseEntry]:
+        if value is None:
+            return {}
+        if not isinstance(value, Mapping):
+            raise TypeError(f"Artifact mapping must be a mapping, got {type(value).__name__}")
+        return {key: BaseEntry.parse(entry) for key, entry in value.items()}
+
+    @field_serializer("entries", when_used="json")
+    def _serialize_entries(self, entries: Mapping[str | Path, BaseEntry]) -&gt; dict[str, object]:
+        out: dict[str, object] = {}
+        for key, entry in entries.items():
+            key_str = key.as_posix() if isinstance(key, Path) else str(key)
+            out[key_str] = entry.model_dump(mode="json")
+        return out
+
+    def validated_entries(self) -&gt; dict[str | Path, BaseEntry]:
+        validated: dict[str | Path, BaseEntry] = dict(self.entries)
+        for _path, _artifact in self.iter_entries():
+            pass
+        return validated
+
+    @redact_mount_validation_error_data_sync
+    def with_in_container_mount_credential_exposure_acknowledged(
+        self, *mount_paths: str | PurePath
+    ) -&gt; "Manifest":
+        """Acknowledge mount-scoped credential exposure for exact in-container mount paths.
+
+        This trusted application-side policy is runtime-only and is not serialized.
+        """
+
+        return self._with_mount_credential_exposure_acknowledged(
+            "mount_scoped",
+            mount_paths,
+        )
+
+    @redact_mount_validation_error_data_sync
+    def with_in_container_mount_broad_credential_exposure_acknowledged(
+        self, *mount_paths: str | PurePath
+    ) -&gt; "Manifest":
+        """Acknowledge broad credential exposure for exact in-container mount paths.
+
+        Broad authority includes managed or workload identity and external credential files.
+        This trusted application-side policy is runtime-only and is not serialized.
+        """
+
+        return self._with_mount_credential_exposure_acknowledged(
+            "broad",
+            mount_paths,
+        )
+
+    def _with_mount_credential_exposure_acknowledged(
+        self,
+        authority: Literal["mount_scoped", "broad"],
+        mount_paths: tuple[str | PurePath, ...],
+    ) -&gt; "Manifest":
+        if not mount_paths:
+            raise TypeError("At least one in-container mount path is required.")
+
+        acknowledged: set[str] = set()
+        for path in mount_paths:
+            key = self._mount_credential_exposure_policy_key(path, reject_root=True)
+            assert key is not None
+            acknowledged.add(key)
+        from ._mount_security import _validate_manifest_mount_provenance
+
+        _validate_manifest_mount_provenance(self)
+        trusted = self.model_copy(deep=True)
+        current = self._mount_credential_exposure_policy
+        trusted._mount_credential_exposure_policy = _MountCredentialExposurePolicy(
+            mount_scoped=(
+                current.mount_scoped | acknowledged
+                if authority == "mount_scoped"
+                else current.mount_scoped
+            ),
+            broad=(current.broad | acknowledged if authority == "broad" else current.broad),
+        )
+        return trusted
+
+    def _acknowledges_in_container_mount_credential_exposure(
+        self,
+        mount_path: str | PurePath,
+        authority: Literal["mount_scoped", "broad"],
+    ) -&gt; bool:
+        key = self._mount_credential_exposure_policy_key(mount_path, reject_root=False)
+        if key is None:
+            return False
+        lookup_keys = {key}
+        kind, _, path_text = key.partition(":")
+        root = coerce_posix_path(self.root)
+        root_normalized = PurePosixPath(
+            "/",
+            *[part for part in root.parts if part not in {"/", ""}],
+        )
+        if kind == "absolute":
+            try:
+                relative = PurePosixPath(path_text).relative_to(root_normalized)
+            except ValueError:
+                pass
+            else:
+                if relative.parts:
+                    lookup_keys.add(f"relative:{relative.as_posix()}")
+        else:
+            absolute = root_normalized / PurePosixPath(path_text)
+            lookup_keys.add(f"absolute:{absolute.as_posix()}")
+        acknowledged = getattr(self._mount_credential_exposure_policy, authority)
+        return not lookup_keys.isdisjoint(acknowledged)
+
+    def _copy_mount_credential_exposure_policy_from(self, *sources: "Manifest") -&gt; None:
+        mount_scoped: set[str] = set()
+        broad: set[str] = set()
+        for source in sources:
+            mount_scoped.update(source._mount_credential_exposure_policy.mount_scoped)
+            broad.update(source._mount_credential_exposure_policy.broad)
+        self._mount_credential_exposure_policy = _MountCredentialExposurePolicy(
+            mount_scoped=frozenset(mount_scoped),
+            broad=frozenset(broad),
+        )
+
+    def _merge_mount_credential_exposure_policy(
+        self,
+        policy: _MountCredentialExposurePolicy,
+    ) -&gt; _MountCredentialExposurePolicy:
+        current = self._mount_credential_exposure_policy
+        merged = _MountCredentialExposurePolicy(
+            mount_scoped=current.mount_scoped | policy.mount_scoped,
+            broad=current.broad | policy.broad,
+        )
+        self._mount_credential_exposure_policy = merged
+        return merged
+
+    def _mount_credential_exposure_policy_key(
+        self,
+        value: str | PurePath,
+        *,
+        reject_root: bool,
+    ) -&gt; str | None:
+        text = value.as_posix() if isinstance(value, PurePath) else value
+        if not text:
+            if reject_root:
+                raise ValueError("Mount credential exposure path must identify a non-root path.")
+            return None
+        if "\\" in text:
+            raise ValueError("Mount credential exposure paths must use '/' separators.")
+        if reject_root and any(character in text for character in "*?[]"):
+            raise ValueError("Mount credential exposure paths must not contain wildcard syntax.")
+
+        raw = PurePosixPath(text)
+        if reject_root and ".." in raw.parts:
+            raise ValueError("Mount credential exposure paths must not contain parent segments.")
+        if not raw.is_absolute():
+            rel = self._normalize_rel_path_within_root(
+                posix_path_as_path(raw),
+                original=posix_path_as_path(raw),
+            )
+            if not rel.parts:
+                if reject_root:
+                    raise ValueError(
+                        "Mount credential exposure path must identify a non-root path."
+                    )
+                return None
+            return f"relative:{coerce_posix_path(rel).as_posix()}"
+
+        normalized_parts: list[str] = []
+        for part in raw.parts:
+            if part in {"", ".", "/"}:
+                continue
+            if part == "..":
+                if normalized_parts:
+                    normalized_parts.pop()
+                continue
+            normalized_parts.append(part)
+        normalized = PurePosixPath("/", *normalized_parts)
+        root = coerce_posix_path(self.root)
+        root_normalized = PurePosixPath(
+            "/",
+            *[part for part in root.parts if part not in {"/", ""}],
+        )
+        if normalized == PurePosixPath("/") or normalized == root_normalized:
+            if reject_root:
+                raise ValueError("Mount credential exposure path must identify a non-root path.")
+            return None
+        return f"absolute:{normalized.as_posix()}"
+
+    def ephemeral_entry_paths(self, depth: int | None = 1) -&gt; set[Path]:
+        _ = depth
+        return {path for path, artifact in self.iter_entries() if artifact.ephemeral}
+
+    def mount_targets(self) -&gt; list[tuple[Mount, Path]]:
+        root = posix_path_as_path(coerce_posix_path(self.root))
+        mounts: list[tuple[Mount, Path]] = []
+        for rel_path, artifact in self.iter_entries():
+            if not isinstance(artifact, Mount):
+                continue
+            dest = resolve_workspace_path(root, rel_path)
+            mount_path = artifact._resolve_mount_path_for_root(root, dest)
+            normalized_mount_path = self._normalize_in_workspace_path(root, mount_path)
+            if normalized_mount_path is not None:
+                mount_path = normalized_mount_path
+            mounts.append((artifact, mount_path))
+        mounts.sort(key=lambda item: len(item[1].parts), reverse=True)
+        return mounts
+
+    def ephemeral_mount_targets(self) -&gt; list[tuple[Mount, Path]]:
+        return [(artifact, path) for artifact, path in self.mount_targets() if artifact.ephemeral]
+
+    def ephemeral_persistence_paths(self, depth: int | None = 1) -&gt; set[Path]:
+        _ = depth
+        root = posix_path_as_path(coerce_posix_path(self.root))
+        skip = self.ephemeral_entry_paths(depth=depth)
+        for _mount, mount_path in self.ephemeral_mount_targets():
+            try:
+                rel_mount_path = mount_path.relative_to(root)
+            except ValueError:
+                continue
+            if rel_mount_path.parts:
+                skip.add(rel_mount_path)
+        return skip
+
+    @staticmethod
+    def _coerce_rel_path(path: str | PurePath) -&gt; Path:
+        if (windows_path := windows_absolute_path(path)) is not None:
+            raise InvalidManifestPathError(rel=windows_path.as_posix(), reason="absolute")
+        return posix_path_as_path(coerce_posix_path(path))
+
+    @staticmethod
+    def _validate_rel_path(rel: Path) -&gt; None:
+        if (windows_path := windows_absolute_path(rel)) is not None:
+            raise InvalidManifestPathError(rel=windows_path.as_posix(), reason="absolute")
+        rel_path = coerce_posix_path(rel)
+        if rel_path.is_absolute():
+            raise InvalidManifestPathError(rel=rel_path.as_posix(), reason="absolute")
+        if ".." in rel_path.parts:
+            raise InvalidManifestPathError(rel=rel_path.as_posix(), reason="escape_root")
+
+    @staticmethod
+    def _normalize_rel_path_within_root(rel: Path, *, original: Path) -&gt; Path:
+        rel_path = coerce_posix_path(rel)
+        original_path = coerce_posix_path(original)
+        if (windows_path := windows_absolute_path(original)) is not None:
+            raise InvalidManifestPathError(rel=windows_path.as_posix(), reason="absolute")
+        if rel_path.is_absolute():
+            raise InvalidManifestPathError(rel=original_path.as_posix(), reason="absolute")
+
+        normalized_parts: list[str] = []
+        for part in rel_path.parts:
+            if part in ("", "."):
+                continue
+            if part == "..":
+                if not normalized_parts:
+                    raise InvalidManifestPathError(
+                        rel=original_path.as_posix(), reason="escape_root"
+                    )
+                normalized_parts.pop()
+                continue
+            normalized_parts.append(part)
+
+        return posix_path_as_path(PurePosixPath(*normalized_parts))
+
+    @classmethod
+    def _normalize_in_workspace_path(cls, root: Path, path: Path) -&gt; Path | None:
+        root_path = coerce_posix_path(root)
+        if (windows_path := windows_absolute_path(path)) is not None:
+            raise InvalidManifestPathError(rel=windows_path.as_posix(), reason="absolute")
+        path_posix = coerce_posix_path(path)
+        if not path_posix.is_absolute():
+            normalized_rel = cls._normalize_rel_path_within_root(
+                posix_path_as_path(path_posix),
+                original=posix_path_as_path(path_posix),
+            )
+            return root / normalized_rel if normalized_rel.parts else root
+
+        try:
+            rel_path = path_posix.relative_to(root_path)
+        except ValueError:
+            return None
+
+        normalized_rel = cls._normalize_rel_path_within_root(
+            posix_path_as_path(rel_path),
+            original=posix_path_as_path(path_posix),
+        )
+        root_as_path = posix_path_as_path(root_path)
+        return root_as_path / normalized_rel if normalized_rel.parts else root_as_path
+
+    def iter_entries(self) -&gt; Iterator[tuple[Path, BaseEntry]]:
+        stack = [
+            (self._coerce_rel_path(path), artifact)
+            for path, artifact in reversed(list(self.entries.items()))
+        ]
+        while stack:
+            rel_path, artifact = stack.pop()
+            self._validate_rel_path(rel_path)
+            yield rel_path, artifact
+            if not isinstance(artifact, Dir):
+                continue
+
+            for child_name, child_artifact in reversed(list(artifact.children.items())):
+                child_rel_path = rel_path / self._coerce_rel_path(child_name)
+                stack.append((child_rel_path, child_artifact))
+
+    def describe(self, depth: int | None = 1) -&gt; str:
+        """
+        print a nice fs representation of things inside root with inline descriptions
+        depth controls how deep the tree is rendered; None renders all levels
+        eg:
+
+        /workspace                      (root)
+        ├── repo/                       # /workspace/repo — my repo
+        │   └── README.md               # /workspace/repo/README.md
+        ├── data/                       # /workspace/data
+        │   └── config.json             # /workspace/data/config.json — config
+        ├── mount-data/                 # /workspace/mount-data (mount)
+        └── notes.txt                   # /workspace/notes.txt
+        ...
+        """
+        return render_manifest_description(
+            root=self.root,
+            entries=self.validated_entries(),
+            coerce_rel_path=self._coerce_rel_path,
+            depth=depth,
+        )
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.manifest.Manifest.with_in_container_mount_credential_exposure_acknowledged" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">with_in_container_mount_credential_exposure_acknowledged</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>with_in_container_mount_credential_exposure_acknowledged(
+    *mount_paths: str | PurePath,
+) -&gt; Manifest
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xác nhận việc hiển thị thông tin xác thực trong phạm vi gắn kết cho các đường dẫn gắn kết chính xác trong vùng chứa.</p>
+<p>Chính sách phía ứng dụng đáng tin cậy này chỉ dành cho thời gian chạy và không được tuần tự hóa.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/manifest.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@redact_mount_validation_error_data_sync
+def with_in_container_mount_credential_exposure_acknowledged(
+    self, *mount_paths: str | PurePath
+) -&gt; "Manifest":
+    """Acknowledge mount-scoped credential exposure for exact in-container mount paths.
+
+    This trusted application-side policy is runtime-only and is not serialized.
+    """
+
+    return self._with_mount_credential_exposure_acknowledged(
+        "mount_scoped",
+        mount_paths,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.manifest.Manifest.with_in_container_mount_broad_credential_exposure_acknowledged" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">with_in_container_mount_broad_credential_exposure_acknowledged</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>with_in_container_mount_broad_credential_exposure_acknowledged(
+    *mount_paths: str | PurePath,
+) -&gt; Manifest
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xác nhận khả năng hiển thị thông tin xác thực rộng rãi cho các đường dẫn gắn kết chính xác trong vùng chứa.</p>
+<p>Quyền hạn rộng bao gồm danh tính được quản lý hoặc khối lượng công việc và các tệp thông tin xác thực bên ngoài. Chính sách phía ứng dụng đáng tin cậy này chỉ dành cho thời gian chạy và không được tuần tự hóa.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/manifest.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@redact_mount_validation_error_data_sync
+def with_in_container_mount_broad_credential_exposure_acknowledged(
+    self, *mount_paths: str | PurePath
+) -&gt; "Manifest":
+    """Acknowledge broad credential exposure for exact in-container mount paths.
+
+    Broad authority includes managed or workload identity and external credential files.
+    This trusted application-side policy is runtime-only and is not serialized.
+    """
+
+    return self._with_mount_credential_exposure_acknowledged(
+        "broad",
+        mount_paths,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.manifest.Manifest.describe" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">mô tả</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>describe(depth: int | None = 1) -&gt; str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>in một bản trình bày fs đẹp mắt về những thứ bên trong thư mục gốc với các mô tả nội tuyến kiểm soát độ sâu của cây được hiển thị sâu như thế nào; Không có biểu hiện tất cả các cấp độ, ví dụ:</p>
+<p>/workspace (root) ├── repo/ # /workspace/repo — repo của tôi │ └── README.md # /workspace/repo/README.md ├── data/ # /workspace/data │ └── config.json # /workspace/data/config.json — config ├── mount-data/ # /workspace/mount-data (mount) └── Notes.txt # /workspace/notes.txt ...</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/manifest.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def describe(self, depth: int | None = 1) -&gt; str:
+    """
+    print a nice fs representation of things inside root with inline descriptions
+    depth controls how deep the tree is rendered; None renders all levels
+    eg:
+
+    /workspace                      (root)
+    ├── repo/                       # /workspace/repo — my repo
+    │   └── README.md               # /workspace/repo/README.md
+    ├── data/                       # /workspace/data
+    │   └── config.json             # /workspace/data/config.json — config
+    ├── mount-data/                 # /workspace/mount-data (mount)
+    └── notes.txt                   # /workspace/notes.txt
+    ...
+    """
+    return render_manifest_description(
+        root=self.root,
+        entries=self.validated_entries(),
+        coerce_rel_path=self._coerce_rel_path,
+        depth=depth,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.manifest.Environment" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Môi trường</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>BaseModel</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/manifest.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class Environment(BaseModel):
+    value: dict[str, str | SerializeAsAny[EnvValue] | EnvEntry] = Field(default_factory=dict)
+
+    @field_validator("value", mode="before")
+    @classmethod
+    def _parse_value(cls, value: object) -&gt; dict[str, "str | EnvValue | EnvEntry"]:
+        if not isinstance(value, Mapping):
+            raise ValueError(f"Environment mapping must be a mapping, got {type(value).__name__}")
+        return {key: _parse_environment_value(entry) for key, entry in value.items()}
+
+    @field_serializer("value", mode="wrap")
+    def _serialize_value(
+        self,
+        values: dict[str, "str | EnvValue | EnvEntry"],
+        handler: Any,
+    ) -&gt; dict[str, Any]:
+        serialized = handler(values)
+        if not isinstance(serialized, Mapping):
+            raise PydanticSerializationError("Environment serializer must return a mapping")
+
+        data = dict(serialized)
+        for key, value in values.items():
+            if isinstance(value, EnvValue) and key in data:
+                data[key] = _serialize_env_value_with_type(value, data[key])
+        return data
+
+    def normalized(self) -&gt; dict[str, EnvEntry]:
+        result: dict[str, EnvEntry] = {}
+        for key, value in self.value.items():
+            match value:
+                case str():
+                    result[key] = EnvEntry(value=StrEnvValue(value=value))
+                case EnvValue():
+                    result[key] = EnvEntry(value=value)
+                case EnvEntry():
+                    result[key] = value
+                case _:
+                    assert_never(value)
+
+        return result
+
+    async def resolve(self) -&gt; dict[str, str]:
+        normalized = self.normalized()
+        keys = normalized.keys()
+        # `EnvValue` is an extension point, so these are user-supplied coroutines that
+        # can reach a secret store or the network. A bare gather returns on the first
+        # failure and leaves the rest running, which is how a rejected lookup ends up
+        # with sibling fetches still in flight after the manifest has already failed.
+        values = await gather_with_cancel(*[normalized[key].value.resolve() for key in keys])
+        return dict(zip(keys, values, strict=False))
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.manifest.EnvEntry" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">EnvEntry</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>BaseModel</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/manifest.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class EnvEntry(BaseModel):
+    description: str | None = None
+    ephemeral: bool = Field(default=False)
+    value: SerializeAsAny[EnvValue]
+
+    @field_validator("value", mode="before")
+    @classmethod
+    def _parse_value(cls, value: object) -&gt; EnvValue:
+        return EnvValue.parse(value)
+
+    @field_serializer("value", mode="wrap")
+    def _serialize_value(self, value: EnvValue, handler: Any) -&gt; dict[str, Any]:
+        return _serialize_env_value_with_type(value, handler(value))
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.manifest.EnvValue" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">EnvValue</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Căn cứ: <code>BaseModel</code>, <code>ABC</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/manifest.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class EnvValue(BaseModel, abc.ABC):
+    type: str = ""
+    _subclass_registry: ClassVar[dict[str, EnvValueClass]] = {}
+
+    @abc.abstractmethod
+    async def resolve(self) -&gt; str: ...
+
+    @classmethod
+    def __pydantic_init_subclass__(cls, **kwargs: object) -&gt; None:
+        super().__pydantic_init_subclass__(**kwargs)
+
+        annotations = inspect.get_annotations(cls)
+        if "type" not in annotations:
+            return
+
+        type_field = cls.model_fields.get("type")
+        type_default = type_field.default if type_field is not None else None
+        if not isinstance(type_default, str) or type_default == "":
+            return
+
+        existing = EnvValue._subclass_registry.get(type_default)
+        if existing is not None and existing is not cls:
+            raise TypeError(
+                f"env value type `{type_default}` is already registered by {existing.__name__}"
+            )
+        EnvValue._subclass_registry[type_default] = cls
+
+    @classmethod
+    def parse(cls, payload: object) -&gt; "EnvValue":
+        """Deserialize a mapping into the subclass registered under its `type` field.
+
+        An existing `EnvValue` instance is returned unchanged.
+        """
+        if isinstance(payload, EnvValue):
+            return payload
+        if not isinstance(payload, Mapping):
+            raise TypeError(
+                f"env value must be an EnvValue or mapping, got {type(payload).__name__}"
+            )
+
+        value = payload.get("value")
+        if set(payload) == {"value"} and isinstance(value, str):
+            return StrEnvValue(value=value)
+
+        env_value_type = payload.get("type")
+        if not isinstance(env_value_type, str):
+            raise ValueError("env value mapping must include a string `type` field")
+
+        env_value_class = EnvValue._subclass_registry.get(env_value_type)
+        if env_value_class is None:
+            known = ", ".join(sorted(EnvValue._subclass_registry)) or "&lt;none&gt;"
+            raise ValueError(
+                f"Unknown env value type `{env_value_type}`. Registered types: {known}"
+            )
+        return env_value_class.model_validate(dict(payload))
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.manifest.EnvValue.parse" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">phân tích cú pháp</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>parse(payload: object) -&gt; EnvValue
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải tuần tự hóa ánh xạ vào lớp con được đăng ký trong trường <code>type</code> của nó.</p>
+<p>Một phiên bản <code>EnvValue</code> hiện có được trả về không thay đổi.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/manifest.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def parse(cls, payload: object) -&gt; "EnvValue":
+    """Deserialize a mapping into the subclass registered under its `type` field.
+
+    An existing `EnvValue` instance is returned unchanged.
+    """
+    if isinstance(payload, EnvValue):
+        return payload
+    if not isinstance(payload, Mapping):
+        raise TypeError(
+            f"env value must be an EnvValue or mapping, got {type(payload).__name__}"
+        )
+
+    value = payload.get("value")
+    if set(payload) == {"value"} and isinstance(value, str):
+        return StrEnvValue(value=value)
+
+    env_value_type = payload.get("type")
+    if not isinstance(env_value_type, str):
+        raise ValueError("env value mapping must include a string `type` field")
+
+    env_value_class = EnvValue._subclass_registry.get(env_value_type)
+    if env_value_class is None:
+        known = ", ".join(sorted(EnvValue._subclass_registry)) or "&lt;none&gt;"
+        raise ValueError(
+            f"Unknown env value type `{env_value_type}`. Registered types: {known}"
+        )
+    return env_value_class.model_validate(dict(payload))
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.manifest.StrEnvValue" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">StrEnvValue</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.sandbox.manifest.EnvValue">EnvValue</a></code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/manifest.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class StrEnvValue(EnvValue):
+    type: Literal["str"] = "str"
+    value: str
+
+    async def resolve(self) -&gt; str:
+        return self.value
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.manifest.StrEnvValue.parse" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">phân tích cú pháp</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>parse(payload: object) -&gt; EnvValue
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải tuần tự hóa ánh xạ vào lớp con được đăng ký trong trường <code>type</code> của nó.</p>
+<p>Một phiên bản <code>EnvValue</code> hiện có được trả về không thay đổi.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/manifest.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def parse(cls, payload: object) -&gt; "EnvValue":
+    """Deserialize a mapping into the subclass registered under its `type` field.
+
+    An existing `EnvValue` instance is returned unchanged.
+    """
+    if isinstance(payload, EnvValue):
+        return payload
+    if not isinstance(payload, Mapping):
+        raise TypeError(
+            f"env value must be an EnvValue or mapping, got {type(payload).__name__}"
+        )
+
+    value = payload.get("value")
+    if set(payload) == {"value"} and isinstance(value, str):
+        return StrEnvValue(value=value)
+
+    env_value_type = payload.get("type")
+    if not isinstance(env_value_type, str):
+        raise ValueError("env value mapping must include a string `type` field")
+
+    env_value_class = EnvValue._subclass_registry.get(env_value_type)
+    if env_value_class is None:
+        known = ", ".join(sorted(EnvValue._subclass_registry)) or "&lt;none&gt;"
+        raise ValueError(
+            f"Unknown env value type `{env_value_type}`. Registered types: {known}"
+        )
+    return env_value_class.model_validate(dict(payload))
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/sandbox/manifest/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/sandbox/manifest/">Bản nguồn đã dùng</a> · <a href="../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../ref/sandbox/sandbox_agent/"><small>← Trang trước</small>SandboxAgent</a><a href="../../../ref/sandbox/permissions/"><small>Trang tiếp →</small>Quyền trong sandbox</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

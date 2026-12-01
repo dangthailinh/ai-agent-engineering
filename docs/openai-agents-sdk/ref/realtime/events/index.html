@@ -1,0 +1,1690 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sự kiện thời gian thực · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Khi trợ lý bắt đầu phát tiếng, giao diện có thể hiện “đang trả lời”. Khi phản hồi kết thúc, chuyển về trạng thái chờ lượt kế tiếp.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../assets/aidex-robot.svg">
+<script src="../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../"><img src="../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../">Bài học</a><a href="../../../../chuong/">Chương</a><a href="../../../../ky-nang/">Kỹ năng</a><a href="../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../tai-lieu/">Tài liệu</a> / <a href="../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Thời gian thực · 105 / 135</p><h1 id="realtime-events">Sự kiện thời gian thực</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../muc-luc/#extensions">Extensions</a><a href="../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Khi trợ lý bắt đầu phát tiếng, giao diện có thể hiện “đang trả lời”. Khi phản hồi kết thúc, chuyển về trạng thái chờ lượt kế tiếp.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><h2 id="session-events">Sự kiện phiên</h2>
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+
+<a id="agents.realtime.events.RealtimeSessionEvent"></a>
+    <div class="doc doc-contents first">
+
+        <p>Một sự kiện được phát ra bởi phiên thời gian thực.</p>
+
+    </div>
+
+</div><h2 id="event-types">Các loại sự kiện</h2>
+<h3 id="agent-events">Sự kiện agent</h3>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="agents.realtime.events.RealtimeAgentStartEvent"></a>
+    <div class="doc doc-contents first">
+
+
+
+        <p>Một agent mới đã bắt đầu.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/events.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RealtimeAgentStartEvent:
+    """A new agent has started."""
+
+    agent: RealtimeAgent
+    """The new agent."""
+
+    info: RealtimeEventInfo
+    """Common info for all events, such as the context."""
+
+    type: Literal["agent_start"] = "agent_start"
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeAgentStartEvent.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>agent: RealtimeAgent
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent mới.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeAgentStartEvent.info" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">thông tin</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>info: RealtimeEventInfo
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông tin chung cho tất cả các sự kiện, chẳng hạn như bối cảnh.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="agents.realtime.events.RealtimeAgentEndEvent"></a>
+    <div class="doc doc-contents first">
+
+
+
+        <p>Một agent đã kết thúc.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/events.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RealtimeAgentEndEvent:
+    """An agent has ended."""
+
+    agent: RealtimeAgent
+    """The agent that ended."""
+
+    info: RealtimeEventInfo
+    """Common info for all events, such as the context."""
+
+    type: Literal["agent_end"] = "agent_end"
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeAgentEndEvent.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>agent: RealtimeAgent
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent đã kết thúc.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeAgentEndEvent.info" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">thông tin</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>info: RealtimeEventInfo
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông tin chung cho tất cả các sự kiện, chẳng hạn như bối cảnh.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h3 id="audio-events">Sự kiện âm thanh</h3>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="agents.realtime.events.RealtimeAudio"></a>
+    <div class="doc doc-contents first">
+
+
+
+        <p>Được kích hoạt khi agent tạo âm thanh mới để phát.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/events.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RealtimeAudio:
+    """Triggered when the agent generates new audio to be played."""
+
+    audio: RealtimeModelAudioEvent
+    """The audio event from the model layer."""
+
+    item_id: str
+    """The ID of the item containing audio."""
+
+    content_index: int
+    """The index of the audio content in `item.content`"""
+
+    info: RealtimeEventInfo
+    """Common info for all events, such as the context."""
+
+    type: Literal["audio"] = "audio"
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeAudio.audio" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">âm thanh</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>audio: RealtimeModelAudioEvent
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sự kiện âm thanh từ lớp mô hình.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeAudio.item_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">item_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>item_id: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>ID của mục chứa âm thanh.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeAudio.content_index" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">content_index</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>content_index: int
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chỉ mục của nội dung âm thanh trong <code>item.content</code></p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeAudio.info" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">thông tin</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>info: RealtimeEventInfo
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông tin chung cho tất cả các sự kiện, chẳng hạn như bối cảnh.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="agents.realtime.events.RealtimeAudioEnd"></a>
+    <div class="doc doc-contents first">
+
+
+
+        <p>Được kích hoạt khi agent ngừng tạo âm thanh.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/events.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RealtimeAudioEnd:
+    """Triggered when the agent stops generating audio."""
+
+    info: RealtimeEventInfo
+    """Common info for all events, such as the context."""
+
+    item_id: str
+    """The ID of the item containing audio."""
+
+    content_index: int
+    """The index of the audio content in `item.content`"""
+
+    type: Literal["audio_end"] = "audio_end"
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeAudioEnd.info" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">thông tin</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>info: RealtimeEventInfo
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông tin chung cho tất cả các sự kiện, chẳng hạn như bối cảnh.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeAudioEnd.item_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">item_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>item_id: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>ID của mục chứa âm thanh.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeAudioEnd.content_index" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">content_index</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>content_index: int
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chỉ mục của nội dung âm thanh trong <code>item.content</code></p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="agents.realtime.events.RealtimeAudioInterrupted"></a>
+    <div class="doc doc-contents first">
+
+
+
+        <p>Được kích hoạt khi agent bị gián đoạn. Người dùng có thể lắng nghe để dừng phát lại âm thanh hoặc đưa ra các chỉ báo trực quan cho người dùng.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/events.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RealtimeAudioInterrupted:
+    """Triggered when the agent is interrupted. Can be listened to by the user to stop audio
+    playback or give visual indicators to the user.
+    """
+
+    info: RealtimeEventInfo
+    """Common info for all events, such as the context."""
+
+    item_id: str
+    """The ID of the item containing audio."""
+
+    content_index: int
+    """The index of the audio content in `item.content`"""
+
+    type: Literal["audio_interrupted"] = "audio_interrupted"
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeAudioInterrupted.info" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">thông tin</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>info: RealtimeEventInfo
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông tin chung cho tất cả các sự kiện, chẳng hạn như bối cảnh.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeAudioInterrupted.item_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">item_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>item_id: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>ID của mục chứa âm thanh.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeAudioInterrupted.content_index" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">content_index</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>content_index: int
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chỉ mục của nội dung âm thanh trong <code>item.content</code></p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h3 id="tool-events">Sự kiện công cụ</h3>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="agents.realtime.events.RealtimeToolStart"></a>
+    <div class="doc doc-contents first">
+
+
+
+        <p>Một agent đang bắt đầu cuộc gọi công cụ.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/events.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RealtimeToolStart:
+    """An agent is starting a tool call."""
+
+    agent: RealtimeAgent
+    """The agent that updated."""
+
+    tool: Tool
+    """The tool being called."""
+
+    arguments: str
+    """The arguments passed to the tool as a JSON string."""
+
+    info: RealtimeEventInfo
+    """Common info for all events, such as the context."""
+
+    type: Literal["tool_start"] = "tool_start"
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeToolStart.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>agent: RealtimeAgent
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent đã cập nhật.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeToolStart.tool" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">công cụ</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>tool: Tool
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Công cụ đang được gọi.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeToolStart.arguments" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">lý lẽ</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>arguments: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Các đối số được truyền tới công cụ dưới dạng chuỗi JSON.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeToolStart.info" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">thông tin</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>info: RealtimeEventInfo
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông tin chung cho tất cả các sự kiện, chẳng hạn như bối cảnh.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="agents.realtime.events.RealtimeToolEnd"></a>
+    <div class="doc doc-contents first">
+
+
+
+        <p>Một agent đã kết thúc cuộc gọi công cụ.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/events.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RealtimeToolEnd:
+    """An agent has ended a tool call."""
+
+    agent: RealtimeAgent
+    """The agent that ended the tool call."""
+
+    tool: Tool
+    """The tool that was called."""
+
+    arguments: str
+    """The arguments passed to the tool as a JSON string."""
+
+    output: Any
+    """The output of the tool call."""
+
+    info: RealtimeEventInfo
+    """Common info for all events, such as the context."""
+
+    type: Literal["tool_end"] = "tool_end"
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeToolEnd.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>agent: RealtimeAgent
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent đã kết thúc cuộc gọi công cụ.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeToolEnd.tool" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">công cụ</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>tool: Tool
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Công cụ được gọi là.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeToolEnd.arguments" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">lý lẽ</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>arguments: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Các đối số được truyền tới công cụ dưới dạng chuỗi JSON.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeToolEnd.output" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">đầu ra</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>output: Any
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đầu ra của lệnh gọi công cụ.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeToolEnd.info" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">thông tin</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>info: RealtimeEventInfo
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông tin chung cho tất cả các sự kiện, chẳng hạn như bối cảnh.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h3 id="handoff-events">Sự kiện chuyển giao</h3>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="agents.realtime.events.RealtimeHandoffEvent"></a>
+    <div class="doc doc-contents first">
+
+
+
+        <p>Một agent đã chuyển giao cho một agent khác.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/events.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RealtimeHandoffEvent:
+    """An agent has handed off to another agent."""
+
+    from_agent: RealtimeAgent
+    """The agent that handed off."""
+
+    to_agent: RealtimeAgent
+    """The agent that was handed off to."""
+
+    info: RealtimeEventInfo
+    """Common info for all events, such as the context."""
+
+    type: Literal["handoff"] = "handoff"
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeHandoffEvent.from_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">from_agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>from_agent: RealtimeAgent
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Người đại diện đã ra tay.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeHandoffEvent.to_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">to_agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>to_agent: RealtimeAgent
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Người đại diện đã được giao cho.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeHandoffEvent.info" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">thông tin</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>info: RealtimeEventInfo
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông tin chung cho tất cả các sự kiện, chẳng hạn như bối cảnh.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h3 id="guardrail-events">Sự kiện quy tắc kiểm tra</h3>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="agents.realtime.events.RealtimeGuardrailTripped"></a>
+    <div class="doc doc-contents first">
+
+
+
+        <p>Một quy tắc kiểm tra đã bị vấp và đặc vụ đã bị gián đoạn.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/events.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RealtimeGuardrailTripped:
+    """A guardrail has been tripped and the agent has been interrupted."""
+
+    guardrail_results: list[OutputGuardrailResult]
+    """The results from all triggered guardrails."""
+
+    message: str
+    """The message that was being generated when the guardrail was triggered."""
+
+    info: RealtimeEventInfo
+    """Common info for all events, such as the context."""
+
+    type: Literal["guardrail_tripped"] = "guardrail_tripped"
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeGuardrailTripped.guardrail_results" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">guardrail_results</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>guardrail_results: list[OutputGuardrailResult]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kết quả từ tất cả các quy tắc kiểm tra được kích hoạt.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeGuardrailTripped.message" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tin nhắn</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>message: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông báo được tạo khi quy tắc kiểm tra được kích hoạt.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeGuardrailTripped.info" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">thông tin</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>info: RealtimeEventInfo
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông tin chung cho tất cả các sự kiện, chẳng hạn như bối cảnh.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h3 id="history-events">Lịch sử sự kiện</h3>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="agents.realtime.events.RealtimeHistoryAdded"></a>
+    <div class="doc doc-contents first">
+
+
+
+        <p>Một mục mới đã được thêm vào lịch sử.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/events.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RealtimeHistoryAdded:
+    """A new item has been added to the history."""
+
+    item: RealtimeItem
+    """The new item that was added to the history."""
+
+    info: RealtimeEventInfo
+    """Common info for all events, such as the context."""
+
+    type: Literal["history_added"] = "history_added"
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeHistoryAdded.item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">mục</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>item: RealtimeItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Mục mới đã được thêm vào lịch sử.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeHistoryAdded.info" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">thông tin</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>info: RealtimeEventInfo
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông tin chung cho tất cả các sự kiện, chẳng hạn như bối cảnh.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="agents.realtime.events.RealtimeHistoryUpdated"></a>
+    <div class="doc doc-contents first">
+
+
+
+        <p>Lịch sử đã được cập nhật. Chứa toàn bộ lịch sử của phiên.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/events.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RealtimeHistoryUpdated:
+    """The history has been updated. Contains the full history of the session."""
+
+    history: list[RealtimeItem]
+    """The full history of the session."""
+
+    info: RealtimeEventInfo
+    """Common info for all events, such as the context."""
+
+    type: Literal["history_updated"] = "history_updated"
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeHistoryUpdated.history" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">lịch sử</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>history: list[RealtimeItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Toàn bộ lịch sử của phiên.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeHistoryUpdated.info" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">thông tin</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>info: RealtimeEventInfo
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông tin chung cho tất cả các sự kiện, chẳng hạn như bối cảnh.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h3 id="error-events">Sự kiện lỗi</h3>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="agents.realtime.events.RealtimeError"></a>
+    <div class="doc doc-contents first">
+
+
+
+        <p>Đã xảy ra lỗi.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/events.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RealtimeError:
+    """An error has occurred."""
+
+    error: Any
+    """The error that occurred."""
+
+    info: RealtimeEventInfo
+    """Common info for all events, such as the context."""
+
+    type: Literal["error"] = "error"
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeError.error" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">lỗi</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>error: Any
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lỗi đã xảy ra.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeError.info" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">thông tin</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>info: RealtimeEventInfo
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông tin chung cho tất cả các sự kiện, chẳng hạn như bối cảnh.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h3 id="raw-model-events">Sự kiện mô hình thô</h3>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<a id="agents.realtime.events.RealtimeRawModelEvent"></a>
+    <div class="doc doc-contents first">
+
+
+
+        <p>Chuyển tiếp các sự kiện thô từ lớp mô hình.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/events.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RealtimeRawModelEvent:
+    """Forwards raw events from the model layer."""
+
+    data: RealtimeModelEvent
+    """The raw data from the model layer."""
+
+    info: RealtimeEventInfo
+    """Common info for all events, such as the context."""
+
+    type: Literal["raw_model_event"] = "raw_model_event"
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeRawModelEvent.data" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">dữ liệu</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>data: RealtimeModelEvent
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Dữ liệu thô từ lớp mô hình.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.events.RealtimeRawModelEvent.info" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">thông tin</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>info: RealtimeEventInfo
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông tin chung cho tất cả các sự kiện, chẳng hạn như bối cảnh.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/realtime/events/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/realtime/events/">Bản nguồn đã dùng</a> · <a href="../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../ref/realtime/session/"><small>← Trang trước</small>RealtimeSession</a><a href="../../../ref/realtime/config/"><small>Trang tiếp →</small>Cấu hình thời gian thực</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

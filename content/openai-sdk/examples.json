@@ -1,0 +1,50 @@
+{
+  "": {
+    "code": "from agents import Agent, Runner\n\nthu_thu = Agent(name=\"Thủ thư\", instructions=\"Trả lời ngắn bằng tiếng Việt.\")\nket_qua = Runner.run_sync(thu_thu, \"Giải thích mục lục sách bằng một câu.\")\nprint(ket_qua.final_output)",
+    "result": "Chạy sau khi cài openai-agents và đặt OPENAI_API_KEY. Terminal in câu trả lời cuối của mô hình; cách diễn đạt có thể khác giữa các lần chạy."
+  },
+  "quickstart": {
+    "code": "from agents import Agent, Runner\n\nbien_dich = Agent(name=\"Biên dịch\", instructions=\"Dịch đầu vào sang tiếng Việt.\")\nprint(Runner.run_sync(bien_dich, \"Good morning!\").final_output)",
+    "result": "Với khóa API hợp lệ, đầu ra là lời chào buổi sáng bằng tiếng Việt. Đổi đầu vào để tái sử dụng cùng một agent."
+  },
+  "agents": {
+    "code": "from agents import Agent\n\nthu_thu = Agent(name=\"Thủ thư\", instructions=\"Tìm sách theo nhan đề hoặc tên tác giả.\")\nprint(thu_thu.name)\nprint(thu_thu.instructions)",
+    "result": "Đoạn này chỉ tạo cấu hình và in tên cùng chỉ dẫn. Chưa gọi mô hình và chưa cần khóa API."
+  },
+  "tools": {
+    "code": "from agents import function_tool\n\n@function_tool\ndef tra_don(ma: str) -> str:\n    \"\"\"Tra trạng thái một đơn theo mã.\"\"\"\n    return {\"DH-17\": \"Đang giao\"}.get(ma, \"Không tìm thấy\")\n\nprint(tra_don.name)\nprint(tra_don.params_json_schema[\"properties\"])",
+    "result": "Có thể chạy ngoại tuyến sau khi cài SDK. Tên công cụ là tra_don, schema chứa tham số ma kiểu chuỗi. Đưa công cụ vào tools=[tra_don] khi tạo agent để mô hình có thể sử dụng."
+  },
+  "handoffs": {
+    "code": "from agents import Agent\n\nke_toan = Agent(name=\"Kế toán\", instructions=\"Trả lời câu hỏi về hóa đơn.\")\ntiep_nhan = Agent(name=\"Tiếp nhận\", handoffs=[ke_toan])\nprint([a.name for a in tiep_nhan.handoffs])",
+    "result": "Kết quả là ['Kế toán']. Đây là danh sách nơi có thể chuyển giao. Trong một lần chạy thật, agent còn phải chọn thực hiện chuyển giao."
+  },
+  "running_agents": {
+    "code": "import asyncio\nfrom agents import Agent, Runner\n\nasync def main():\n    agent = Agent(name=\"Lễ tân\", instructions=\"Trả lời bằng một câu tiếng Việt.\")\n    result = await Runner.run(agent, \"Hãy chào khách đến thư viện.\")\n    print(result.final_output)\n\nasyncio.run(main())",
+    "result": "Chạy như một tệp Python với khóa API. Runner.run trả kết quả sau khi vòng xử lý kết thúc, rồi chương trình in lời chào."
+  },
+  "sessions": {
+    "code": "import asyncio\nfrom agents import Agent, Runner, SQLiteSession\n\nasync def main():\n    agent = Agent(name=\"Trợ lý\", instructions=\"Trả lời ngắn bằng tiếng Việt.\")\n    phien = SQLiteSession(\"ban-doc-17\")\n    await Runner.run(agent, \"Tên tôi là Lan.\", session=phien)\n    result = await Runner.run(agent, \"Tên tôi là gì?\", session=phien)\n    print(result.final_output)\n\nasyncio.run(main())",
+    "result": "Cả hai lượt dùng cùng phiên và đều gọi API. Câu trả lời lượt hai có thể dùng tên Lan từ lượt đầu. Đổi sang mã phiên mới để so sánh."
+  },
+  "ref/function_schema": {
+    "code": "from agents import function_tool\n\n@function_tool\ndef phi_van_chuyen(kg: float) -> float:\n    \"\"\"Tính phí mẫu theo khối lượng, đơn vị VND.\"\"\"\n    return kg * 12000\n\nschema = phi_van_chuyen.params_json_schema\nprint(schema[\"properties\"][\"kg\"][\"type\"])\nprint(schema[\"required\"])",
+    "result": "Chạy ngoại tuyến, kết quả cho biết kg là number và nằm trong danh sách tham số bắt buộc."
+  },
+  "ref/agent_output": {
+    "code": "from pydantic import BaseModel\nfrom agents import Agent\n\nclass HoaDon(BaseModel):\n    ma: str\n    tong_vnd: int\n\nagent = Agent(name=\"Đọc hóa đơn\", output_type=HoaDon)\nmau = HoaDon(ma=\"HD-17\", tong_vnd=125000)\nprint(mau.model_dump())",
+    "result": "Ví dụ dựng kiểu đầu ra và kiểm tra một đối tượng mẫu trên máy. Khi agent chạy với kiểu này, ứng dụng có thể đọc trường tong_vnd thay vì tự tách một đoạn văn."
+  },
+  "ref/run_config": {
+    "code": "from agents import RunConfig\n\ncau_hinh = RunConfig(workflow_name=\"Tra cứu đơn thử nghiệm\")\nprint(cau_hinh.workflow_name)",
+    "result": "Chương trình in tên workflow. Truyền run_config=cau_hinh vào Runner khi muốn dùng cấu hình đó cho một lần chạy."
+  },
+  "ref/run_context": {
+    "code": "from dataclasses import dataclass\nfrom agents import RunContextWrapper\n\n@dataclass\nclass BanDoc:\n    ma: str\n\nctx = RunContextWrapper(context=BanDoc(ma=\"BD-17\"))\nprint(ctx.context.ma)",
+    "result": "Đầu ra là BD-17. Đây là dữ liệu Python trong ứng dụng, có thể dùng khi thực thi công cụ."
+  },
+  "ref/extensions/memory/advanced_sqlite_session": {
+    "code": "import asyncio\nfrom agents.extensions.memory import AdvancedSQLiteSession\n\nasync def main():\n    phien = AdvancedSQLiteSession(session_id=\"ban-nhap-17\", create_tables=True)\n    await phien.add_items([{\"role\": \"user\", \"content\": \"Bản nháp A\"}])\n    items = await phien.get_items()\n    print(items[-1][\"content\"])\n    phien.close()\n\nasyncio.run(main())",
+    "result": "Sau khi cài SDK cùng các phụ thuộc của extension, ví dụ thêm và đọc một tin nhắn trong phiên SQLite. Kết quả mong đợi là Bản nháp A."
+  }
+}

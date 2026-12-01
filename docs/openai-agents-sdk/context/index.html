@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản lý ngữ cảnh · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Công cụ tra đơn cần mã khách đã đăng nhập. Đưa mã này vào ngữ cảnh của ứng dụng để công cụ kiểm tra quyền. Chỉ thêm vào nội dung gửi mô hình những dữ kiện mô hình cần đọc.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/aidex-robot.svg">
+<script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/paper.css">
+<link rel="stylesheet" href="../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../"><img src="../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../">Bài học</a><a href="../../chuong/">Chương</a><a href="../../ky-nang/">Kỹ năng</a><a href="../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../tai-lieu/">Tài liệu</a> / <a href="../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn · 29 / 135</p><h1 id="context-management">Quản lý ngữ cảnh</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../muc-luc/#extensions">Extensions</a><a href="../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Công cụ tra đơn cần mã khách đã đăng nhập. Đưa mã này vào ngữ cảnh của ứng dụng để công cụ kiểm tra quyền. Chỉ thêm vào nội dung gửi mô hình những dữ kiện mô hình cần đọc.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p>Bối cảnh là một thuật ngữ quá tải. Có hai loại ngữ cảnh chính mà bạn có thể quan tâm:</p>
+<ol>
+<li>Ngữ cảnh có sẵn cục bộ cho mã của bạn: đây là dữ liệu và phần phụ thuộc mà bạn có thể cần khi các hàm công cụ chạy, trong các lệnh gọi lại như <code>on_handoff</code>, trong móc vòng đời, v.v.</li>
+<li>Bối cảnh có sẵn cho LLM: đây là dữ liệu mà LLM nhìn thấy khi tạo phản hồi.</li>
+</ol>
+<h2 id="local-context">Bối cảnh địa phương</h2>
+<p>Điều này được thể hiện thông qua lớp <a class="autorefs autorefs-internal" href="../ref/run_context/#agents.run_context.RunContextWrapper"><code>RunContextWrapper</code></a> và thuộc tính <a class="autorefs autorefs-internal" href="../ref/run_context/#agents.run_context.RunContextWrapper.context"><code>context</code></a> bên trong nó. Cách thức hoạt động này là:</p>
+<ol>
+<li>Bạn tạo bất kỳ đối tượng Python nào bạn muốn. Mẫu phổ biến là sử dụng lớp dữ liệu hoặc đối tượng Pydantic.</li>
+<li>Bạn chuyển đối tượng đó sang các phương thức chạy khác nhau (ví dụ: <code>Runner.run(..., context=whatever)</code>).</li>
+<li>Tất cả các lệnh gọi công cụ, móc vòng đời, v.v. sẽ được chuyển qua một đối tượng bao bọc, <code>RunContextWrapper[T]</code>, trong đó <code>T</code> đại diện cho loại đối tượng ngữ cảnh của bạn; bản thân đối tượng có sẵn thông qua <code>wrapper.context</code>.</li>
+</ol>
+<p>Đối với một số lệnh gọi lại dành riêng cho thời gian chạy, SDK có thể chuyển một lớp con chuyên biệt hơn là <code>RunContextWrapper[T]</code>. Ví dụ: móc vòng đời cho các phiên bản <code>FunctionTool</code> thường nhận được <code>ToolContext</code>, cũng hiển thị siêu dữ liệu lệnh gọi công cụ như <code>tool_call_id</code>, <code>tool_name</code> và <code>tool_arguments</code>.</p>
+<p>Điều <strong>quan trọng nhất</strong> cần lưu ý: mọi agent, chức năng công cụ, vòng đời, v.v. cho một lần chạy agent nhất định phải sử dụng cùng một ngữ cảnh <em>loại</em>.</p>
+<p>Bạn có thể sử dụng ngữ cảnh cho những việc như:</p>
+<ul>
+<li>Dữ liệu theo ngữ cảnh cho lần chạy của bạn (ví dụ: những thứ như tên người dùng/uid hoặc thông tin khác về người dùng)</li>
+<li>Các phần phụ thuộc (ví dụ: đối tượng logger, trình tìm nạp dữ liệu, v.v.)</li>
+<li>Chức năng trợ giúp</li>
+</ul>
+<div class="admonition danger">
+<p class="admonition-title">Lưu ý</p>
+<p>Đối tượng bối cảnh được <strong>không</strong> được gửi đến LLM. Nó hoàn toàn là một đối tượng cục bộ mà bạn có thể đọc, ghi và gọi các phương thức trên đó.</p>
+</div>
+<p>Trong một lần chạy, trình bao bọc dẫn xuất chia sẻ cùng bối cảnh ứng dụng cơ bản, trạng thái phê duyệt và theo dõi việc sử dụng. Các lần chạy <a class="autorefs autorefs-internal" href="../ref/agent/#agents.agent.Agent.as_tool"><code>Agent.as_tool()</code></a> lồng nhau có thể đính kèm một <code>tool_input</code> khác nhưng theo mặc định, chúng không nhận được bản sao riêng biệt về trạng thái ứng dụng của bạn.</p>
+<h3 id="use-local-context-for-capability-visibility">Sử dụng bối cảnh cục bộ để hiển thị khả năng</h3>
+<p>Khi các công cụ chức năng, công cụ MCP và chuyển giao phụ thuộc vào cùng một chính sách yêu cầu, hãy giữ nguyên đầu vào chính sách hoặc trình trợ giúp trong ngữ cảnh ứng dụng của bạn. Mỗi bề mặt SDK hiển thị bối cảnh chạy hiện tại thông qua lệnh gọi lại của chính nó:</p>
+<ul>
+<li><a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.FunctionTool.is_enabled"><code>FunctionTool.is_enabled</code></a> nhận được <code>RunContextWrapper</code>.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/handoffs/#agents.handoffs.Handoff.is_enabled"><code>Handoff.is_enabled</code></a> nhận được <code>RunContextWrapper</code>.</li>
+<li>MCP <a href="../mcp/#dynamic-tool-filtering"><code>tool_filter</code></a> nhận được <a class="autorefs autorefs-internal" href="../ref/mcp/util/#agents.mcp.util.ToolFilterContext"><code>ToolFilterContext</code></a>, có thuộc tính <code>run_context</code> chứa <code>RunContextWrapper</code> hiện tại.</li>
+</ul>
+<p>Điều chỉnh chính sách ứng dụng dùng chung cho các cuộc gọi lại này thay vì duy trì các danh sách khả năng riêng biệt. Lệnh gọi lại kiểm soát những khả năng mà SDK hiển thị cho lần chạy hiện tại; họ không thể ủy quyền cho một đối số hoặc lựa chọn tài nguyên do mô hình tạo ra. Đối với các công cụ chức năng, hãy thực thi các quyết định đó trong quá trình triển khai công cụ hoặc bằng <a href="../guardrails/#tool-guardrails">quy tắc kiểm tra đầu vào công cụ</a> và <a href="../human_in_the_loop/">phê duyệt</a> khi thích hợp. Máy chủ MCP phải ủy quyền cho các hoạt động được bảo vệ của riêng chúng. Để chuyển giao bằng <code>input_type</code>, hãy kiểm tra đầu vào được phân tích cú pháp ở đầu <code>on_handoff</code>, trước khi có tác dụng phụ của ứng dụng và tăng thay vì quay lại khi ủy quyền không thành công. Các rào cản đầu vào công cụ không chạy để chuyển giao. Xem <a href="../handoffs/#handoff-inputs">đầu vào chuyển giao</a> để biết vòng đời gọi lại.</p>
+<h3 id="what-runcontextwrapper-exposes"><code>RunContextWrapper</code> phơi bày điều gì</h3>
+<p><a class="autorefs autorefs-internal" href="../ref/run_context/#agents.run_context.RunContextWrapper"><code>RunContextWrapper</code></a> là trình bao bọc xung quanh đối tượng ngữ cảnh do ứng dụng xác định của bạn. Trong thực tế bạn sẽ thường xuyên sử dụng:</p>
+<ul>
+<li><a class="autorefs autorefs-internal" href="../ref/run_context/#agents.run_context.RunContextWrapper.context"><code>wrapper.context</code></a> cho trạng thái ứng dụng có thể thay đổi và các phần phụ thuộc của riêng bạn.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/run_context/#agents.run_context.RunContextWrapper.usage"><code>wrapper.usage</code></a> để biết yêu cầu tổng hợp và mức sử dụng mã thông báo trong lần chạy hiện tại.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/run_context/#agents.run_context.RunContextWrapper.tool_input"><code>wrapper.tool_input</code></a> đối với đầu vào có cấu trúc khi lần chạy hiện tại đang thực thi bên trong <a class="autorefs autorefs-internal" href="../ref/agent/#agents.agent.Agent.as_tool"><code>Agent.as_tool()</code></a>.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/run_context/#agents.run_context.RunContextWrapper.approve_tool"><code>wrapper.approve_tool(...)</code></a> / <a class="autorefs autorefs-internal" href="../ref/run_context/#agents.run_context.RunContextWrapper.reject_tool"><code>wrapper.reject_tool(...)</code></a> khi bạn cần cập nhật trạng thái phê duyệt theo chương trình.</li>
+</ul>
+<p>Chỉ <code>wrapper.context</code> là đối tượng do ứng dụng của bạn xác định. Các trường khác là siêu dữ liệu thời gian chạy do SDK quản lý.</p>
+<p>Nếu sau này bạn tuần tự hóa <a class="autorefs autorefs-internal" href="../ref/run_state/#agents.run_state.RunState"><code>RunState</code></a> cho quy trình làm việc liên tục hoặc lâu dài của con người, thì siêu dữ liệu thời gian chạy đó sẽ được lưu cùng với trạng thái. Tránh đặt bí mật vào <a class="autorefs autorefs-internal" href="../ref/run_context/#agents.run_context.RunContextWrapper.context"><code>RunContextWrapper.context</code></a> nếu bạn có ý định duy trì hoặc truyền trạng thái được tuần tự hóa.</p>
+<p>Trạng thái hội thoại là một mối quan tâm riêng biệt. Sử dụng <code>result.to_input_list()</code>, <code>session</code>, <code>conversation_id</code> hoặc <code>previous_response_id</code> tùy thuộc vào cách bạn muốn thực hiện lượt về phía trước. Xem <a href="../results/">kết quả</a>, <a href="../running_agents/">điều hành agent</a> và <a href="../sessions/">phiên</a> để biết quyết định đó.</p>
+<div class="language-python highlight"><pre><code>import asyncio
+from dataclasses import dataclass
+
+from agents import Agent, RunContextWrapper, Runner
+from agents.decorators import tool
+
+
+@dataclass
+class UserInfo:  # (1)!
+    name: str
+    uid: int
+
+
+@tool
+async def fetch_user_age(wrapper: RunContextWrapper[UserInfo]) -&gt; str:  # (2)!
+    """Fetch the age of the user. Call this function to get user's age information."""
+    return f"The user {wrapper.context.name} is 47 years old"
+
+
+async def main():
+    user_info = UserInfo(name="John", uid=123)
+
+    agent = Agent[UserInfo](  # (3)!
+        name="Assistant",
+        tools=[fetch_user_age],
+    )
+
+    result = await Runner.run(  # (4)!
+        starting_agent=agent,
+        input="What is the age of the user?",
+        context=user_info,
+    )
+
+    print(result.final_output)  # (5)!
+    # The user John is 47 years old.
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+</code></pre></div>
+<ol>
+<li>Đây là đối tượng bối cảnh. Chúng tôi đã sử dụng một lớp dữ liệu ở đây, nhưng bạn có thể sử dụng bất kỳ loại dữ liệu nào.</li>
+<li>Đây là một công cụ. Bạn có thể thấy nó mất <code>RunContextWrapper[UserInfo]</code>. Việc triển khai công cụ đọc từ ngữ cảnh.</li>
+<li>Chúng tôi đánh dấu agent bằng chung <code>UserInfo</code> để trình kiểm tra đánh máy có thể phát hiện lỗi (ví dụ: nếu chúng tôi cố gắng chuyển một công cụ có loại ngữ cảnh khác).</li>
+<li>Ngữ cảnh được chuyển đến hàm <code>run</code>.</li>
+<li>Agent gọi chính xác công cụ và nhận được tuổi.</li>
+</ol>
+<hr>
+<h3 id="advanced-toolcontext">Nâng cao: <code>ToolContext</code></h3>
+<p>Trong một số trường hợp, bạn có thể muốn truy cập siêu dữ liệu bổ sung về công cụ đang được thực thi — chẳng hạn như tên, ID cuộc gọi hoặc chuỗi đối số thô.<br> Đối với điều này, bạn có thể sử dụng lớp <a class="autorefs autorefs-internal" href="../ref/tool_context/#agents.tool_context.ToolContext"><code>ToolContext</code></a>, mở rộng <code>RunContextWrapper</code>.</p>
+<div class="language-python highlight"><pre><code>from typing import Annotated
+from pydantic import BaseModel, Field
+from agents import Agent
+from agents.decorators import tool
+from agents.tool_context import ToolContext
+
+
+class WeatherContext(BaseModel):
+    user_id: str
+
+
+class Weather(BaseModel):
+    city: str = Field(description="The city name")
+    temperature_range: str = Field(description="The temperature range in Celsius")
+    conditions: str = Field(description="The weather conditions")
+
+
+@tool
+def get_weather(
+    ctx: ToolContext[WeatherContext], city: Annotated[str, "The city to get the weather for"]
+) -&gt; Weather:
+    print(
+        f"[debug] Tool context: (name: {ctx.tool_name}, call_id: {ctx.tool_call_id}, args: {ctx.tool_arguments})"
+    )
+    return Weather(city=city, temperature_range="14-20C", conditions="Sunny with wind.")
+
+
+agent = Agent(
+    name="Weather Agent",
+    instructions="You are a helpful agent that can tell the weather of a given city.",
+    tools=[get_weather],
+)
+</code></pre></div>
+<p><code>ToolContext</code> cung cấp thuộc tính <code>.context</code> giống như <code>RunContextWrapper</code>,<br> cộng với các trường bổ sung dành riêng cho lệnh gọi công cụ hiện tại:</p>
+<ul>
+<li><code>tool_name</code> – tên của công cụ đang được gọi</li>
+<li><code>tool_call_id</code> – mã định danh duy nhất cho lệnh gọi công cụ này</li>
+<li><code>tool_arguments</code> – chuỗi đối số thô được truyền tới công cụ</li>
+<li><code>tool_namespace</code> – không gian tên Phản hồi cho lệnh gọi công cụ, khi công cụ được tải qua <code>tool_namespace()</code> hoặc một bề mặt được đặt tên khác</li>
+<li><code>qualified_tool_name</code> – tên công cụ đủ điều kiện với không gian tên khi có sẵn</li>
+</ul>
+<p>Sử dụng <code>ToolContext</code> khi bạn cần siêu dữ liệu ở cấp công cụ trong quá trình thực thi.<br> Để chia sẻ ngữ cảnh chung giữa các agent và công cụ, <code>RunContextWrapper</code> vẫn đủ. Vì <code>ToolContext</code> mở rộng <code>RunContextWrapper</code>, nên nó cũng có thể hiển thị <code>.tool_input</code> khi <code>Agent.as_tool()</code> lồng nhau chạy đầu vào có cấu trúc được cung cấp.</p>
+<hr>
+<h2 id="agentllm-context">Bối cảnh agent/LLM</h2>
+<p>Khi LLM được gọi, dữ liệu <strong>chỉ</strong> mà nó có thể thấy là từ lịch sử cuộc trò chuyện. Điều này có nghĩa là nếu bạn muốn cung cấp một số dữ liệu mới cho LLM, bạn phải thực hiện theo cách làm cho dữ liệu đó có sẵn trong lịch sử đó. Có một số cách để làm điều này:</p>
+<ol>
+<li>Bạn có thể thêm nó vào Agent <code>instructions</code>. Điều này còn được gọi là "lời nhắc hệ thống" hoặc "thông báo của nhà phát triển". Lời nhắc hệ thống có thể là chuỗi tĩnh hoặc có thể là các hàm động nhận ngữ cảnh và xuất ra một chuỗi. Đây là chiến thuật phổ biến để có được thông tin luôn hữu ích (ví dụ: tên người dùng hoặc ngày hiện tại).</li>
+<li>Thêm nó vào <code>input</code> khi gọi các hàm <code>Runner.run</code>. Điều này tương tự như chiến thuật <code>instructions</code>, nhưng cho phép bạn có các thông báo thấp hơn trong <a href="https://cdn.openai.com/spec/model-spec-2024-05-08.html#follow-the-chain-of-command">chuỗi mệnh lệnh</a>.</li>
+<li>Hiển thị nó qua <code>FunctionTool</code> trường hợp. Điều này hữu ích cho ngữ cảnh <em>theo yêu cầu</em> - LLM quyết định khi nào cần một số dữ liệu và có thể gọi công cụ để tìm nạp dữ liệu đó.</li>
+<li>Sử dụng truy xuất hoặc tìm kiếm trên web. Đây là những công cụ đặc biệt có thể tìm nạp dữ liệu liên quan từ các tệp hoặc cơ sở dữ liệu (truy xuất) hoặc từ web (tìm kiếm trên web). Điều này rất hữu ích cho việc "làm nền tảng" cho phản hồi dựa trên dữ liệu ngữ cảnh có liên quan.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/context/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/context/">Bản nguồn đã dùng</a> · <a href="../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../sessions/encrypted_session/"><small>← Trang trước</small>Phiên được mã hóa</a><a href="../usage/"><small>Trang tiếp →</small>Mức sử dụng và token</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

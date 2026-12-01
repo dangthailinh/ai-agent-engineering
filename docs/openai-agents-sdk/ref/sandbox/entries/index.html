@@ -1,0 +1,4032 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Các mục trong vùng làm việc · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Mô tả đâu là tệp mẫu, đâu là thư mục kết quả. Hai tệp cùng tên ở hai thư mục phải được phân biệt bằng đường dẫn tương ứng trong workspace.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../assets/aidex-robot.svg">
+<script src="../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../"><img src="../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../">Bài học</a><a href="../../../../chuong/">Chương</a><a href="../../../../ky-nang/">Kỹ năng</a><a href="../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../tai-lieu/">Tài liệu</a> / <a href="../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent / Sandbox · 48 / 135</p><h1 id="workspace-entries">Các mục trong vùng làm việc</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../muc-luc/#extensions">Extensions</a><a href="../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Mô tả đâu là tệp mẫu, đâu là thư mục kết quả. Hai tệp cùng tên ở hai thư mục phải được phân biệt bằng đường dẫn tương ứng trong workspace.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.sandbox.entries"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.entries.Dir" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Giám đốc</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>BaseEntry</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/entries/artifacts.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class Dir(BaseEntry):
+    type: Literal["dir"] = "dir"
+    is_dir: bool = True
+    children: dict[str | Path, BaseEntry] = Field(default_factory=dict)
+
+    @field_validator("children", mode="before")
+    @classmethod
+    def _parse_children(cls, value: object) -&gt; dict[str | Path, BaseEntry]:
+        if value is None:
+            return {}
+        if not isinstance(value, Mapping):
+            raise TypeError(f"Artifact mapping must be a mapping, got {type(value).__name__}")
+        return {key: BaseEntry.parse(entry) for key, entry in value.items()}
+
+    @field_serializer("children", when_used="json")
+    def _serialize_children(self, children: Mapping[str | Path, BaseEntry]) -&gt; dict[str, object]:
+        out: dict[str, object] = {}
+        for key, entry in children.items():
+            key_str = key.as_posix() if isinstance(key, Path) else str(key)
+            out[key_str] = entry.model_dump(mode="json")
+        return out
+
+    def model_post_init(self, context: object, /) -&gt; None:
+        _ = context
+        self.permissions.directory = True
+
+    async def apply(
+        self,
+        session: BaseSandboxSession,
+        dest: Path,
+        base_dir: Path,
+    ) -&gt; list[MaterializedFile]:
+        await session.mkdir(dest, parents=True)
+        await self._apply_metadata(session, dest)
+        return await session._apply_entry_batch(
+            [(dest / Path(rel_dest), artifact) for rel_dest, artifact in self.children.items()],
+            base_dir=base_dir,
+        )
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.entries.File" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Tập tin</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>BaseEntry</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/entries/artifacts.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class File(BaseEntry):
+    type: Literal["file"] = "file"
+    content: bytes
+
+    async def apply(
+        self,
+        session: BaseSandboxSession,
+        dest: Path,
+        base_dir: Path,
+    ) -&gt; list[MaterializedFile]:
+        await session.write(dest, io.BytesIO(self.content))
+        await self._apply_metadata(session, dest)
+        return []
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.entries.GitRepo" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">GitRepo</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>BaseEntry</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/entries/artifacts.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class GitRepo(BaseEntry):
+    type: Literal["git_repo"] = "git_repo"
+    is_dir: bool = True
+    host: str = "github.com"
+    repo: str  # "owner/name" (or any host-specific path)
+    ref: str  # tag/branch/sha
+    subpath: str | None = None
+
+    def model_post_init(self, context: object, /) -&gt; None:
+        _ = context
+        self.permissions.directory = True
+
+    async def apply(
+        self,
+        session: BaseSandboxSession,
+        dest: Path,
+        base_dir: Path,
+    ) -&gt; list[MaterializedFile]:
+        git_subpath = self._validate_subpath()
+
+        # Ensure git exists in the container.
+        git_check = await session.exec("command -v git &gt;/dev/null 2&gt;&amp;1")
+        if not git_check.ok():
+            context: dict[str, object] = {"repo": self.repo, "ref": self.ref}
+            image = getattr(session.state, "image", None)
+            if image is not None:
+                context["image"] = image
+            raise GitMissingInImageError(context=context)
+
+        tmp_dir = f"/tmp/sandbox-git-{session.state.session_id.hex}-{uuid.uuid4().hex}"
+        url = f"https://{self.host}/{self.repo}.git"
+
+        _ = await session.exec("rm", "-rf", "--", tmp_dir, shell=False)
+        try:
+            clone_error: ExecResult | None = None
+            if self._looks_like_commit_ref(self.ref):
+                clone = await self._fetch_commit_ref(session=session, url=url, tmp_dir=tmp_dir)
+                if not clone.ok():
+                    clone_error = clone
+                    _ = await session.exec("rm", "-rf", "--", tmp_dir, shell=False)
+                    clone = await self._clone_named_ref(session=session, url=url, tmp_dir=tmp_dir)
+            else:
+                clone = await self._clone_named_ref(session=session, url=url, tmp_dir=tmp_dir)
+            if not clone.ok():
+                if clone_error is not None:
+                    clone = clone_error
+                raise GitCloneError(
+                    url=url,
+                    ref=self.ref,
+                    stderr=clone.stderr.decode("utf-8", errors="replace"),
+                    context={"repo": self.repo, "subpath": self.subpath},
+                )
+
+            git_src_root = self._git_src_root(tmp_dir, git_subpath)
+
+            # Copy into destination in the container.
+            await session.mkdir(dest, parents=True)
+            copy = await session.exec(
+                "cp", "-R", "--", f"{git_src_root}/.", f"{sandbox_path_str(dest)}/", shell=False
+            )
+            if not copy.ok():
+                raise GitCopyError(
+                    src_root=git_src_root,
+                    dest=dest,
+                    stderr=copy.stderr.decode("utf-8", errors="replace"),
+                    context={"repo": self.repo, "ref": self.ref, "subpath": self.subpath},
+                )
+        finally:
+            _ = await session.exec("rm", "-rf", "--", tmp_dir, shell=False)
+        await self._apply_metadata(session, dest)
+
+        # Receipt: leave checksums empty for now. (Computing them would
+        # require reading each file back out of the container.)
+        return []
+
+    @staticmethod
+    def _looks_like_commit_ref(ref: str) -&gt; bool:
+        return _COMMIT_REF_RE.fullmatch(ref) is not None
+
+    def _validate_subpath(self) -&gt; PurePosixPath | None:
+        if self.subpath is None:
+            return None
+
+        original_subpath = self.subpath
+        if original_subpath == "":
+            return None
+
+        subpath = original_subpath.strip()
+        if not subpath:
+            raise GitSubpathError(repo=self.repo, subpath=original_subpath, reason="empty")
+
+        posix_subpath = PurePosixPath(subpath)
+        windows_subpath = PureWindowsPath(subpath)
+        if posix_subpath.as_posix() == ".":
+            return None
+        if posix_subpath.is_absolute():
+            raise GitSubpathError(repo=self.repo, subpath=original_subpath, reason="absolute")
+        if "\\" in original_subpath or windows_subpath.drive:
+            raise GitSubpathError(repo=self.repo, subpath=original_subpath, reason="windows_path")
+        if ".." in posix_subpath.parts:
+            raise GitSubpathError(
+                repo=self.repo, subpath=original_subpath, reason="parent_traversal"
+            )
+
+        return posix_subpath
+
+    def _git_src_root(self, tmp_dir: str, subpath: PurePosixPath | None) -&gt; str:
+        if subpath is None:
+            return tmp_dir
+        return f"{tmp_dir}/{subpath.as_posix()}"
+
+    async def _clone_named_ref(
+        self,
+        *,
+        session: BaseSandboxSession,
+        url: str,
+        tmp_dir: str,
+    ) -&gt; ExecResult:
+        return await session.exec(
+            "git",
+            "clone",
+            "--depth",
+            "1",
+            "--no-tags",
+            "--branch",
+            self.ref,
+            url,
+            tmp_dir,
+            shell=False,
+        )
+
+    async def _fetch_commit_ref(
+        self,
+        *,
+        session: BaseSandboxSession,
+        url: str,
+        tmp_dir: str,
+    ) -&gt; ExecResult:
+        init = await session.exec("git", "init", tmp_dir, shell=False)
+        if not init.ok():
+            return init
+
+        remote_add = await session.exec(
+            "git",
+            "-C",
+            tmp_dir,
+            "remote",
+            "add",
+            "origin",
+            url,
+            shell=False,
+        )
+        if not remote_add.ok():
+            return remote_add
+
+        fetch = await session.exec(
+            "git",
+            "-C",
+            tmp_dir,
+            "fetch",
+            "--depth",
+            "1",
+            "--no-tags",
+            "origin",
+            self.ref,
+            shell=False,
+        )
+        if not fetch.ok():
+            return fetch
+
+        return await session.exec(
+            "git",
+            "-C",
+            tmp_dir,
+            "checkout",
+            "--detach",
+            "FETCH_HEAD",
+            shell=False,
+        )
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.entries.LocalDir" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">LocalDir</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>BaseEntry</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/entries/artifacts.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class LocalDir(BaseEntry):
+    type: Literal["local_dir"] = "local_dir"
+    is_dir: bool = True
+    src: Path | None = Field(default=None)
+
+    def model_post_init(self, context: object, /) -&gt; None:
+        _ = context
+        self.permissions.directory = True
+
+    async def apply(
+        self,
+        session: BaseSandboxSession,
+        dest: Path,
+        base_dir: Path,
+        *,
+        user: str | User | None = None,
+    ) -&gt; list[MaterializedFile]:
+        files: list[MaterializedFile] = []
+        if self.src:
+            source_grants = session.state.manifest.extra_path_grants
+            src_root = self._resolve_local_dir_src_root(
+                base_dir,
+                source_grants=source_grants,
+            )
+            # Minimal v1: copy all files recursively.
+            try:
+                await session.mkdir(dest, parents=True, user=user)
+                files = []
+                local_files = self._list_local_dir_files(
+                    base_dir=base_dir,
+                    src_root=src_root,
+                    source_grants=source_grants,
+                )
+
+                def _make_copy_task(child: Path) -&gt; Callable[[], Awaitable[MaterializedFile]]:
+                    async def _copy() -&gt; MaterializedFile:
+                        return await self._copy_local_dir_file(
+                            base_dir=base_dir,
+                            session=session,
+                            src_root=src_root,
+                            src=src_root / child,
+                            dest_root=dest,
+                            user=user,
+                            source_grants=source_grants,
+                        )
+
+                    return _copy
+
+                copied_files = await gather_in_order(
+                    [_make_copy_task(child) for child in local_files],
+                    max_concurrency=session._max_local_dir_file_concurrency,
+                )
+                files.extend(copied_files)
+            except OSError as e:
+                raise LocalDirReadError(src=src_root, cause=e) from e
+            if user is None:
+                await self._apply_metadata(session, dest)
+        else:
+            await session.mkdir(dest, parents=True, user=user)
+            if user is None:
+                await self._apply_metadata(session, dest)
+        return files
+
+    def _resolve_local_dir_src_root(
+        self,
+        base_dir: Path,
+        *,
+        source_grants: tuple[SandboxPathGrant, ...] = (),
+    ) -&gt; Path:
+        assert self.src is not None
+        src_input = self._resolved_src_input(base_dir, source_grants=source_grants)
+        for current in self._iter_local_dir_source_paths(base_dir):
+            try:
+                current_stat = current.lstat()
+            except FileNotFoundError:
+                raise LocalDirReadError(
+                    src=src_input,
+                    context={"reason": "path_not_found"},
+                ) from None
+            except OSError as e:
+                raise LocalDirReadError(src=current, cause=e) from e
+            if stat.S_ISLNK(current_stat.st_mode):
+                raise LocalDirReadError(
+                    src=src_input,
+                    context={
+                        "reason": "symlink_not_supported",
+                        "child": self._local_dir_source_child_label(base_dir, current),
+                    },
+                )
+        return src_input
+
+    def _resolved_src_input(
+        self,
+        base_dir: Path,
+        *,
+        source_grants: tuple[SandboxPathGrant, ...] = (),
+    ) -&gt; Path:
+        assert self.src is not None
+        src_input = _absolute_without_symlink_resolution(base_dir / self.src)
+
+        base = _absolute_without_symlink_resolution(base_dir)
+        try:
+            src_input.relative_to(base)
+            return src_input
+        except ValueError as base_error:
+            matching_grant = self._matching_source_grant(src_input, source_grants)
+            if matching_grant is not None:
+                return src_input
+            grant_paths = [grant.path for grant in source_grants]
+            context: dict[str, object] = {"reason": "outside_base_dir", "base_dir": str(base)}
+            if grant_paths:
+                context["extra_path_grants"] = grant_paths
+            raise LocalDirReadError(
+                src=src_input,
+                context=context,
+                cause=base_error,
+            ) from base_error
+
+    @staticmethod
+    def _matching_source_grant(
+        src_input: Path,
+        source_grants: tuple[SandboxPathGrant, ...],
+    ) -&gt; SandboxPathGrant | None:
+        for grant in source_grants:
+            grant_root = _absolute_without_symlink_resolution(sandbox_path_grant_host_path(grant))
+            try:
+                src_input.relative_to(grant_root)
+                return grant
+            except ValueError:
+                continue
+        return None
+
+    def _iter_local_dir_source_paths(self, base_dir: Path) -&gt; list[Path]:
+        assert self.src is not None
+        if self.src.is_absolute():
+            current = Path(self.src.anchor)
+            parts = self.src.parts[1:]
+        else:
+            current = base_dir
+            parts = self.src.parts
+
+        paths: list[Path] = []
+        if not parts:
+            paths.append(current)
+            return paths
+
+        for part in parts:
+            current = current / part
+            paths.append(current)
+        return paths
+
+    def _local_dir_source_child_label(self, base_dir: Path, current: Path) -&gt; str:
+        try:
+            return current.relative_to(base_dir).as_posix()
+        except ValueError:
+            return current.as_posix()
+
+    def _list_local_dir_files(
+        self,
+        *,
+        base_dir: Path,
+        src_root: Path,
+        source_grants: tuple[SandboxPathGrant, ...] = (),
+    ) -&gt; list[Path]:
+        if _OPEN_SUPPORTS_DIR_FD and _HAS_O_DIRECTORY:
+            return self._list_local_dir_files_pinned(
+                base_dir=base_dir,
+                src_root=src_root,
+                source_grants=source_grants,
+            )
+
+        local_files: list[Path] = []
+        for child in src_root.rglob("*"):
+            child_stat = child.lstat()
+            if stat.S_ISLNK(child_stat.st_mode):
+                raise LocalDirReadError(
+                    src=src_root,
+                    context={
+                        "reason": "symlink_not_supported",
+                        "child": child.relative_to(src_root).as_posix(),
+                    },
+                )
+            if stat.S_ISREG(child_stat.st_mode):
+                local_files.append(child.relative_to(src_root))
+        return local_files
+
+    def _list_local_dir_files_pinned(
+        self,
+        *,
+        base_dir: Path,
+        src_root: Path,
+        source_grants: tuple[SandboxPathGrant, ...] = (),
+    ) -&gt; list[Path]:
+        root_fd: int | None = None
+        try:
+            root_fd = self._open_local_dir_src_root_fd(
+                base_dir=base_dir,
+                src_root=src_root,
+                source_grants=source_grants,
+            )
+            return self._list_local_dir_files_from_dir_fd(src_root=src_root, dir_fd=root_fd)
+        finally:
+            if root_fd is not None:
+                os.close(root_fd)
+
+    def _list_local_dir_files_from_dir_fd(
+        self,
+        *,
+        src_root: Path,
+        dir_fd: int,
+        rel_dir: Path = Path(),
+    ) -&gt; list[Path]:
+        dir_flags = (
+            os.O_RDONLY
+            | getattr(os, "O_BINARY", 0)
+            | getattr(os, "O_DIRECTORY", 0)
+            | getattr(os, "O_NOFOLLOW", 0)
+        )
+        local_files: list[Path] = []
+        for entry in os.scandir(dir_fd):
+            rel_child = rel_dir / entry.name if rel_dir.parts else Path(entry.name)
+            try:
+                entry_stat = entry.stat(follow_symlinks=False)
+            except FileNotFoundError:
+                raise LocalDirReadError(
+                    src=src_root,
+                    context={"reason": "path_changed_during_copy", "child": rel_child.as_posix()},
+                ) from None
+            except OSError as e:
+                raise LocalDirReadError(src=src_root, cause=e) from e
+            if stat.S_ISLNK(entry_stat.st_mode):
+                raise LocalDirReadError(
+                    src=src_root,
+                    context={"reason": "symlink_not_supported", "child": rel_child.as_posix()},
+                )
+            if stat.S_ISREG(entry_stat.st_mode):
+                local_files.append(rel_child)
+                continue
+            if not stat.S_ISDIR(entry_stat.st_mode):
+                continue
+
+            child_fd: int | None = None
+            try:
+                child_fd = os.open(entry.name, dir_flags, dir_fd=dir_fd)
+                child_stat = os.fstat(child_fd)
+                if not stat.S_ISDIR(child_stat.st_mode):
+                    raise LocalDirReadError(
+                        src=src_root,
+                        context={
+                            "reason": "path_changed_during_copy",
+                            "child": rel_child.as_posix(),
+                        },
+                    )
+                local_files.extend(
+                    self._list_local_dir_files_from_dir_fd(
+                        src_root=src_root,
+                        dir_fd=child_fd,
+                        rel_dir=rel_child,
+                    )
+                )
+            except FileNotFoundError:
+                raise LocalDirReadError(
+                    src=src_root,
+                    context={"reason": "path_changed_during_copy", "child": rel_child.as_posix()},
+                ) from None
+            except OSError as e:
+                raise self._local_dir_open_error(
+                    src_root=src_root,
+                    parent_fd=dir_fd,
+                    entry_name=entry.name,
+                    rel_child=rel_child,
+                    expect_dir=True,
+                    error=e,
+                ) from e
+            finally:
+                if child_fd is not None:
+                    os.close(child_fd)
+        return local_files
+
+    async def _copy_local_dir_file(
+        self,
+        *,
+        base_dir: Path,
+        session: BaseSandboxSession,
+        src_root: Path,
+        src: Path,
+        dest_root: Path,
+        user: str | User | None = None,
+        source_grants: tuple[SandboxPathGrant, ...] = (),
+    ) -&gt; MaterializedFile:
+        rel_child = src.relative_to(src_root)
+        child_dest = dest_root / rel_child
+        fd: int | None = None
+        try:
+            fd = self._open_local_dir_file_for_copy(
+                base_dir=base_dir,
+                src_root=src_root,
+                rel_child=rel_child,
+                source_grants=source_grants,
+            )
+            with os.fdopen(fd, "rb") as f:
+                fd = None
+                checksum = _sha256_handle(f)
+                f.seek(0)
+                await session.mkdir(child_dest.parent, parents=True, user=user)
+                await session.write(child_dest, f, user=user)
+        except OSError as e:
+            raise LocalFileReadError(src=src, cause=e) from e
+        finally:
+            if fd is not None:
+                os.close(fd)
+        return MaterializedFile(path=child_dest, sha256=checksum)
+
+    def _open_local_dir_file_for_copy(
+        self,
+        *,
+        base_dir: Path,
+        src_root: Path,
+        rel_child: Path,
+        source_grants: tuple[SandboxPathGrant, ...] = (),
+    ) -&gt; int:
+        if not _OPEN_SUPPORTS_DIR_FD or not _HAS_O_DIRECTORY:
+            return self._open_local_dir_file_for_copy_fallback(
+                base_dir=base_dir,
+                src_root=src_root,
+                rel_child=rel_child,
+                source_grants=source_grants,
+            )
+
+        dir_flags = (
+            os.O_RDONLY
+            | getattr(os, "O_BINARY", 0)
+            | getattr(os, "O_DIRECTORY", 0)
+            | getattr(os, "O_NOFOLLOW", 0)
+        )
+        file_flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
+        dir_fds: list[int] = []
+        current_rel = Path()
+        try:
+            current_fd = self._open_local_dir_src_root_fd(
+                base_dir=base_dir,
+                src_root=src_root,
+                source_grants=source_grants,
+            )
+            dir_fds.append(current_fd)
+            for part in rel_child.parts[:-1]:
+                current_rel = current_rel / part if current_rel.parts else Path(part)
+                try:
+                    next_fd = os.open(part, dir_flags, dir_fd=current_fd)
+                except OSError as e:
+                    raise self._local_dir_open_error(
+                        src_root=src_root,
+                        parent_fd=current_fd,
+                        entry_name=part,
+                        rel_child=current_rel,
+                        expect_dir=True,
+                        error=e,
+                    ) from e
+                next_stat = os.fstat(next_fd)
+                if not stat.S_ISDIR(next_stat.st_mode):
+                    raise LocalDirReadError(
+                        src=src_root,
+                        context={
+                            "reason": "path_changed_during_copy",
+                            "child": rel_child.as_posix(),
+                        },
+                    )
+                dir_fds.append(next_fd)
+                current_fd = next_fd
+
+            try:
+                leaf_fd = os.open(rel_child.name, file_flags, dir_fd=current_fd)
+            except OSError as e:
+                raise self._local_dir_open_error(
+                    src_root=src_root,
+                    parent_fd=current_fd,
+                    entry_name=rel_child.name,
+                    rel_child=rel_child,
+                    expect_dir=False,
+                    error=e,
+                ) from e
+            leaf_stat = os.fstat(leaf_fd)
+            if not stat.S_ISREG(leaf_stat.st_mode):
+                os.close(leaf_fd)
+                raise LocalDirReadError(
+                    src=src_root,
+                    context={"reason": "path_changed_during_copy", "child": rel_child.as_posix()},
+                )
+            return leaf_fd
+        except FileNotFoundError:
+            raise LocalDirReadError(
+                src=src_root,
+                context={"reason": "path_changed_during_copy", "child": rel_child.as_posix()},
+            ) from None
+        except OSError as e:
+            if e.errno == errno.ELOOP:
+                raise LocalDirReadError(
+                    src=src_root,
+                    context={"reason": "symlink_not_supported", "child": rel_child.as_posix()},
+                ) from e
+            raise LocalFileReadError(src=src_root / rel_child, cause=e) from e
+        finally:
+            for dir_fd in reversed(dir_fds):
+                os.close(dir_fd)
+
+    def _open_local_dir_src_root_fd(
+        self,
+        *,
+        base_dir: Path,
+        src_root: Path,
+        source_grants: tuple[SandboxPathGrant, ...] = (),
+    ) -&gt; int:
+        assert self.src is not None
+        self._resolved_src_input(base_dir, source_grants=source_grants)
+
+        dir_flags = (
+            os.O_RDONLY
+            | getattr(os, "O_BINARY", 0)
+            | getattr(os, "O_DIRECTORY", 0)
+            | getattr(os, "O_NOFOLLOW", 0)
+        )
+        dir_fds: list[int] = []
+        current_rel = Path()
+        if self.src.is_absolute():
+            current_path = Path(self.src.anchor)
+            parts = self.src.parts[1:]
+        else:
+            current_path = base_dir
+            parts = self.src.parts
+
+        try:
+            current_fd = os.open(current_path, dir_flags)
+            dir_fds.append(current_fd)
+            for part in parts:
+                current_rel = current_rel / part if current_rel.parts else Path(part)
+                try:
+                    next_fd = os.open(part, dir_flags, dir_fd=current_fd)
+                except OSError as e:
+                    raise self._local_dir_open_error(
+                        src_root=src_root,
+                        parent_fd=current_fd,
+                        entry_name=part,
+                        rel_child=current_rel,
+                        expect_dir=True,
+                        error=e,
+                    ) from e
+                next_stat = os.fstat(next_fd)
+                if not stat.S_ISDIR(next_stat.st_mode):
+                    raise LocalDirReadError(
+                        src=src_root,
+                        context={
+                            "reason": "path_changed_during_copy",
+                            "child": current_rel.as_posix(),
+                        },
+                    )
+                dir_fds.append(next_fd)
+                current_fd = next_fd
+            return dir_fds.pop()
+        except FileNotFoundError:
+            raise LocalDirReadError(
+                src=src_root, context={"reason": "path_changed_during_copy"}
+            ) from None
+        except OSError as e:
+            raise LocalDirReadError(src=src_root, cause=e) from e
+        finally:
+            for dir_fd in reversed(dir_fds):
+                os.close(dir_fd)
+
+    def _local_dir_open_error(
+        self,
+        *,
+        src_root: Path,
+        parent_fd: int,
+        entry_name: str,
+        rel_child: Path,
+        expect_dir: bool,
+        error: OSError,
+    ) -&gt; LocalDirReadError:
+        try:
+            entry_stat = os.stat(entry_name, dir_fd=parent_fd, follow_symlinks=False)
+        except (AttributeError, NotImplementedError, TypeError):
+            entry_stat = None
+        except FileNotFoundError:
+            return LocalDirReadError(
+                src=src_root,
+                context={"reason": "path_changed_during_copy", "child": rel_child.as_posix()},
+            )
+        except OSError:
+            entry_stat = None
+
+        if entry_stat is not None and stat.S_ISLNK(entry_stat.st_mode):
+            return LocalDirReadError(
+                src=src_root,
+                context={"reason": "symlink_not_supported", "child": rel_child.as_posix()},
+            )
+        if entry_stat is not None and (
+            (expect_dir and not stat.S_ISDIR(entry_stat.st_mode))
+            or (not expect_dir and not stat.S_ISREG(entry_stat.st_mode))
+        ):
+            return LocalDirReadError(
+                src=src_root,
+                context={"reason": "path_changed_during_copy", "child": rel_child.as_posix()},
+            )
+        if error.errno == errno.ELOOP:
+            return LocalDirReadError(
+                src=src_root,
+                context={"reason": "symlink_not_supported", "child": rel_child.as_posix()},
+            )
+        return LocalDirReadError(src=src_root, cause=error)
+
+    def _open_local_dir_file_for_copy_fallback(
+        self,
+        *,
+        base_dir: Path,
+        src_root: Path,
+        rel_child: Path,
+        source_grants: tuple[SandboxPathGrant, ...] = (),
+    ) -&gt; int:
+        assert self.src is not None
+        src = src_root / rel_child
+        validation_dir = LocalDir(src=self.src / rel_child.parent)
+        try:
+            src_stat = src.lstat()
+        except FileNotFoundError:
+            raise LocalDirReadError(
+                src=src_root,
+                context={"reason": "path_changed_during_copy", "child": rel_child.as_posix()},
+            ) from None
+        except OSError as e:
+            raise LocalDirReadError(src=src_root, cause=e) from e
+        if stat.S_ISLNK(src_stat.st_mode):
+            raise LocalDirReadError(
+                src=src_root,
+                context={"reason": "symlink_not_supported", "child": rel_child.as_posix()},
+            )
+        if not stat.S_ISREG(src_stat.st_mode):
+            raise LocalDirReadError(
+                src=src_root,
+                context={"reason": "path_changed_during_copy", "child": rel_child.as_posix()},
+            )
+
+        file_flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
+        try:
+            leaf_fd = os.open(src, file_flags)
+            try:
+                validation_dir._resolve_local_dir_src_root(
+                    base_dir,
+                    source_grants=source_grants,
+                )
+                leaf_stat = os.fstat(leaf_fd)
+                if not stat.S_ISREG(leaf_stat.st_mode) or not os.path.samestat(src_stat, leaf_stat):
+                    raise LocalDirReadError(
+                        src=src_root,
+                        context={
+                            "reason": "path_changed_during_copy",
+                            "child": rel_child.as_posix(),
+                        },
+                    )
+                return leaf_fd
+            except Exception:
+                os.close(leaf_fd)
+                raise
+        except FileNotFoundError:
+            validation_dir._resolve_local_dir_src_root(base_dir, source_grants=source_grants)
+            raise LocalDirReadError(
+                src=src_root,
+                context={"reason": "path_changed_during_copy", "child": rel_child.as_posix()},
+            ) from None
+        except OSError as e:
+            try:
+                validation_dir._resolve_local_dir_src_root(
+                    base_dir,
+                    source_grants=source_grants,
+                )
+            except LocalDirReadError as root_error:
+                raise root_error from e
+            if e.errno == errno.ELOOP:
+                raise LocalDirReadError(
+                    src=src_root,
+                    context={"reason": "symlink_not_supported", "child": rel_child.as_posix()},
+                ) from e
+            raise LocalFileReadError(src=src, cause=e) from e
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.entries.LocalFile" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">LocalFile</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>BaseEntry</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/entries/artifacts.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class LocalFile(BaseEntry):
+    type: Literal["local_file"] = "local_file"
+    src: Path
+
+    async def apply(
+        self,
+        session: BaseSandboxSession,
+        dest: Path,
+        base_dir: Path,
+    ) -&gt; list[MaterializedFile]:
+        src = _absolute_without_symlink_resolution(base_dir / self.src)
+        local_dir = LocalDir(src=self.src.parent)
+        rel_child = Path(self.src.name)
+        fd: int | None = None
+        try:
+            source_grants = session.state.manifest.extra_path_grants
+            src_root = local_dir._resolve_local_dir_src_root(
+                base_dir,
+                source_grants=source_grants,
+            )
+            fd = local_dir._open_local_dir_file_for_copy(
+                base_dir=base_dir,
+                src_root=src_root,
+                rel_child=rel_child,
+                source_grants=source_grants,
+            )
+            with os.fdopen(fd, "rb") as f:
+                fd = None
+                try:
+                    checksum = _sha256_handle(f)
+                    f.seek(0)
+                except OSError as e:
+                    raise LocalChecksumError(src=src, cause=e) from e
+                await session.mkdir(Path(dest).parent, parents=True)
+                await session.write(dest, f)
+        except LocalDirReadError as e:
+            context = dict(e.context)
+            context.pop("src", None)
+            raise LocalFileReadError(src=src, context=context, cause=e.cause) from e
+        except OSError as e:
+            raise LocalFileReadError(src=src, cause=e) from e
+        finally:
+            if fd is not None:
+                os.close(fd)
+        await self._apply_metadata(session, dest)
+        return [MaterializedFile(path=dest, sha256=checksum)]
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.entries.Mount" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Gắn kết</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>BaseEntry</code></p>
+
+
+
+        <p>Mục nhập tệp kê khai hiển thị bộ nhớ ngoài bên trong không gian làm việc của sandbox.</p>
+<p><code>Mount</code> giữ siêu dữ liệu gắn kết độc lập với chiến lược và ủy quyền hành vi vòng đời cho <code>mount_strategy</code>. Các lớp con của nhà cung cấp mô tả những gì cần gắn kết; chiến lược mô tả cách chương trình phụ trợ sẽ cung cấp nó.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class Mount(BaseEntry):
+    """A manifest entry that exposes external storage inside the sandbox workspace.
+
+    `Mount` holds strategy-independent mount metadata and delegates lifecycle behavior to
+    `mount_strategy`. Provider subclasses describe what to mount; the strategy describes how the
+    backend should make it available.
+    """
+
+    is_dir: bool = True
+    _abstract_entry_base: ClassVar[bool] = True
+    mount_path: Path | None = None
+    # Mounts are runtime-attached external filesystems, not durable workspace state, so
+    # snapshots must always treat them as ephemeral.
+    ephemeral: bool = True
+    read_only: bool = Field(default=True)
+    mount_strategy: MountStrategy
+
+    @field_validator("mount_strategy", mode="before")
+    @classmethod
+    def _parse_mount_strategy(cls, value: object) -&gt; MountStrategyBase:
+        return MountStrategyBase.parse(value)
+
+    def model_post_init(self, context: object, /) -&gt; None:
+        """Normalize mount metadata and validate that the active strategy fits this mount type."""
+
+        _ = context
+
+        default_permissions = Permissions(
+            owner=FileMode.ALL,
+            group=FileMode.READ | FileMode.EXEC,
+            other=FileMode.READ | FileMode.EXEC,
+        )
+        if (
+            self.permissions.owner != default_permissions.owner
+            or self.permissions.group != default_permissions.group
+            or self.permissions.other != default_permissions.other
+        ):
+            warnings.warn(
+                "Mount permissions are not enforced. "
+                "Please configure access in the cloud provider instead; "
+                "mount-level permissions can be unreliable.",
+                stacklevel=2,
+            )
+            self.permissions.owner = default_permissions.owner
+            self.permissions.group = default_permissions.group
+            self.permissions.other = default_permissions.other
+        self.permissions.directory = True
+        if (
+            not self.supported_in_container_patterns()
+            and not self.supported_docker_volume_drivers()
+        ):
+            raise MountConfigError(
+                message="mount type must support at least one mount strategy",
+                context={"mount_type": self.type},
+            )
+        self.mount_strategy.validate_mount(self)
+
+    def in_container_adapter(self) -&gt; InContainerMountAdapter:
+        """Return the strategy adapter for in-container mount lifecycle.
+
+        Mount subclasses that do not support in-container mounts inherit this default unsupported
+        implementation.
+        """
+
+        raise MountConfigError(
+            message="in-container mounts are not supported for this mount type",
+            context={"mount_type": self.type},
+        )
+
+    def docker_volume_adapter(self) -&gt; DockerVolumeMountAdapter:
+        """Return the strategy adapter for Docker volume lifecycle."""
+
+        return DockerVolumeMountAdapter(self)
+
+    @_redact_mount_lifecycle_error
+    async def apply(
+        self,
+        session: BaseSandboxSession,
+        dest: Path,
+        base_dir: Path,
+    ) -&gt; list[MaterializedFile]:
+        """Activate this mount for a manifest application pass.
+
+        In-container strategies run a live mount command here. Docker-volume strategies are
+        intentionally no-ops because the backend attaches them before the session starts.
+        """
+
+        from ..._mount_security import validate_mount_activation_credential_boundary
+
+        validate_mount_activation_credential_boundary(
+            self,
+            self.mount_strategy,
+            manifest=getattr(session.state, "manifest", None),
+            mount_path=(
+                (lambda: self._resolve_mount_path(session, dest))
+                if getattr(session.state, "manifest", None) is not None
+                else None
+            ),
+            provider_backend_id=session.state.type,
+        )
+        return await self.mount_strategy.activate(self, session, dest, base_dir)
+
+    @_redact_mount_lifecycle_error
+    async def unmount(
+        self,
+        session: BaseSandboxSession,
+        dest: Path,
+        base_dir: Path,
+    ) -&gt; None:
+        """Deactivate this mount for manifest teardown."""
+
+        await self.mount_strategy.deactivate(self, session, dest, base_dir)
+
+    async def build_in_container_mount_config(
+        self,
+        session: BaseSandboxSession,
+        pattern: MountPattern,
+        *,
+        include_config_text: bool,
+    ) -&gt; MountPatternConfig | None:
+        """Return pattern runtime config for provider-backed in-container mounts."""
+
+        _ = (session, pattern, include_config_text)
+        return None
+
+    def supported_in_container_patterns(self) -&gt; tuple[builtins.type[MountPatternBase], ...]:
+        """Return the `MountPattern` classes accepted by `InContainerMountStrategy`."""
+
+        return ()
+
+    def supported_docker_volume_drivers(self) -&gt; frozenset[str]:
+        """Return Docker volume driver names accepted by `DockerVolumeMountStrategy`."""
+
+        return frozenset()
+
+    def build_docker_volume_driver_config(
+        self,
+        strategy: DockerVolumeMountStrategy,
+    ) -&gt; tuple[str, dict[str, str], bool]:
+        """Build the Docker volume driver tuple for Docker-volume mounts.
+
+        Mount subclasses that do not support Docker volumes inherit this default unsupported
+        implementation.
+        """
+
+        _ = strategy
+        raise MountConfigError(
+            message="docker-volume mounts are not supported for this mount type",
+            context={"mount_type": self.type},
+        )
+
+    def _resolve_mount_path(
+        self,
+        session: BaseSandboxSession,
+        dest: Path,
+    ) -&gt; Path:
+        """Resolve the concrete path where this mount should appear in the active workspace."""
+
+        manifest_root = posix_path_as_path(
+            coerce_posix_path(getattr(session.state.manifest, "root", "/"))
+        )
+        return self._resolve_mount_path_for_root(manifest_root, dest)
+
+    def _resolve_mount_path_for_root(
+        self,
+        manifest_root: Path,
+        dest: Path,
+    ) -&gt; Path:
+        """Resolve a mount path against an explicit manifest root.
+
+        This helper is used both by live sessions and by container-creation code that only has the
+        manifest root, not a started session.
+        """
+
+        if self.mount_path is not None:
+            if (windows_path := windows_absolute_path(self.mount_path)) is not None:
+                raise InvalidManifestPathError(rel=windows_path.as_posix(), reason="absolute")
+            mount_posix = coerce_posix_path(self.mount_path)
+            mount_path = posix_path_as_path(mount_posix)
+            if mount_posix.is_absolute():
+                return mount_path
+            # Relative explicit mount paths are interpreted inside the active workspace root so a
+            # manifest can stay portable across backends with different concrete root prefixes.
+            return manifest_root / mount_path
+
+        if dest.is_absolute():
+            try:
+                rel_dest = dest.relative_to(manifest_root)
+            except ValueError:
+                return dest
+            # `dest` may already be normalized to an absolute workspace path; re-anchor it to the
+            # current manifest root instead of nesting the root twice.
+            return manifest_root / rel_dest
+        return manifest_root / dest
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.Mount.model_post_init" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">model_post_init</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>model_post_init(context: object) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuẩn hóa siêu dữ liệu gắn kết và xác thực rằng chiến lược đang hoạt động phù hợp với loại gắn kết này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def model_post_init(self, context: object, /) -&gt; None:
+    """Normalize mount metadata and validate that the active strategy fits this mount type."""
+
+    _ = context
+
+    default_permissions = Permissions(
+        owner=FileMode.ALL,
+        group=FileMode.READ | FileMode.EXEC,
+        other=FileMode.READ | FileMode.EXEC,
+    )
+    if (
+        self.permissions.owner != default_permissions.owner
+        or self.permissions.group != default_permissions.group
+        or self.permissions.other != default_permissions.other
+    ):
+        warnings.warn(
+            "Mount permissions are not enforced. "
+            "Please configure access in the cloud provider instead; "
+            "mount-level permissions can be unreliable.",
+            stacklevel=2,
+        )
+        self.permissions.owner = default_permissions.owner
+        self.permissions.group = default_permissions.group
+        self.permissions.other = default_permissions.other
+    self.permissions.directory = True
+    if (
+        not self.supported_in_container_patterns()
+        and not self.supported_docker_volume_drivers()
+    ):
+        raise MountConfigError(
+            message="mount type must support at least one mount strategy",
+            context={"mount_type": self.type},
+        )
+    self.mount_strategy.validate_mount(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.Mount.in_container_adapter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">in_container_adapter</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>in_container_adapter() -&gt; InContainerMountAdapter
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả lại bộ điều hợp chiến lược cho vòng đời gắn kết trong vùng chứa.</p>
+<p>Các lớp con gắn kết không hỗ trợ gắn kết trong vùng chứa sẽ kế thừa cách triển khai không được hỗ trợ mặc định này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def in_container_adapter(self) -&gt; InContainerMountAdapter:
+    """Return the strategy adapter for in-container mount lifecycle.
+
+    Mount subclasses that do not support in-container mounts inherit this default unsupported
+    implementation.
+    """
+
+    raise MountConfigError(
+        message="in-container mounts are not supported for this mount type",
+        context={"mount_type": self.type},
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.Mount.docker_volume_adapter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">docker_volume_adapter</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>docker_volume_adapter() -&gt; DockerVolumeMountAdapter
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả lại bộ điều hợp chiến lược cho vòng đời của khối lượng Docker.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def docker_volume_adapter(self) -&gt; DockerVolumeMountAdapter:
+    """Return the strategy adapter for Docker volume lifecycle."""
+
+    return DockerVolumeMountAdapter(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.Mount.apply" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">áp dụng</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>apply(
+    session: BaseSandboxSession, dest: Path, base_dir: Path
+) -&gt; list[MaterializedFile]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kích hoạt tính năng gắn kết này để có thẻ ứng dụng kê khai.</p>
+<p>Các chiến lược trong vùng chứa chạy lệnh gắn kết trực tiếp tại đây. Các chiến lược khối lượng Docker cố tình không hoạt động vì phần phụ trợ sẽ gắn chúng trước khi phiên bắt đầu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@_redact_mount_lifecycle_error
+async def apply(
+    self,
+    session: BaseSandboxSession,
+    dest: Path,
+    base_dir: Path,
+) -&gt; list[MaterializedFile]:
+    """Activate this mount for a manifest application pass.
+
+    In-container strategies run a live mount command here. Docker-volume strategies are
+    intentionally no-ops because the backend attaches them before the session starts.
+    """
+
+    from ..._mount_security import validate_mount_activation_credential_boundary
+
+    validate_mount_activation_credential_boundary(
+        self,
+        self.mount_strategy,
+        manifest=getattr(session.state, "manifest", None),
+        mount_path=(
+            (lambda: self._resolve_mount_path(session, dest))
+            if getattr(session.state, "manifest", None) is not None
+            else None
+        ),
+        provider_backend_id=session.state.type,
+    )
+    return await self.mount_strategy.activate(self, session, dest, base_dir)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.Mount.unmount" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">ngắt kết nối</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>unmount(
+    session: BaseSandboxSession, dest: Path, base_dir: Path
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Vô hiệu hóa giá treo này để tháo dỡ rõ ràng.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@_redact_mount_lifecycle_error
+async def unmount(
+    self,
+    session: BaseSandboxSession,
+    dest: Path,
+    base_dir: Path,
+) -&gt; None:
+    """Deactivate this mount for manifest teardown."""
+
+    await self.mount_strategy.deactivate(self, session, dest, base_dir)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.Mount.build_in_container_mount_config" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">build_in_container_mount_config</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>build_in_container_mount_config(
+    session: BaseSandboxSession,
+    pattern: MountPattern,
+    *,
+    include_config_text: bool,
+) -&gt; MountPatternConfig | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về cấu hình thời gian chạy mẫu cho các giá trị gắn kết trong vùng chứa được nhà cung cấp hỗ trợ.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def build_in_container_mount_config(
+    self,
+    session: BaseSandboxSession,
+    pattern: MountPattern,
+    *,
+    include_config_text: bool,
+) -&gt; MountPatternConfig | None:
+    """Return pattern runtime config for provider-backed in-container mounts."""
+
+    _ = (session, pattern, include_config_text)
+    return None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.Mount.supported_in_container_patterns" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">supported_in_container_patterns</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>supported_in_container_patterns() -&gt; tuple[
+    type[MountPatternBase], ...
+]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về các lớp <code>MountPattern</code> được chấp nhận bởi <code>InContainerMountStrategy</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def supported_in_container_patterns(self) -&gt; tuple[builtins.type[MountPatternBase], ...]:
+    """Return the `MountPattern` classes accepted by `InContainerMountStrategy`."""
+
+    return ()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.Mount.supported_docker_volume_drivers" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">supported_docker_volume_drivers</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>supported_docker_volume_drivers() -&gt; frozenset[str]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về tên trình điều khiển ổ đĩa Docker được chấp nhận bởi <code>DockerVolumeMountStrategy</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def supported_docker_volume_drivers(self) -&gt; frozenset[str]:
+    """Return Docker volume driver names accepted by `DockerVolumeMountStrategy`."""
+
+    return frozenset()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.Mount.build_docker_volume_driver_config" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">build_docker_volume_driver_config</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>build_docker_volume_driver_config(
+    strategy: DockerVolumeMountStrategy,
+) -&gt; tuple[str, dict[str, str], bool]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xây dựng bộ trình điều khiển ổ đĩa Docker để gắn kết ổ đĩa Docker.</p>
+<p>Các lớp con gắn kết không hỗ trợ khối Docker kế thừa cách triển khai không được hỗ trợ mặc định này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def build_docker_volume_driver_config(
+    self,
+    strategy: DockerVolumeMountStrategy,
+) -&gt; tuple[str, dict[str, str], bool]:
+    """Build the Docker volume driver tuple for Docker-volume mounts.
+
+    Mount subclasses that do not support Docker volumes inherit this default unsupported
+    implementation.
+    """
+
+    _ = strategy
+    raise MountConfigError(
+        message="docker-volume mounts are not supported for this mount type",
+        context={"mount_type": self.type},
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.entries.AzureBlobMount" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">AzureBlobMount</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>_ConfiguredMount</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/providers/azure_blob.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class AzureBlobMount(_ConfiguredMount):
+    type: Literal["azure_blob_mount"] = "azure_blob_mount"
+    account: str  # AZURE_STORAGE_ACCOUNT
+    container: str  # AZURE_STORAGE_CONTAINER
+    endpoint: str | None = None
+    identity_client_id: str | None = None  # AZURE_CLIENT_ID
+    account_key: str | None = None  # AZURE_STORAGE_ACCOUNT_KEY
+
+    def supported_in_container_patterns(self) -&gt; tuple[builtins.type[MountPattern], ...]:
+        return (RcloneMountPattern, FuseMountPattern)
+
+    def supported_docker_volume_drivers(self) -&gt; frozenset[str]:
+        return frozenset({"rclone"})
+
+    def build_docker_volume_driver_config(
+        self,
+        strategy: DockerVolumeMountStrategy,
+    ) -&gt; tuple[str, dict[str, str], bool]:
+        options = {
+            "type": "azureblob",
+            "path": self.container,
+            "azureblob-account": self.account,
+        }
+        if self.endpoint is not None:
+            options["azureblob-endpoint"] = self.endpoint
+        if self.identity_client_id is not None:
+            options["azureblob-msi-client-id"] = self.identity_client_id
+        if self.account_key is not None:
+            options["azureblob-key"] = self.account_key
+        return strategy.driver, options | strategy.driver_options, self.read_only
+
+    async def build_in_container_mount_config(
+        self,
+        session: BaseSandboxSession,
+        pattern: MountPattern,
+        *,
+        include_config_text: bool,
+    ) -&gt; MountPatternConfig:
+        if isinstance(pattern, RcloneMountPattern):
+            return await self._build_rclone_config(
+                session=session,
+                pattern=pattern,
+                remote_kind="azureblob",
+                remote_path=self.container,
+                required_lines=self._rclone_required_lines(
+                    pattern.resolve_remote_name(
+                        session_id=self._require_session_id_hex(session, self.type),
+                        remote_kind="azureblob",
+                        mount_type=self.type,
+                    )
+                ),
+                include_config_text=include_config_text,
+            )
+        if isinstance(pattern, FuseMountPattern):
+            return FuseMountConfig(
+                account=self.account,
+                container=self.container,
+                endpoint=self.endpoint,
+                identity_client_id=self.identity_client_id,
+                account_key=self.account_key,
+                mount_type=self.type,
+                read_only=self.read_only,
+            )
+        raise MountConfigError(
+            message="invalid mount_pattern type",
+            context={"type": self.type},
+        )
+
+    def _rclone_required_lines(self, remote_name: str) -&gt; list[str]:
+        lines = [
+            f"[{remote_name}]",
+            "type = azureblob",
+            f"account = {self.account}",
+        ]
+        if self.endpoint:
+            lines.append(f"endpoint = {self.endpoint}")
+        if self.account_key:
+            lines.append(f"key = {self.account_key}")
+        elif self.identity_client_id:
+            lines.append("use_msi = true")
+            lines.append(f"msi_client_id = {self.identity_client_id}")
+        else:
+            lines.append("use_msi = false")
+        return lines
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.AzureBlobMount.apply" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">áp dụng</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>apply(
+    session: BaseSandboxSession, dest: Path, base_dir: Path
+) -&gt; list[MaterializedFile]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kích hoạt tính năng gắn kết này để có thẻ ứng dụng kê khai.</p>
+<p>Các chiến lược trong vùng chứa chạy lệnh gắn kết trực tiếp tại đây. Các chiến lược khối lượng Docker cố tình không hoạt động vì phần phụ trợ sẽ gắn chúng trước khi phiên bắt đầu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@_redact_mount_lifecycle_error
+async def apply(
+    self,
+    session: BaseSandboxSession,
+    dest: Path,
+    base_dir: Path,
+) -&gt; list[MaterializedFile]:
+    """Activate this mount for a manifest application pass.
+
+    In-container strategies run a live mount command here. Docker-volume strategies are
+    intentionally no-ops because the backend attaches them before the session starts.
+    """
+
+    from ..._mount_security import validate_mount_activation_credential_boundary
+
+    validate_mount_activation_credential_boundary(
+        self,
+        self.mount_strategy,
+        manifest=getattr(session.state, "manifest", None),
+        mount_path=(
+            (lambda: self._resolve_mount_path(session, dest))
+            if getattr(session.state, "manifest", None) is not None
+            else None
+        ),
+        provider_backend_id=session.state.type,
+    )
+    return await self.mount_strategy.activate(self, session, dest, base_dir)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.AzureBlobMount.model_post_init" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">model_post_init</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>model_post_init(context: object) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuẩn hóa siêu dữ liệu gắn kết và xác thực rằng chiến lược đang hoạt động phù hợp với loại gắn kết này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def model_post_init(self, context: object, /) -&gt; None:
+    """Normalize mount metadata and validate that the active strategy fits this mount type."""
+
+    _ = context
+
+    default_permissions = Permissions(
+        owner=FileMode.ALL,
+        group=FileMode.READ | FileMode.EXEC,
+        other=FileMode.READ | FileMode.EXEC,
+    )
+    if (
+        self.permissions.owner != default_permissions.owner
+        or self.permissions.group != default_permissions.group
+        or self.permissions.other != default_permissions.other
+    ):
+        warnings.warn(
+            "Mount permissions are not enforced. "
+            "Please configure access in the cloud provider instead; "
+            "mount-level permissions can be unreliable.",
+            stacklevel=2,
+        )
+        self.permissions.owner = default_permissions.owner
+        self.permissions.group = default_permissions.group
+        self.permissions.other = default_permissions.other
+    self.permissions.directory = True
+    if (
+        not self.supported_in_container_patterns()
+        and not self.supported_docker_volume_drivers()
+    ):
+        raise MountConfigError(
+            message="mount type must support at least one mount strategy",
+            context={"mount_type": self.type},
+        )
+    self.mount_strategy.validate_mount(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.AzureBlobMount.in_container_adapter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">in_container_adapter</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>in_container_adapter() -&gt; InContainerMountAdapter
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sử dụng hành vi trong vùng chứa theo hướng mẫu cho các chương trình gắn kết nhà cung cấp tích hợp sẵn.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/providers/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def in_container_adapter(self) -&gt; InContainerMountAdapter:
+    """Use pattern-driven in-container behavior for built-in provider mounts."""
+
+    return InContainerMountAdapter(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.AzureBlobMount.docker_volume_adapter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">docker_volume_adapter</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>docker_volume_adapter() -&gt; DockerVolumeMountAdapter
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sử dụng hành vi trình điều khiển âm lượng của Docker cho các trình gắn kết nhà cung cấp tích hợp sẵn.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/providers/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def docker_volume_adapter(self) -&gt; DockerVolumeMountAdapter:
+    """Use Docker volume-driver behavior for built-in provider mounts."""
+
+    return DockerVolumeMountAdapter(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.AzureBlobMount.unmount" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">ngắt kết nối</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>unmount(
+    session: BaseSandboxSession, dest: Path, base_dir: Path
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Vô hiệu hóa giá treo này để tháo dỡ rõ ràng.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@_redact_mount_lifecycle_error
+async def unmount(
+    self,
+    session: BaseSandboxSession,
+    dest: Path,
+    base_dir: Path,
+) -&gt; None:
+    """Deactivate this mount for manifest teardown."""
+
+    await self.mount_strategy.deactivate(self, session, dest, base_dir)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.entries.GCSMount" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">GSCMount</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>_ConfiguredMount</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/providers/gcs.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class GCSMount(_ConfiguredMount):
+    type: Literal["gcs_mount"] = "gcs_mount"
+    bucket: str
+    access_id: str | None = None
+    secret_access_key: str | None = None
+    prefix: str | None = None
+    region: str | None = None
+    endpoint_url: str | None = None
+    service_account_file: str | None = None
+    service_account_credentials: str | None = None
+    access_token: str | None = None
+
+    def supported_in_container_patterns(self) -&gt; tuple[builtins.type[MountPattern], ...]:
+        return (RcloneMountPattern, MountpointMountPattern)
+
+    def supported_docker_volume_drivers(self) -&gt; frozenset[str]:
+        return frozenset({"mountpoint", "rclone"})
+
+    def _use_s3_compatible_rclone(self) -&gt; bool:
+        """Return true when this mount has GCS HMAC credentials for rclone's S3 backend."""
+
+        return self.access_id is not None and self.secret_access_key is not None
+
+    def _rclone_remote_kind(self) -&gt; str:
+        if self._use_s3_compatible_rclone():
+            # Keep HMAC-auth GCS mounts in a distinct generated remote-name namespace from real S3
+            # mounts. The config backend is still rclone's S3 backend, but the remote section/file
+            # name must not collide with `S3Mount` in the same session.
+            return "gcs_s3"
+        return "gcs"
+
+    def build_docker_volume_driver_config(
+        self,
+        strategy: DockerVolumeMountStrategy,
+    ) -&gt; tuple[str, dict[str, str], bool]:
+        if strategy.driver == "rclone":
+            if self._use_s3_compatible_rclone():
+                assert self.access_id is not None
+                assert self.secret_access_key is not None
+                hmac_options: dict[str, str] = {
+                    "type": "s3",
+                    "path": self._join_remote_path(self.bucket, self.prefix),
+                    "s3-provider": "GCS",
+                    "s3-access-key-id": self.access_id,
+                    "s3-secret-access-key": self.secret_access_key,
+                    "s3-endpoint": self.endpoint_url or "https://storage.googleapis.com",
+                }
+                if self.region is not None:
+                    hmac_options["s3-region"] = self.region
+                return strategy.driver, hmac_options | strategy.driver_options, self.read_only
+
+            native_options: dict[str, str] = {
+                "type": "google cloud storage",
+                "path": self._join_remote_path(self.bucket, self.prefix),
+            }
+            if self.service_account_file is not None:
+                native_options["gcs-service-account-file"] = self.service_account_file
+            if self.service_account_credentials is not None:
+                native_options["gcs-service-account-credentials"] = self.service_account_credentials
+            if self.access_token is not None:
+                native_options["gcs-access-token"] = self.access_token
+            return strategy.driver, native_options | strategy.driver_options, self.read_only
+
+        mountpoint_options: dict[str, str] = {
+            "bucket": self.bucket,
+            "endpoint_url": self.endpoint_url or "https://storage.googleapis.com",
+        }
+        if self.access_id is not None:
+            mountpoint_options["access_key_id"] = self.access_id
+        if self.secret_access_key is not None:
+            mountpoint_options["secret_access_key"] = self.secret_access_key
+        if self.region is not None:
+            mountpoint_options["region"] = self.region
+        if self.prefix is not None:
+            mountpoint_options["prefix"] = self.prefix
+        return strategy.driver, mountpoint_options | strategy.driver_options, self.read_only
+
+    async def build_in_container_mount_config(
+        self,
+        session: BaseSandboxSession,
+        pattern: MountPattern,
+        *,
+        include_config_text: bool,
+    ) -&gt; MountPatternConfig:
+        if isinstance(pattern, RcloneMountPattern):
+            if self._use_s3_compatible_rclone():
+                remote_kind = self._rclone_remote_kind()
+                return await self._build_rclone_config(
+                    session=session,
+                    pattern=pattern,
+                    remote_kind=remote_kind,
+                    remote_path=self._join_remote_path(self.bucket, self.prefix),
+                    required_lines=self._s3_compatible_rclone_required_lines(
+                        pattern.resolve_remote_name(
+                            session_id=self._require_session_id_hex(session, self.type),
+                            remote_kind=remote_kind,
+                            mount_type=self.type,
+                        )
+                    ),
+                    include_config_text=include_config_text,
+                )
+
+            remote_kind = self._rclone_remote_kind()
+            return await self._build_rclone_config(
+                session=session,
+                pattern=pattern,
+                remote_kind=remote_kind,
+                remote_path=self._join_remote_path(self.bucket, self.prefix),
+                required_lines=self._rclone_required_lines(
+                    pattern.resolve_remote_name(
+                        session_id=self._require_session_id_hex(session, self.type),
+                        remote_kind=remote_kind,
+                        mount_type=self.type,
+                    )
+                ),
+                include_config_text=include_config_text,
+            )
+        if isinstance(pattern, MountpointMountPattern):
+            options = pattern.options
+            return MountpointMountConfig(
+                bucket=self.bucket,
+                access_key_id=self.access_id,
+                secret_access_key=self.secret_access_key,
+                session_token=None,
+                prefix=self.prefix or options.prefix,
+                region=self.region or options.region,
+                endpoint_url=(
+                    self.endpoint_url or options.endpoint_url or "https://storage.googleapis.com"
+                ),
+                mount_type=self.type,
+                read_only=self.read_only,
+            )
+        raise MountConfigError(
+            message="invalid mount_pattern type",
+            context={"type": self.type},
+        )
+
+    def _rclone_required_lines(self, remote_name: str) -&gt; list[str]:
+        lines = [
+            f"[{remote_name}]",
+            "type = google cloud storage",
+        ]
+        if self.service_account_file:
+            lines.append(f"service_account_file = {self.service_account_file}")
+        if self.service_account_credentials:
+            lines.append(f"service_account_credentials = {self.service_account_credentials}")
+        if self.access_token:
+            lines.append(f"access_token = {self.access_token}")
+        if not (self.service_account_file or self.service_account_credentials or self.access_token):
+            lines.append("anonymous = true")
+        lines.append("env_auth = false")
+        return lines
+
+    def _s3_compatible_rclone_required_lines(self, remote_name: str) -&gt; list[str]:
+        lines = [
+            f"[{remote_name}]",
+            "type = s3",
+            "provider = GCS",
+            "env_auth = false",
+            f"access_key_id = {self.access_id}",
+            f"secret_access_key = {self.secret_access_key}",
+            f"endpoint = {self.endpoint_url or 'https://storage.googleapis.com'}",
+        ]
+        if self.region:
+            lines.append(f"region = {self.region}")
+        return lines
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.GCSMount.apply" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">áp dụng</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>apply(
+    session: BaseSandboxSession, dest: Path, base_dir: Path
+) -&gt; list[MaterializedFile]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kích hoạt tính năng gắn kết này để có thẻ ứng dụng kê khai.</p>
+<p>Các chiến lược trong vùng chứa chạy lệnh gắn kết trực tiếp tại đây. Các chiến lược khối lượng Docker cố tình không hoạt động vì phần phụ trợ sẽ gắn chúng trước khi phiên bắt đầu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@_redact_mount_lifecycle_error
+async def apply(
+    self,
+    session: BaseSandboxSession,
+    dest: Path,
+    base_dir: Path,
+) -&gt; list[MaterializedFile]:
+    """Activate this mount for a manifest application pass.
+
+    In-container strategies run a live mount command here. Docker-volume strategies are
+    intentionally no-ops because the backend attaches them before the session starts.
+    """
+
+    from ..._mount_security import validate_mount_activation_credential_boundary
+
+    validate_mount_activation_credential_boundary(
+        self,
+        self.mount_strategy,
+        manifest=getattr(session.state, "manifest", None),
+        mount_path=(
+            (lambda: self._resolve_mount_path(session, dest))
+            if getattr(session.state, "manifest", None) is not None
+            else None
+        ),
+        provider_backend_id=session.state.type,
+    )
+    return await self.mount_strategy.activate(self, session, dest, base_dir)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.GCSMount.model_post_init" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">model_post_init</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>model_post_init(context: object) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuẩn hóa siêu dữ liệu gắn kết và xác thực rằng chiến lược đang hoạt động phù hợp với loại gắn kết này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def model_post_init(self, context: object, /) -&gt; None:
+    """Normalize mount metadata and validate that the active strategy fits this mount type."""
+
+    _ = context
+
+    default_permissions = Permissions(
+        owner=FileMode.ALL,
+        group=FileMode.READ | FileMode.EXEC,
+        other=FileMode.READ | FileMode.EXEC,
+    )
+    if (
+        self.permissions.owner != default_permissions.owner
+        or self.permissions.group != default_permissions.group
+        or self.permissions.other != default_permissions.other
+    ):
+        warnings.warn(
+            "Mount permissions are not enforced. "
+            "Please configure access in the cloud provider instead; "
+            "mount-level permissions can be unreliable.",
+            stacklevel=2,
+        )
+        self.permissions.owner = default_permissions.owner
+        self.permissions.group = default_permissions.group
+        self.permissions.other = default_permissions.other
+    self.permissions.directory = True
+    if (
+        not self.supported_in_container_patterns()
+        and not self.supported_docker_volume_drivers()
+    ):
+        raise MountConfigError(
+            message="mount type must support at least one mount strategy",
+            context={"mount_type": self.type},
+        )
+    self.mount_strategy.validate_mount(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.GCSMount.in_container_adapter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">in_container_adapter</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>in_container_adapter() -&gt; InContainerMountAdapter
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sử dụng hành vi trong vùng chứa theo hướng mẫu cho các chương trình gắn kết nhà cung cấp tích hợp sẵn.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/providers/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def in_container_adapter(self) -&gt; InContainerMountAdapter:
+    """Use pattern-driven in-container behavior for built-in provider mounts."""
+
+    return InContainerMountAdapter(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.GCSMount.docker_volume_adapter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">docker_volume_adapter</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>docker_volume_adapter() -&gt; DockerVolumeMountAdapter
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sử dụng hành vi trình điều khiển âm lượng của Docker cho các trình gắn kết nhà cung cấp tích hợp sẵn.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/providers/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def docker_volume_adapter(self) -&gt; DockerVolumeMountAdapter:
+    """Use Docker volume-driver behavior for built-in provider mounts."""
+
+    return DockerVolumeMountAdapter(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.GCSMount.unmount" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">ngắt kết nối</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>unmount(
+    session: BaseSandboxSession, dest: Path, base_dir: Path
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Vô hiệu hóa giá treo này để tháo dỡ rõ ràng.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@_redact_mount_lifecycle_error
+async def unmount(
+    self,
+    session: BaseSandboxSession,
+    dest: Path,
+    base_dir: Path,
+) -&gt; None:
+    """Deactivate this mount for manifest teardown."""
+
+    await self.mount_strategy.deactivate(self, session, dest, base_dir)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.entries.R2Mount" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">R2Mount</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>_ConfiguredMount</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/providers/r2.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class R2Mount(_ConfiguredMount):
+    type: Literal["r2_mount"] = "r2_mount"
+    bucket: str
+    account_id: str
+    access_key_id: str | None = None
+    secret_access_key: str | None = None
+    custom_domain: str | None = None
+
+    def _validate_credential_pair(self) -&gt; None:
+        if (self.access_key_id is None) != (self.secret_access_key is None):
+            raise MountConfigError(
+                message="r2 credentials must include both access_key_id and secret_access_key",
+                context={"type": self.type},
+            )
+
+    def supported_in_container_patterns(self) -&gt; tuple[builtins.type[MountPattern], ...]:
+        return (RcloneMountPattern,)
+
+    def supported_docker_volume_drivers(self) -&gt; frozenset[str]:
+        return frozenset({"rclone"})
+
+    def build_docker_volume_driver_config(
+        self,
+        strategy: DockerVolumeMountStrategy,
+    ) -&gt; tuple[str, dict[str, str], bool]:
+        self._validate_credential_pair()
+        options: dict[str, str] = {
+            "type": "s3",
+            "path": self.bucket,
+            "s3-provider": "Cloudflare",
+            "s3-endpoint": (
+                self.custom_domain or f"https://{self.account_id}.r2.cloudflarestorage.com"
+            ),
+        }
+        if self.access_key_id is not None:
+            options["s3-access-key-id"] = self.access_key_id
+        if self.secret_access_key is not None:
+            options["s3-secret-access-key"] = self.secret_access_key
+        return strategy.driver, options | strategy.driver_options, self.read_only
+
+    async def build_in_container_mount_config(
+        self,
+        session: BaseSandboxSession,
+        pattern: MountPattern,
+        *,
+        include_config_text: bool,
+    ) -&gt; MountPatternConfig:
+        self._validate_credential_pair()
+        if isinstance(pattern, RcloneMountPattern):
+            return await self._build_rclone_config(
+                session=session,
+                pattern=pattern,
+                remote_kind="r2",
+                remote_path=self.bucket,
+                required_lines=self._rclone_required_lines(
+                    pattern.resolve_remote_name(
+                        session_id=self._require_session_id_hex(session, self.type),
+                        remote_kind="r2",
+                        mount_type=self.type,
+                    )
+                ),
+                include_config_text=include_config_text,
+            )
+        raise MountConfigError(
+            message="invalid mount_pattern type",
+            context={"type": self.type},
+        )
+
+    def _rclone_required_lines(self, remote_name: str) -&gt; list[str]:
+        lines = [
+            f"[{remote_name}]",
+            "type = s3",
+            "provider = Cloudflare",
+            (
+                "endpoint = "
+                f"{self.custom_domain or f'https://{self.account_id}.r2.cloudflarestorage.com'}"
+            ),
+            "acl = private",
+        ]
+        if self.access_key_id and self.secret_access_key:
+            lines.append("env_auth = false")
+            lines.append(f"access_key_id = {self.access_key_id}")
+            lines.append(f"secret_access_key = {self.secret_access_key}")
+        else:
+            lines.append("env_auth = false")
+        return lines
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.R2Mount.apply" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">áp dụng</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>apply(
+    session: BaseSandboxSession, dest: Path, base_dir: Path
+) -&gt; list[MaterializedFile]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kích hoạt tính năng gắn kết này để có thẻ ứng dụng kê khai.</p>
+<p>Các chiến lược trong vùng chứa chạy lệnh gắn kết trực tiếp tại đây. Các chiến lược khối lượng Docker cố tình không hoạt động vì phần phụ trợ sẽ gắn chúng trước khi phiên bắt đầu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@_redact_mount_lifecycle_error
+async def apply(
+    self,
+    session: BaseSandboxSession,
+    dest: Path,
+    base_dir: Path,
+) -&gt; list[MaterializedFile]:
+    """Activate this mount for a manifest application pass.
+
+    In-container strategies run a live mount command here. Docker-volume strategies are
+    intentionally no-ops because the backend attaches them before the session starts.
+    """
+
+    from ..._mount_security import validate_mount_activation_credential_boundary
+
+    validate_mount_activation_credential_boundary(
+        self,
+        self.mount_strategy,
+        manifest=getattr(session.state, "manifest", None),
+        mount_path=(
+            (lambda: self._resolve_mount_path(session, dest))
+            if getattr(session.state, "manifest", None) is not None
+            else None
+        ),
+        provider_backend_id=session.state.type,
+    )
+    return await self.mount_strategy.activate(self, session, dest, base_dir)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.R2Mount.model_post_init" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">model_post_init</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>model_post_init(context: object) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuẩn hóa siêu dữ liệu gắn kết và xác thực rằng chiến lược đang hoạt động phù hợp với loại gắn kết này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def model_post_init(self, context: object, /) -&gt; None:
+    """Normalize mount metadata and validate that the active strategy fits this mount type."""
+
+    _ = context
+
+    default_permissions = Permissions(
+        owner=FileMode.ALL,
+        group=FileMode.READ | FileMode.EXEC,
+        other=FileMode.READ | FileMode.EXEC,
+    )
+    if (
+        self.permissions.owner != default_permissions.owner
+        or self.permissions.group != default_permissions.group
+        or self.permissions.other != default_permissions.other
+    ):
+        warnings.warn(
+            "Mount permissions are not enforced. "
+            "Please configure access in the cloud provider instead; "
+            "mount-level permissions can be unreliable.",
+            stacklevel=2,
+        )
+        self.permissions.owner = default_permissions.owner
+        self.permissions.group = default_permissions.group
+        self.permissions.other = default_permissions.other
+    self.permissions.directory = True
+    if (
+        not self.supported_in_container_patterns()
+        and not self.supported_docker_volume_drivers()
+    ):
+        raise MountConfigError(
+            message="mount type must support at least one mount strategy",
+            context={"mount_type": self.type},
+        )
+    self.mount_strategy.validate_mount(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.R2Mount.in_container_adapter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">in_container_adapter</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>in_container_adapter() -&gt; InContainerMountAdapter
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sử dụng hành vi trong vùng chứa theo hướng mẫu cho các chương trình gắn kết nhà cung cấp tích hợp sẵn.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/providers/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def in_container_adapter(self) -&gt; InContainerMountAdapter:
+    """Use pattern-driven in-container behavior for built-in provider mounts."""
+
+    return InContainerMountAdapter(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.R2Mount.docker_volume_adapter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">docker_volume_adapter</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>docker_volume_adapter() -&gt; DockerVolumeMountAdapter
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sử dụng hành vi trình điều khiển âm lượng của Docker cho các trình gắn kết nhà cung cấp tích hợp sẵn.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/providers/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def docker_volume_adapter(self) -&gt; DockerVolumeMountAdapter:
+    """Use Docker volume-driver behavior for built-in provider mounts."""
+
+    return DockerVolumeMountAdapter(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.R2Mount.unmount" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">ngắt kết nối</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>unmount(
+    session: BaseSandboxSession, dest: Path, base_dir: Path
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Vô hiệu hóa giá treo này để tháo dỡ rõ ràng.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@_redact_mount_lifecycle_error
+async def unmount(
+    self,
+    session: BaseSandboxSession,
+    dest: Path,
+    base_dir: Path,
+) -&gt; None:
+    """Deactivate this mount for manifest teardown."""
+
+    await self.mount_strategy.deactivate(self, session, dest, base_dir)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.entries.S3Mount" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">S3Mount</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>_ConfiguredMount</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/providers/s3.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class S3Mount(_ConfiguredMount):
+    type: Literal["s3_mount"] = "s3_mount"
+    bucket: str
+    access_key_id: str | None = None
+    secret_access_key: str | None = None
+    session_token: str | None = None
+    prefix: str | None = None
+    region: str | None = None
+    endpoint_url: str | None = None
+    s3_provider: str = "AWS"
+
+    def supported_in_container_patterns(self) -&gt; tuple[builtins.type[MountPattern], ...]:
+        return (RcloneMountPattern, MountpointMountPattern)
+
+    def supported_docker_volume_drivers(self) -&gt; frozenset[str]:
+        return frozenset({"mountpoint", "rclone"})
+
+    def build_docker_volume_driver_config(
+        self,
+        strategy: DockerVolumeMountStrategy,
+    ) -&gt; tuple[str, dict[str, str], bool]:
+        if strategy.driver == "rclone":
+            options: dict[str, str] = {
+                "type": "s3",
+                "s3-provider": self.s3_provider,
+                "path": self._join_remote_path(self.bucket, self.prefix),
+            }
+            if self.access_key_id is not None:
+                options["s3-access-key-id"] = self.access_key_id
+            if self.secret_access_key is not None:
+                options["s3-secret-access-key"] = self.secret_access_key
+            if self.session_token is not None:
+                options["s3-session-token"] = self.session_token
+            if self.endpoint_url is not None:
+                options["s3-endpoint"] = self.endpoint_url
+            if self.region is not None:
+                options["s3-region"] = self.region
+            return strategy.driver, options | strategy.driver_options, self.read_only
+
+        options = {"bucket": self.bucket}
+        if self.access_key_id is not None:
+            options["access_key_id"] = self.access_key_id
+        if self.secret_access_key is not None:
+            options["secret_access_key"] = self.secret_access_key
+        if self.session_token is not None:
+            options["session_token"] = self.session_token
+        if self.endpoint_url is not None:
+            options["endpoint_url"] = self.endpoint_url
+        if self.region is not None:
+            options["region"] = self.region
+        if self.prefix is not None:
+            options["prefix"] = self.prefix
+        return strategy.driver, options | strategy.driver_options, self.read_only
+
+    async def build_in_container_mount_config(
+        self,
+        session: BaseSandboxSession,
+        pattern: MountPattern,
+        *,
+        include_config_text: bool,
+    ) -&gt; MountPatternConfig:
+        if isinstance(pattern, RcloneMountPattern):
+            return await self._build_rclone_config(
+                session=session,
+                pattern=pattern,
+                remote_kind="s3",
+                remote_path=self._join_remote_path(self.bucket, self.prefix),
+                required_lines=self._rclone_required_lines(
+                    pattern.resolve_remote_name(
+                        session_id=self._require_session_id_hex(session, self.type),
+                        remote_kind="s3",
+                        mount_type=self.type,
+                    )
+                ),
+                include_config_text=include_config_text,
+            )
+        if isinstance(pattern, MountpointMountPattern):
+            options = pattern.options
+            return MountpointMountConfig(
+                bucket=self.bucket,
+                access_key_id=self.access_key_id,
+                secret_access_key=self.secret_access_key,
+                session_token=self.session_token,
+                prefix=self.prefix or options.prefix,
+                region=self.region or options.region,
+                endpoint_url=self.endpoint_url or options.endpoint_url,
+                mount_type=self.type,
+                read_only=self.read_only,
+            )
+        raise MountConfigError(
+            message="invalid mount_pattern type",
+            context={"type": self.type},
+        )
+
+    def _rclone_required_lines(self, remote_name: str) -&gt; list[str]:
+        lines = [
+            f"[{remote_name}]",
+            "type = s3",
+            f"provider = {self.s3_provider}",
+        ]
+        if self.endpoint_url is not None:
+            lines.append(f"endpoint = {self.endpoint_url}")
+        if self.region is not None:
+            lines.append(f"region = {self.region}")
+        if self.access_key_id and self.secret_access_key:
+            lines.append("env_auth = false")
+            lines.append(f"access_key_id = {self.access_key_id}")
+            lines.append(f"secret_access_key = {self.secret_access_key}")
+            if self.session_token:
+                lines.append(f"session_token = {self.session_token}")
+        else:
+            lines.append("env_auth = false")
+        return lines
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.S3Mount.apply" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">áp dụng</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>apply(
+    session: BaseSandboxSession, dest: Path, base_dir: Path
+) -&gt; list[MaterializedFile]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kích hoạt tính năng gắn kết này để có thẻ ứng dụng kê khai.</p>
+<p>Các chiến lược trong vùng chứa chạy lệnh gắn kết trực tiếp tại đây. Các chiến lược khối lượng Docker cố tình không hoạt động vì phần phụ trợ sẽ gắn chúng trước khi phiên bắt đầu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@_redact_mount_lifecycle_error
+async def apply(
+    self,
+    session: BaseSandboxSession,
+    dest: Path,
+    base_dir: Path,
+) -&gt; list[MaterializedFile]:
+    """Activate this mount for a manifest application pass.
+
+    In-container strategies run a live mount command here. Docker-volume strategies are
+    intentionally no-ops because the backend attaches them before the session starts.
+    """
+
+    from ..._mount_security import validate_mount_activation_credential_boundary
+
+    validate_mount_activation_credential_boundary(
+        self,
+        self.mount_strategy,
+        manifest=getattr(session.state, "manifest", None),
+        mount_path=(
+            (lambda: self._resolve_mount_path(session, dest))
+            if getattr(session.state, "manifest", None) is not None
+            else None
+        ),
+        provider_backend_id=session.state.type,
+    )
+    return await self.mount_strategy.activate(self, session, dest, base_dir)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.S3Mount.model_post_init" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">model_post_init</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>model_post_init(context: object) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuẩn hóa siêu dữ liệu gắn kết và xác thực rằng chiến lược đang hoạt động phù hợp với loại gắn kết này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def model_post_init(self, context: object, /) -&gt; None:
+    """Normalize mount metadata and validate that the active strategy fits this mount type."""
+
+    _ = context
+
+    default_permissions = Permissions(
+        owner=FileMode.ALL,
+        group=FileMode.READ | FileMode.EXEC,
+        other=FileMode.READ | FileMode.EXEC,
+    )
+    if (
+        self.permissions.owner != default_permissions.owner
+        or self.permissions.group != default_permissions.group
+        or self.permissions.other != default_permissions.other
+    ):
+        warnings.warn(
+            "Mount permissions are not enforced. "
+            "Please configure access in the cloud provider instead; "
+            "mount-level permissions can be unreliable.",
+            stacklevel=2,
+        )
+        self.permissions.owner = default_permissions.owner
+        self.permissions.group = default_permissions.group
+        self.permissions.other = default_permissions.other
+    self.permissions.directory = True
+    if (
+        not self.supported_in_container_patterns()
+        and not self.supported_docker_volume_drivers()
+    ):
+        raise MountConfigError(
+            message="mount type must support at least one mount strategy",
+            context={"mount_type": self.type},
+        )
+    self.mount_strategy.validate_mount(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.S3Mount.in_container_adapter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">in_container_adapter</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>in_container_adapter() -&gt; InContainerMountAdapter
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sử dụng hành vi trong vùng chứa theo hướng mẫu cho các chương trình gắn kết nhà cung cấp tích hợp sẵn.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/providers/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def in_container_adapter(self) -&gt; InContainerMountAdapter:
+    """Use pattern-driven in-container behavior for built-in provider mounts."""
+
+    return InContainerMountAdapter(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.S3Mount.docker_volume_adapter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">docker_volume_adapter</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>docker_volume_adapter() -&gt; DockerVolumeMountAdapter
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sử dụng hành vi trình điều khiển âm lượng của Docker cho các trình gắn kết nhà cung cấp tích hợp sẵn.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/providers/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def docker_volume_adapter(self) -&gt; DockerVolumeMountAdapter:
+    """Use Docker volume-driver behavior for built-in provider mounts."""
+
+    return DockerVolumeMountAdapter(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.S3Mount.unmount" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">ngắt kết nối</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>unmount(
+    session: BaseSandboxSession, dest: Path, base_dir: Path
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Vô hiệu hóa giá treo này để tháo dỡ rõ ràng.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@_redact_mount_lifecycle_error
+async def unmount(
+    self,
+    session: BaseSandboxSession,
+    dest: Path,
+    base_dir: Path,
+) -&gt; None:
+    """Deactivate this mount for manifest teardown."""
+
+    await self.mount_strategy.deactivate(self, session, dest, base_dir)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.entries.S3FilesMount" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">S3FilesMount</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>_ConfiguredMount</code></p>
+
+
+
+        <p>Gắn hệ thống tệp Amazon S3 Files hiện có vào sandbox.</p>
+<p>Tệp S3 hiển thị các đối tượng trong nhóm S3 thông qua hệ thống tệp S3 được gắn với loại hệ thống tệp Linux <code>s3files</code>. AWS ghi lại trình trợ giúp gắn kết tại https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-mounting.html.</p>
+<p>Giá đỡ này không tạo hệ thống tệp Tệp S3, mục tiêu gắn kết, VPC hoặc cấu hình bộ chứa. Nó hy vọng những tài nguyên đó đã tồn tại và vùng chứa sandbox sẽ chạy ở nơi có thể truy cập được mục tiêu gắn Tệp S3. Trong thực tế, hãy chạy bộ chứa trên cơ sở hạ tầng có quyền truy cập mạng vào mục tiêu gắn kết trong VPC/AZ của hệ thống tệp S3 và chuyển vùng hệ thống tệp khi không thể phát hiện được nó từ môi trường AWS của bộ chứa. Tại thời điểm gắn kết, <code>S3FilesMountPattern</code> đã chọn sẽ chạy <code>mount -t s3files</code> bên trong sandbox bằng cách sử dụng <code>file_system_id</code> làm thiết bị, <code>subpath</code> tùy chọn làm thư mục con hệ thống tệp và mọi tùy chọn trợ giúp gắn kết được cung cấp chẳng hạn như <code>mount_target_ip</code>, <code>access_point</code>, <code>region</code> hoặc <code>extra_options</code>.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/providers/s3_files.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class S3FilesMount(_ConfiguredMount):
+    """Mount an existing Amazon S3 Files file system inside the sandbox.
+
+    S3 Files exposes objects in an S3 bucket through an S3 file system that is
+    mounted with the Linux `s3files` file-system type. AWS documents the mount
+    helper at https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-mounting.html.
+
+    This mount does not create the S3 Files file system, mount target, VPC, or
+    bucket configuration. It expects those resources to already exist and the
+    sandbox container to run where the S3 Files mount target is reachable. In
+    practice, run the container on infrastructure that has network access to a
+    mount target in the S3 Files file system's VPC/AZ, and pass the file-system
+    region when it cannot be discovered from the container's AWS environment.
+    At mount time, the selected `S3FilesMountPattern` runs `mount -t s3files`
+    inside the sandbox using `file_system_id` as the device, optional `subpath`
+    as the file-system subdirectory, and any supplied mount-helper options such
+    as `mount_target_ip`, `access_point`, `region`, or `extra_options`.
+    """
+
+    type: Literal["s3_files_mount"] = "s3_files_mount"
+    file_system_id: str
+    subpath: str | None = None
+    mount_target_ip: str | None = None
+    access_point: str | None = None
+    region: str | None = None
+    extra_options: dict[str, str | None] = Field(default_factory=dict)
+
+    def supported_in_container_patterns(self) -&gt; tuple[builtins.type[MountPattern], ...]:
+        return (S3FilesMountPattern,)
+
+    async def build_in_container_mount_config(
+        self,
+        session: BaseSandboxSession,
+        pattern: MountPattern,
+        *,
+        include_config_text: bool,
+    ) -&gt; MountPatternConfig:
+        _ = (session, include_config_text)
+        if isinstance(pattern, S3FilesMountPattern):
+            options = pattern.options
+            return S3FilesMountConfig(
+                file_system_id=self.file_system_id,
+                subpath=self.subpath,
+                mount_target_ip=self.mount_target_ip or options.mount_target_ip,
+                access_point=self.access_point or options.access_point,
+                region=self.region or options.region,
+                extra_options=options.extra_options | self.extra_options,
+                mount_type=self.type,
+                read_only=self.read_only,
+            )
+        raise MountConfigError(
+            message="invalid mount_pattern type",
+            context={"type": self.type},
+        )
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.S3FilesMount.apply" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">áp dụng</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>apply(
+    session: BaseSandboxSession, dest: Path, base_dir: Path
+) -&gt; list[MaterializedFile]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kích hoạt tính năng gắn kết này để có thẻ ứng dụng kê khai.</p>
+<p>Các chiến lược trong vùng chứa chạy lệnh gắn kết trực tiếp tại đây. Các chiến lược khối lượng Docker cố tình không hoạt động vì phần phụ trợ sẽ gắn chúng trước khi phiên bắt đầu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@_redact_mount_lifecycle_error
+async def apply(
+    self,
+    session: BaseSandboxSession,
+    dest: Path,
+    base_dir: Path,
+) -&gt; list[MaterializedFile]:
+    """Activate this mount for a manifest application pass.
+
+    In-container strategies run a live mount command here. Docker-volume strategies are
+    intentionally no-ops because the backend attaches them before the session starts.
+    """
+
+    from ..._mount_security import validate_mount_activation_credential_boundary
+
+    validate_mount_activation_credential_boundary(
+        self,
+        self.mount_strategy,
+        manifest=getattr(session.state, "manifest", None),
+        mount_path=(
+            (lambda: self._resolve_mount_path(session, dest))
+            if getattr(session.state, "manifest", None) is not None
+            else None
+        ),
+        provider_backend_id=session.state.type,
+    )
+    return await self.mount_strategy.activate(self, session, dest, base_dir)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.S3FilesMount.model_post_init" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">model_post_init</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>model_post_init(context: object) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuẩn hóa siêu dữ liệu gắn kết và xác thực rằng chiến lược đang hoạt động phù hợp với loại gắn kết này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def model_post_init(self, context: object, /) -&gt; None:
+    """Normalize mount metadata and validate that the active strategy fits this mount type."""
+
+    _ = context
+
+    default_permissions = Permissions(
+        owner=FileMode.ALL,
+        group=FileMode.READ | FileMode.EXEC,
+        other=FileMode.READ | FileMode.EXEC,
+    )
+    if (
+        self.permissions.owner != default_permissions.owner
+        or self.permissions.group != default_permissions.group
+        or self.permissions.other != default_permissions.other
+    ):
+        warnings.warn(
+            "Mount permissions are not enforced. "
+            "Please configure access in the cloud provider instead; "
+            "mount-level permissions can be unreliable.",
+            stacklevel=2,
+        )
+        self.permissions.owner = default_permissions.owner
+        self.permissions.group = default_permissions.group
+        self.permissions.other = default_permissions.other
+    self.permissions.directory = True
+    if (
+        not self.supported_in_container_patterns()
+        and not self.supported_docker_volume_drivers()
+    ):
+        raise MountConfigError(
+            message="mount type must support at least one mount strategy",
+            context={"mount_type": self.type},
+        )
+    self.mount_strategy.validate_mount(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.S3FilesMount.in_container_adapter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">in_container_adapter</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>in_container_adapter() -&gt; InContainerMountAdapter
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sử dụng hành vi trong vùng chứa theo hướng mẫu cho các chương trình gắn kết nhà cung cấp tích hợp sẵn.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/providers/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def in_container_adapter(self) -&gt; InContainerMountAdapter:
+    """Use pattern-driven in-container behavior for built-in provider mounts."""
+
+    return InContainerMountAdapter(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.S3FilesMount.docker_volume_adapter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">docker_volume_adapter</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>docker_volume_adapter() -&gt; DockerVolumeMountAdapter
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sử dụng hành vi trình điều khiển âm lượng của Docker cho các trình gắn kết nhà cung cấp tích hợp sẵn.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/providers/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def docker_volume_adapter(self) -&gt; DockerVolumeMountAdapter:
+    """Use Docker volume-driver behavior for built-in provider mounts."""
+
+    return DockerVolumeMountAdapter(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.S3FilesMount.unmount" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">ngắt kết nối</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>unmount(
+    session: BaseSandboxSession, dest: Path, base_dir: Path
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Vô hiệu hóa giá treo này để tháo dỡ rõ ràng.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@_redact_mount_lifecycle_error
+async def unmount(
+    self,
+    session: BaseSandboxSession,
+    dest: Path,
+    base_dir: Path,
+) -&gt; None:
+    """Deactivate this mount for manifest teardown."""
+
+    await self.mount_strategy.deactivate(self, session, dest, base_dir)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.S3FilesMount.supported_docker_volume_drivers" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">supported_docker_volume_drivers</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>supported_docker_volume_drivers() -&gt; frozenset[str]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về tên trình điều khiển ổ đĩa Docker được chấp nhận bởi <code>DockerVolumeMountStrategy</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def supported_docker_volume_drivers(self) -&gt; frozenset[str]:
+    """Return Docker volume driver names accepted by `DockerVolumeMountStrategy`."""
+
+    return frozenset()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.S3FilesMount.build_docker_volume_driver_config" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">build_docker_volume_driver_config</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>build_docker_volume_driver_config(
+    strategy: DockerVolumeMountStrategy,
+) -&gt; tuple[str, dict[str, str], bool]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xây dựng bộ trình điều khiển ổ đĩa Docker để gắn kết ổ đĩa Docker.</p>
+<p>Các lớp con gắn kết không hỗ trợ khối Docker kế thừa cách triển khai không được hỗ trợ mặc định này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def build_docker_volume_driver_config(
+    self,
+    strategy: DockerVolumeMountStrategy,
+) -&gt; tuple[str, dict[str, str], bool]:
+    """Build the Docker volume driver tuple for Docker-volume mounts.
+
+    Mount subclasses that do not support Docker volumes inherit this default unsupported
+    implementation.
+    """
+
+    _ = strategy
+    raise MountConfigError(
+        message="docker-volume mounts are not supported for this mount type",
+        context={"mount_type": self.type},
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.entries.BoxMount" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">BoxMount</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>_ConfiguredMount</code></p>
+
+
+
+        <p>Gắn thư mục Box bằng rclone.</p>
+<p>Xem hướng dẫn thiết lập JWT của Box (https://developer.box.com/guides/authentication/jwt/jwt-setup/) và hướng dẫn Box của rclone (https://rclone.org/box/). Các thú cưỡi không tương tác yêu cầu đúc <code>token</code> hoặc <code>access_token</code>.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/providers/box.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class BoxMount(_ConfiguredMount):
+    """Mount a Box folder using rclone.
+
+    See Box's JWT setup guide (https://developer.box.com/guides/authentication/jwt/jwt-setup/)
+    and rclone's Box guide (https://rclone.org/box/). Non-interactive mounts require
+    a minted `token` or `access_token`.
+    """
+
+    type: Literal["box_mount"] = "box_mount"
+    path: str | None = None
+    client_id: str | None = None
+    client_secret: str | None = None
+    access_token: str | None = None
+    token: str | None = None
+    box_config_file: str | None = None
+    config_credentials: str | None = None
+    box_sub_type: Literal["user", "enterprise"] = "user"
+    root_folder_id: str | None = None
+    impersonate: str | None = None
+    owned_by: str | None = None
+
+    def supported_in_container_patterns(self) -&gt; tuple[builtins.type[MountPattern], ...]:
+        return (RcloneMountPattern,)
+
+    def supported_docker_volume_drivers(self) -&gt; frozenset[str]:
+        return frozenset({"rclone"})
+
+    def build_docker_volume_driver_config(
+        self,
+        strategy: DockerVolumeMountStrategy,
+    ) -&gt; tuple[str, dict[str, str], bool]:
+        options: dict[str, str] = {"type": "box", "path": self._remote_path()}
+        if self.client_id is not None:
+            options["box-client-id"] = self.client_id
+        if self.client_secret is not None:
+            options["box-client-secret"] = self.client_secret
+        if self.access_token is not None:
+            options["box-access-token"] = self.access_token
+        if self.token is not None:
+            options["box-token"] = self.token
+        if self.box_config_file is not None:
+            options["box-box-config-file"] = self.box_config_file
+        if self.config_credentials is not None:
+            options["box-config-credentials"] = self.config_credentials
+        if self.box_sub_type != "user":
+            options["box-box-sub-type"] = self.box_sub_type
+        if self.root_folder_id is not None:
+            options["box-root-folder-id"] = self.root_folder_id
+        if self.impersonate is not None:
+            options["box-impersonate"] = self.impersonate
+        if self.owned_by is not None:
+            options["box-owned-by"] = self.owned_by
+        return strategy.driver, options | strategy.driver_options, self.read_only
+
+    async def build_in_container_mount_config(
+        self,
+        session: BaseSandboxSession,
+        pattern: MountPattern,
+        *,
+        include_config_text: bool,
+    ) -&gt; MountPatternConfig:
+        if isinstance(pattern, RcloneMountPattern):
+            return await self._build_rclone_config(
+                session=session,
+                pattern=pattern,
+                remote_kind="box",
+                remote_path=self._remote_path(),
+                required_lines=self._rclone_required_lines(
+                    pattern.resolve_remote_name(
+                        session_id=self._require_session_id_hex(session, self.type),
+                        remote_kind="box",
+                        mount_type=self.type,
+                    )
+                ),
+                include_config_text=include_config_text,
+            )
+        raise MountConfigError(
+            message="invalid mount_pattern type",
+            context={"type": self.type},
+        )
+
+    def _remote_path(self) -&gt; str:
+        if self.path is None:
+            return ""
+        return self.path.lstrip("/")
+
+    def _rclone_required_lines(self, remote_name: str) -&gt; list[str]:
+        lines = [
+            f"[{remote_name}]",
+            "type = box",
+        ]
+        if self.client_id is not None:
+            lines.append(f"client_id = {self.client_id}")
+        if self.client_secret is not None:
+            lines.append(f"client_secret = {self.client_secret}")
+        if self.access_token is not None:
+            lines.append(f"access_token = {self.access_token}")
+        if self.token is not None:
+            lines.append(f"token = {self.token}")
+        if self.box_config_file is not None:
+            lines.append(f"box_config_file = {self.box_config_file}")
+        if self.config_credentials is not None:
+            lines.append(f"config_credentials = {self.config_credentials}")
+        if self.box_sub_type != "user":
+            lines.append(f"box_sub_type = {self.box_sub_type}")
+        if self.root_folder_id is not None:
+            lines.append(f"root_folder_id = {self.root_folder_id}")
+        if self.impersonate is not None:
+            lines.append(f"impersonate = {self.impersonate}")
+        if self.owned_by is not None:
+            lines.append(f"owned_by = {self.owned_by}")
+        return lines
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.BoxMount.apply" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">áp dụng</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>apply(
+    session: BaseSandboxSession, dest: Path, base_dir: Path
+) -&gt; list[MaterializedFile]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kích hoạt tính năng gắn kết này để có thẻ ứng dụng kê khai.</p>
+<p>Các chiến lược trong vùng chứa chạy lệnh gắn kết trực tiếp tại đây. Các chiến lược khối lượng Docker cố tình không hoạt động vì phần phụ trợ sẽ gắn chúng trước khi phiên bắt đầu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@_redact_mount_lifecycle_error
+async def apply(
+    self,
+    session: BaseSandboxSession,
+    dest: Path,
+    base_dir: Path,
+) -&gt; list[MaterializedFile]:
+    """Activate this mount for a manifest application pass.
+
+    In-container strategies run a live mount command here. Docker-volume strategies are
+    intentionally no-ops because the backend attaches them before the session starts.
+    """
+
+    from ..._mount_security import validate_mount_activation_credential_boundary
+
+    validate_mount_activation_credential_boundary(
+        self,
+        self.mount_strategy,
+        manifest=getattr(session.state, "manifest", None),
+        mount_path=(
+            (lambda: self._resolve_mount_path(session, dest))
+            if getattr(session.state, "manifest", None) is not None
+            else None
+        ),
+        provider_backend_id=session.state.type,
+    )
+    return await self.mount_strategy.activate(self, session, dest, base_dir)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.BoxMount.model_post_init" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">model_post_init</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>model_post_init(context: object) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuẩn hóa siêu dữ liệu gắn kết và xác thực rằng chiến lược đang hoạt động phù hợp với loại gắn kết này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def model_post_init(self, context: object, /) -&gt; None:
+    """Normalize mount metadata and validate that the active strategy fits this mount type."""
+
+    _ = context
+
+    default_permissions = Permissions(
+        owner=FileMode.ALL,
+        group=FileMode.READ | FileMode.EXEC,
+        other=FileMode.READ | FileMode.EXEC,
+    )
+    if (
+        self.permissions.owner != default_permissions.owner
+        or self.permissions.group != default_permissions.group
+        or self.permissions.other != default_permissions.other
+    ):
+        warnings.warn(
+            "Mount permissions are not enforced. "
+            "Please configure access in the cloud provider instead; "
+            "mount-level permissions can be unreliable.",
+            stacklevel=2,
+        )
+        self.permissions.owner = default_permissions.owner
+        self.permissions.group = default_permissions.group
+        self.permissions.other = default_permissions.other
+    self.permissions.directory = True
+    if (
+        not self.supported_in_container_patterns()
+        and not self.supported_docker_volume_drivers()
+    ):
+        raise MountConfigError(
+            message="mount type must support at least one mount strategy",
+            context={"mount_type": self.type},
+        )
+    self.mount_strategy.validate_mount(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.BoxMount.in_container_adapter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">in_container_adapter</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>in_container_adapter() -&gt; InContainerMountAdapter
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sử dụng hành vi trong vùng chứa theo hướng mẫu cho các chương trình gắn kết nhà cung cấp tích hợp sẵn.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/providers/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def in_container_adapter(self) -&gt; InContainerMountAdapter:
+    """Use pattern-driven in-container behavior for built-in provider mounts."""
+
+    return InContainerMountAdapter(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.BoxMount.docker_volume_adapter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">docker_volume_adapter</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>docker_volume_adapter() -&gt; DockerVolumeMountAdapter
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sử dụng hành vi trình điều khiển âm lượng của Docker cho các trình gắn kết nhà cung cấp tích hợp sẵn.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/providers/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def docker_volume_adapter(self) -&gt; DockerVolumeMountAdapter:
+    """Use Docker volume-driver behavior for built-in provider mounts."""
+
+    return DockerVolumeMountAdapter(self)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.entries.BoxMount.unmount" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">ngắt kết nối</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>unmount(
+    session: BaseSandboxSession, dest: Path, base_dir: Path
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Vô hiệu hóa giá treo này để tháo dỡ rõ ràng.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/entries/mounts/base.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@_redact_mount_lifecycle_error
+async def unmount(
+    self,
+    session: BaseSandboxSession,
+    dest: Path,
+    base_dir: Path,
+) -&gt; None:
+    """Deactivate this mount for manifest teardown."""
+
+    await self.mount_strategy.deactivate(self, session, dest, base_dir)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/sandbox/entries/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/sandbox/entries/">Bản nguồn đã dùng</a> · <a href="../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../ref/sandbox/snapshot/"><small>← Trang trước</small>Đặc tả snapshot</a><a href="../../../ref/sandbox/capabilities/capabilities/"><small>Trang tiếp →</small>Tập hợp capability</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

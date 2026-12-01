@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phiên SQLite nâng cao · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Một cuộc hội thoại đang soạn hai phương án thư mời. Tách nhánh từ cùng bản nháp rồi so kết quả từng nhánh mà vẫn tra được lịch sử ban đầu.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../tai-lieu/">Tài liệu</a> / <a href="../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn / Phiên hội thoại · 27 / 135</p><h1 id="advanced-sqlite-sessions">Phiên SQLite nâng cao</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../muc-luc/#extensions">Extensions</a><a href="../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Một cuộc hội thoại đang soạn hai phương án thư mời. Tách nhánh từ cùng bản nháp rồi so kết quả từng nhánh mà vẫn tra được lịch sử ban đầu.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p><code>AdvancedSQLiteSession</code> là phiên bản nâng cao của <code>SQLiteSession</code> cơ bản cung cấp khả năng quản lý cuộc trò chuyện nâng cao bao gồm phân nhánh cuộc trò chuyện, phân tích mức sử dụng chi tiết và truy vấn cuộc trò chuyện có cấu trúc.</p>
+<h2 id="features">Tính năng</h2>
+<ul>
+<li><strong>Phân nhánh cuộc hội thoại</strong>: Tạo đường dẫn hội thoại thay thế từ bất kỳ tin nhắn nào của người dùng</li>
+<li><strong>Theo dõi sử dụng</strong>: Phân tích chi tiết mức sử dụng mã thông báo mỗi lượt với phân tích JSON đầy đủ</li>
+<li><strong>Truy vấn có cấu trúc</strong>: Nhận các cuộc trò chuyện theo lượt, số liệu thống kê sử dụng công cụ và hơn thế nữa</li>
+<li><strong>Quản lý chi nhánh</strong>: Quản lý và chuyển nhánh độc lập</li>
+<li><strong>Siêu dữ liệu cấu trúc tin nhắn</strong>: Theo dõi các loại tin nhắn, cách sử dụng công cụ và luồng hội thoại</li>
+</ul>
+<h2 id="quick-start">Bắt đầu nhanh</h2>
+<div class="language-python highlight"><pre><code>from agents import Agent, Runner
+from agents.extensions.memory import AdvancedSQLiteSession
+
+# Create agent
+agent = Agent(
+    name="Assistant",
+    instructions="Reply very concisely.",
+)
+
+# Create an advanced session
+session = AdvancedSQLiteSession(
+    session_id="conversation_123", db_path="conversations.db", create_tables=True
+)
+
+# First conversation turn
+result = await Runner.run(agent, "What city is the Golden Gate Bridge in?", session=session)
+print(result.final_output)  # "San Francisco"
+
+# IMPORTANT: Store usage data
+await session.store_run_usage(result)
+
+# Continue conversation
+result = await Runner.run(agent, "What state is it in?", session=session)
+print(result.final_output)  # "California"
+await session.store_run_usage(result)
+</code></pre></div>
+<h2 id="initialization">Khởi tạo</h2>
+<div class="language-python highlight"><pre><code>from agents.extensions.memory import AdvancedSQLiteSession
+
+# Basic initialization
+session = AdvancedSQLiteSession(
+    session_id="my_conversation",
+    create_tables=True,  # Auto-create advanced tables
+)
+
+# With persistent storage
+session = AdvancedSQLiteSession(
+    session_id="user_123", db_path="conversations.db", create_tables=True
+)
+
+# With custom logger
+import logging
+
+logger = logging.getLogger("my_app")
+session = AdvancedSQLiteSession(session_id="session_456", create_tables=True, logger=logger)
+</code></pre></div>
+<h3 id="parameters">Thông số</h3>
+<ul>
+<li><code>session_id</code> (str): Mã định danh duy nhất cho phiên trò chuyện</li>
+<li><code>db_path</code> (str | Path): Đường dẫn tới file cơ sở dữ liệu SQLite. Mặc định là <code>:memory:</code>, sử dụng bộ nhớ trong</li>
+<li><code>create_tables</code> (bool): Có tự động tạo bảng nâng cao hay không. Mặc định là <code>False</code></li>
+<li><code>logger</code> (logging.Logger | Không có): Trình ghi nhật ký tùy chỉnh cho phiên. Mặc định cho trình ghi mô-đun</li>
+</ul>
+<h2 id="usage-tracking">Theo dõi sử dụng</h2>
+<p>AdvancedSQLiteSession cung cấp phân tích sử dụng chi tiết bằng cách lưu trữ dữ liệu sử dụng mã thông báo cho mỗi lượt hội thoại. <strong>Điều này hoàn toàn phụ thuộc vào phương thức <code>store_run_usage</code> được gọi sau mỗi lần chạy agent.</strong></p>
+<h3 id="storing-usage-data">Lưu trữ dữ liệu sử dụng</h3>
+<div class="language-python highlight"><pre><code># After each agent run, store the usage data
+result = await Runner.run(agent, "Hello", session=session)
+await session.store_run_usage(result)
+
+# This stores:
+# - Total tokens used
+# - Input/output token breakdown
+# - Request count
+# - Detailed JSON token information (if available)
+</code></pre></div>
+<h3 id="retrieving-usage-statistics">Truy xuất số liệu thống kê sử dụng</h3>
+<div class="language-python highlight"><pre><code># Get session-level usage (all branches)
+session_usage = await session.get_session_usage()
+if session_usage:
+    print(f"Total requests: {session_usage['requests']}")
+    print(f"Total tokens: {session_usage['total_tokens']}")
+    print(f"Input tokens: {session_usage['input_tokens']}")
+    print(f"Output tokens: {session_usage['output_tokens']}")
+    print(f"Total turns: {session_usage['total_turns']}")
+
+# Get usage for specific branch
+branch_usage = await session.get_session_usage(branch_id="main")
+
+# Get usage by turn
+turn_usage = await session.get_turn_usage()
+for turn_data in turn_usage:
+    print(f"Turn {turn_data['user_turn_number']}: {turn_data['total_tokens']} tokens")
+    if turn_data["input_tokens_details"]:
+        print(f"  Input details: {turn_data['input_tokens_details']}")
+    if turn_data["output_tokens_details"]:
+        print(f"  Output details: {turn_data['output_tokens_details']}")
+
+# Get usage for specific turn
+turn_2_usage = await session.get_turn_usage(user_turn_number=2)
+</code></pre></div>
+<h2 id="conversation-branching">Phân nhánh cuộc hội thoại</h2>
+<p>Một trong những tính năng chính của AdvancedSQLiteSession là khả năng tạo các nhánh hội thoại từ bất kỳ tin nhắn nào của người dùng, cho phép bạn khám phá các đường dẫn hội thoại thay thế.</p>
+<h3 id="creating-branches">Tạo nhánh</h3>
+<div class="language-python highlight"><pre><code># Get available turns for branching
+turns = await session.get_conversation_turns()
+for turn in turns:
+    print(f"Turn {turn['turn']}: {turn['content']}")
+    print(f"Can branch: {turn['can_branch']}")
+
+# Create a branch from turn 2
+branch_id = await session.create_branch_from_turn(2)
+print(f"Created branch: {branch_id}")
+
+# Create a branch with custom name
+branch_id = await session.create_branch_from_turn(2, branch_name="alternative_path")
+
+# Create branch by searching for content
+branch_id = await session.create_branch_from_content("weather", branch_name="weather_focus")
+</code></pre></div>
+<p>ID nhánh là duy nhất trong suốt thời gian tồn tại của ID phiên. Việc xóa một nhánh hoặc xóa phiên sẽ xóa dữ liệu hội thoại của nó nhưng không cung cấp lại ID nhánh đã sử dụng trước đó; sử dụng tên mới khi tạo chi nhánh khác.</p>
+<h3 id="branch-management">Quản lý chi nhánh</h3>
+<div class="language-python highlight"><pre><code># List all branches
+branches = await session.list_branches()
+for branch in branches:
+    current = " (current)" if branch["is_current"] else ""
+    print(
+        f"{branch['branch_id']}: {branch['user_turns']} turns, {branch['message_count']} messages{current}"
+    )
+
+# Switch between branches
+await session.switch_to_branch("main")
+await session.switch_to_branch(branch_id)
+
+# Delete a branch
+await session.delete_branch(branch_id, force=True)  # force=True allows deleting current branch
+</code></pre></div>
+<h3 id="branch-workflow-example">Ví dụ về quy trình làm việc của chi nhánh</h3>
+<div class="language-python highlight"><pre><code># Original conversation
+result = await Runner.run(agent, "What's the capital of France?", session=session)
+await session.store_run_usage(result)
+
+result = await Runner.run(agent, "What's the weather like there?", session=session)
+await session.store_run_usage(result)
+
+# Create branch from turn 2 (weather question)
+branch_id = await session.create_branch_from_turn(2, "weather_focus")
+
+# Continue in new branch with different question
+result = await Runner.run(agent, "What are the main tourist attractions in Paris?", session=session)
+await session.store_run_usage(result)
+
+# Switch back to main branch
+await session.switch_to_branch("main")
+
+# Continue original conversation
+result = await Runner.run(agent, "How expensive is it to visit?", session=session)
+await session.store_run_usage(result)
+</code></pre></div>
+<h2 id="structured-queries">Truy vấn có cấu trúc</h2>
+<p>AdvancedSQLiteSession cung cấp một số phương pháp để phân tích cấu trúc và nội dung hội thoại.</p>
+<h3 id="conversation-analysis">Phân tích cuộc hội thoại</h3>
+<div class="language-python highlight"><pre><code># Get conversation organized by turns
+conversation_by_turns = await session.get_conversation_by_turns()
+for turn_num, items in conversation_by_turns.items():
+    print(f"Turn {turn_num}: {len(items)} items")
+    for item in items:
+        if item["tool_name"]:
+            print(f"  - {item['type']} (tool: {item['tool_name']})")
+        else:
+            print(f"  - {item['type']}")
+
+# Get tool usage statistics
+tool_usage = await session.get_tool_usage()
+for tool_name, count, turn in tool_usage:
+    print(f"{tool_name}: used {count} times in turn {turn}")
+
+# Find turns by content
+matching_turns = await session.find_turns_by_content("weather")
+for turn in matching_turns:
+    print(f"Turn {turn['turn']}: {turn['content']}")
+</code></pre></div>
+<h3 id="message-structure">Cấu trúc tin nhắn</h3>
+<p>Phiên tự động theo dõi cấu trúc tin nhắn bao gồm:</p>
+<ul>
+<li>Giá trị loại tin nhắn (<code>user</code>, <code>assistant</code>, <code>tool_call</code>, v.v.)</li>
+<li>Tên công cụ cho các lệnh gọi công cụ</li>
+<li>Số lần lượt và số thứ tự</li>
+<li>Hiệp hội chi nhánh</li>
+<li>Dấu thời gian</li>
+</ul>
+<h2 id="database-schema">Lược đồ cơ sở dữ liệu</h2>
+<p>AdvancedSQLiteSession mở rộng lược đồ SQLite cơ bản với ba bảng bổ sung:</p>
+<h3 id="message_structure-table">bàn message_structure</h3>
+<div class="language-sql highlight"><pre><code>CREATE TABLE message_structure (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id TEXT NOT NULL,
+    message_id INTEGER NOT NULL,
+    branch_id TEXT NOT NULL DEFAULT 'main',
+    message_type TEXT NOT NULL,
+    sequence_number INTEGER NOT NULL,
+    user_turn_number INTEGER,
+    branch_turn_number INTEGER,
+    tool_name TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (session_id) REFERENCES agent_sessions(session_id) ON DELETE CASCADE,
+    FOREIGN KEY (message_id) REFERENCES agent_messages(id) ON DELETE CASCADE
+);
+</code></pre></div>
+<h3 id="branch_reservations-table">bàn branch_reservations</h3>
+<div class="language-sql highlight"><pre><code>CREATE TABLE branch_reservations (
+    session_id TEXT NOT NULL,
+    branch_id TEXT NOT NULL,
+    PRIMARY KEY (session_id, branch_id)
+);
+</code></pre></div>
+<p>Bảng này dự trữ nguyên tử ID nhánh, bao gồm cả các nhánh có tiền tố được sao chép trống. Các hàng dành riêng được giữ lại cả khi một nhánh bị xóa và khi phiên bị xóa, do đó, các phiên bản phiên cũ không thể hợp nhất lịch sử vào nhánh sau sử dụng lại cùng một ID.</p>
+<h3 id="turn_usage-table">bảng Turn_usage</h3>
+<div class="language-sql highlight"><pre><code>CREATE TABLE turn_usage (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id TEXT NOT NULL,
+    branch_id TEXT NOT NULL DEFAULT 'main',
+    user_turn_number INTEGER NOT NULL,
+    requests INTEGER DEFAULT 0,
+    input_tokens INTEGER DEFAULT 0,
+    output_tokens INTEGER DEFAULT 0,
+    total_tokens INTEGER DEFAULT 0,
+    input_tokens_details JSON,
+    output_tokens_details JSON,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (session_id) REFERENCES agent_sessions(session_id) ON DELETE CASCADE,
+    UNIQUE(session_id, branch_id, user_turn_number)
+);
+</code></pre></div>
+<h2 id="complete-example">Ví dụ hoàn chỉnh</h2>
+<p>Hãy xem <a href="https://github.com/openai/openai-agents-python/tree/main/examples/memory/advanced_sqlite_session_example.py">ví dụ hoàn chỉnh</a> để biết bản trình diễn toàn diện về tất cả các tính năng.</p>
+<h2 id="api-reference">Tham chiếu API</h2>
+<ul>
+<li><a class="autorefs autorefs-internal" href="../../ref/extensions/memory/advanced_sqlite_session/#agents.extensions.memory.advanced_sqlite_session.AdvancedSQLiteSession"><code>AdvancedSQLiteSession</code></a> - Lớp chính</li>
+<li><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session/#agents.memory.session.Session"><code>Session</code></a> - Giao thức phiên cơ sở</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/sessions/advanced_sqlite_session/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/sessions/advanced_sqlite_session/">Bản nguồn đã dùng</a> · <a href="../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../sessions/sqlalchemy_session/"><small>← Trang trước</small>Phiên dùng SQLAlchemy</a><a href="../../sessions/encrypted_session/"><small>Trang tiếp →</small>Phiên được mã hóa</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

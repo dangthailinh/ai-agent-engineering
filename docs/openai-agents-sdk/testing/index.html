@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiểm thử agent · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Dùng mô hình giả lập yêu cầu gọi công cụ tra đơn, sau đó trả lời theo kết quả. So tên công cụ và mã đơn với đáp án để thử luồng mà không cần gọi API thật.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/aidex-robot.svg">
+<script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/paper.css">
+<link rel="stylesheet" href="../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../"><img src="../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../">Bài học</a><a href="../../chuong/">Chương</a><a href="../../ky-nang/">Kỹ năng</a><a href="../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../tai-lieu/">Tài liệu</a> / <a href="../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn · 33 / 135</p><h1 id="testing">Kiểm thử agent</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../muc-luc/#extensions">Extensions</a><a href="../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Dùng mô hình giả lập yêu cầu gọi công cụ tra đơn, sau đó trả lời theo kết quả. So tên công cụ và mã đơn với đáp án để thử luồng mà không cần gọi API thật.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p>SDK cung cấp các tiện ích thử nghiệm mang tính xác định, trung lập với nhà cung cấp cho quy trình làm việc của Agent, phiên Sandbox, phiên Thời gian thực và quy trình Thoại. Các tiện ích này chạy trong bộ nhớ, không yêu cầu mô hình, nhà cung cấp sandbox hoặc API thời gian thực và ghi lại các tương tác chuẩn hóa mà SDK sở hữu. Các công thức có thể chạy được bên dưới sẽ vô hiệu hóa tính năng theo dõi cho mỗi lần chạy để bộ xử lý theo dõi mặc định không tải lên hoạt động kiểm tra khi khóa API OpenAI được định cấu hình.</p>
+<p>Sử dụng chúng để kiểm tra khả năng phối hợp do ứng dụng của bạn và SDK sở hữu: thực thi công cụ, chuyển giao, rào cản, thử lại, phát trực tuyến, hành vi phiên, khả năng Sandbox, xử lý sự kiện theo thời gian thực và bố cục đường dẫn thoại. Sử dụng bộ điều hợp nhà cung cấp thực hoặc môi trường tích hợp cho hành vi thuộc sở hữu của mô hình bên ngoài, giao thức mạng, nhà cung cấp sandbox hoặc hệ thống âm thanh.</p>
+<h2 id="find-the-recipe-you-need">Tìm công thức bạn cần</h2>
+<table>
+<thead>
+<tr>
+<th>Tôi muốn...</th>
+<th>sử dụng</th>
+<th>Đi đến</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trả lại câu trả lời cuối cùng cố định</td>
+<td><code>ScriptedModel</code> với <code>assistant_message()</code></td>
+<td><a href="#return-a-fixed-response">Trả về phản hồi cố định</a></td>
+</tr>
+<tr>
+<td>Thực hiện vòng lặp công cụ nhiều vòng</td>
+<td><code>function_call()</code> theo sau là câu trả lời của trợ lý</td>
+<td><a href="#test-a-tool-workflow">Kiểm tra quy trình làm việc của công cụ</a></td>
+</tr>
+<tr>
+<td>Kiểm tra một công cụ cần phê duyệt</td>
+<td><code>RunState.approve()</code> và <code>RunState.reject()</code></td>
+<td><a href="#test-tool-approval-and-rejection">Phê duyệt và từ chối công cụ kiểm tra</a></td>
+</tr>
+<tr>
+<td>Chọn một câu trả lời từ yêu cầu</td>
+<td><code>ModelStep.respond()</code> hoặc ánh xạ <code>responder</code></td>
+<td><a href="#derive-a-response-from-the-request">Lấy phản hồi từ yêu cầu</a></td>
+</tr>
+<tr>
+<td>Khẳng định những gì runner đã gửi cho người mẫu</td>
+<td><code>calls</code>, <code>first_call</code> hoặc <code>last_call</code></td>
+<td><a href="#inspect-model-calls">Kiểm tra các cuộc gọi mô hình</a></td>
+</tr>
+<tr>
+<td>Kiểm tra hoạt động phát trực tiếp</td>
+<td>Bước phản hồi bình thường hoặc <code>ModelStep.stream()</code> cho các sự kiện chính xác</td>
+<td><a href="#test-streaming">Kiểm tra phát trực tuyến</a></td>
+</tr>
+<tr>
+<td>Kiểm tra lỗi hoặc thử lại quyết định</td>
+<td><code>ModelStep.raise_error()</code></td>
+<td><a href="#inject-model-failures">Tiêm lỗi mô hình</a></td>
+</tr>
+<tr>
+<td>Phát hiện sự thay đổi quy trình làm việc ngẫu nhiên</td>
+<td>Các bước FIFO chính xác cộng thêm <code>assert_complete()</code></td>
+<td><a href="#detect-workflow-drift">Phát hiện trôi dạt quy trình công việc</a></td>
+</tr>
+<tr>
+<td>Kiểm tra <code>SandboxAgent</code> mà không cần khởi động sandbox</td>
+<td><code>scripted_sandbox_session()</code> cộng <code>ScriptedModel</code></td>
+<td><a href="#test-a-sandbox-agent-workflow">Kiểm tra quy trình làm việc của Agent Sandbox</a></td>
+</tr>
+<tr>
+<td>Khớp các cuộc gọi Sandbox hoặc lấy kết quả của chúng</td>
+<td><code>match</code> hoặc <code>responder</code> trên bước Sandbox</td>
+<td><a href="#configure-sandbox-steps">Định cấu hình các bước Sandbox</a></td>
+</tr>
+<tr>
+<td>Kiểm tra phiên thời gian thực mà không cần mở kết nối</td>
+<td><code>ScriptedRealtimeModel</code> và <code>RealtimeStep</code></td>
+<td><a href="#test-a-realtime-session">Kiểm tra phiên thời gian thực</a></td>
+</tr>
+<tr>
+<td>Kiểm tra quy trình làm việc của công cụ Thời gian thực</td>
+<td>Phát ra <code>RealtimeModelToolCallEvent</code> và mong đợi đầu ra của công cụ</td>
+<td><a href="#test-a-realtime-tool-workflow">Kiểm tra quy trình làm việc của công cụ Thời gian thực</a></td>
+</tr>
+<tr>
+<td>Kiểm tra đường truyền thoại tĩnh hoặc truyền phát</td>
+<td><code>ScriptedSTTModel</code>, <code>ScriptedTTSModel</code> và quy trình làm việc theo kịch bản hoặc thực tế</td>
+<td><a href="#test-a-voice-pipeline">Kiểm tra đường dẫn thoại</a></td>
+</tr>
+<tr>
+<td>Kiểm tra tải trọng tuần tự hoặc chuyển khoản của nhà cung cấp dịch vụ</td>
+<td>Bộ điều hợp nhà cung cấp thực sự với khả năng vận chuyển mạng được kiểm soát</td>
+<td><a href="#choose-the-correct-boundary">Chọn ranh giới đúng</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="imports">Nhập khẩu</h2>
+<p>Các API thử nghiệm nằm cạnh ranh giới thời gian chạy mà chúng thay thế:</p>
+<table>
+<thead>
+<tr>
+<th>ranh giới</th>
+<th>Đường dẫn nhập</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mô hình agent và quy trình làm việc của Sandbox</td>
+<td><code>agents.testing</code></td>
+</tr>
+<tr>
+<td>Vận chuyển mô hình thời gian thực</td>
+<td><code>agents.realtime.testing</code></td>
+</tr>
+<tr>
+<td>Các thành phần giọng nói STT, TTS và quy trình làm việc</td>
+<td><code>agents.voice.testing</code></td>
+</tr>
+</tbody>
+</table>
+<p>Các biểu tượng kiểm tra được cố tình giữ ngoài phạm vi nhập <code>agents</code> cấp cao nhất.</p>
+<h2 id="agent-workflow-recipes">Công thức làm việc của agent</h2>
+<h3 id="return-a-fixed-response">Trả về phản hồi cố định</h3>
+<p>Chuyển một chuỗi các mục đầu ra được chuẩn hóa cho mỗi lệnh gọi mô hình dự kiến. Tốc ký trình tự đầu ra nhận được ID phản hồi xác định và cách sử dụng cho một yêu cầu.</p>
+<div class="language-python highlight"><pre><code>import pytest
+
+from agents import Agent, RunConfig, Runner
+from agents.testing import ScriptedModel, assistant_message
+
+
+@pytest.mark.asyncio
+async def test_fixed_response() -&gt; None:
+    model = ScriptedModel([[assistant_message("Paris is the capital of France.")]])
+    agent = Agent(name="Geography assistant", model=model)
+
+    result = await Runner.run(
+        agent,
+        "What is the capital of France?",
+        run_config=RunConfig(tracing_disabled=True),
+    )
+
+    assert result.final_output == "Paris is the capital of France."
+    assert len(model.calls) == 1
+    model.assert_complete()
+</code></pre></div>
+<p>Hoàn tất các bài kiểm tra quy trình làm việc xác định với <code>model.assert_complete()</code>. Nó phát hiện trường hợp quy trình làm việc dừng lại trước khi thực hiện từng bước được định cấu hình.</p>
+<h3 id="test-a-tool-workflow">Kiểm tra quy trình làm việc của công cụ</h3>
+<p>Viết kịch bản một phản hồi mô hình gọi công cụ và phản hồi thứ hai tạo ra câu trả lời cuối cùng. Đường dẫn công cụ SDK thực chạy giữa các lệnh gọi mô hình đó.</p>
+<div class="language-python highlight"><pre><code>import pytest
+
+from agents import Agent, RunConfig, Runner
+from agents.decorators import tool
+from agents.testing import ScriptedModel, assistant_message, function_call
+
+
+@tool
+def get_weather(city: str) -&gt; str:
+    """Return the weather for a city."""
+    return f"{city}: sunny"
+
+
+@pytest.mark.asyncio
+async def test_tool_workflow() -&gt; None:
+    model = ScriptedModel(
+        [
+            [function_call("get_weather", {"city": "Tokyo"}, call_id="call_1")],
+            [assistant_message("It is sunny in Tokyo.")],
+        ]
+    )
+    agent = Agent(name="Weather assistant", model=model, tools=[get_weather])
+
+    result = await Runner.run(
+        agent,
+        "What is the weather in Tokyo?",
+        run_config=RunConfig(tracing_disabled=True),
+    )
+
+    assert result.final_output == "It is sunny in Tokyo."
+    assert len(model.calls) == 2
+    assert model.last_call is not None
+    assert any(item.get("type") == "function_call_output" for item in model.last_call.input)
+    model.assert_complete()
+</code></pre></div>
+<p>Mẫu này bao gồm xác thực đầu vào công cụ, thực thi, chuyển đổi kết quả, móc, quy tắc kiểm tra và lần lượt mô hình tiếp theo. Việc gọi trực tiếp hàm Python sẽ bỏ qua các hành vi SDK đó.</p>
+<h3 id="test-tool-approval-and-rejection">Phê duyệt và từ chối công cụ kiểm tra</h3>
+<p>Sử dụng <code>ScriptedModel</code> để yêu cầu hoàn lại tiền từ công cụ được đánh dấu bằng <code>needs_approval=True</code>. Yêu cầu công cụ ghi lại ID đơn hàng vào danh sách thay vì hoàn lại tiền thực sự. Kiểm tra để chắc chắn rằng danh sách vẫn trống cho đến khi bạn tiếp tục chạy và chỉ cuộc gọi được phê duyệt mới ghi lại khoản tiền hoàn lại.</p>
+<div class="language-python highlight"><pre><code>import pytest
+
+from agents import Agent, RunConfig, Runner
+from agents.decorators import tool
+from agents.testing import ScriptedModel, assistant_message, function_call
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("decision, expected_refunds", [("approve", ["A1"]), ("reject", [])])
+async def test_tool_approval_decision(decision: str, expected_refunds: list[str]) -&gt; None:
+    refunds: list[str] = []
+
+    @tool(needs_approval=True)
+    def issue_refund(order_id: str) -&gt; str:
+        """Refund an order."""
+        refunds.append(order_id)
+        return f"Refunded {order_id}"
+
+    model = ScriptedModel(
+        [
+            [function_call("issue_refund", {"order_id": "A1"}, call_id="call_1")],
+            [assistant_message("Done.")],
+        ]
+    )
+    agent = Agent(name="Support", model=model, tools=[issue_refund])
+    config = RunConfig(tracing_disabled=True)
+
+    first = await Runner.run(agent, "Refund order A1", run_config=config)
+
+    assert len(first.interruptions) == 1
+    interruption = first.interruptions[0]
+    assert interruption.tool_name == "issue_refund"
+    assert refunds == []
+
+    state = first.to_state()
+    if decision == "approve":
+        state.approve(interruption)
+    else:
+        state.reject(interruption)
+
+    assert refunds == []
+    resumed = await Runner.run(agent, state, run_config=config)
+
+    assert refunds == expected_refunds
+    assert resumed.final_output == "Done."
+    model.assert_complete()
+</code></pre></div>
+<h3 id="derive-a-response-from-the-request">Lấy phản hồi từ yêu cầu</h3>
+<p>Sử dụng <code>ModelStep.respond()</code> khi phản hồi thực sự phụ thuộc vào lệnh gọi mô hình được chuẩn hóa hoặc khi một xác nhận thuộc về ranh giới mô hình. Phản hồi có thể đồng bộ hoặc không đồng bộ và có thể trả về bất kỳ hình dạng bước nào được <code>ScriptedModel</code> chấp nhận.</p>
+<div class="language-python highlight"><pre><code>import pytest
+
+from agents import Agent, RunConfig, Runner
+from agents.testing import ModelCall, ModelStep, ScriptedModel, assistant_message
+
+
+def respond(call: ModelCall):
+    assert call.streamed is False
+    assert call.input == [{"content": "Summarize this", "role": "user"}]
+    return {"output": [assistant_message("Handled the normalized request.")]}
+
+
+@pytest.mark.asyncio
+async def test_request_aware_response() -&gt; None:
+    model = ScriptedModel([ModelStep.respond(respond)])
+    agent = Agent(name="Assistant", model=model)
+
+    result = await Runner.run(
+        agent,
+        "Summarize this",
+        run_config=RunConfig(tracing_disabled=True),
+    )
+
+    assert result.final_output == "Handled the normalized request."
+    model.assert_complete()
+</code></pre></div>
+<p><code>ScriptedModel</code> chấp nhận <code>ModelStep</code>, dạng từ điển tương đương, <code>ModelResponse</code>, chuỗi mục đầu ra được chuẩn hóa hoặc một ngoại lệ. Ưu tiên các chuỗi đầu ra cố định khi phản hồi không phụ thuộc vào cuộc gọi vì các tập lệnh cố định giúp chẩn đoán các lượt rẽ không mong muốn dễ dàng hơn.</p>
+<h3 id="inspect-model-calls">Kiểm tra các cuộc gọi mô hình</h3>
+<p><code>ScriptedModel</code> ghi lại từng cuộc gọi trước khi giải quyết hoặc thực hiện bước đã chọn.</p>
+<table>
+<thead>
+<tr>
+<th>Thành viên</th>
+<th>Chứa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>calls</code></td>
+<td>Mọi <code>ModelCall</code> theo thứ tự gọi</td>
+</tr>
+<tr>
+<td><code>first_call</code></td>
+<td>Cuộc gọi đầu tiên, hoặc <code>None</code></td>
+</tr>
+<tr>
+<td><code>last_call</code></td>
+<td>Cuộc gọi gần đây nhất hoặc <code>None</code></td>
+</tr>
+<tr>
+<td><code>remaining_steps</code></td>
+<td>Số bước cấu hình chưa tiêu thụ</td>
+</tr>
+</tbody>
+</table>
+<p>Các xác nhận phổ biến bao gồm <code>call.input</code>, <code>call.model_settings</code>, <code>call.tools</code>, <code>call.handoffs</code> và <code>call.streamed</code>. Dữ liệu yêu cầu có thể thay đổi được chụp nhanh tại ranh giới lệnh gọi và mỗi trình truy cập lịch sử công khai trả về các ảnh chụp nhanh tách rời. Các đối tượng công cụ, chuyển giao, lược đồ đầu ra và theo dõi giữ nguyên nhận dạng thời gian chạy của chúng.</p>
+<p>Các trường lỗi có cấu trúc <code>call_index</code> và <code>input_index</code> có cấu trúc dựa trên 0 nên chúng lập chỉ mục trực tiếp <code>calls[...]</code> hoặc trình tự bước được cung cấp. Thông báo lỗi mà con người có thể đọc được hiển thị số cuộc gọi hoặc số bước dựa trên một lần.</p>
+<p>Sử dụng <code>enqueue()</code> hoặc <code>extend()</code> khi một thử nghiệm cần nối thêm các bước mô hình theo từng bước. Tạo <code>ScriptedModel</code> mới cho một kịch bản độc lập; tiện ích không đặt lại các bước đã sử dụng hoặc lịch sử cuộc gọi.</p>
+<h3 id="test-streaming">Kiểm tra phát trực tuyến</h3>
+<p>Bước phản hồi thông thường hỗ trợ cả <code>Runner.run()</code> và <code>Runner.run_streamed()</code>. Đối với các thông báo trợ lý thông thường, mục lý luận, lệnh gọi hàm và lệnh gọi bản vá áp dụng, <code>ScriptedModel</code> tạo ra các sự kiện bắt đầu, delta, hoàn thành mục và phản hồi đầu cuối được chuẩn hóa. Phản hồi của thiết bị đầu cuối mang đầu ra và cách sử dụng hoàn chỉnh.</p>
+<p>Chỉ sử dụng <code>ModelStep.stream()</code> khi chuỗi <code>TResponseStreamEvent</code> được chuẩn hóa chính xác là một phần của hành vi được kiểm tra:</p>
+<div class="language-python highlight"><pre><code>step = ModelStep.stream(
+    events,
+    output=[assistant_message("The terminal output used by the runner.")],
+)
+</code></pre></div>
+<p><code>events</code> có thể là một chuỗi cố định hoặc một nhà máy không đồng bộ nhận <code>ModelCall</code> đã ghi. Tùy chọn <code>output</code> là phản hồi được trả về nếu sử dụng bước tương tự trong cuộc gọi không phát trực tuyến. Các sự kiện phát trực tiếp chính xác là các sự kiện được chuẩn hóa SDK, không phải các đoạn dây Responses API hoặc Chat Completions.</p>
+<p>Tính năng phát trực tuyến tự động từ chối các loại mục đầu ra đã chuẩn hóa có vòng đời gia tăng không được triển khai. Sử dụng <code>ModelStep.stream(...)</code> cho các mục đó thay vì dựa vào một phần chuỗi sự kiện.</p>
+<h3 id="inject-model-failures">Tiêm lỗi mô hình</h3>
+<p>Sử dụng <code>ModelStep.raise_error()</code> để thất bại một cuộc gọi mô hình. Lời khuyên thử lại tùy chọn thuộc về lỗi kịch bản chính xác đó:</p>
+<div class="language-python highlight"><pre><code>from agents import ModelRetryAdvice
+from agents.testing import ModelStep
+
+
+step = ModelStep.raise_error(
+    RuntimeError("temporary failure"),
+    retry_advice=ModelRetryAdvice(suggested=True, replay_safety="safe"),
+)
+</code></pre></div>
+<p>Chính sách thử lại của runner quyết định liệu lời khuyên có gây ra nỗ lực khác hay không. Mỗi lần thử lại là một lệnh gọi mô hình khác và thực hiện bước theo kịch bản tiếp theo. Trình trợ giúp Python chấp nhận giá trị <code>ModelRetryAdvice</code> cố định; sử dụng tùy chỉnh <code>Model</code> khi bản thân lời khuyên thử lại phải thay đổi linh hoạt theo lần thử.</p>
+<h3 id="detect-workflow-drift">Phát hiện trôi dạt quy trình công việc</h3>
+<p>Hãy coi các cuộc gọi theo kịch bản là hình dạng quy trình làm việc dự kiến. Một yêu cầu mô hình bổ sung tăng <code>UnexpectedModelCall</code>; việc thoát sớm sẽ để lại các bước để <code>assert_complete()</code> báo cáo.</p>
+<p>Khi khung kiểm tra của bạn hỗ trợ phân tích hoặc hoàn thiện, hãy đặt <code>assert_complete()</code> ở đó nếu bạn cũng muốn các bước chưa sử dụng được báo cáo sau khi một xác nhận khác không thành công. Không bắt lỗi không khớp trong kiểm tra hồi quy thông thường.</p>
+<table>
+<thead>
+<tr>
+<th>Lỗi</th>
+<th>Trường có cấu trúc</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InvalidModelStep</code></td>
+<td><code>reason</code>, <code>input_index</code></td>
+<td>Một bước không đúng định dạng và bị từ chối trước khi vào hàng đợi</td>
+</tr>
+<tr>
+<td><code>UnexpectedModelCall</code></td>
+<td><code>call</code>, <code>call_index</code></td>
+<td>Quy trình làm việc đã thực hiện một lệnh gọi mô hình khác sau khi tập lệnh kết thúc</td>
+</tr>
+<tr>
+<td><code>UnconsumedModelSteps</code></td>
+<td><code>remaining_steps</code></td>
+<td>Quy trình công việc đã kết thúc trước khi sử dụng từng bước</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sandbox-agent-recipes">Công thức agent Sandbox</h2>
+<h3 id="test-a-sandbox-agent-workflow">Kiểm tra quy trình làm việc của Agent Sandbox</h3>
+<p>Kết hợp <code>ScriptedModel</code> với <code>scripted_sandbox_session()</code> để thực hiện thời gian chạy <code>SandboxAgent</code> thực mà không cần tạo vùng chứa cục bộ hoặc sandbox từ xa. Tập lệnh mô hình chọn một công cụ khả năng, trong khi tập lệnh Sandbox xác định phương thức <code>SandboxSession</code> tương ứng trả về những gì.</p>
+<div class="language-python highlight"><pre><code>import pytest
+
+from agents import RunConfig, Runner
+from agents.sandbox import ExecResult, SandboxAgent
+from agents.sandbox.capabilities import Shell
+from agents.testing import (
+    ScriptedModel,
+    assistant_message,
+    function_call,
+    scripted_sandbox_session,
+)
+
+
+@pytest.mark.asyncio
+async def test_sandbox_workflow() -&gt; None:
+    sandbox = scripted_sandbox_session(
+        [
+            {
+                "method": "exec",
+                "match": lambda call: call.args == ("pwd",),
+                "result": ExecResult(
+                    stdout=b"/workspace\n",
+                    stderr=b"",
+                    exit_code=0,
+                ),
+            }
+        ]
+    )
+    model = ScriptedModel(
+        [
+            [function_call("exec_command", {"cmd": "pwd"}, call_id="call_1")],
+            [assistant_message("The workspace is /workspace.")],
+        ]
+    )
+    agent = SandboxAgent(
+        name="Workspace assistant",
+        model=model,
+        capabilities=[Shell()],
+    )
+
+    async with sandbox:
+        result = await Runner.run(
+            agent,
+            "Which directory are you in?",
+            run_config=RunConfig(
+                sandbox={"session": sandbox},
+                tracing_disabled=True,
+            ),
+        )
+
+    assert result.final_output == "The workspace is /workspace."
+    assert [call.method for call in sandbox.calls] == ["exec"]
+    sandbox.assert_complete()
+    model.assert_complete()
+</code></pre></div>
+<p>Thử nghiệm này vượt qua hai ranh giới SDK được chuẩn hóa. Nó bao gồm xác thực đối số công cụ, định tuyến khả năng, gọi phiên Sandbox, phân phối kết quả công cụ đến lượt mô hình tiếp theo và xử lý đầu ra cuối cùng. Nó không kiểm tra xem mô hình thực có chọn lệnh hay không hay nhà cung cấp sandbox thực thực thi lệnh đó như thế nào.</p>
+<h3 id="configure-sandbox-steps">Định cấu hình các bước Sandbox</h3>
+<p>Mỗi lệnh gọi Sandbox phù hợp sẽ thực hiện bước tiếp theo trong một chuỗi FIFO toàn cầu. Một phương thức không khớp, từ chối trình so khớp hoặc ngoại lệ về trình so khớp khiến bước đó đang chờ xử lý. Đặt <code>method</code>, chọn chính xác một kết quả và chỉ thêm <code>match</code> khi chi tiết cuộc gọi quan trọng.</p>
+<table>
+<thead>
+<tr>
+<th>Bước thành viên</th>
+<th>Hãy sử dụng nó khi...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>result</code></td>
+<td>Phương thức sẽ trả về một giá trị được gõ cố định</td>
+</tr>
+<tr>
+<td><code>responder</code></td>
+<td>Kết quả phụ thuộc vào sự tách rời <code>SandboxCall</code></td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>Phương pháp này sẽ đưa ra một ngoại lệ cụ thể</td>
+</tr>
+<tr>
+<td><code>match</code></td>
+<td>Cuộc gọi phải bị từ chối trước khi tạo ra kết quả trừ khi trình so khớp trả về giá trị khác <code>False</code></td>
+</tr>
+</tbody>
+</table>
+<p>Tên phương thức theo tập lệnh được hỗ trợ là <code>apply_patch</code>, <code>exec</code>, <code>ls</code>, <code>mkdir</code>, <code>pty_exec_start</code>, <code>pty_write_stdin</code>, <code>read</code>, <code>rm</code> và <code>write</code>. Chỉ các khả năng đối mặt với mô hình được định cấu hình mới được hiển thị. Hai phương thức PTY được hiển thị cùng nhau khi một trong hai phương thức PTY được định cấu hình vì chúng tạo thành một khả năng shell tương tác, nhưng các lệnh gọi vẫn sử dụng tập lệnh FIFO chung.</p>
+<p><code>sandbox.calls</code> chứa các ảnh chụp nhanh <code>SandboxCall</code> tách rời với <code>call_index</code>, <code>method</code>, vị trí <code>args</code> và chỉ đọc <code>kwargs</code>. Kết quả tĩnh cũng được chụp nhanh khi tập lệnh được tạo. giá trị <code>io.BytesIO</code> và <code>io.StringIO</code> được hỗ trợ; sử dụng phiên Sandbox tùy chỉnh cho các đối tượng phát trực tiếp khác hoặc hành vi vòng đời.</p>
+<table>
+<thead>
+<tr>
+<th>Lỗi</th>
+<th>Trường có cấu trúc</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InvalidSandboxStep</code></td>
+<td><code>reason</code>, <code>input_index</code>, <code>method</code></td>
+<td>Một bước không đúng định dạng hoặc đặt tên cho một phương thức không được hỗ trợ</td>
+</tr>
+<tr>
+<td><code>UnexpectedSandboxCall</code></td>
+<td><code>call</code>, <code>call_index</code>, <code>actual_method</code>, <code>expected_method</code>, <code>remaining_steps</code></td>
+<td>Quy trình làm việc được gọi sai phương thức hoặc tiếp tục sau khi tập lệnh kết thúc</td>
+</tr>
+<tr>
+<td><code>SandboxCallMatcherError</code></td>
+<td><code>call</code>, <code>call_index</code>, <code>method</code></td>
+<td>Một công cụ so khớp bước đã được trả về <code>False</code></td>
+</tr>
+<tr>
+<td><code>UnconsumedSandboxSteps</code></td>
+<td><code>remaining_steps</code>, <code>pending_methods</code></td>
+<td>Quy trình công việc đã kết thúc trước khi sử dụng từng bước</td>
+</tr>
+</tbody>
+</table>
+<p>Đối tượng được trả về chính là phiên đó. Chuyển trực tiếp tới <code>RunConfig(sandbox={"session": sandbox})</code>; không có thuộc tính bao bọc <code>.session</code>.</p>
+<h2 id="realtime-recipes">Công thức nấu ăn thời gian thực</h2>
+<h3 id="test-a-realtime-session">Kiểm tra phiên thời gian thực</h3>
+<p><code>ScriptedRealtimeModel</code> triển khai ranh giới <code>RealtimeModel</code> được chuẩn hóa của SDK Python. Mỗi <code>RealtimeStep</code> khớp với một <code>RealtimeModelSendEvent</code> gửi đi và sau đó phát ra các đối tượng <code>RealtimeModelEvent</code> gửi đến được chuẩn hóa hoặc gây ra lỗi được chèn.</p>
+<div class="language-python highlight"><pre><code>import pytest
+
+from agents.realtime import (
+    RealtimeAgent,
+    RealtimeModelOutputTextDeltaEvent,
+    RealtimeModelSendUserInput,
+    RealtimeRawModelEvent,
+    RealtimeRunner,
+)
+from agents.realtime.testing import RealtimeStep, ScriptedRealtimeModel
+
+
+@pytest.mark.asyncio
+async def test_realtime_message() -&gt; None:
+    reply = RealtimeModelOutputTextDeltaEvent(
+        item_id="item_1",
+        delta="Hello!",
+        response_id="response_1",
+    )
+    model = ScriptedRealtimeModel(
+        [
+            RealtimeStep(
+                expect=RealtimeModelSendUserInput(user_input="Hello"),
+                emit=[reply],
+            )
+        ]
+    )
+    runner = RealtimeRunner(
+        RealtimeAgent(name="Assistant"),
+        model=model,
+        config={"tracing_disabled": True},
+    )
+
+    observed_reply = False
+    async with await runner.run() as session:
+        await session.send_message("Hello")
+        async for event in session:
+            if isinstance(event, RealtimeRawModelEvent) and event.data == reply:
+                observed_reply = True
+                break
+
+    assert observed_reply
+    assert model.sent_events == (RealtimeModelSendUserInput(user_input="Hello"),)
+    assert model.closed is True
+    model.assert_complete()
+</code></pre></div>
+<p>Kỳ vọng có thể là một giá trị sự kiện chính xác, một lớp sự kiện được khớp với <code>isinstance</code> hoặc một lệnh gọi có thể nhận được sự kiện gửi đi và trả về <code>True</code> cho một kết quả trùng khớp. Chế độ nghiêm ngặt được bật theo mặc định. Với <code>strict=False</code>, các sự kiện gửi đi không liên quan sẽ được ghi lại nhưng không tiêu tốn một bước đang chờ xử lý; điều này hữu ích khi một phiên phát ra các sự kiện ngẫu nhiên nằm ngoài hành vi đang được thử nghiệm.</p>
+<p>Sử dụng <code>connect_events</code> để phát ra các sự kiện gửi đến trong khi kết nối. Sử dụng <code>connect_error</code> hoặc <code>close_error</code> cho các lỗi trong vòng đời và sử dụng <code>RealtimeStep(error=...)</code> cho một lỗi liên quan đến một lần gửi trùng khớp. Một bước không thể xác định cả <code>emit</code> và <code>error</code>.</p>
+<h3 id="test-a-realtime-tool-workflow">Kiểm tra quy trình làm việc của công cụ Thời gian thực</h3>
+<p>Đính kèm công cụ chức năng thực vào <code>RealtimeAgent</code>, phát ra lệnh gọi công cụ chuẩn hóa và mong SDK gửi đầu ra công cụ qua ranh giới mô hình. Việc đặt <code>async_tool_calls</code> thành <code>False</code> làm cho ví dụ nhỏ này hoàn chỉnh trong quá trình kết nối mà không cần máy chờ dành riêng cho thử nghiệm.</p>
+<div class="language-python highlight"><pre><code>import pytest
+
+from agents.decorators import tool
+from agents.realtime import (
+    RealtimeAgent,
+    RealtimeModelSendToolOutput,
+    RealtimeModelToolCallEvent,
+    RealtimeRunner,
+)
+from agents.realtime.testing import RealtimeStep, ScriptedRealtimeModel
+
+
+@tool
+def lookup_order(order_id: str) -&gt; str:
+    """Look up an order by ID."""
+    return f"Order {order_id} has shipped."
+
+
+@pytest.mark.asyncio
+async def test_realtime_tool_workflow() -&gt; None:
+    tool_call = RealtimeModelToolCallEvent(
+        name="lookup_order",
+        call_id="call_1",
+        arguments='{"order_id":"order_123"}',
+    )
+
+    def matches_tool_output(event) -&gt; bool:
+        return (
+            isinstance(event, RealtimeModelSendToolOutput)
+            and event.tool_call.call_id == "call_1"
+            and event.output == "Order order_123 has shipped."
+        )
+
+    model = ScriptedRealtimeModel(
+        [RealtimeStep(expect=matches_tool_output)],
+        connect_events=[tool_call],
+    )
+    agent = RealtimeAgent(
+        name="Order assistant",
+        tools=[lookup_order],
+    )
+    runner = RealtimeRunner(
+        agent,
+        model=model,
+        config={"async_tool_calls": False, "tracing_disabled": True},
+    )
+
+    async with await runner.run():
+        pass
+
+    model.assert_complete()
+</code></pre></div>
+<p>Điều này thực hiện việc tra cứu công cụ Thời gian thực thực, xác thực đối số, thực thi và định tuyến đầu ra. Nó không chứng minh được rằng mô hình thực sẽ chọn công cụ này.</p>
+<h3 id="inspect-realtime-calls-and-lifecycle">Kiểm tra cuộc gọi và vòng đời thời gian thực</h3>
+<table>
+<thead>
+<tr>
+<th>Thành viên</th>
+<th>Chứa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>connect_calls</code></td>
+<td>Ảnh chụp nhanh kết nối tách rời, không có thông tin xác thực</td>
+</tr>
+<tr>
+<td><code>sent_events</code></td>
+<td>Ảnh chụp nhanh sự kiện gửi đi được tách riêng theo thứ tự gọi</td>
+</tr>
+<tr>
+<td><code>remaining_steps</code></td>
+<td>Số lần gửi đi dự kiến còn lại</td>
+</tr>
+<tr>
+<td><code>listeners</code></td>
+<td>Đối tượng người nghe hiện đã đăng ký</td>
+</tr>
+<tr>
+<td><code>connected</code>, <code>closed</code>, <code>close_calls</code></td>
+<td>Trạng thái vòng đời trong bộ nhớ hiện tại</td>
+</tr>
+</tbody>
+</table>
+<p>Lịch sử kết nối chỉ ghi lại liệu các trường tiêu đề hoặc khóa API có được cung cấp hay không; nó không bao giờ lưu trữ giá trị của chúng. Ảnh chụp nhanh URL sẽ xóa thông tin người dùng, tham số truy vấn và đoạn. Cài đặt và dữ liệu sự kiện có thể thay đổi sẽ được tách riêng, trong khi các đối tượng SDK trực tiếp như công cụ, bản chuyển giao và trình theo dõi phát lại sẽ giữ nguyên danh tính.</p>
+<p>Kết thúc bằng <code>model.assert_complete()</code> và để trình quản lý bối cảnh không đồng bộ <code>RealtimeSession</code> đóng mô hình. Tiện ích Python cố tình không cung cấp những lời hứa kỳ vọng đang chờ xử lý, thời gian chờ ngầm định hoặc trình trợ giúp <code>assert_closed()</code> riêng biệt.</p>
+<table>
+<thead>
+<tr>
+<th>Lỗi</th>
+<th>Trường có cấu trúc</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UnexpectedRealtimeSend</code></td>
+<td><code>actual</code>, <code>expected</code></td>
+<td>Lệnh gửi đi nghiêm ngặt không khớp với bước tiếp theo hoặc không còn bước nào</td>
+</tr>
+<tr>
+<td><code>UnconsumedRealtimeSteps</code></td>
+<td><code>remaining_steps</code></td>
+<td>Phiên kết thúc trước khi sử dụng mọi lần gửi dự kiến</td>
+</tr>
+<tr>
+<td><code>RealtimeScriptError</code></td>
+<td>không có</td>
+<td>Tập lệnh đã được sử dụng ở trạng thái vòng đời không hợp lệ, chẳng hạn như gửi khi bị ngắt kết nối</td>
+</tr>
+</tbody>
+</table>
+<h2 id="voice-pipeline-recipes">Công thức đường ống thoại</h2>
+<h3 id="test-a-voice-pipeline">Kiểm tra đường dẫn thoại</h3>
+<p>Kết hợp các mô hình STT và TTS theo tập lệnh với <code>SingleAgentVoiceWorkflow</code> và một Agent được hỗ trợ bởi <code>ScriptedModel</code> để kiểm tra toàn bộ quá trình chuyển giọng nói thành văn bản -&gt; Agent -&gt; quy trình chuyển văn bản sang giọng nói mà không cần nhà cung cấp yêu cầu.</p>
+<div class="language-python highlight"><pre><code>import numpy as np
+import pytest
+
+from agents import Agent
+from agents.testing import ScriptedModel, assistant_message
+from agents.voice import AudioInput, SingleAgentVoiceWorkflow, VoicePipeline
+from agents.voice.testing import (
+    ScriptedSTTModel,
+    ScriptedTTSModel,
+    TTSResult,
+    pcm16_samples,
+)
+
+
+@pytest.mark.asyncio
+async def test_voice_pipeline() -&gt; None:
+    model = ScriptedModel([[assistant_message("Hello there.")]])
+    stt = ScriptedSTTModel("hello")
+    pcm = pcm16_samples([0, 100, -100, 0])
+    tts = ScriptedTTSModel([TTSResult([pcm])])
+    pipeline = VoicePipeline(
+        workflow=SingleAgentVoiceWorkflow(Agent(name="Voice assistant", model=model)),
+        stt_model=stt,
+        tts_model=tts,
+        config={"tracing_disabled": True, "tts_settings": {"buffer_size": 1}},
+    )
+
+    result = await pipeline.run(AudioInput(np.zeros(2, dtype=np.int16)))
+    events = [event async for event in result.stream()]
+
+    assert events
+    assert [call.text for call in tts.calls] == ["Hello there."]
+    stt.assert_complete()
+    tts.assert_complete()
+    model.assert_complete()
+</code></pre></div>
+<p>Thay vào đó, hãy sử dụng <code>ScriptedVoiceWorkflow</code> khi vòng đời STT/TTS của quy trình đang được thử nghiệm nhưng việc điều phối Agent thì không:</p>
+<div class="language-python highlight"><pre><code>from agents.voice.testing import ScriptedVoiceWorkflow
+
+
+workflow = ScriptedVoiceWorkflow(
+    turns=["Hello there."],
+    start="Welcome.",
+)
+</code></pre></div>
+<p>Bước <code>start</code> được sử dụng bởi <code>on_start()</code>. <code>VoicePipeline</code> gọi <code>on_start()</code> chỉ dành cho <code>StreamedAudioInput</code>; lần chạy <code>AudioInput</code> tĩnh không tiêu tốn <code>start</code>. Mỗi lượt thông thường ghi lại bản phiên âm của nó và sử dụng một kết quả được định cấu hình. Một chuỗi là một đoạn; một chuỗi các chuỗi kiểm soát ranh giới phân đoạn trước khi phân tách văn bản và TTS.</p>
+<h3 id="test-streamed-transcription">Kiểm tra phiên âm trực tuyến</h3>
+<p><code>ScriptedSTTModel</code> chấp nhận <code>transcriptions</code> tĩnh và phát trực tuyến theo kịch bản độc lập <code>sessions</code>. Phiên có thể là <code>ScriptedTranscriptionSession</code>, một chuỗi phiên mã, một ngoại lệ hoặc một chuỗi:</p>
+<div class="language-python highlight"><pre><code>from agents.voice.testing import ScriptedSTTModel, ScriptedTranscriptionSession
+
+
+session = ScriptedTranscriptionSession(["first turn", "second turn"])
+stt = ScriptedSTTModel(sessions=[session])
+</code></pre></div>
+<p>Việc đóng <code>ScriptedTranscriptionSession</code> dừng việc lặp lại và để lại các lượt bị bỏ qua cho <code>assert_complete()</code> để báo cáo. <code>ScriptedTTSModel</code> tương tự tiêu thụ một <code>TTSResult</code>, chuỗi byte hoặc ngoại lệ cho mỗi lệnh gọi.</p>
+<h3 id="inspect-voice-calls">Kiểm tra cuộc gọi thoại</h3>
+<table>
+<thead>
+<tr>
+<th>thành phần</th>
+<th>Lịch sử được ghi lại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ScriptedSTTModel</code></td>
+<td><code>calls</code>, <code>session_calls</code> và danh tính <code>created_sessions</code> trực tiếp</td>
+</tr>
+<tr>
+<td><code>ScriptedTTSModel</code></td>
+<td><code>calls</code> chứa văn bản và cài đặt tách rời</td>
+</tr>
+<tr>
+<td><code>ScriptedVoiceWorkflow</code></td>
+<td><code>transcriptions</code> theo thứ tự lần lượt</td>
+</tr>
+</tbody>
+</table>
+<p>Bộ đệm âm thanh tĩnh và cài đặt có thể thay đổi được chụp nhanh tại thời điểm gọi. <code>StreamedAudioInput</code> và các đối tượng phiên phiên âm được tạo sẽ giữ nguyên danh tính trực tiếp của chúng vì quy trình tiếp tục sử dụng chúng.</p>
+<table>
+<thead>
+<tr>
+<th>Lỗi</th>
+<th>Trường có cấu trúc</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UnexpectedVoiceCall</code></td>
+<td><code>operation</code></td>
+<td>Phiên âm tĩnh, phiên truyền trực tuyến, cuộc gọi TTS, bắt đầu quy trình công việc hoặc lượt quy trình công việc không có bước được định cấu hình</td>
+</tr>
+<tr>
+<td><code>UnconsumedVoiceSteps</code></td>
+<td><code>remaining_steps</code></td>
+<td>Vẫn còn một hoặc nhiều bước Thoại được định cấu hình</td>
+</tr>
+</tbody>
+</table>
+<p>Gọi <code>assert_complete()</code> trên mọi thành phần Giọng nói theo tập lệnh mà bài kiểm tra định cấu hình. <code>ScriptedSTTModel.assert_complete()</code> cũng kiểm tra lượt trong các phiên chép lời mà nó đã tạo.</p>
+<h2 id="choose-the-correct-boundary">Chọn ranh giới đúng</h2>
+<p>Sử dụng <code>ScriptedModel</code> khi thử nghiệm cần thực hiện vòng lặp chạy SDK, công cụ, chuyển giao, rào cản, phiên, thử lại hoặc phát trực tuyến chuẩn hóa mà không phụ thuộc vào nhà cung cấp mô hình.</p>
+<p>Sử dụng <code>scripted_sandbox_session()</code> với <code>ScriptedModel</code> khi bài kiểm tra cần thực hiện các khả năng và điều phối <code>SandboxAgent</code> mà không cần khởi động nhà cung cấp sandbox. Duy trì việc tạo nhà cung cấp, thực thi quy trình, độ trung thực của hệ thống tệp, tính bền bỉ, giới hạn tài nguyên và kiểm tra cách ly trong các thử nghiệm tích hợp đối với nhà cung cấp sandbox thực.</p>
+<p>Sử dụng <code>ScriptedRealtimeModel</code> khi bài kiểm tra cần thực hiện hành vi <code>RealtimeSession</code> hoặc công cụ <code>RealtimeAgent</code> và điều phối chuyển giao mà không cần mở kết nối WebSocket. Giữ nguyên các sự kiện máy khách/máy chủ Thời gian thực, xác thực, khôi phục mạng và hành vi truyền tải âm thanh trên truyền tải thực hoặc trong môi trường tích hợp. Các phiên API thời gian thực giữ cho kết nối luôn mở trong khi máy khách gửi đầu vào và nhận các sự kiện, do đó, các mối quan tâm về mạng và giao thức đó nằm dưới ranh giới mô hình chuẩn hóa. Xem <a href="https://developers.openai.com/api/docs/guides/realtime">Hướng dẫn API thời gian thực OpenAI</a> để biết kiến ​​trúc kết nối sản xuất.</p>
+<p>Sử dụng các thành phần Kiểm tra giọng nói khi quá trình kiểm tra cần thực hiện thứ tự STT/TTS, dọn dẹp bản ghi theo luồng, phân phối đoạn quy trình công việc hoặc hoàn thành việc cấu thành quy trình thoại mà không có nhà cung cấp giọng nói. Sử dụng mô hình âm thanh thực và âm thanh đại diện khi chất lượng phiên âm, giọng nói được tạo, khả năng tương thích mã hóa, độ trễ hoặc khả năng phát lại là chủ đề của thử nghiệm.</p>
+<p>Không sử dụng các tiện ích này để kiểm tra tuần tự hóa yêu cầu Responses API hoặc Chat Completions, tiêu đề xác thực, mặc định của nhà cung cấp, tải trọng HTTP, khối luồng của nhà cung cấp, khung dây thời gian thực hoặc hành vi vòng đời dành riêng cho nhà cung cấp. Giữ lại bộ điều hợp thực và thay thế hoặc kiểm soát ranh giới mạng của nó cho các thử nghiệm đó. Với các thử nghiệm bộ chuyển đổi <code>openai</code> v3, OpenAI nên sử dụng các loại yêu cầu, phản hồi, vận chuyển và ngoại lệ <code>httpx2</code>; di sản <code>httpx</code> không phải là phần phụ thuộc cốt lõi của Agents SDK.</p>
+<h2 id="final-checklist">Danh sách kiểm tra cuối cùng</h2>
+<ul>
+<li>Chỉ các tương tác tập lệnh thuộc sở hữu của mô hình chuẩn hóa, phiên Sandbox, mô hình Thời gian thực hoặc ranh giới đường dẫn thoại.</li>
+<li>Xác nhận các trường yêu cầu công khai hoặc cuộc gọi quan trọng thay vì trạng thái chạy riêng tư.</li>
+<li>Ưu tiên các bước phản hồi cố định; chỉ sử dụng phản hồi cho hành vi phụ thuộc vào yêu cầu.</li>
+<li>Thích phát trực tuyến mô hình tự động; chỉ sử dụng các luồng chính xác khi hành vi ở cấp sự kiện có vấn đề.</li>
+<li>Kết thúc mỗi thử nghiệm thành phần theo tập lệnh bằng phương thức <code>assert_complete()</code> của nó.</li>
+<li>Sử dụng trình quản lý bối cảnh không đồng bộ để dọn dẹp vòng đời Thời gian thực và Sandbox khi thử nghiệm xung quanh sở hữu vòng đời đó.</li>
+<li>Xác nhận các trường lỗi có cấu trúc thay vì phân tích cú pháp các thông báo mà con người có thể đọc được.</li>
+<li>Tiếp tục kiểm tra dây của nhà cung cấp trên các bộ điều hợp thực với việc truyền tải mạng được kiểm soát.</li>
+</ul>
+<h2 id="scope-and-current-limitations">Phạm vi và giới hạn hiện tại</h2>
+<p>Các mô-đun thử nghiệm cố tình không cung cấp:</p>
+<ul>
+<li>Trình tạo tiện lợi cho mọi mục đầu ra của mô hình chuẩn hóa. Sử dụng <code>assistant_message()</code> và <code>function_call()</code> cho các trường hợp thông thường và chuyển trực tiếp các mục được chuẩn hóa khác.</li>
+<li>Trình mô phỏng giao thức nhà cung cấp. Các luồng mô hình chính xác sử dụng các sự kiện SDK được chuẩn hóa thay vì các đoạn dây Responses API hoặc Chat Completions.</li>
+<li>Một máy chủ thời gian thực mô phỏng cấp cao. Các thử nghiệm khớp rõ ràng với các lần gửi đi được chuẩn hóa và phát ra các sự kiện gửi đến được chuẩn hóa theo yêu cầu của kịch bản.</li>
+<li>Sandbox không có thứ tự hoặc kỳ vọng thời gian thực. Cả hai tiện ích đều sử dụng các bước dự kiến ​​theo một trật tự chung.</li>
+<li>Các đối sánh, lịch thi đấu, thời gian chờ ngầm định dành riêng cho runner thử nghiệm hoặc sự cố tự động.</li>
+<li>Đặt lại API. <code>ScriptedModel</code> hỗ trợ <code>enqueue()</code> và <code>extend()</code> cho tập lệnh tăng dần nhưng tạo thành phần tập lệnh mới cho kịch bản độc lập.</li>
+</ul>
+<p>Sử dụng cách triển khai tùy chỉnh của giao diện công cộng tương ứng khi thử nghiệm yêu cầu các luồng không đúng định dạng, tạm dừng hoặc đồng thời có kiểm soát, hủy chính xác hoặc ranh giới vòng đời mà các tiện ích theo tập lệnh không thể duy trì. Ghi lại ranh giới chuyên ngành đó trong bài kiểm tra.</p>
+<h2 id="api-reference">Tham chiếu API</h2>
+<ul>
+<li><a href="../ref/testing/"><code>agents.testing</code></a></li>
+<li><a href="../ref/realtime/testing/"><code>agents.realtime.testing</code></a></li>
+<li><a href="../ref/voice/testing/"><code>agents.voice.testing</code></a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/testing/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/testing/">Bản nguồn đã dùng</a> · <a href="../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../tracing/"><small>← Trang trước</small>Theo dõi một lần chạy</a><a href="../visualization/"><small>Trang tiếp →</small>Sơ đồ agent</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

@@ -1,0 +1,3544 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API kết quả · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Với đầu ra có cấu trúc, đọc đối tượng kết quả rồi lấy trường cần hiển thị. Không cần tách chuỗi từ toàn bộ nội dung hội thoại.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../tai-lieu/">Tài liệu</a> / <a href="../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent · 68 / 135</p><h1 id="results">API kết quả</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../muc-luc/#extensions">Extensions</a><a href="../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Với đầu ra có cấu trúc, đọc đối tượng kết quả rồi lấy trường cần hiển thị. Không cần tách chuỗi từ toàn bộ nội dung hội thoại.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.result"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.result.AgentToolInvocation" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">AgentToolInvocation</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Siêu dữ liệu bất biến về lệnh gọi công cụ agent lồng nhau.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/result.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass(frozen=True)
+class AgentToolInvocation:
+    """Immutable metadata about a nested agent-tool invocation."""
+
+    tool_name: str
+    """The nested tool name exposed to the model."""
+
+    tool_call_id: str
+    """The tool call ID for the nested invocation."""
+
+    tool_arguments: str
+    """The raw JSON arguments for the nested invocation."""
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.AgentToolInvocation.tool_name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_name</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_name: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tên công cụ lồng nhau được hiển thị cho mô hình.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.AgentToolInvocation.tool_call_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_call_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_call_id: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>ID cuộc gọi công cụ cho lệnh gọi lồng nhau.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.AgentToolInvocation.tool_arguments" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_arguments</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_arguments: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Các đối số JSON thô cho lệnh gọi lồng nhau.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.result.RunResultBase" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RunResultBase</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>ABC</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/result.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RunResultBase(abc.ABC):
+    input: str | list[TResponseInputItem]
+    """The original input items i.e. the items before run() was called. This may be a mutated
+    version of the input, if there are handoff input filters that mutate the input.
+    """
+
+    new_items: list[RunItem]
+    """The new items generated during the agent run. These include things like new messages, tool
+    calls and their outputs, etc.
+    """
+
+    raw_responses: list[ModelResponse]
+    """The raw LLM responses generated by the model during the agent run."""
+
+    final_output: Any
+    """The output of the last agent."""
+
+    input_guardrail_results: list[InputGuardrailResult]
+    """Guardrail results for the input messages."""
+
+    output_guardrail_results: list[OutputGuardrailResult]
+    """Guardrail results for the final output of the agent."""
+
+    tool_input_guardrail_results: list[ToolInputGuardrailResult]
+    """Tool input guardrail results from all tools executed during the run."""
+
+    tool_output_guardrail_results: list[ToolOutputGuardrailResult]
+    """Tool output guardrail results from all tools executed during the run."""
+
+    context_wrapper: RunContextWrapper[Any]
+    """The context wrapper for the agent run."""
+
+    _trace_state: TraceState | None = field(default=None, init=False, repr=False)
+    """Serialized trace metadata captured during the run."""
+    _replay_from_model_input_items: bool = field(default=False, init=False, repr=False)
+    """Whether replay helpers should prefer `_model_input_items` over `new_items`.
+
+    This is only set when the runner preserved extra session history items that should not be
+    replayed into the next local run, such as nested handoff history or filtered handoff input.
+    """
+    _nested_history_owned_session_item_refs: list[NestedHistoryOwnedItemRef] = field(
+        default_factory=list,
+        init=False,
+        repr=False,
+    )
+    """Session item occurrences already represented verbatim in SDK-default nested history."""
+    _sandbox_resume_state: dict[str, object] | None = field(default=None, init=False, repr=False)
+    """Serialized sandbox session state captured during the run."""
+    _sandbox_session: BaseSandboxSession | None = field(default=None, init=False, repr=False)
+    """Live sandbox session attached to this run result when sandbox execution is enabled."""
+    _starting_agent_for_state: Agent[Any] | None = field(default=None, init=False, repr=False)
+    """Root agent graph used when converting the result back into RunState."""
+    _generated_prompt_cache_key: str | None = field(default=None, init=False, repr=False)
+    """SDK-generated prompt cache key captured during the run."""
+    _pending_input_for_state: list[TResponseInputItem] = field(
+        default_factory=list, init=False, repr=False
+    )
+    """Pending input preserved when a non-streaming result is converted back to RunState."""
+    _pending_session_write: _PendingSessionWrite | None = field(
+        default=None, init=False, repr=False
+    )
+    """Held pending Session write preserved when a non-streaming result becomes a RunState."""
+    _current_step_for_state: Any = field(default=None, init=False, repr=False)
+    """Current step preserved when a non-streaming result is converted back to RunState."""
+
+    @classmethod
+    def __get_pydantic_core_schema__(
+        cls,
+        _source_type: Any,
+        _handler: GetCoreSchemaHandler,
+    ) -&gt; core_schema.CoreSchema:
+        # RunResult objects are runtime values; schema generation should treat them as instances
+        # instead of recursively traversing internal dataclass annotations.
+        return core_schema.is_instance_schema(cls)
+
+    @property
+    @abc.abstractmethod
+    def last_agent(self) -&gt; Agent[Any]:
+        """The last agent that was run."""
+
+    def release_agents(self, *, release_new_items: bool = True) -&gt; None:
+        """
+        Release strong references to agents held by this result. After calling this method,
+        accessing `item.agent` or `last_agent` may return `None` if the agent has been garbage
+        collected. Callers can use this when they are done inspecting the result and want to
+        eagerly drop any associated agent graph.
+        """
+        if release_new_items:
+            for item in self.new_items:
+                release = getattr(item, "release_agent", None)
+                if callable(release):
+                    release()
+        self._release_last_agent_reference()
+
+    def __del__(self) -&gt; None:
+        try:
+            # Fall back to releasing agents automatically in case the caller never invoked
+            # `release_agents()` explicitly so GC of the RunResult drops the last strong reference.
+            # We pass `release_new_items=False` so RunItems that the user intentionally keeps
+            # continue exposing their originating agent until that agent itself is collected.
+            self.release_agents(release_new_items=False)
+        except Exception:
+            # Avoid raising from __del__.
+            pass
+
+    @abc.abstractmethod
+    def _release_last_agent_reference(self) -&gt; None:
+        """Release stored agent reference specific to the concrete result type."""
+
+    def final_output_as(self, cls: type[T], raise_if_incorrect_type: bool = False) -&gt; T:
+        """A convenience method to cast the final output to a specific type. By default, the cast
+        is only for the typechecker. If you set `raise_if_incorrect_type` to True, we'll raise a
+        TypeError if the final output is not of the given type.
+
+        Args:
+            cls: The type to cast the final output to.
+            raise_if_incorrect_type: If True, we'll raise a TypeError if the final output is not of
+                the given type.
+
+        Returns:
+            The final output casted to the given type.
+        """
+        if raise_if_incorrect_type and not isinstance(self.final_output, cls):
+            raise TypeError(f"Final output is not of type {cls.__name__}")
+
+        return cast(T, self.final_output)
+
+    def to_input_list(
+        self,
+        *,
+        mode: ToInputListMode = "preserve_all",
+    ) -&gt; list[TResponseInputItem]:
+        """Create an input-item view of this run.
+
+        ``mode="preserve_all"`` keeps the historical behavior of converting ``new_items`` into a
+        full plain-item history. ``mode="normalized"`` prefers the canonical continuation input
+        when handoff filtering rewrote model history, while remaining identical for ordinary runs.
+        """
+        public_input = self.input
+        owned_item_refs = _reconciled_result_owned_item_refs(self, public_input)
+        original_items = ItemHelpers.input_to_new_input_list(public_input)
+        reasoning_item_id_policy = getattr(self, "_reasoning_item_id_policy", None)
+        replay_items = _input_items_for_result(
+            self,
+            mode=mode,
+            reasoning_item_id_policy=reasoning_item_id_policy,
+            public_input=public_input,
+            owned_item_refs=owned_item_refs,
+        )
+        return original_items + replay_items
+
+    @property
+    def agent_tool_invocation(self) -&gt; AgentToolInvocation | None:
+        """Immutable metadata for results produced by `Agent.as_tool()`.
+
+        Returns `None` for ordinary top-level runs.
+        """
+        from .tool_context import ToolContext
+
+        if not isinstance(self.context_wrapper, ToolContext):
+            return None
+
+        return AgentToolInvocation(
+            tool_name=self.context_wrapper.tool_name,
+            tool_call_id=self.context_wrapper.tool_call_id,
+            tool_arguments=self.context_wrapper.tool_arguments,
+        )
+
+    @property
+    def last_response_id(self) -&gt; str | None:
+        """Convenience method to get the response ID of the last model response."""
+        if not self.raw_responses:
+            return None
+
+        return self.raw_responses[-1].response_id
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultBase.input" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">đầu vào</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>input: str | list[TResponseInputItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Các mục đầu vào ban đầu, tức là các mục trước khi run() được gọi. Đây có thể là phiên bản bị thay đổi của đầu vào nếu có các bộ lọc đầu vào chuyển giao làm thay đổi đầu vào.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultBase.new_items" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">new_items</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>new_items: list[RunItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Các mục mới được tạo trong quá trình chạy agent. Chúng bao gồm những thứ như tin nhắn mới, lệnh gọi công cụ và kết quả đầu ra của chúng, v.v.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultBase.raw_responses" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">raw_responses</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raw_responses: list[ModelResponse]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Phản hồi LLM thô do mô hình tạo ra trong quá trình chạy agent.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultBase.final_output" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">final_output</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>final_output: Any
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đầu ra của agent cuối cùng.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultBase.input_guardrail_results" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">input_guardrail_results</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>input_guardrail_results: list[InputGuardrailResult]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kết quả quy tắc kiểm tra cho các tin nhắn đầu vào.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultBase.output_guardrail_results" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">output_guardrail_results</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>output_guardrail_results: list[OutputGuardrailResult]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kết quả quy tắc kiểm tra cho đầu ra cuối cùng của agent.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultBase.tool_input_guardrail_results" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_input_guardrail_results</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_input_guardrail_results: list[ToolInputGuardrailResult]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Quy tắc kiểm tra đầu vào công cụ là kết quả của tất cả các công cụ được thực hiện trong quá trình chạy.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultBase.tool_output_guardrail_results" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_output_guardrail_results</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_output_guardrail_results: list[
+    ToolOutputGuardrailResult
+]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Quy tắc kiểm tra bảo vệ đầu ra công cụ là kết quả của tất cả các công cụ được thực hiện trong quá trình chạy.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultBase.context_wrapper" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">context_wrapper</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>context_wrapper: RunContextWrapper[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trình bao bọc bối cảnh để chạy agent.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultBase.last_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">last_agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>last_agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đặc vụ cuối cùng đã được điều hành.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultBase.agent_tool_invocation" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent_tool_invocation</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent_tool_invocation: AgentToolInvocation | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Siêu dữ liệu không thể thay đổi đối với kết quả do <code>Agent.as_tool()</code> tạo ra.</p>
+<p>Trả về <code>None</code> cho các lần chạy cấp cao nhất thông thường.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultBase.last_response_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">last_response_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>last_response_id: str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Phương pháp thuận tiện để lấy ID phản hồi của phản hồi mô hình cuối cùng.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.result.RunResultBase.release_agents" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">release_agents</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>release_agents(*, release_new_items: bool = True) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đưa ra các tài liệu tham khảo mạnh mẽ về các agent được nắm giữ bởi kết quả này. Sau khi gọi phương thức này, việc truy cập <code>item.agent</code> hoặc <code>last_agent</code> có thể trả về <code>None</code> nếu agent đã được thu gom rác. Người gọi có thể sử dụng điều này khi họ kiểm tra xong kết quả và muốn bỏ bất kỳ biểu đồ agent liên quan nào.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/result.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def release_agents(self, *, release_new_items: bool = True) -&gt; None:
+    """
+    Release strong references to agents held by this result. After calling this method,
+    accessing `item.agent` or `last_agent` may return `None` if the agent has been garbage
+    collected. Callers can use this when they are done inspecting the result and want to
+    eagerly drop any associated agent graph.
+    """
+    if release_new_items:
+        for item in self.new_items:
+            release = getattr(item, "release_agent", None)
+            if callable(release):
+                release()
+    self._release_last_agent_reference()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.result.RunResultBase.final_output_as" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">final_output_as</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>final_output_as(
+    cls: type[T], raise_if_incorrect_type: bool = False
+) -&gt; T
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Một phương pháp thuận tiện để chuyển đầu ra cuối cùng sang một loại cụ thể. Theo mặc định, việc truyền chỉ dành cho bộ kiểm tra lỗi đánh máy. Nếu bạn đặt <code>raise_if_incorrect_type</code> thành True, chúng tôi sẽ đưa ra TypeError nếu kết quả đầu ra cuối cùng không thuộc loại đã cho.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>cls</code>
+            </td>
+            <td>
+                  <code>type[T]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Loại để truyền đầu ra cuối cùng tới.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>raise_if_incorrect_type</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu Đúng, chúng tôi sẽ đưa ra TypeError nếu đầu ra cuối cùng không thuộc loại đã cho.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>T</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đầu ra cuối cùng được chuyển sang loại đã cho.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/result.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def final_output_as(self, cls: type[T], raise_if_incorrect_type: bool = False) -&gt; T:
+    """A convenience method to cast the final output to a specific type. By default, the cast
+    is only for the typechecker. If you set `raise_if_incorrect_type` to True, we'll raise a
+    TypeError if the final output is not of the given type.
+
+    Args:
+        cls: The type to cast the final output to.
+        raise_if_incorrect_type: If True, we'll raise a TypeError if the final output is not of
+            the given type.
+
+    Returns:
+        The final output casted to the given type.
+    """
+    if raise_if_incorrect_type and not isinstance(self.final_output, cls):
+        raise TypeError(f"Final output is not of type {cls.__name__}")
+
+    return cast(T, self.final_output)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.result.RunResultBase.to_input_list" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_input_list</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_input_list(
+    *, mode: ToInputListMode = "preserve_all"
+) -&gt; list[TResponseInputItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo chế độ xem mục đầu vào của lần chạy này.</p>
+<p><code>mode="preserve_all"</code> giữ hành vi lịch sử chuyển đổi <code>new_items</code> thành lịch sử mục đơn giản đầy đủ. <code>mode="normalized"</code> ưu tiên đầu vào tiếp tục chuẩn khi bộ lọc chuyển giao viết lại lịch sử mô hình, trong khi vẫn giữ nguyên cho các lần chạy thông thường.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/result.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_input_list(
+    self,
+    *,
+    mode: ToInputListMode = "preserve_all",
+) -&gt; list[TResponseInputItem]:
+    """Create an input-item view of this run.
+
+    ``mode="preserve_all"`` keeps the historical behavior of converting ``new_items`` into a
+    full plain-item history. ``mode="normalized"`` prefers the canonical continuation input
+    when handoff filtering rewrote model history, while remaining identical for ordinary runs.
+    """
+    public_input = self.input
+    owned_item_refs = _reconciled_result_owned_item_refs(self, public_input)
+    original_items = ItemHelpers.input_to_new_input_list(public_input)
+    reasoning_item_id_policy = getattr(self, "_reasoning_item_id_policy", None)
+    replay_items = _input_items_for_result(
+        self,
+        mode=mode,
+        reasoning_item_id_policy=reasoning_item_id_policy,
+        public_input=public_input,
+        owned_item_refs=owned_item_refs,
+    )
+    return original_items + replay_items
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.result.RunResult" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RunResult</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.result.RunResultBase">RunResultBase</a></code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/result.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RunResult(RunResultBase):
+    _last_agent: Agent[Any]
+    _last_agent_ref: weakref.ReferenceType[Agent[Any]] | None = field(
+        init=False,
+        repr=False,
+        default=None,
+    )
+    _last_processed_response: ProcessedResponse | None = field(default=None, repr=False)
+    """The last processed model response. This is needed for resuming from interruptions."""
+    _tool_use_tracker_snapshot: dict[str, list[str]] = field(default_factory=dict, repr=False)
+    _current_turn_persisted_item_count: int = 0
+    """Number of items from new_items already persisted to session for the
+    current turn."""
+    _current_turn: int = 0
+    """The current turn number. This is preserved when converting to RunState."""
+    _model_input_items: list[RunItem] = field(default_factory=list, repr=False)
+    """Filtered items used to build model input when resuming runs."""
+    _original_input: str | list[TResponseInputItem] | None = field(default=None, repr=False)
+    """The original input for the current run segment.
+    This is updated when handoffs or resume logic replace the input history, and used by to_state()
+    to preserve the correct originalInput when serializing state."""
+    _conversation_id: str | None = field(default=None, repr=False)
+    """Conversation identifier for server-managed runs."""
+    _previous_response_id: str | None = field(default=None, repr=False)
+    """Response identifier returned by the server for the last turn."""
+    _auto_previous_response_id: bool = field(default=False, repr=False)
+    """Whether automatic previous response tracking was enabled."""
+    _reasoning_item_id_policy: Literal["preserve", "omit"] | None = field(
+        default=None, init=False, repr=False
+    )
+    """How reasoning IDs should be represented when converting to input history."""
+    max_turns: int | None = 10
+    """The maximum number of turns allowed for this run, or ``None`` for no limit."""
+    interruptions: list[ToolApprovalItem] = field(default_factory=list)
+    """Pending tool approval requests (interruptions) for this run."""
+
+    def __post_init__(self) -&gt; None:
+        self._last_agent_ref = weakref.ref(self._last_agent)
+
+    @property
+    def last_agent(self) -&gt; Agent[Any]:
+        """The last agent that was run."""
+        agent = cast("Agent[Any] | None", self.__dict__.get("_last_agent"))
+        if agent is not None:
+            return agent
+        if self._last_agent_ref:
+            agent = self._last_agent_ref()
+            if agent is not None:
+                return agent
+        raise AgentsException("Last agent reference is no longer available.")
+
+    def _release_last_agent_reference(self) -&gt; None:
+        agent = cast("Agent[Any] | None", self.__dict__.get("_last_agent"))
+        if agent is None:
+            return
+        self._last_agent_ref = weakref.ref(agent)
+        # Preserve dataclass field so repr/asdict continue to succeed.
+        self.__dict__["_last_agent"] = None
+
+    def to_state(self) -&gt; RunState[Any]:
+        """Create a RunState from this result to resume execution.
+
+        This is useful when the run was interrupted (e.g., for tool approval). You can
+        approve or reject the tool calls on the returned state, then pass it back to
+        `Runner.run()` to continue execution.
+
+        Returns:
+            A RunState that can be used to resume the run.
+
+        Example:
+            ```python
+            # Run agent until it needs approval
+            result = await Runner.run(agent, "Use the delete_file tool")
+
+            if result.interruptions:
+                # Approve the tool call
+                state = result.to_state()
+                state.approve(result.interruptions[0])
+
+                # Resume the run
+                result = await Runner.run(agent, state)
+            ```
+        """
+        # Create a RunState from the current result
+        original_input_for_state = getattr(self, "_original_input", None)
+        state = RunState(
+            context=self.context_wrapper._copy_for_run_state(),
+            original_input=original_input_for_state
+            if original_input_for_state is not None
+            else self.input,
+            starting_agent=_starting_agent_for_state(self),
+            max_turns=self.max_turns,
+        )
+
+        state = _populate_state_from_result(
+            state,
+            self,
+            current_turn=self._current_turn,
+            last_processed_response=self._last_processed_response,
+            current_turn_persisted_item_count=self._current_turn_persisted_item_count,
+            tool_use_tracker_snapshot=self._tool_use_tracker_snapshot,
+            conversation_id=self._conversation_id,
+            previous_response_id=self._previous_response_id,
+            auto_previous_response_id=self._auto_previous_response_id,
+        )
+        _copy_pending_nested_agent_tool_states(state, self)
+        return state
+
+    def __str__(self) -&gt; str:
+        return pretty_print_result(self)
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResult.max_turns" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">max_turns</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>max_turns: int | None = 10
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Số lượt tối đa được phép cho lần chạy này hoặc <code>None</code> không giới hạn.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResult.interruptions" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">sự gián đoạn</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>interruptions: list[ToolApprovalItem] = field(
+    default_factory=list
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đang chờ yêu cầu phê duyệt công cụ (gián đoạn) cho lần chạy này.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResult.last_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">last_agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>last_agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đặc vụ cuối cùng đã được điều hành.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResult.input" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">đầu vào</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>input: str | list[TResponseInputItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Các mục đầu vào ban đầu, tức là các mục trước khi run() được gọi. Đây có thể là phiên bản bị thay đổi của đầu vào nếu có các bộ lọc đầu vào chuyển giao làm thay đổi đầu vào.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResult.new_items" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">new_items</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>new_items: list[RunItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Các mục mới được tạo trong quá trình chạy agent. Chúng bao gồm những thứ như tin nhắn mới, lệnh gọi công cụ và kết quả đầu ra của chúng, v.v.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResult.raw_responses" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">raw_responses</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raw_responses: list[ModelResponse]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Phản hồi LLM thô do mô hình tạo ra trong quá trình chạy agent.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResult.final_output" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">final_output</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>final_output: Any
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đầu ra của agent cuối cùng.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResult.input_guardrail_results" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">input_guardrail_results</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>input_guardrail_results: list[InputGuardrailResult]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kết quả quy tắc kiểm tra cho các tin nhắn đầu vào.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResult.output_guardrail_results" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">output_guardrail_results</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>output_guardrail_results: list[OutputGuardrailResult]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kết quả quy tắc kiểm tra cho đầu ra cuối cùng của agent.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResult.tool_input_guardrail_results" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_input_guardrail_results</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_input_guardrail_results: list[ToolInputGuardrailResult]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Quy tắc kiểm tra đầu vào công cụ là kết quả của tất cả các công cụ được thực hiện trong quá trình chạy.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResult.tool_output_guardrail_results" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_output_guardrail_results</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_output_guardrail_results: list[
+    ToolOutputGuardrailResult
+]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Quy tắc kiểm tra bảo vệ đầu ra công cụ là kết quả của tất cả các công cụ được thực hiện trong quá trình chạy.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResult.context_wrapper" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">context_wrapper</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>context_wrapper: RunContextWrapper[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trình bao bọc bối cảnh để chạy agent.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResult.agent_tool_invocation" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent_tool_invocation</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent_tool_invocation: AgentToolInvocation | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Siêu dữ liệu không thể thay đổi đối với kết quả do <code>Agent.as_tool()</code> tạo ra.</p>
+<p>Trả về <code>None</code> cho các lần chạy cấp cao nhất thông thường.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResult.last_response_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">last_response_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>last_response_id: str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Phương pháp thuận tiện để lấy ID phản hồi của phản hồi mô hình cuối cùng.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.result.RunResult.to_state" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_state</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_state() -&gt; RunState[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo RunState từ kết quả này để tiếp tục thực thi.</p>
+<p>Điều này rất hữu ích khi quá trình chạy bị gián đoạn (ví dụ: để phê duyệt công cụ). Bạn có thể phê duyệt hoặc từ chối các lệnh gọi công cụ ở trạng thái được trả về, sau đó chuyển nó trở lại <code>Runner.run()</code> để tiếp tục thực thi.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../run_state/#agents.run_state.RunState">RunState</a>[<span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Một RunState có thể được sử dụng để tiếp tục quá trình chạy.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="example" open>
+  <summary>Ví dụ</summary>
+  <div class="language-python highlight"><pre><code># Run agent until it needs approval
+result = await Runner.run(agent, "Use the delete_file tool")
+
+if result.interruptions:
+    # Approve the tool call
+    state = result.to_state()
+    state.approve(result.interruptions[0])
+
+    # Resume the run
+    result = await Runner.run(agent, state)
+</code></pre></div>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/result.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_state(self) -&gt; RunState[Any]:
+    """Create a RunState from this result to resume execution.
+
+    This is useful when the run was interrupted (e.g., for tool approval). You can
+    approve or reject the tool calls on the returned state, then pass it back to
+    `Runner.run()` to continue execution.
+
+    Returns:
+        A RunState that can be used to resume the run.
+
+    Example:
+        ```python
+        # Run agent until it needs approval
+        result = await Runner.run(agent, "Use the delete_file tool")
+
+        if result.interruptions:
+            # Approve the tool call
+            state = result.to_state()
+            state.approve(result.interruptions[0])
+
+            # Resume the run
+            result = await Runner.run(agent, state)
+        ```
+    """
+    # Create a RunState from the current result
+    original_input_for_state = getattr(self, "_original_input", None)
+    state = RunState(
+        context=self.context_wrapper._copy_for_run_state(),
+        original_input=original_input_for_state
+        if original_input_for_state is not None
+        else self.input,
+        starting_agent=_starting_agent_for_state(self),
+        max_turns=self.max_turns,
+    )
+
+    state = _populate_state_from_result(
+        state,
+        self,
+        current_turn=self._current_turn,
+        last_processed_response=self._last_processed_response,
+        current_turn_persisted_item_count=self._current_turn_persisted_item_count,
+        tool_use_tracker_snapshot=self._tool_use_tracker_snapshot,
+        conversation_id=self._conversation_id,
+        previous_response_id=self._previous_response_id,
+        auto_previous_response_id=self._auto_previous_response_id,
+    )
+    _copy_pending_nested_agent_tool_states(state, self)
+    return state
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.result.RunResult.release_agents" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">release_agents</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>release_agents(*, release_new_items: bool = True) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đưa ra các tài liệu tham khảo mạnh mẽ về các agent được nắm giữ bởi kết quả này. Sau khi gọi phương thức này, việc truy cập <code>item.agent</code> hoặc <code>last_agent</code> có thể trả về <code>None</code> nếu agent đã được thu gom rác. Người gọi có thể sử dụng điều này khi họ kiểm tra xong kết quả và muốn bỏ bất kỳ biểu đồ agent liên quan nào.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/result.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def release_agents(self, *, release_new_items: bool = True) -&gt; None:
+    """
+    Release strong references to agents held by this result. After calling this method,
+    accessing `item.agent` or `last_agent` may return `None` if the agent has been garbage
+    collected. Callers can use this when they are done inspecting the result and want to
+    eagerly drop any associated agent graph.
+    """
+    if release_new_items:
+        for item in self.new_items:
+            release = getattr(item, "release_agent", None)
+            if callable(release):
+                release()
+    self._release_last_agent_reference()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.result.RunResult.final_output_as" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">final_output_as</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>final_output_as(
+    cls: type[T], raise_if_incorrect_type: bool = False
+) -&gt; T
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Một phương pháp thuận tiện để chuyển đầu ra cuối cùng sang một loại cụ thể. Theo mặc định, việc truyền chỉ dành cho bộ kiểm tra lỗi đánh máy. Nếu bạn đặt <code>raise_if_incorrect_type</code> thành True, chúng tôi sẽ đưa ra TypeError nếu kết quả đầu ra cuối cùng không thuộc loại đã cho.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>cls</code>
+            </td>
+            <td>
+                  <code>type[T]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Loại để truyền đầu ra cuối cùng tới.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>raise_if_incorrect_type</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu Đúng, chúng tôi sẽ đưa ra TypeError nếu đầu ra cuối cùng không thuộc loại đã cho.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>T</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đầu ra cuối cùng được chuyển sang loại đã cho.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/result.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def final_output_as(self, cls: type[T], raise_if_incorrect_type: bool = False) -&gt; T:
+    """A convenience method to cast the final output to a specific type. By default, the cast
+    is only for the typechecker. If you set `raise_if_incorrect_type` to True, we'll raise a
+    TypeError if the final output is not of the given type.
+
+    Args:
+        cls: The type to cast the final output to.
+        raise_if_incorrect_type: If True, we'll raise a TypeError if the final output is not of
+            the given type.
+
+    Returns:
+        The final output casted to the given type.
+    """
+    if raise_if_incorrect_type and not isinstance(self.final_output, cls):
+        raise TypeError(f"Final output is not of type {cls.__name__}")
+
+    return cast(T, self.final_output)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.result.RunResult.to_input_list" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_input_list</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_input_list(
+    *, mode: ToInputListMode = "preserve_all"
+) -&gt; list[TResponseInputItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo chế độ xem mục đầu vào của lần chạy này.</p>
+<p><code>mode="preserve_all"</code> giữ hành vi lịch sử chuyển đổi <code>new_items</code> thành lịch sử mục đơn giản đầy đủ. <code>mode="normalized"</code> ưu tiên đầu vào tiếp tục chuẩn khi bộ lọc chuyển giao viết lại lịch sử mô hình, trong khi vẫn giữ nguyên cho các lần chạy thông thường.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/result.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_input_list(
+    self,
+    *,
+    mode: ToInputListMode = "preserve_all",
+) -&gt; list[TResponseInputItem]:
+    """Create an input-item view of this run.
+
+    ``mode="preserve_all"`` keeps the historical behavior of converting ``new_items`` into a
+    full plain-item history. ``mode="normalized"`` prefers the canonical continuation input
+    when handoff filtering rewrote model history, while remaining identical for ordinary runs.
+    """
+    public_input = self.input
+    owned_item_refs = _reconciled_result_owned_item_refs(self, public_input)
+    original_items = ItemHelpers.input_to_new_input_list(public_input)
+    reasoning_item_id_policy = getattr(self, "_reasoning_item_id_policy", None)
+    replay_items = _input_items_for_result(
+        self,
+        mode=mode,
+        reasoning_item_id_policy=reasoning_item_id_policy,
+        public_input=public_input,
+        owned_item_refs=owned_item_refs,
+    )
+    return original_items + replay_items
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.result.RunResultStreaming" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RunResultStreaming</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.result.RunResultBase">RunResultBase</a></code></p>
+
+
+
+        <p>Kết quả của một agent chạy ở chế độ phát trực tuyến. Bạn có thể sử dụng phương thức <code>stream_events</code> để nhận các sự kiện ngữ nghĩa khi chúng được tạo.</p>
+<p>Phương thức phát trực tuyến sẽ đưa ra: - Ngoại lệ MaxTurnsExceeded nếu agent vượt quá giới hạn max_turns. - Ngoại lệ về dây ba chân nếu quy tắc kiểm tra bị vấp, ví dụ: inputGuardrailTripwireTriggered hoặc OutputGuardrailTripwireTriggered.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/result.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RunResultStreaming(RunResultBase):
+    """The result of an agent run in streaming mode. You can use the `stream_events` method to
+    receive semantic events as they are generated.
+
+    The streaming method will raise:
+    - A MaxTurnsExceeded exception if the agent exceeds the max_turns limit.
+    - A tripwire exception if a guardrail is tripped, e.g. InputGuardrailTripwireTriggered
+      or OutputGuardrailTripwireTriggered.
+    """
+
+    current_agent: Agent[Any]
+    """The current agent that is running."""
+
+    current_turn: int
+    """The current turn number."""
+
+    max_turns: int | None
+    """The maximum number of turns the agent can run for, or ``None`` for no limit."""
+
+    final_output: Any
+    """The final output of the agent. This is None until the agent has finished running."""
+
+    _current_agent_output_schema: AgentOutputSchemaBase | None = field(repr=False)
+
+    trace: Trace | None = field(repr=False)
+
+    is_complete: bool = False
+    """Whether the agent has finished running."""
+
+    _current_agent_ref: weakref.ReferenceType[Agent[Any]] | None = field(
+        init=False,
+        repr=False,
+        default=None,
+    )
+
+    _model_input_items: list[RunItem] = field(default_factory=list, repr=False)
+    """Filtered items used to build model input between streaming turns."""
+
+    # Queues that the background run_loop writes to
+    _event_queue: asyncio.Queue[StreamEvent | QueueCompleteSentinel] = field(
+        default_factory=asyncio.Queue, repr=False
+    )
+    _input_guardrail_queue: asyncio.Queue[InputGuardrailResult] = field(
+        default_factory=asyncio.Queue, repr=False
+    )
+
+    # Store the asyncio tasks that we're waiting on
+    run_loop_task: asyncio.Task[Any] | None = field(default=None, repr=False)
+    _input_guardrails_task: asyncio.Task[Any] | None = field(default=None, repr=False)
+    _triggered_input_guardrail_result: InputGuardrailResult | None = field(default=None, repr=False)
+    _output_guardrails_task: asyncio.Task[Any] | None = field(default=None, repr=False)
+    _stored_exception: BaseException | None = field(default=None, repr=False)
+    _tool_error_selected: bool = field(default=False, init=False, repr=False)
+    """A selected tool error owns failure reporting while its input verdict settles."""
+    _cancel_mode: Literal["none", "immediate", "after_turn"] = field(default="none", repr=False)
+    _last_processed_response: ProcessedResponse | None = field(default=None, repr=False)
+    """The last processed model response. This is needed for resuming from interruptions."""
+    interruptions: list[ToolApprovalItem] = field(default_factory=list)
+    """Pending tool approval requests (interruptions) for this run."""
+    _waiting_on_event_queue: bool = field(default=False, repr=False)
+    _active_stream_consumers: int = field(default=0, init=False, repr=False)
+    _stream_consumers_stopped: asyncio.Event = field(
+        default_factory=asyncio.Event, init=False, repr=False
+    )
+
+    _current_turn_persisted_item_count: int = 0
+    """Number of items from new_items already persisted to session for the
+    current turn."""
+
+    _stream_input_persisted: bool = False
+    """Whether the input has been persisted to the session. Prevents double-saving."""
+
+    _original_input_for_persistence: list[TResponseInputItem] | None = None
+    """Original turn input before session history was merged, used for
+    persistence (matches JS sessionInputOriginalSnapshot)."""
+
+    _max_turns_handled: bool = field(default=False, repr=False)
+
+    _original_input: str | list[TResponseInputItem] | None = field(default=None, repr=False)
+    """The original input from the first turn. Unlike `input`, this is never updated during the run.
+    Used by to_state() to preserve the correct originalInput when serializing state."""
+    _tool_use_tracker_snapshot: dict[str, list[str]] = field(default_factory=dict, repr=False)
+    _state: Any = field(default=None, repr=False)
+    """Internal reference to the RunState for streaming results."""
+    _conversation_id: str | None = field(default=None, repr=False)
+    """Conversation identifier for server-managed runs."""
+    _previous_response_id: str | None = field(default=None, repr=False)
+    """Response identifier returned by the server for the last turn."""
+    _auto_previous_response_id: bool = field(default=False, repr=False)
+    """Whether automatic previous response tracking was enabled."""
+    _reasoning_item_id_policy: Literal["preserve", "omit"] | None = field(
+        default=None, init=False, repr=False
+    )
+    """How reasoning IDs should be represented when converting to input history."""
+    _run_impl_task: InitVar[asyncio.Task[Any] | None] = None
+    _sandbox_cleanup: Callable[[], Awaitable[None]] | None = field(
+        default=None,
+        init=False,
+        repr=False,
+    )
+    _sandbox_cleanup_task: asyncio.Task[None] | None = field(default=None, init=False, repr=False)
+    _sandbox_cleanup_callback_registered: bool = field(default=False, init=False, repr=False)
+    _sandbox_wrapped_run_loop_task: asyncio.Task[Any] | None = field(
+        default=None,
+        init=False,
+        repr=False,
+    )
+    _model_provider_cleanup: Callable[[], Awaitable[None]] | None = field(
+        default=None,
+        init=False,
+        repr=False,
+    )
+    _model_provider_cleanup_task: asyncio.Task[None] | None = field(
+        default=None,
+        init=False,
+        repr=False,
+    )
+
+    def __post_init__(self, _run_impl_task: asyncio.Task[Any] | None) -&gt; None:
+        self._current_agent_ref = weakref.ref(self.current_agent)
+        # Store the original input at creation time (it will be set via input field)
+        if self._original_input is None:
+            self._original_input = self.input
+        # Compatibility shim: accept legacy `_run_impl_task` constructor keyword.
+        if self.run_loop_task is None and _run_impl_task is not None:
+            self.run_loop_task = _run_impl_task
+
+    @property
+    def last_agent(self) -&gt; Agent[Any]:
+        """The last agent that was run. Updates as the agent run progresses, so the true last agent
+        is only available after the agent run is complete.
+        """
+        agent = cast("Agent[Any] | None", self.__dict__.get("current_agent"))
+        if agent is not None:
+            return agent
+        if self._current_agent_ref:
+            agent = self._current_agent_ref()
+            if agent is not None:
+                return agent
+        raise AgentsException("Last agent reference is no longer available.")
+
+    def _release_last_agent_reference(self) -&gt; None:
+        agent = cast("Agent[Any] | None", self.__dict__.get("current_agent"))
+        if agent is None:
+            return
+        self._current_agent_ref = weakref.ref(agent)
+        # Preserve dataclass field so repr/asdict continue to succeed.
+        self.__dict__["current_agent"] = None
+
+    async def _run_sandbox_cleanup(self) -&gt; None:
+        sandbox_cleanup = self._sandbox_cleanup
+        if sandbox_cleanup is None:
+            return
+
+        task = self._sandbox_cleanup_task
+        if task is None:
+
+            async def _cleanup_once() -&gt; None:
+                try:
+                    await sandbox_cleanup()
+                except Exception as error:
+                    log_tool_action_warning(
+                        logger,
+                        "Failed to clean up sandbox resources after streamed run",
+                        error,
+                    )
+
+            task = asyncio.create_task(_cleanup_once())
+            self._sandbox_cleanup_task = task
+
+        await task
+
+    def ensure_sandbox_cleanup_on_completion(self) -&gt; None:
+        if (
+            self._sandbox_cleanup is None
+            or self.run_loop_task is None
+            or self._sandbox_cleanup_callback_registered
+        ):
+            return
+
+        original_task = self.run_loop_task
+        self._sandbox_wrapped_run_loop_task = original_task
+        self._sandbox_cleanup_callback_registered = True
+        original_task.add_done_callback(
+            lambda _task: asyncio.create_task(self._run_sandbox_cleanup())
+        )
+
+        async def _await_run_and_cleanup() -&gt; Any:
+            try:
+                result = await original_task
+            except asyncio.CancelledError as error:
+                if not original_task.done():
+                    original_task.cancel()
+                if _is_error_data_redacted(error):
+                    _detach_data_redacted_error_traceback(error)
+                raise
+            except Exception as error:
+                await self._run_sandbox_cleanup()
+                if _is_error_data_redacted(error):
+                    _detach_data_redacted_error_traceback(error)
+                raise
+            except BaseException as error:
+                if _is_error_data_redacted(error):
+                    _detach_data_redacted_error_traceback(error)
+                raise
+
+            await self._run_sandbox_cleanup()
+            return result
+
+        cleanup_wrapper_task = asyncio.create_task(
+            _await_data_redacted_error_boundary(_await_run_and_cleanup)
+        )
+
+        def cancel_original_if_wrapper_cancelled(task: asyncio.Task[Any]) -&gt; None:
+            # A task cancelled before its first event-loop step cannot enter its coroutine body.
+            if task.cancelled() and not original_task.done():
+                original_task.cancel()
+
+        cleanup_wrapper_task.add_done_callback(cancel_original_if_wrapper_cancelled)
+        self.run_loop_task = cleanup_wrapper_task
+
+    def _ensure_model_provider_cleanup_on_completion(
+        self,
+        cleanup: Callable[[], Awaitable[None]],
+    ) -&gt; None:
+        """Register one cleanup task that also starts if the run task never enters its body."""
+        self._model_provider_cleanup = cleanup
+        if self.run_loop_task is not None:
+            self.run_loop_task.add_done_callback(lambda _task: self._start_model_provider_cleanup())
+
+    def _start_model_provider_cleanup(self) -&gt; asyncio.Task[None] | None:
+        task = self._model_provider_cleanup_task
+        if task is not None:
+            return task
+
+        cleanup = self._model_provider_cleanup
+        if cleanup is None:
+            return None
+
+        self._model_provider_cleanup = None
+
+        async def run_cleanup() -&gt; None:
+            await cleanup()
+
+        task = asyncio.create_task(run_cleanup())
+        self._model_provider_cleanup_task = task
+        return task
+
+    async def _await_model_provider_cleanup(self) -&gt; None:
+        task = self._start_model_provider_cleanup()
+        if task is not None:
+            await asyncio.shield(task)
+
+    @property
+    def run_loop_exception(self) -&gt; BaseException | None:
+        """The exception raised by the background run loop, if any.
+
+        When the run loop fails before producing stream events (for example during early
+        sandbox initialisation), the exception may not be re-raised through
+        :meth:`stream_events`. This property gives callers a reliable way to check for
+        silent failures after consuming the stream:
+
+        .. code-block:: python
+
+            result = Runner.run_streamed(agent, "hello")
+            async for event in result.stream_events():
+                pass
+            if result.run_loop_exception:
+                raise result.run_loop_exception
+
+        Returns ``None`` if the run loop completed without error, has not yet finished,
+        or was cancelled.
+        """
+        task = self.run_loop_task
+        if task is None or not task.done() or task.cancelled():
+            return None
+        error = task.exception()
+        if error is not None and _is_error_data_redacted(error):
+            _detach_data_redacted_error_traceback(error)
+        return error
+
+    def cancel(self, mode: Literal["immediate", "after_turn"] = "immediate") -&gt; None:
+        """Cancel the streaming run.
+
+        Args:
+            mode: Cancellation strategy:
+                - "immediate": Stop immediately, cancel all tasks, clear queues (default)
+                - "after_turn": Complete current turn gracefully before stopping
+                    * Allows LLM response to finish
+                    * Executes pending tool calls
+                    * Saves session state properly
+                    * Tracks usage accurately
+                    * Stops before next turn begins
+
+        Example:
+            ```python
+            result = Runner.run_streamed(agent, "Task", session=session)
+
+            async for event in result.stream_events():
+                if user_interrupted():
+                    result.cancel(mode="after_turn")  # Graceful
+                    # result.cancel()  # Immediate (default)
+            ```
+
+        Note: After calling cancel(), you should continue consuming stream_events()
+        to allow the cancellation to complete properly.
+        """
+        # Store the cancel mode for the background task to check
+        self._cancel_mode = mode
+
+        if mode == "immediate":
+            # Existing behavior - immediate shutdown
+            self._cleanup_tasks()  # Cancel all running tasks
+            self.is_complete = True  # Mark the run as complete to stop event streaming
+
+            while not self._input_guardrail_queue.empty():
+                self._input_guardrail_queue.get_nowait()
+
+            # Unblock any streamers waiting on the event queue.
+            self._event_queue.put_nowait(QueueCompleteSentinel())
+            if not self._waiting_on_event_queue:
+                self._drain_event_queue()
+
+        elif mode == "after_turn":
+            # Soft cancel - just set the flag
+            # The streaming loop will check this and stop gracefully
+            # Don't call _cleanup_tasks() or clear queues yet
+            pass
+
+    async def _wait_for_turn_event_consumption(self) -&gt; None:
+        """Wait for active consumers to finish processing the current turn's events."""
+        if self._active_stream_consumers == 0:
+            return
+
+        queue_drained = asyncio.create_task(self._event_queue.join())
+        consumers_stopped = asyncio.create_task(self._stream_consumers_stopped.wait())
+        tasks = {queue_drained, consumers_stopped}
+        try:
+            await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+        finally:
+            for task in tasks:
+                if not task.done():
+                    task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+
+    async def stream_events(self) -&gt; AsyncIterator[StreamEvent]:
+        """Stream deltas for new items as they are generated. We're using the types from the
+        OpenAI Responses API, so these are semantic events: each event has a `type` field that
+        describes the type of the event, along with the data for that event.
+
+        This will raise:
+        - A MaxTurnsExceeded exception if the agent exceeds the max_turns limit.
+        - A tripwire exception if a guardrail is tripped, e.g. InputGuardrailTripwireTriggered
+          or OutputGuardrailTripwireTriggered.
+        """
+        consumer_registered = False
+        registered_consumer_task: asyncio.Task[Any] | None = None
+        item_acknowledgement_pending = False
+
+        def acknowledge_item() -&gt; None:
+            nonlocal item_acknowledgement_pending
+            if not item_acknowledgement_pending:
+                return
+            item_acknowledgement_pending = False
+            self._event_queue.task_done()
+
+        def unregister_consumer() -&gt; None:
+            nonlocal consumer_registered, registered_consumer_task
+            if not consumer_registered:
+                return
+            acknowledge_item()
+            consumer_registered = False
+            registered_consumer_task = None
+            self._active_stream_consumers -= 1
+            if self._active_stream_consumers == 0:
+                self._stream_consumers_stopped.set()
+
+        def consumer_task_done(task: asyncio.Task[Any]) -&gt; None:
+            if registered_consumer_task is not task:
+                return
+            if task.cancelled() or task.exception() is not None:
+                unregister_consumer()
+
+        def register_current_consumer() -&gt; None:
+            nonlocal consumer_registered, registered_consumer_task
+            current_task = asyncio.current_task()
+            if current_task is None or registered_consumer_task is current_task:
+                return
+            if registered_consumer_task is not None:
+                registered_consumer_task.remove_done_callback(consumer_task_done)
+            registered_consumer_task = current_task
+            if not consumer_registered:
+                consumer_registered = True
+                self._active_stream_consumers += 1
+                self._stream_consumers_stopped.clear()
+            current_task.add_done_callback(consumer_task_done)
+
+        register_current_consumer()
+        cancelled = False
+        try:
+            while True:
+                register_current_consumer()
+                self._check_errors()
+                should_drain_queued_events = isinstance(
+                    self._stored_exception, MaxTurnsExceeded
+                ) or (
+                    self._stored_exception is not None
+                    and _should_drain_stream_events_before_raising(self._stored_exception)
+                )
+                if self._stored_exception is not None and (
+                    not should_drain_queued_events or self._event_queue.empty()
+                ):
+                    logger.debug("Breaking due to stored exception")
+                    self.is_complete = True
+                    break
+
+                if self.is_complete and self._event_queue.empty():
+                    break
+
+                try:
+                    self._waiting_on_event_queue = True
+                    item = await self._event_queue.get()
+                except asyncio.CancelledError:
+                    cancelled = True
+                    self.cancel()
+                    raise
+                finally:
+                    self._waiting_on_event_queue = False
+
+                if isinstance(item, QueueCompleteSentinel):
+                    # Await input guardrails if they are still running, so late
+                    # exceptions are captured.
+                    await self._await_task_safely(self._input_guardrails_task)
+
+                    self._event_queue.task_done()
+
+                    # Check for errors, in case the queue was completed
+                    # due to an exception
+                    self._check_errors()
+                    break
+
+                item_acknowledgement_pending = True
+                try:
+                    yield item
+                finally:
+                    acknowledge_item()
+        finally:
+            if registered_consumer_task is not None:
+                registered_consumer_task.remove_done_callback(consumer_task_done)
+            unregister_consumer()
+            try:
+                try:
+                    if cancelled:
+                        # Queue-wait cancellation should return without awaiting long-running tasks.
+                        # Tasks have already been cancelled above.
+                        self._cleanup_tasks()
+                    else:
+                        # Ensure main execution completes before cleanup to avoid race conditions
+                        # with session operations.
+                        await self._await_task_safely(self.run_loop_task)
+                        # Re-check for exceptions now that the run loop has fully settled.
+                        # _await_task_safely leaves errors to _check_errors(); without this call,
+                        # a run-loop failure racing past the sentinel would be silently lost.
+                        self._check_errors()
+                        # Safely terminate background tasks after main execution has finished.
+                        self._cleanup_tasks()
+                finally:
+                    if not cancelled:
+                        await self._await_model_provider_cleanup()
+                        await self._run_sandbox_cleanup()
+            finally:
+                # Allow any pending callbacks (e.g., cancellation handlers) to enqueue their
+                # completion sentinels before we clear the queues for observability.
+                await asyncio.sleep(0)
+
+                # Drain queues so callers observing internal state see them empty after completion.
+                self._drain_event_queue()
+                self._drain_input_guardrail_queue()
+
+        stored_exception = self._stored_exception
+        if stored_exception is not None:
+            if _is_error_data_redacted(stored_exception):
+                _detach_data_redacted_error_traceback(stored_exception)
+                # The streaming result retains caller-visible run data. Drop the local reference
+                # before raising so the redacted exception cannot retain it through this frame.
+                self = cast(Any, None)
+                registered_consumer_task = None
+                item = cast(Any, None)
+                _raise_data_redacted_error(stored_exception)
+            raise stored_exception
+
+    def _create_error_details(self) -&gt; RunErrorDetails | None:
+        """Return a `RunErrorDetails` object considering the current attributes of the class.
+        Returns ``None`` when the current agent can no longer be resolved, preserving the
+        original terminal exception.
+        """
+        try:
+            last_agent = self.last_agent
+        except AgentsException:
+            return None
+        return RunErrorDetails(
+            input=self.input,
+            new_items=self.new_items,
+            raw_responses=self.raw_responses,
+            last_agent=last_agent,
+            context_wrapper=self.context_wrapper,
+            input_guardrail_results=self.input_guardrail_results,
+            output_guardrail_results=self.output_guardrail_results,
+            tool_input_guardrail_results=self.tool_input_guardrail_results,
+            tool_output_guardrail_results=self.tool_output_guardrail_results,
+        )
+
+    def _check_errors(self):
+        if (
+            self.max_turns is not None
+            and self.current_turn &gt; self.max_turns
+            and not self._max_turns_handled
+        ):
+            max_turns_exc = MaxTurnsExceeded(f"Max turns ({self.max_turns}) exceeded")
+            max_turns_exc.run_data = self._create_error_details()
+            self._stored_exception = max_turns_exc
+            self._max_turns_handled = True
+
+        # Fetch all the completed guardrail results from the queue and raise if needed
+        while not self._input_guardrail_queue.empty():
+            guardrail_result = self._input_guardrail_queue.get_nowait()
+            if guardrail_result.output.tripwire_triggered and not self._tool_error_selected:
+                tripwire_exc = InputGuardrailTripwireTriggered(guardrail_result)
+                tripwire_exc.run_data = self._create_error_details()
+                self._stored_exception = tripwire_exc
+
+        # Check the tasks for any exceptions
+        if self.run_loop_task and self.run_loop_task.done():
+            if not self.run_loop_task.cancelled():
+                run_impl_exc = self.run_loop_task.exception()
+                if run_impl_exc is not None:
+                    if (
+                        isinstance(run_impl_exc, AgentsException)
+                        and run_impl_exc.run_data is None
+                        and not _is_error_data_redacted(run_impl_exc)
+                    ):
+                        run_impl_exc.run_data = self._create_error_details()
+                    self._stored_exception = run_impl_exc
+
+        if (
+            not self._tool_error_selected
+            and self._input_guardrails_task
+            and self._input_guardrails_task.done()
+        ):
+            if not self._input_guardrails_task.cancelled():
+                in_guard_exc = self._input_guardrails_task.exception()
+                if isinstance(in_guard_exc, Exception):
+                    if (
+                        isinstance(in_guard_exc, AgentsException)
+                        and in_guard_exc.run_data is None
+                        and not _is_error_data_redacted(in_guard_exc)
+                    ):
+                        in_guard_exc.run_data = self._create_error_details()
+                    self._stored_exception = in_guard_exc
+
+    def _cleanup_tasks(self):
+        if self.run_loop_task and not self.run_loop_task.done():
+            self.run_loop_task.cancel()
+
+        if self._sandbox_wrapped_run_loop_task and not self._sandbox_wrapped_run_loop_task.done():
+            self._sandbox_wrapped_run_loop_task.cancel()
+
+        if self._input_guardrails_task and not self._input_guardrails_task.done():
+            self._input_guardrails_task.cancel()
+
+        if self._output_guardrails_task and not self._output_guardrails_task.done():
+            self._output_guardrails_task.cancel()
+
+    def __str__(self) -&gt; str:
+        return pretty_print_run_result_streaming(self)
+
+    async def _await_task_safely(self, task: asyncio.Task[Any] | None) -&gt; None:
+        """Wait for a task, leaving its cancellation and exceptions to _check_errors().
+
+        This ensures we do not lose late guardrail exceptions while not surfacing the task's
+        CancelledError to callers of stream_events. Consumer cancellation still propagates.
+        """
+        if task and not task.done():
+            try:
+                # Waiting directly would conflate child cancellation with consumer cancellation.
+                await asyncio.wait((task,))
+            except asyncio.CancelledError:
+                task.cancel()
+                # Preserve direct-await settlement before the consumer releases owned resources.
+                await asyncio.wait((task,))
+                raise
+
+    def _drain_event_queue(self) -&gt; None:
+        """Remove any pending items from the event queue and mark them done."""
+        while not self._event_queue.empty():
+            try:
+                self._event_queue.get_nowait()
+                self._event_queue.task_done()
+            except asyncio.QueueEmpty:
+                break
+            except ValueError:
+                # task_done called too many times; nothing more to drain.
+                break
+
+    def _drain_input_guardrail_queue(self) -&gt; None:
+        """Remove any pending items from the input guardrail queue."""
+        while not self._input_guardrail_queue.empty():
+            try:
+                self._input_guardrail_queue.get_nowait()
+            except asyncio.QueueEmpty:
+                break
+
+    def to_state(self) -&gt; RunState[Any]:
+        """Create a RunState from this streaming result to resume execution.
+
+        This is useful when the run was interrupted (e.g., for tool approval). You can
+        approve or reject the tool calls on the returned state, then pass it back to
+        `Runner.run_streamed()` to continue execution.
+
+        Returns:
+            A RunState that can be used to resume the run.
+
+        Example:
+            ```python
+            # Run agent until it needs approval
+            result = Runner.run_streamed(agent, "Use the delete_file tool")
+            async for event in result.stream_events():
+                pass
+
+            if result.interruptions:
+                # Approve the tool call
+                state = result.to_state()
+                state.approve(result.interruptions[0])
+
+                # Resume the run
+                result = Runner.run_streamed(agent, state)
+                async for event in result.stream_events():
+                    pass
+            ```
+        """
+        # Create a RunState from the current result
+        # Use _original_input (updated on handoffs/resume when input history changes).
+        # This avoids serializing a mutated view of input history.
+        state = RunState(
+            context=self.context_wrapper._copy_for_run_state(),
+            original_input=self._original_input if self._original_input is not None else self.input,
+            starting_agent=_starting_agent_for_state(self),
+            max_turns=self.max_turns,
+        )
+
+        state = _populate_state_from_result(
+            state,
+            self,
+            current_turn=self.current_turn,
+            last_processed_response=self._last_processed_response,
+            current_turn_persisted_item_count=self._current_turn_persisted_item_count,
+            tool_use_tracker_snapshot=self._tool_use_tracker_snapshot,
+            conversation_id=self._conversation_id,
+            previous_response_id=self._previous_response_id,
+            auto_previous_response_id=self._auto_previous_response_id,
+        )
+        if (
+            isinstance(self._state, RunState)
+            and self._last_processed_response is not None
+            and self._state._last_processed_response is self._last_processed_response
+        ):
+            # The checkpoint retains records withheld from the public result until guardrails pass.
+            error = self.run_loop_exception
+            if error is not None and _is_error_data_redacted(error):
+                state._tool_input_guardrail_results = list(
+                    self._state._tool_input_guardrail_results
+                )
+            if self._last_processed_response.tool_output_guardrail_result_start is not None:
+                state._tool_output_guardrail_results = list(
+                    self._state._tool_output_guardrail_results
+                )
+        _copy_pending_nested_agent_tool_states(state, self)
+        return state
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultStreaming.current_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">current_agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>current_agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent hiện tại đang chạy.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultStreaming.current_turn" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">current_turn</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>current_turn: int
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Số lượt hiện tại.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultStreaming.max_turns" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">max_turns</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>max_turns: int | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Số lượt tối đa mà đặc vụ có thể chạy hoặc <code>None</code> không giới hạn.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultStreaming.final_output" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">final_output</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>final_output: Any
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đầu ra cuối cùng của agent. Đây là Không cho đến khi agent chạy xong.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultStreaming.is_complete" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">is_complete</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>is_complete: bool = False
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Liệu agent đã chạy xong hay chưa.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultStreaming.interruptions" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">sự gián đoạn</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>interruptions: list[ToolApprovalItem] = field(
+    default_factory=list
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đang chờ yêu cầu phê duyệt công cụ (gián đoạn) cho lần chạy này.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultStreaming.last_agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">last_agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>last_agent: Agent[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đặc vụ cuối cùng đã được điều hành. Cập nhật khi quá trình chạy agent diễn ra, vì vậy agent cuối cùng thực sự chỉ khả dụng sau khi quá trình chạy agent hoàn tất.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultStreaming.run_loop_exception" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">run_loop_exception</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>run_loop_exception: BaseException | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Ngoại lệ được đưa ra bởi vòng lặp chạy nền, nếu có.</p>
+<p>Khi vòng lặp chạy không thành công trước khi tạo sự kiện truyền phát (ví dụ: trong quá trình khởi tạo sandbox sớm), ngoại lệ có thể không được đưa ra lại thông qua :meth:<code>stream_events</code>. Thuộc tính này cung cấp cho người gọi một cách đáng tin cậy để kiểm tra các lỗi im lặng sau khi sử dụng luồng:</p>
+<p>.. khối mã:: python</p>
+<div class="language-text highlight"><pre><code>result = Runner.run_streamed(agent, "hello")
+async for event in result.stream_events():
+    pass
+if result.run_loop_exception:
+    raise result.run_loop_exception
+</code></pre></div>
+<p>Trả về <code>None</code> nếu vòng lặp chạy hoàn thành mà không có lỗi, chưa kết thúc hoặc bị hủy.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultStreaming.input" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">đầu vào</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>input: str | list[TResponseInputItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Các mục đầu vào ban đầu, tức là các mục trước khi run() được gọi. Đây có thể là phiên bản bị thay đổi của đầu vào nếu có các bộ lọc đầu vào chuyển giao làm thay đổi đầu vào.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultStreaming.new_items" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">new_items</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>new_items: list[RunItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Các mục mới được tạo trong quá trình chạy agent. Chúng bao gồm những thứ như tin nhắn mới, lệnh gọi công cụ và kết quả đầu ra của chúng, v.v.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultStreaming.raw_responses" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">raw_responses</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raw_responses: list[ModelResponse]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Phản hồi LLM thô do mô hình tạo ra trong quá trình chạy agent.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultStreaming.input_guardrail_results" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">input_guardrail_results</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>input_guardrail_results: list[InputGuardrailResult]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kết quả quy tắc kiểm tra cho các tin nhắn đầu vào.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultStreaming.output_guardrail_results" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">output_guardrail_results</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>output_guardrail_results: list[OutputGuardrailResult]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kết quả quy tắc kiểm tra cho đầu ra cuối cùng của agent.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultStreaming.tool_input_guardrail_results" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_input_guardrail_results</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_input_guardrail_results: list[ToolInputGuardrailResult]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Quy tắc kiểm tra đầu vào công cụ là kết quả của tất cả các công cụ được thực hiện trong quá trình chạy.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultStreaming.tool_output_guardrail_results" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_output_guardrail_results</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_output_guardrail_results: list[
+    ToolOutputGuardrailResult
+]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Quy tắc kiểm tra bảo vệ đầu ra công cụ là kết quả của tất cả các công cụ được thực hiện trong quá trình chạy.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultStreaming.context_wrapper" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">context_wrapper</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>context_wrapper: RunContextWrapper[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trình bao bọc bối cảnh để chạy agent.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultStreaming.agent_tool_invocation" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent_tool_invocation</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent_tool_invocation: AgentToolInvocation | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Siêu dữ liệu không thể thay đổi đối với kết quả do <code>Agent.as_tool()</code> tạo ra.</p>
+<p>Trả về <code>None</code> cho các lần chạy cấp cao nhất thông thường.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.result.RunResultStreaming.last_response_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">last_response_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>last_response_id: str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Phương pháp thuận tiện để lấy ID phản hồi của phản hồi mô hình cuối cùng.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.result.RunResultStreaming.cancel" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">hủy bỏ</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>cancel(
+    mode: Literal["immediate", "after_turn"] = "immediate",
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Hủy quá trình phát trực tuyến.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>mode</code>
+            </td>
+            <td>
+                  <code>Literal['immediate', 'after_turn']</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Chiến lược hủy: - "ngay lập tức": Dừng ngay lập tức, hủy tất cả nhiệm vụ, xóa hàng đợi (mặc định) - "after_turn": Hoàn thành lượt hiện tại một cách duyên dáng trước khi dừng * Cho phép kết thúc phản hồi LLM * Thực hiện lệnh gọi công cụ đang chờ xử lý * Lưu trạng thái phiên đúng cách * Theo dõi việc sử dụng chính xác * Dừng trước khi bắt đầu lượt tiếp theo</p>
+              </div>
+            </td>
+            <td>
+                  <code>'immediate'</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="example" open>
+  <summary>Ví dụ</summary>
+  <div class="language-python highlight"><pre><code>result = Runner.run_streamed(agent, "Task", session=session)
+
+async for event in result.stream_events():
+    if user_interrupted():
+        result.cancel(mode="after_turn")  # Graceful
+        # result.cancel()  # Immediate (default)
+</code></pre></div>
+</details>        <p>Lưu ý: Sau khi gọi cancel(), bạn nên tiếp tục sử dụng stream_events() để quá trình hủy hoàn tất đúng cách.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/result.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def cancel(self, mode: Literal["immediate", "after_turn"] = "immediate") -&gt; None:
+    """Cancel the streaming run.
+
+    Args:
+        mode: Cancellation strategy:
+            - "immediate": Stop immediately, cancel all tasks, clear queues (default)
+            - "after_turn": Complete current turn gracefully before stopping
+                * Allows LLM response to finish
+                * Executes pending tool calls
+                * Saves session state properly
+                * Tracks usage accurately
+                * Stops before next turn begins
+
+    Example:
+        ```python
+        result = Runner.run_streamed(agent, "Task", session=session)
+
+        async for event in result.stream_events():
+            if user_interrupted():
+                result.cancel(mode="after_turn")  # Graceful
+                # result.cancel()  # Immediate (default)
+        ```
+
+    Note: After calling cancel(), you should continue consuming stream_events()
+    to allow the cancellation to complete properly.
+    """
+    # Store the cancel mode for the background task to check
+    self._cancel_mode = mode
+
+    if mode == "immediate":
+        # Existing behavior - immediate shutdown
+        self._cleanup_tasks()  # Cancel all running tasks
+        self.is_complete = True  # Mark the run as complete to stop event streaming
+
+        while not self._input_guardrail_queue.empty():
+            self._input_guardrail_queue.get_nowait()
+
+        # Unblock any streamers waiting on the event queue.
+        self._event_queue.put_nowait(QueueCompleteSentinel())
+        if not self._waiting_on_event_queue:
+            self._drain_event_queue()
+
+    elif mode == "after_turn":
+        # Soft cancel - just set the flag
+        # The streaming loop will check this and stop gracefully
+        # Don't call _cleanup_tasks() or clear queues yet
+        pass
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.result.RunResultStreaming.stream_events" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">stream_events</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>stream_events() -&gt; AsyncIterator[StreamEvent]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Truyền các vùng đồng bằng cho các mục mới khi chúng được tạo. Chúng tôi đang sử dụng các loại từ OpenAI Responses API, vì vậy đây là các sự kiện ngữ nghĩa: mỗi sự kiện có trường <code>type</code> mô tả loại sự kiện, cùng với dữ liệu cho sự kiện đó.</p>
+<p>Điều này sẽ gây ra: - Ngoại lệ MaxTurnsExceeded nếu agent vượt quá giới hạn max_turns. - Ngoại lệ về dây ba chân nếu quy tắc kiểm tra bị vấp, ví dụ: inputGuardrailTripwireTriggered hoặc OutputGuardrailTripwireTriggered.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/result.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def stream_events(self) -&gt; AsyncIterator[StreamEvent]:
+    """Stream deltas for new items as they are generated. We're using the types from the
+    OpenAI Responses API, so these are semantic events: each event has a `type` field that
+    describes the type of the event, along with the data for that event.
+
+    This will raise:
+    - A MaxTurnsExceeded exception if the agent exceeds the max_turns limit.
+    - A tripwire exception if a guardrail is tripped, e.g. InputGuardrailTripwireTriggered
+      or OutputGuardrailTripwireTriggered.
+    """
+    consumer_registered = False
+    registered_consumer_task: asyncio.Task[Any] | None = None
+    item_acknowledgement_pending = False
+
+    def acknowledge_item() -&gt; None:
+        nonlocal item_acknowledgement_pending
+        if not item_acknowledgement_pending:
+            return
+        item_acknowledgement_pending = False
+        self._event_queue.task_done()
+
+    def unregister_consumer() -&gt; None:
+        nonlocal consumer_registered, registered_consumer_task
+        if not consumer_registered:
+            return
+        acknowledge_item()
+        consumer_registered = False
+        registered_consumer_task = None
+        self._active_stream_consumers -= 1
+        if self._active_stream_consumers == 0:
+            self._stream_consumers_stopped.set()
+
+    def consumer_task_done(task: asyncio.Task[Any]) -&gt; None:
+        if registered_consumer_task is not task:
+            return
+        if task.cancelled() or task.exception() is not None:
+            unregister_consumer()
+
+    def register_current_consumer() -&gt; None:
+        nonlocal consumer_registered, registered_consumer_task
+        current_task = asyncio.current_task()
+        if current_task is None or registered_consumer_task is current_task:
+            return
+        if registered_consumer_task is not None:
+            registered_consumer_task.remove_done_callback(consumer_task_done)
+        registered_consumer_task = current_task
+        if not consumer_registered:
+            consumer_registered = True
+            self._active_stream_consumers += 1
+            self._stream_consumers_stopped.clear()
+        current_task.add_done_callback(consumer_task_done)
+
+    register_current_consumer()
+    cancelled = False
+    try:
+        while True:
+            register_current_consumer()
+            self._check_errors()
+            should_drain_queued_events = isinstance(
+                self._stored_exception, MaxTurnsExceeded
+            ) or (
+                self._stored_exception is not None
+                and _should_drain_stream_events_before_raising(self._stored_exception)
+            )
+            if self._stored_exception is not None and (
+                not should_drain_queued_events or self._event_queue.empty()
+            ):
+                logger.debug("Breaking due to stored exception")
+                self.is_complete = True
+                break
+
+            if self.is_complete and self._event_queue.empty():
+                break
+
+            try:
+                self._waiting_on_event_queue = True
+                item = await self._event_queue.get()
+            except asyncio.CancelledError:
+                cancelled = True
+                self.cancel()
+                raise
+            finally:
+                self._waiting_on_event_queue = False
+
+            if isinstance(item, QueueCompleteSentinel):
+                # Await input guardrails if they are still running, so late
+                # exceptions are captured.
+                await self._await_task_safely(self._input_guardrails_task)
+
+                self._event_queue.task_done()
+
+                # Check for errors, in case the queue was completed
+                # due to an exception
+                self._check_errors()
+                break
+
+            item_acknowledgement_pending = True
+            try:
+                yield item
+            finally:
+                acknowledge_item()
+    finally:
+        if registered_consumer_task is not None:
+            registered_consumer_task.remove_done_callback(consumer_task_done)
+        unregister_consumer()
+        try:
+            try:
+                if cancelled:
+                    # Queue-wait cancellation should return without awaiting long-running tasks.
+                    # Tasks have already been cancelled above.
+                    self._cleanup_tasks()
+                else:
+                    # Ensure main execution completes before cleanup to avoid race conditions
+                    # with session operations.
+                    await self._await_task_safely(self.run_loop_task)
+                    # Re-check for exceptions now that the run loop has fully settled.
+                    # _await_task_safely leaves errors to _check_errors(); without this call,
+                    # a run-loop failure racing past the sentinel would be silently lost.
+                    self._check_errors()
+                    # Safely terminate background tasks after main execution has finished.
+                    self._cleanup_tasks()
+            finally:
+                if not cancelled:
+                    await self._await_model_provider_cleanup()
+                    await self._run_sandbox_cleanup()
+        finally:
+            # Allow any pending callbacks (e.g., cancellation handlers) to enqueue their
+            # completion sentinels before we clear the queues for observability.
+            await asyncio.sleep(0)
+
+            # Drain queues so callers observing internal state see them empty after completion.
+            self._drain_event_queue()
+            self._drain_input_guardrail_queue()
+
+    stored_exception = self._stored_exception
+    if stored_exception is not None:
+        if _is_error_data_redacted(stored_exception):
+            _detach_data_redacted_error_traceback(stored_exception)
+            # The streaming result retains caller-visible run data. Drop the local reference
+            # before raising so the redacted exception cannot retain it through this frame.
+            self = cast(Any, None)
+            registered_consumer_task = None
+            item = cast(Any, None)
+            _raise_data_redacted_error(stored_exception)
+        raise stored_exception
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.result.RunResultStreaming.to_state" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_state</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_state() -&gt; RunState[Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo RunState từ kết quả phát trực tuyến này để tiếp tục thực thi.</p>
+<p>Điều này rất hữu ích khi quá trình chạy bị gián đoạn (ví dụ: để phê duyệt công cụ). Bạn có thể phê duyệt hoặc từ chối các lệnh gọi công cụ ở trạng thái được trả về, sau đó chuyển nó trở lại <code>Runner.run_streamed()</code> để tiếp tục thực thi.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../run_state/#agents.run_state.RunState">RunState</a>[<span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Một RunState có thể được sử dụng để tiếp tục quá trình chạy.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="example" open>
+  <summary>Ví dụ</summary>
+  <div class="language-python highlight"><pre><code># Run agent until it needs approval
+result = Runner.run_streamed(agent, "Use the delete_file tool")
+async for event in result.stream_events():
+    pass
+
+if result.interruptions:
+    # Approve the tool call
+    state = result.to_state()
+    state.approve(result.interruptions[0])
+
+    # Resume the run
+    result = Runner.run_streamed(agent, state)
+    async for event in result.stream_events():
+        pass
+</code></pre></div>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/result.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_state(self) -&gt; RunState[Any]:
+    """Create a RunState from this streaming result to resume execution.
+
+    This is useful when the run was interrupted (e.g., for tool approval). You can
+    approve or reject the tool calls on the returned state, then pass it back to
+    `Runner.run_streamed()` to continue execution.
+
+    Returns:
+        A RunState that can be used to resume the run.
+
+    Example:
+        ```python
+        # Run agent until it needs approval
+        result = Runner.run_streamed(agent, "Use the delete_file tool")
+        async for event in result.stream_events():
+            pass
+
+        if result.interruptions:
+            # Approve the tool call
+            state = result.to_state()
+            state.approve(result.interruptions[0])
+
+            # Resume the run
+            result = Runner.run_streamed(agent, state)
+            async for event in result.stream_events():
+                pass
+        ```
+    """
+    # Create a RunState from the current result
+    # Use _original_input (updated on handoffs/resume when input history changes).
+    # This avoids serializing a mutated view of input history.
+    state = RunState(
+        context=self.context_wrapper._copy_for_run_state(),
+        original_input=self._original_input if self._original_input is not None else self.input,
+        starting_agent=_starting_agent_for_state(self),
+        max_turns=self.max_turns,
+    )
+
+    state = _populate_state_from_result(
+        state,
+        self,
+        current_turn=self.current_turn,
+        last_processed_response=self._last_processed_response,
+        current_turn_persisted_item_count=self._current_turn_persisted_item_count,
+        tool_use_tracker_snapshot=self._tool_use_tracker_snapshot,
+        conversation_id=self._conversation_id,
+        previous_response_id=self._previous_response_id,
+        auto_previous_response_id=self._auto_previous_response_id,
+    )
+    if (
+        isinstance(self._state, RunState)
+        and self._last_processed_response is not None
+        and self._state._last_processed_response is self._last_processed_response
+    ):
+        # The checkpoint retains records withheld from the public result until guardrails pass.
+        error = self.run_loop_exception
+        if error is not None and _is_error_data_redacted(error):
+            state._tool_input_guardrail_results = list(
+                self._state._tool_input_guardrail_results
+            )
+        if self._last_processed_response.tool_output_guardrail_result_start is not None:
+            state._tool_output_guardrail_results = list(
+                self._state._tool_output_guardrail_results
+            )
+    _copy_pending_nested_agent_tool_states(state, self)
+    return state
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.result.RunResultStreaming.release_agents" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">release_agents</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>release_agents(*, release_new_items: bool = True) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đưa ra các tài liệu tham khảo mạnh mẽ về các agent được nắm giữ bởi kết quả này. Sau khi gọi phương thức này, việc truy cập <code>item.agent</code> hoặc <code>last_agent</code> có thể trả về <code>None</code> nếu agent đã được thu gom rác. Người gọi có thể sử dụng điều này khi họ kiểm tra xong kết quả và muốn bỏ bất kỳ biểu đồ agent liên quan nào.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/result.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def release_agents(self, *, release_new_items: bool = True) -&gt; None:
+    """
+    Release strong references to agents held by this result. After calling this method,
+    accessing `item.agent` or `last_agent` may return `None` if the agent has been garbage
+    collected. Callers can use this when they are done inspecting the result and want to
+    eagerly drop any associated agent graph.
+    """
+    if release_new_items:
+        for item in self.new_items:
+            release = getattr(item, "release_agent", None)
+            if callable(release):
+                release()
+    self._release_last_agent_reference()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.result.RunResultStreaming.final_output_as" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">final_output_as</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>final_output_as(
+    cls: type[T], raise_if_incorrect_type: bool = False
+) -&gt; T
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Một phương pháp thuận tiện để chuyển đầu ra cuối cùng sang một loại cụ thể. Theo mặc định, việc truyền chỉ dành cho bộ kiểm tra lỗi đánh máy. Nếu bạn đặt <code>raise_if_incorrect_type</code> thành True, chúng tôi sẽ đưa ra TypeError nếu kết quả đầu ra cuối cùng không thuộc loại đã cho.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>cls</code>
+            </td>
+            <td>
+                  <code>type[T]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Loại để truyền đầu ra cuối cùng tới.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>raise_if_incorrect_type</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu Đúng, chúng tôi sẽ đưa ra TypeError nếu đầu ra cuối cùng không thuộc loại đã cho.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>T</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đầu ra cuối cùng được chuyển sang loại đã cho.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/result.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def final_output_as(self, cls: type[T], raise_if_incorrect_type: bool = False) -&gt; T:
+    """A convenience method to cast the final output to a specific type. By default, the cast
+    is only for the typechecker. If you set `raise_if_incorrect_type` to True, we'll raise a
+    TypeError if the final output is not of the given type.
+
+    Args:
+        cls: The type to cast the final output to.
+        raise_if_incorrect_type: If True, we'll raise a TypeError if the final output is not of
+            the given type.
+
+    Returns:
+        The final output casted to the given type.
+    """
+    if raise_if_incorrect_type and not isinstance(self.final_output, cls):
+        raise TypeError(f"Final output is not of type {cls.__name__}")
+
+    return cast(T, self.final_output)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.result.RunResultStreaming.to_input_list" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_input_list</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_input_list(
+    *, mode: ToInputListMode = "preserve_all"
+) -&gt; list[TResponseInputItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo chế độ xem mục đầu vào của lần chạy này.</p>
+<p><code>mode="preserve_all"</code> giữ hành vi lịch sử chuyển đổi <code>new_items</code> thành lịch sử mục đơn giản đầy đủ. <code>mode="normalized"</code> ưu tiên đầu vào tiếp tục chuẩn khi bộ lọc chuyển giao viết lại lịch sử mô hình, trong khi vẫn giữ nguyên cho các lần chạy thông thường.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/result.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_input_list(
+    self,
+    *,
+    mode: ToInputListMode = "preserve_all",
+) -&gt; list[TResponseInputItem]:
+    """Create an input-item view of this run.
+
+    ``mode="preserve_all"`` keeps the historical behavior of converting ``new_items`` into a
+    full plain-item history. ``mode="normalized"`` prefers the canonical continuation input
+    when handoff filtering rewrote model history, while remaining identical for ordinary runs.
+    """
+    public_input = self.input
+    owned_item_refs = _reconciled_result_owned_item_refs(self, public_input)
+    original_items = ItemHelpers.input_to_new_input_list(public_input)
+    reasoning_item_id_policy = getattr(self, "_reasoning_item_id_policy", None)
+    replay_items = _input_items_for_result(
+        self,
+        mode=mode,
+        reasoning_item_id_policy=reasoning_item_id_policy,
+        public_input=public_input,
+        owned_item_refs=owned_item_refs,
+    )
+    return original_items + replay_items
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/result/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/result/">Bản nguồn đã dùng</a> · <a href="../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../ref/tool_context/"><small>← Trang trước</small>Ngữ cảnh của lần gọi công cụ</a><a href="../../ref/stream_events/"><small>Trang tiếp →</small>Sự kiện truyền theo luồng</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

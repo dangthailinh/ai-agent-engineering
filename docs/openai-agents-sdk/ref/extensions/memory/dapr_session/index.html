@@ -1,0 +1,1628 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phiên dùng Dapr · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Khi ứng dụng đã dùng Dapr, cấu hình phiên với state store phù hợp. Thêm một tin nhắn từ tiến trình thứ nhất và kiểm tra tiến trình thứ hai đọc lại được.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../../assets/aidex-robot.svg">
+<script src="../../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../../"><img src="../../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../../">Bài học</a><a href="../../../../../chuong/">Chương</a><a href="../../../../../ky-nang/">Kỹ năng</a><a href="../../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../../tai-lieu/">Tài liệu</a> / <a href="../../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Phần mở rộng · 133 / 135</p><h1 id="daprsession">Phiên dùng Dapr</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../../muc-luc/#extensions">Extensions</a><a href="../../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Khi ứng dụng đã dùng Dapr, cấu hình phiên với state store phù hợp. Thêm một tin nhắn từ tiến trình thứ nhất và kiểm tra tiến trình thứ hai đọc lại được.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-class">
+
+
+
+<a id="agents.extensions.memory.dapr_session.DaprSession"></a>
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session/#agents.memory.session.SessionABC">SessionABC</a></code></p>
+
+
+
+        <p>Dapr State Store triển khai <a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session/#agents.memory.session.Session"><code>Session</code></a>.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/extensions/memory/dapr_session.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class DaprSession(SessionABC):
+    """Dapr State Store implementation of [`Session`][agents.memory.session.Session]."""
+
+    session_settings: SessionSettings | None = None
+
+    def __init__(
+        self,
+        session_id: str,
+        *,
+        state_store_name: str,
+        dapr_client: DaprClient,
+        ttl: int | None = None,
+        consistency: ConsistencyLevel = DAPR_CONSISTENCY_EVENTUAL,
+        session_settings: SessionSettings | dict[str, Any] | None = None,
+    ):
+        """Initializes a new DaprSession.
+
+        Args:
+            session_id (str): Unique identifier for the conversation.
+            state_store_name (str): Name of the Dapr state store component.
+            dapr_client (DaprClient): A pre-configured Dapr client.
+            ttl (int | None, optional): Time-to-live in seconds for session data.
+                If None, data persists indefinitely. Note that TTL support depends on
+                the underlying state store implementation. Defaults to None.
+            consistency (ConsistencyLevel, optional): Consistency level for state operations.
+                Use DAPR_CONSISTENCY_EVENTUAL or DAPR_CONSISTENCY_STRONG constants.
+                Note that strong consistency is requested for write and delete operations
+                (store-dependent); read operations depend on the underlying Dapr client
+                exposing wire-level consistency. Defaults to DAPR_CONSISTENCY_EVENTUAL.
+            session_settings (SessionSettings | None): Session configuration settings including
+                default limit for retrieving items. If None, uses default SessionSettings().
+        """
+        self.session_id = session_id
+        self.session_settings = (
+            coerce_session_settings(session_settings)
+            if session_settings is not None
+            else SessionSettings()
+        )
+        self._dapr_client = dapr_client
+        self._state_store_name = state_store_name
+        self._ttl = ttl
+        self._consistency = consistency
+        self._lock = asyncio.Lock()
+        self._owns_client = False  # Track if we own the Dapr client
+        self._closed = False
+        self._client_released = False
+
+        # State keys
+        self._messages_key = f"{self.session_id}:messages"
+        self._metadata_key = f"{self.session_id}:metadata"
+
+    @classmethod
+    def from_address(
+        cls,
+        session_id: str,
+        *,
+        state_store_name: str,
+        dapr_address: str = "localhost:50001",
+        session_settings: SessionSettings | dict[str, Any] | None = None,
+        **kwargs: Any,
+    ) -&gt; DaprSession:
+        """Create a session from a Dapr sidecar address.
+
+        Args:
+            session_id (str): Conversation ID.
+            state_store_name (str): Name of the Dapr state store component.
+            dapr_address (str): Dapr sidecar gRPC address. Defaults to "localhost:50001".
+            session_settings (SessionSettings | None): Session configuration settings including
+                default limit for retrieving items. If None, uses default SessionSettings().
+            **kwargs: Additional keyword arguments forwarded to the main constructor
+                (e.g., ttl, consistency).
+
+        Returns:
+            DaprSession: An instance of DaprSession connected to the specified Dapr sidecar.
+
+        Note:
+            The Dapr Python SDK performs health checks on the HTTP endpoint (default: http://localhost:3500).
+            Ensure the Dapr sidecar is started with --dapr-http-port 3500. Alternatively, set one of
+            these environment variables: DAPR_HTTP_ENDPOINT (e.g., "http://localhost:3500") or
+            DAPR_HTTP_PORT (e.g., "3500") to avoid connection errors.
+        """
+        dapr_client = DaprClient(address=dapr_address)
+        session = cls(
+            session_id,
+            state_store_name=state_store_name,
+            dapr_client=dapr_client,
+            session_settings=session_settings,
+            **kwargs,
+        )
+        session._owns_client = True  # We created the client, so we own it
+        return session
+
+    def _get_read_metadata(self) -&gt; dict[str, str]:
+        """Get metadata for read operations including consistency.
+
+        Passes consistency through state_metadata. Note that Dapr's gRPC runtime
+        expects consistency as a dedicated field on GetStateRequest, which is not
+        currently exposed by the Dapr Python client.
+        """
+        metadata: dict[str, str] = {}
+        # Add consistency level to metadata for read operations
+        if self._consistency:
+            metadata["consistency"] = self._consistency
+        return metadata
+
+    def _get_state_options(self, *, concurrency: Concurrency | None = None) -&gt; StateOptions | None:
+        """Get StateOptions configured with consistency and optional concurrency."""
+        options_kwargs: dict[str, Any] = {}
+        if self._consistency == DAPR_CONSISTENCY_STRONG:
+            options_kwargs["consistency"] = Consistency.strong
+        elif self._consistency == DAPR_CONSISTENCY_EVENTUAL:
+            options_kwargs["consistency"] = Consistency.eventual
+        if concurrency is not None:
+            options_kwargs["concurrency"] = concurrency
+        if options_kwargs:
+            return StateOptions(**options_kwargs)
+        return None
+
+    def _get_metadata(self) -&gt; dict[str, str]:
+        """Get metadata for state operations including TTL if configured."""
+        metadata = {}
+        if self._ttl is not None:
+            metadata["ttlInSeconds"] = str(self._ttl)
+        return metadata
+
+    async def _read_created_at(self) -&gt; tuple[str | None, str | None]:
+        """Return the stored creation timestamp and the metadata etag backing it.
+
+        The timestamp is None when it is missing or unreadable. The etag is returned so the
+        caller can write the metadata conditionally against the same revision it read. The
+        Dapr SDK reports a missing etag as an empty string, so it is normalized to None and
+        callers can test for a real etag rather than for a particular empty representation.
+        """
+        response = await self._dapr_client.get_state(
+            store_name=self._state_store_name,
+            key=self._metadata_key,
+            state_metadata=self._get_read_metadata(),
+        )
+        etag = response.etag or None
+        data = response.data
+        if not data:
+            return None, etag
+        try:
+            stored = json.loads(data.decode("utf-8"))
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            return None, etag
+        if not isinstance(stored, dict):
+            return None, etag
+        created_at = stored.get("created_at")
+        return (created_at if isinstance(created_at, str) and created_at else None), etag
+
+    async def _serialize_item(self, item: TResponseInputItem) -&gt; str:
+        """Serialize an item to JSON string. Can be overridden by subclasses."""
+        return json.dumps(item, separators=(",", ":"))
+
+    async def _deserialize_item(self, item: str) -&gt; TResponseInputItem:
+        """Deserialize a JSON string to an item. Can be overridden by subclasses."""
+        return json.loads(item)  # type: ignore[no-any-return]
+
+    def _decode_messages(self, data: bytes | None, *, strict: bool = False) -&gt; list[Any]:
+        if not data:
+            return []
+        try:
+            messages_json = data.decode("utf-8")
+            messages = json.loads(messages_json)
+            if isinstance(messages, list):
+                return list(messages)
+        except (json.JSONDecodeError, UnicodeDecodeError) as error:
+            if strict:
+                raise ValueError(
+                    "The stored Dapr session messages are not valid JSON and cannot be "
+                    "safely updated."
+                ) from error
+            return []
+        if strict:
+            raise ValueError(
+                "The stored Dapr session messages must be a JSON list and cannot be safely updated."
+            )
+        return []
+
+    def _decode_messages_for_update(self, data: bytes | None) -&gt; list[Any]:
+        """Decode aggregate state before an operation that rewrites it."""
+        return self._decode_messages(data, strict=True)
+
+    def _calculate_retry_delay(self, attempt: int) -&gt; float:
+        base: float = _RETRY_BASE_DELAY_SECONDS * (2 ** max(0, attempt - 1))
+        delay: float = min(base, _RETRY_MAX_DELAY_SECONDS)
+        # Add jitter (10%) similar to tracing processors to avoid thundering herd.
+        return delay + random.uniform(0, 0.1 * delay)
+
+    def _is_concurrency_conflict(self, error: Exception) -&gt; bool:
+        code_attr = getattr(error, "code", None)
+        if callable(code_attr):
+            try:
+                status_code = code_attr()
+            except Exception:
+                status_code = None
+            if status_code is not None:
+                status_name = getattr(status_code, "name", str(status_code))
+                if status_name in {"ABORTED", "FAILED_PRECONDITION"}:
+                    return True
+        message = str(error).lower()
+        conflict_markers = (
+            "etag mismatch",
+            "etag does not match",
+            "precondition failed",
+            "concurrency conflict",
+            "invalid etag",
+            "failed to set key",  # Redis state store Lua script error during conditional write
+            "user_script",  # Redis script failure hint
+        )
+        return any(marker in message for marker in conflict_markers)
+
+    async def _handle_concurrency_conflict(self, error: Exception, attempt: int) -&gt; bool:
+        if not self._is_concurrency_conflict(error):
+            return False
+        if attempt &gt;= _MAX_WRITE_ATTEMPTS:
+            return False
+        delay = self._calculate_retry_delay(attempt)
+        if delay &gt; 0:
+            await asyncio.sleep(delay)
+        return True
+
+    # ------------------------------------------------------------------
+    # Session protocol implementation
+    # ------------------------------------------------------------------
+
+    def _check_not_closed(self) -&gt; None:
+        """Raise if the session has already been closed."""
+        if self._closed:
+            raise RuntimeError("DaprSession is closed")
+
+    async def get_items(self, limit: int | None = None) -&gt; list[TResponseInputItem]:
+        """Retrieve the conversation history for this session.
+
+        Args:
+            limit: Maximum number of items to retrieve. If None, uses session_settings.limit.
+                   When specified, returns the latest N items in chronological order.
+
+        Returns:
+            List of input items representing the conversation history
+        """
+        session_limit = resolve_session_limit(limit, self.session_settings)
+
+        async with self._lock:
+            self._check_not_closed()
+            # Get messages from state store with consistency level
+            response = await self._dapr_client.get_state(
+                store_name=self._state_store_name,
+                key=self._messages_key,
+                state_metadata=self._get_read_metadata(),
+            )
+
+            messages = self._decode_messages(response.data)
+            if not messages:
+                return []
+            if session_limit is not None:
+                if session_limit &lt;= 0:
+                    return []
+                # Walk back from the newest entry so limit counts valid conversation items:
+                # a corrupt entry is skipped instead of spending the caller's budget, matching
+                # pop_item and the other session backends.
+                latest_first: list[TResponseInputItem] = []
+                for msg in reversed(messages):
+                    try:
+                        if isinstance(msg, str):
+                            item = await self._deserialize_item(msg)
+                        else:
+                            item = msg
+                    except (json.JSONDecodeError, TypeError):
+                        continue
+                    latest_first.append(item)
+                    if len(latest_first) == session_limit:
+                        break
+                latest_first.reverse()
+                return latest_first
+            items: list[TResponseInputItem] = []
+            for msg in messages:
+                try:
+                    if isinstance(msg, str):
+                        item = await self._deserialize_item(msg)
+                    else:
+                        item = msg
+                    items.append(item)
+                except (json.JSONDecodeError, TypeError):
+                    continue
+            return items
+
+    async def add_items(self, items: list[TResponseInputItem]) -&gt; None:
+        """Add new items to the conversation history.
+
+        Args:
+            items: List of input items to add to the history
+        """
+        self._check_not_closed()
+        if not items:
+            return
+
+        async with self._lock:
+            self._check_not_closed()
+            serialized_items: list[str] = [await self._serialize_item(item) for item in items]
+            attempt = 0
+            while True:
+                attempt += 1
+                response = await self._dapr_client.get_state(
+                    store_name=self._state_store_name,
+                    key=self._messages_key,
+                    state_metadata=self._get_read_metadata(),
+                )
+                existing_messages = self._decode_messages_for_update(response.data)
+                updated_messages = existing_messages + serialized_items
+                messages_json = json.dumps(updated_messages, separators=(",", ":"))
+                etag = response.etag
+                try:
+                    await self._dapr_client.save_state(
+                        store_name=self._state_store_name,
+                        key=self._messages_key,
+                        value=messages_json,
+                        etag=etag,
+                        state_metadata=self._get_metadata(),
+                        options=self._get_state_options(concurrency=Concurrency.first_write),
+                    )
+                    break
+                except Exception as error:
+                    should_retry = await self._handle_concurrency_conflict(error, attempt)
+                    if should_retry:
+                        continue
+                    raise
+
+            # Update metadata, preserving created_at across subsequent writes. A plain write
+            # would let a later append overwrite created_at with its own now, so the save is
+            # guarded by the etag that backed the value that was read.
+            #
+            # The guard only applies once a real etag was read. Dapr documents a write without
+            # an etag as last-write-wins even when first-write concurrency is requested, so
+            # asking for it on the create is not a race guarantee and is left off rather than
+            # implying one. Concurrent etag-less creation is therefore last-write-wins.
+            #
+            # The messages key is already committed once we reach here, so raising would tell
+            # the caller the append failed while their items are in the session, and the
+            # natural response of retrying add_items() would store the batch twice. Metadata
+            # is derived bookkeeping, so give up on it with a warning instead.
+            attempt = 0
+            while True:
+                attempt += 1
+                try:
+                    stored_created_at, metadata_etag = await self._read_created_at()
+                    now = str(int(time.time()))
+                    metadata = {
+                        "session_id": self.session_id,
+                        "created_at": stored_created_at or now,
+                        "updated_at": now,
+                    }
+                    await self._dapr_client.save_state(
+                        store_name=self._state_store_name,
+                        key=self._metadata_key,
+                        value=json.dumps(metadata),
+                        etag=metadata_etag,
+                        state_metadata=self._get_metadata(),
+                        options=self._get_state_options(
+                            concurrency=(
+                                Concurrency.first_write if metadata_etag is not None else None
+                            )
+                        ),
+                    )
+                    break
+                except Exception as error:
+                    should_retry = await self._handle_concurrency_conflict(error, attempt)
+                    if should_retry:
+                        continue
+                    log_model_and_tool_action_warning(
+                        logger,
+                        "DaprSession stored the new items but could not update the session "
+                        "metadata",
+                        error,
+                        diagnostic_extra=lambda: {"session_id": self.session_id},
+                    )
+                    break
+
+    async def pop_item(self) -&gt; TResponseInputItem | None:
+        """Remove and return the most recent item from the session.
+
+        Returns:
+            The most recent item if it exists, None if the session is empty
+        """
+        async with self._lock:
+            self._check_not_closed()
+            while True:
+                attempt = 0
+                while True:
+                    attempt += 1
+                    response = await self._dapr_client.get_state(
+                        store_name=self._state_store_name,
+                        key=self._messages_key,
+                        state_metadata=self._get_read_metadata(),
+                    )
+                    messages = self._decode_messages(response.data)
+                    if not messages:
+                        return None
+                    last_item = messages.pop()
+                    messages_json = json.dumps(messages, separators=(",", ":"))
+                    etag = getattr(response, "etag", None) or None
+                    try:
+                        await self._dapr_client.save_state(
+                            store_name=self._state_store_name,
+                            key=self._messages_key,
+                            value=messages_json,
+                            etag=etag,
+                            state_metadata=self._get_metadata(),
+                            options=self._get_state_options(concurrency=Concurrency.first_write),
+                        )
+                        break
+                    except Exception as error:
+                        should_retry = await self._handle_concurrency_conflict(error, attempt)
+                        if should_retry:
+                            continue
+                        raise
+                try:
+                    if isinstance(last_item, str):
+                        return await self._deserialize_item(last_item)
+                    return last_item  # type: ignore[no-any-return]
+                except (json.JSONDecodeError, TypeError):
+                    continue
+
+    async def clear_session(self) -&gt; None:
+        """Clear all items for this session."""
+        async with self._lock:
+            self._check_not_closed()
+            # Delete messages and metadata keys
+            await self._dapr_client.delete_state(
+                store_name=self._state_store_name,
+                key=self._messages_key,
+                options=self._get_state_options(),
+            )
+
+            await self._dapr_client.delete_state(
+                store_name=self._state_store_name,
+                key=self._metadata_key,
+                options=self._get_state_options(),
+            )
+
+    async def close(self) -&gt; None:
+        """Close the Dapr client connection.
+
+        Only closes the connection if this session owns the Dapr client
+        (i.e., created via from_address). In that case the session becomes
+        terminal and subsequent operations raise RuntimeError. If the client was
+        injected externally, the caller is responsible for managing its lifecycle
+        and this is a no-op.
+
+        The session is terminal from the first close attempt. If releasing the
+        client fails or is cancelled, operations still raise and a later close()
+        retries the unfinished cleanup. Once the client is released, repeated and
+        concurrent calls are safe no-ops.
+        """
+        async with self._lock:
+            if not self._owns_client:
+                return
+            self._closed = True
+            if not self._client_released:
+                await self._dapr_client.close()
+                self._client_released = True
+
+    async def __aenter__(self) -&gt; DaprSession:
+        """Enter async context manager."""
+        return self
+
+    async def __aexit__(self, exc_type, exc_val, exc_tb) -&gt; None:
+        """Exit async context manager and close the connection."""
+        await self.close()
+
+    async def ping(self) -&gt; bool:
+        """Test Dapr connectivity by checking metadata.
+
+        Returns:
+            True if Dapr is reachable, False otherwise.
+
+        Raises:
+            RuntimeError: If the session owns its client and has been closed.
+        """
+        async with self._lock:
+            # Checked outside the try block; the except clause below would swallow it.
+            self._check_not_closed()
+            try:
+                # First attempt a read; some stores may not be initialized yet.
+                await self._dapr_client.get_state(
+                    store_name=self._state_store_name,
+                    key="__ping__",
+                    state_metadata=self._get_read_metadata(),
+                )
+                return True
+            except Exception as initial_error:
+                # If relation/table is missing or store isn't initialized,
+                # attempt a write to initialize it, then read again.
+                try:
+                    await self._dapr_client.save_state(
+                        store_name=self._state_store_name,
+                        key="__ping__",
+                        value="ok",
+                        state_metadata=self._get_metadata(),
+                        options=self._get_state_options(),
+                    )
+                    # Read again after write.
+                    await self._dapr_client.get_state(
+                        store_name=self._state_store_name,
+                        key="__ping__",
+                        state_metadata=self._get_read_metadata(),
+                    )
+                    return True
+                except Exception:
+                    log_model_and_tool_action_error(logger, "Dapr connection failed", initial_error)
+                    return False
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.extensions.memory.dapr_session.DaprSession.__init__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">__init__</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>__init__(
+    session_id: str,
+    *,
+    state_store_name: str,
+    dapr_client: DaprClient,
+    ttl: int | None = None,
+    consistency: ConsistencyLevel = DAPR_CONSISTENCY_EVENTUAL,
+    session_settings: SessionSettings
+    | dict[str, Any]
+    | None = None,
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Khởi tạo một DaprSession mới.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>session_id</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mã định danh duy nhất cho cuộc trò chuyện.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>state_store_name</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên của thành phần cửa hàng trạng thái Dapr.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>dapr_client</code>
+            </td>
+            <td>
+                  <code>DaprClient</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Một máy khách Dapr được cấu hình sẵn.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ttl</code>
+            </td>
+            <td>
+                  <code>int | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Thời gian tồn tại tính bằng giây đối với dữ liệu phiên. Nếu Không, dữ liệu sẽ tồn tại vô thời hạn. Lưu ý rằng việc hỗ trợ TTL phụ thuộc vào việc triển khai cửa hàng trạng thái cơ bản. Mặc định là Không.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>consistency</code>
+            </td>
+            <td>
+                  <code>ConsistencyLevel</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mức độ nhất quán cho các hoạt động của nhà nước. Sử dụng hằng số DAPR_CONSISTENCY_EVENTUAL hoặc DAPR_CONSISTENCY_strong. Lưu ý rằng cần có tính nhất quán cao cho các thao tác ghi và xóa (phụ thuộc vào cửa hàng); hoạt động đọc phụ thuộc vào ứng dụng khách Dapr cơ bản thể hiện tính nhất quán ở cấp độ dây. Mặc định là DAPR_CONSISTENCY_EVENTUAL.</p>
+              </div>
+            </td>
+            <td>
+                  <code>DAPR_CONSISTENCY_EVENTUAL</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>session_settings</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session_settings/#agents.memory.session_settings.SessionSettings">SessionSettings</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cài đặt cấu hình phiên bao gồm giới hạn mặc định để truy xuất các mục. Nếu Không, hãy sử dụng SessionSettings() mặc định.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/extensions/memory/dapr_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def __init__(
+    self,
+    session_id: str,
+    *,
+    state_store_name: str,
+    dapr_client: DaprClient,
+    ttl: int | None = None,
+    consistency: ConsistencyLevel = DAPR_CONSISTENCY_EVENTUAL,
+    session_settings: SessionSettings | dict[str, Any] | None = None,
+):
+    """Initializes a new DaprSession.
+
+    Args:
+        session_id (str): Unique identifier for the conversation.
+        state_store_name (str): Name of the Dapr state store component.
+        dapr_client (DaprClient): A pre-configured Dapr client.
+        ttl (int | None, optional): Time-to-live in seconds for session data.
+            If None, data persists indefinitely. Note that TTL support depends on
+            the underlying state store implementation. Defaults to None.
+        consistency (ConsistencyLevel, optional): Consistency level for state operations.
+            Use DAPR_CONSISTENCY_EVENTUAL or DAPR_CONSISTENCY_STRONG constants.
+            Note that strong consistency is requested for write and delete operations
+            (store-dependent); read operations depend on the underlying Dapr client
+            exposing wire-level consistency. Defaults to DAPR_CONSISTENCY_EVENTUAL.
+        session_settings (SessionSettings | None): Session configuration settings including
+            default limit for retrieving items. If None, uses default SessionSettings().
+    """
+    self.session_id = session_id
+    self.session_settings = (
+        coerce_session_settings(session_settings)
+        if session_settings is not None
+        else SessionSettings()
+    )
+    self._dapr_client = dapr_client
+    self._state_store_name = state_store_name
+    self._ttl = ttl
+    self._consistency = consistency
+    self._lock = asyncio.Lock()
+    self._owns_client = False  # Track if we own the Dapr client
+    self._closed = False
+    self._client_released = False
+
+    # State keys
+    self._messages_key = f"{self.session_id}:messages"
+    self._metadata_key = f"{self.session_id}:metadata"
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.extensions.memory.dapr_session.DaprSession.from_address" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">from_address</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>from_address(
+    session_id: str,
+    *,
+    state_store_name: str,
+    dapr_address: str = "localhost:50001",
+    session_settings: SessionSettings
+    | dict[str, Any]
+    | None = None,
+    **kwargs: Any,
+) -&gt; DaprSession
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo phiên từ địa chỉ sidecar Dapr.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>session_id</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID cuộc trò chuyện.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>state_store_name</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên của thành phần cửa hàng trạng thái Dapr.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>dapr_address</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Địa chỉ gRPC của Dapr sidecar. Mặc định là "localhost:50001".</p>
+              </div>
+            </td>
+            <td>
+                  <code>'localhost:50001'</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>session_settings</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session_settings/#agents.memory.session_settings.SessionSettings">SessionSettings</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cài đặt cấu hình phiên bao gồm giới hạn mặc định để truy xuất các mục. Nếu Không, hãy sử dụng SessionSettings() mặc định.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>**kwargs</code>
+            </td>
+            <td>
+                  <code>Any</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Các đối số từ khóa bổ sung được chuyển tiếp đến hàm tạo chính (ví dụ: ttl, tính nhất quán).</p>
+              </div>
+            </td>
+            <td>
+                  <code>{}</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Tên</th>          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>DaprSession</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" href="#agents.extensions.memory.dapr_session.DaprSession">DaprSession</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Một phiên bản của DaprSession được kết nối với sidecar Dapr được chỉ định.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Lưu ý</summary>
+  <p>Dapr Python SDK thực hiện kiểm tra tình trạng trên điểm cuối HTTP (mặc định: http://localhost:3500). Đảm bảo xe sidecar Dapr được khởi động bằng --dapr-http-port 3500. Ngoài ra, hãy đặt một trong các biến môi trường sau: DAPR_HTTP_ENDPOINT (ví dụ: "http://localhost:3500") hoặc DAPR_HTTP_PORT (ví dụ: "3500") để tránh lỗi kết nối.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/extensions/memory/dapr_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def from_address(
+    cls,
+    session_id: str,
+    *,
+    state_store_name: str,
+    dapr_address: str = "localhost:50001",
+    session_settings: SessionSettings | dict[str, Any] | None = None,
+    **kwargs: Any,
+) -&gt; DaprSession:
+    """Create a session from a Dapr sidecar address.
+
+    Args:
+        session_id (str): Conversation ID.
+        state_store_name (str): Name of the Dapr state store component.
+        dapr_address (str): Dapr sidecar gRPC address. Defaults to "localhost:50001".
+        session_settings (SessionSettings | None): Session configuration settings including
+            default limit for retrieving items. If None, uses default SessionSettings().
+        **kwargs: Additional keyword arguments forwarded to the main constructor
+            (e.g., ttl, consistency).
+
+    Returns:
+        DaprSession: An instance of DaprSession connected to the specified Dapr sidecar.
+
+    Note:
+        The Dapr Python SDK performs health checks on the HTTP endpoint (default: http://localhost:3500).
+        Ensure the Dapr sidecar is started with --dapr-http-port 3500. Alternatively, set one of
+        these environment variables: DAPR_HTTP_ENDPOINT (e.g., "http://localhost:3500") or
+        DAPR_HTTP_PORT (e.g., "3500") to avoid connection errors.
+    """
+    dapr_client = DaprClient(address=dapr_address)
+    session = cls(
+        session_id,
+        state_store_name=state_store_name,
+        dapr_client=dapr_client,
+        session_settings=session_settings,
+        **kwargs,
+    )
+    session._owns_client = True  # We created the client, so we own it
+    return session
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.extensions.memory.dapr_session.DaprSession.get_items" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_items</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>get_items(
+    limit: int | None = None,
+) -&gt; list[TResponseInputItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Truy xuất lịch sử hội thoại cho phiên này.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>limit</code>
+            </td>
+            <td>
+                  <code>int | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Số lượng mục tối đa cần truy xuất. Nếu Không, hãy sử dụng session_settings.limit. Khi được chỉ định, trả về N mục mới nhất theo thứ tự thời gian.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="../../../items/#agents.items.TResponseInputItem">TResponseInputItem</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Danh sách các mục đầu vào đại diện cho lịch sử hội thoại</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/extensions/memory/dapr_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def get_items(self, limit: int | None = None) -&gt; list[TResponseInputItem]:
+    """Retrieve the conversation history for this session.
+
+    Args:
+        limit: Maximum number of items to retrieve. If None, uses session_settings.limit.
+               When specified, returns the latest N items in chronological order.
+
+    Returns:
+        List of input items representing the conversation history
+    """
+    session_limit = resolve_session_limit(limit, self.session_settings)
+
+    async with self._lock:
+        self._check_not_closed()
+        # Get messages from state store with consistency level
+        response = await self._dapr_client.get_state(
+            store_name=self._state_store_name,
+            key=self._messages_key,
+            state_metadata=self._get_read_metadata(),
+        )
+
+        messages = self._decode_messages(response.data)
+        if not messages:
+            return []
+        if session_limit is not None:
+            if session_limit &lt;= 0:
+                return []
+            # Walk back from the newest entry so limit counts valid conversation items:
+            # a corrupt entry is skipped instead of spending the caller's budget, matching
+            # pop_item and the other session backends.
+            latest_first: list[TResponseInputItem] = []
+            for msg in reversed(messages):
+                try:
+                    if isinstance(msg, str):
+                        item = await self._deserialize_item(msg)
+                    else:
+                        item = msg
+                except (json.JSONDecodeError, TypeError):
+                    continue
+                latest_first.append(item)
+                if len(latest_first) == session_limit:
+                    break
+            latest_first.reverse()
+            return latest_first
+        items: list[TResponseInputItem] = []
+        for msg in messages:
+            try:
+                if isinstance(msg, str):
+                    item = await self._deserialize_item(msg)
+                else:
+                    item = msg
+                items.append(item)
+            except (json.JSONDecodeError, TypeError):
+                continue
+        return items
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.extensions.memory.dapr_session.DaprSession.add_items" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">add_items</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>add_items(items: list[TResponseInputItem]) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thêm mục mới vào lịch sử hội thoại.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>items</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="../../../items/#agents.items.TResponseInputItem">TResponseInputItem</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Danh sách các mục đầu vào để thêm vào lịch sử</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/extensions/memory/dapr_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def add_items(self, items: list[TResponseInputItem]) -&gt; None:
+    """Add new items to the conversation history.
+
+    Args:
+        items: List of input items to add to the history
+    """
+    self._check_not_closed()
+    if not items:
+        return
+
+    async with self._lock:
+        self._check_not_closed()
+        serialized_items: list[str] = [await self._serialize_item(item) for item in items]
+        attempt = 0
+        while True:
+            attempt += 1
+            response = await self._dapr_client.get_state(
+                store_name=self._state_store_name,
+                key=self._messages_key,
+                state_metadata=self._get_read_metadata(),
+            )
+            existing_messages = self._decode_messages_for_update(response.data)
+            updated_messages = existing_messages + serialized_items
+            messages_json = json.dumps(updated_messages, separators=(",", ":"))
+            etag = response.etag
+            try:
+                await self._dapr_client.save_state(
+                    store_name=self._state_store_name,
+                    key=self._messages_key,
+                    value=messages_json,
+                    etag=etag,
+                    state_metadata=self._get_metadata(),
+                    options=self._get_state_options(concurrency=Concurrency.first_write),
+                )
+                break
+            except Exception as error:
+                should_retry = await self._handle_concurrency_conflict(error, attempt)
+                if should_retry:
+                    continue
+                raise
+
+        # Update metadata, preserving created_at across subsequent writes. A plain write
+        # would let a later append overwrite created_at with its own now, so the save is
+        # guarded by the etag that backed the value that was read.
+        #
+        # The guard only applies once a real etag was read. Dapr documents a write without
+        # an etag as last-write-wins even when first-write concurrency is requested, so
+        # asking for it on the create is not a race guarantee and is left off rather than
+        # implying one. Concurrent etag-less creation is therefore last-write-wins.
+        #
+        # The messages key is already committed once we reach here, so raising would tell
+        # the caller the append failed while their items are in the session, and the
+        # natural response of retrying add_items() would store the batch twice. Metadata
+        # is derived bookkeeping, so give up on it with a warning instead.
+        attempt = 0
+        while True:
+            attempt += 1
+            try:
+                stored_created_at, metadata_etag = await self._read_created_at()
+                now = str(int(time.time()))
+                metadata = {
+                    "session_id": self.session_id,
+                    "created_at": stored_created_at or now,
+                    "updated_at": now,
+                }
+                await self._dapr_client.save_state(
+                    store_name=self._state_store_name,
+                    key=self._metadata_key,
+                    value=json.dumps(metadata),
+                    etag=metadata_etag,
+                    state_metadata=self._get_metadata(),
+                    options=self._get_state_options(
+                        concurrency=(
+                            Concurrency.first_write if metadata_etag is not None else None
+                        )
+                    ),
+                )
+                break
+            except Exception as error:
+                should_retry = await self._handle_concurrency_conflict(error, attempt)
+                if should_retry:
+                    continue
+                log_model_and_tool_action_warning(
+                    logger,
+                    "DaprSession stored the new items but could not update the session "
+                    "metadata",
+                    error,
+                    diagnostic_extra=lambda: {"session_id": self.session_id},
+                )
+                break
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.extensions.memory.dapr_session.DaprSession.pop_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">pop_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>pop_item() -&gt; TResponseInputItem | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xóa và trả lại mục gần đây nhất khỏi phiên.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../../../items/#agents.items.TResponseInputItem">TResponseInputItem</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mục gần đây nhất nếu nó tồn tại, Không có nếu phiên trống</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/extensions/memory/dapr_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def pop_item(self) -&gt; TResponseInputItem | None:
+    """Remove and return the most recent item from the session.
+
+    Returns:
+        The most recent item if it exists, None if the session is empty
+    """
+    async with self._lock:
+        self._check_not_closed()
+        while True:
+            attempt = 0
+            while True:
+                attempt += 1
+                response = await self._dapr_client.get_state(
+                    store_name=self._state_store_name,
+                    key=self._messages_key,
+                    state_metadata=self._get_read_metadata(),
+                )
+                messages = self._decode_messages(response.data)
+                if not messages:
+                    return None
+                last_item = messages.pop()
+                messages_json = json.dumps(messages, separators=(",", ":"))
+                etag = getattr(response, "etag", None) or None
+                try:
+                    await self._dapr_client.save_state(
+                        store_name=self._state_store_name,
+                        key=self._messages_key,
+                        value=messages_json,
+                        etag=etag,
+                        state_metadata=self._get_metadata(),
+                        options=self._get_state_options(concurrency=Concurrency.first_write),
+                    )
+                    break
+                except Exception as error:
+                    should_retry = await self._handle_concurrency_conflict(error, attempt)
+                    if should_retry:
+                        continue
+                    raise
+            try:
+                if isinstance(last_item, str):
+                    return await self._deserialize_item(last_item)
+                return last_item  # type: ignore[no-any-return]
+            except (json.JSONDecodeError, TypeError):
+                continue
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.extensions.memory.dapr_session.DaprSession.clear_session" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">clear_session</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>clear_session() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xóa tất cả các mục cho phiên này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/extensions/memory/dapr_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def clear_session(self) -&gt; None:
+    """Clear all items for this session."""
+    async with self._lock:
+        self._check_not_closed()
+        # Delete messages and metadata keys
+        await self._dapr_client.delete_state(
+            store_name=self._state_store_name,
+            key=self._messages_key,
+            options=self._get_state_options(),
+        )
+
+        await self._dapr_client.delete_state(
+            store_name=self._state_store_name,
+            key=self._metadata_key,
+            options=self._get_state_options(),
+        )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.extensions.memory.dapr_session.DaprSession.close" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">đóng</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>close() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đóng kết nối máy khách Dapr.</p>
+<p>Chỉ đóng kết nối nếu phiên này sở hữu ứng dụng khách Dapr (tức là được tạo thông qua from_address). Trong trường hợp đó, phiên trở thành thiết bị đầu cuối và các hoạt động tiếp theo sẽ gây ra RuntimeError. Nếu ứng dụng khách được tiêm từ bên ngoài, thì trình gọi sẽ chịu trách nhiệm quản lý vòng đời của ứng dụng đó và đây là trường hợp không hoạt động.</p>
+<p>Phiên kết thúc kể từ lần đóng đầu tiên. Nếu việc giải phóng ứng dụng khách không thành công hoặc bị hủy, các thao tác vẫn được thực hiện và lệnh close() sau đó sẽ thử lại việc dọn dẹp chưa hoàn thành. Sau khi khách hàng được giải phóng, các cuộc gọi lặp lại và đồng thời sẽ không hoạt động an toàn.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/extensions/memory/dapr_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def close(self) -&gt; None:
+    """Close the Dapr client connection.
+
+    Only closes the connection if this session owns the Dapr client
+    (i.e., created via from_address). In that case the session becomes
+    terminal and subsequent operations raise RuntimeError. If the client was
+    injected externally, the caller is responsible for managing its lifecycle
+    and this is a no-op.
+
+    The session is terminal from the first close attempt. If releasing the
+    client fails or is cancelled, operations still raise and a later close()
+    retries the unfinished cleanup. Once the client is released, repeated and
+    concurrent calls are safe no-ops.
+    """
+    async with self._lock:
+        if not self._owns_client:
+            return
+        self._closed = True
+        if not self._client_released:
+            await self._dapr_client.close()
+            self._client_released = True
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.extensions.memory.dapr_session.DaprSession.__aenter__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">__aenter__</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>__aenter__() -&gt; DaprSession
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Nhập trình quản lý bối cảnh không đồng bộ.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/extensions/memory/dapr_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def __aenter__(self) -&gt; DaprSession:
+    """Enter async context manager."""
+    return self
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.extensions.memory.dapr_session.DaprSession.__aexit__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">__aexit__</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>__aexit__(exc_type, exc_val, exc_tb) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thoát trình quản lý bối cảnh không đồng bộ và đóng kết nối.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/extensions/memory/dapr_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def __aexit__(self, exc_type, exc_val, exc_tb) -&gt; None:
+    """Exit async context manager and close the connection."""
+    await self.close()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.extensions.memory.dapr_session.DaprSession.ping" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">ping</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>ping() -&gt; bool
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kiểm tra kết nối Dapr bằng cách kiểm tra siêu dữ liệu.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đúng nếu có thể truy cập được Dapr, nếu không thì sai.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Ngoại lệ</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>RuntimeError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu phiên sở hữu ứng dụng khách của nó và đã bị đóng.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/extensions/memory/dapr_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def ping(self) -&gt; bool:
+    """Test Dapr connectivity by checking metadata.
+
+    Returns:
+        True if Dapr is reachable, False otherwise.
+
+    Raises:
+        RuntimeError: If the session owns its client and has been closed.
+    """
+    async with self._lock:
+        # Checked outside the try block; the except clause below would swallow it.
+        self._check_not_closed()
+        try:
+            # First attempt a read; some stores may not be initialized yet.
+            await self._dapr_client.get_state(
+                store_name=self._state_store_name,
+                key="__ping__",
+                state_metadata=self._get_read_metadata(),
+            )
+            return True
+        except Exception as initial_error:
+            # If relation/table is missing or store isn't initialized,
+            # attempt a write to initialize it, then read again.
+            try:
+                await self._dapr_client.save_state(
+                    store_name=self._state_store_name,
+                    key="__ping__",
+                    value="ok",
+                    state_metadata=self._get_metadata(),
+                    options=self._get_state_options(),
+                )
+                # Read again after write.
+                await self._dapr_client.get_state(
+                    store_name=self._state_store_name,
+                    key="__ping__",
+                    state_metadata=self._get_read_metadata(),
+                )
+                return True
+            except Exception:
+                log_model_and_tool_action_error(logger, "Dapr connection failed", initial_error)
+                return False
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/extensions/memory/dapr_session/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/extensions/memory/dapr_session/">Bản nguồn đã dùng</a> · <a href="../../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../../ref/extensions/memory/mongodb_session/"><small>← Trang trước</small>Phiên dùng MongoDB</a><a href="../../../../ref/extensions/memory/encrypt_session/"><small>Trang tiếp →</small>Phiên có mã hóa</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RealtimeAgent · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Khai báo trợ lý lễ tân có chỉ dẫn nói ngắn và một công cụ đọc lịch mẫu. Nói câu chào rồi hỏi ngày trống để thử hai kiểu phản hồi.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../assets/aidex-robot.svg">
+<script src="../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../"><img src="../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../">Bài học</a><a href="../../../../chuong/">Chương</a><a href="../../../../ky-nang/">Kỹ năng</a><a href="../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../tai-lieu/">Tài liệu</a> / <a href="../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Thời gian thực · 102 / 135</p><h1 id="realtimeagent">RealtimeAgent</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../muc-luc/#extensions">Extensions</a><a href="../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Khai báo trợ lý lễ tân có chỉ dẫn nói ngắn và một công cụ đọc lịch mẫu. Nói câu chào rồi hỏi ngày trống để thử hai kiểu phản hồi.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-class">
+
+
+
+<a id="agents.realtime.agent.RealtimeAgent"></a>
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">Căn cứ: <code><a class="autorefs autorefs-internal" href="../../agent/#agents.agent.AgentBase">AgentBase</a></code>, <code>Generic[TContext]</code></p>
+
+
+
+        <p>Một phiên bản agent chuyên biệt được dùng trong <code>RealtimeSession</code> để xây dựng agent thoại. Do tính chất của agent này, một số tùy chọn cấu hình không được hỗ trợ bởi các phiên bản <code>Agent</code> thông thường. Ví dụ: - lựa chọn <code>model</code> không được hỗ trợ vì tất cả RealtimeAgents sẽ được xử lý bởi cùng một mô hình trong <code>RealtimeSession</code>. - <code>modelSettings</code> không được hỗ trợ vì tất cả RealtimeAgents sẽ được xử lý bởi cùng một mô hình trong <code>RealtimeSession</code>. - <code>outputType</code> không được hỗ trợ vì RealtimeAgents không hỗ trợ kết quả đầu ra có cấu trúc. - <code>toolUseBehavior</code> không được hỗ trợ vì tất cả RealtimeAgents sẽ được xử lý bởi cùng một mô hình trong <code>RealtimeSession</code>. - <code>voice</code> có thể được định cấu hình ở mức <code>Agent</code>; tuy nhiên, nó không thể thay đổi sau khi agent đầu tiên trong <code>RealtimeSession</code> đã lên tiếng.</p>
+<p>Xem <code>AgentBase</code> để biết các tham số cơ sở được chia sẻ với <code>Agent</code>s.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/agent.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RealtimeAgent(AgentBase, Generic[TContext]):
+    """A specialized agent instance that is meant to be used within a `RealtimeSession` to build
+    voice agents. Due to the nature of this agent, some configuration options are not supported
+    that are supported by regular `Agent` instances. For example:
+    - `model` choice is not supported, as all RealtimeAgents will be handled by the same model
+      within a `RealtimeSession`.
+    - `modelSettings` is not supported, as all RealtimeAgents will be handled by the same model
+      within a `RealtimeSession`.
+    - `outputType` is not supported, as RealtimeAgents do not support structured outputs.
+    - `toolUseBehavior` is not supported, as all RealtimeAgents will be handled by the same model
+      within a `RealtimeSession`.
+    - `voice` can be configured on an `Agent` level; however, it cannot be changed after the first
+      agent within a `RealtimeSession` has spoken.
+
+    See `AgentBase` for base parameters that are shared with `Agent`s.
+    """
+
+    instructions: (
+        str
+        | Callable[
+            [RunContextWrapper[TContext], RealtimeAgent[TContext]],
+            MaybeAwaitable[str],
+        ]
+        | None
+    ) = None
+    """The instructions for the agent. Will be used as the "system prompt" when this agent is
+    invoked. Describes what the agent should do, and how it responds.
+
+    Can either be a string, or a function that dynamically generates instructions for the agent. If
+    you provide a function, it will be called with the context and the agent instance. It must
+    return a string.
+    """
+
+    prompt: Prompt | None = None
+    """A prompt object. Prompts allow you to dynamically configure the instructions, tools
+    and other config for an agent outside of your code. Only usable with OpenAI models.
+    """
+
+    handoffs: list[RealtimeAgent[Any] | Handoff[TContext, RealtimeAgent[Any]]] = field(
+        default_factory=list
+    )
+    """Handoffs are sub-agents that the agent can delegate to. You can provide a list of handoffs,
+    and the agent can choose to delegate to them if relevant. Allows for separation of concerns and
+    modularity.
+    """
+
+    output_guardrails: list[OutputGuardrail[TContext]] = field(default_factory=list)
+    """A list of checks that run on the final output of the agent, after generating a response.
+    Runs only if the agent produces a final output.
+    """
+
+    hooks: RealtimeAgentHooks | None = None
+    """A class that receives callbacks on various lifecycle events for this agent.
+    """
+
+    def __post_init__(self) -&gt; None:
+        if not isinstance(self.name, str):
+            raise TypeError(f"RealtimeAgent name must be a string, got {type(self.name).__name__}")
+        if not isinstance(self.tools, list):
+            raise TypeError(f"RealtimeAgent tools must be a list, got {type(self.tools).__name__}")
+        if not isinstance(self.handoffs, list):
+            raise TypeError(
+                f"RealtimeAgent handoffs must be a list, got {type(self.handoffs).__name__}"
+            )
+        if (
+            self.instructions is not None
+            and not isinstance(self.instructions, str)
+            and not callable(self.instructions)
+        ):
+            raise TypeError(
+                f"RealtimeAgent instructions must be a string, callable, or None, "
+                f"got {type(self.instructions).__name__}"
+            )
+
+    def clone(self, **kwargs: Any) -&gt; RealtimeAgent[TContext]:
+        """Make a copy of the agent, with the given arguments changed.
+
+        Notes:
+            - Uses `dataclasses.replace`, which performs a **shallow copy** and never copies a
+              list attribute such as `tools`, `handoffs`, `mcp_servers`, or `output_guardrails`.
+              Each of those attributes is whatever the merged arguments hold.
+            - An attribute you do not pass arrives as the original agent's own list, so both
+              agents hold that one list and its entries. Appending through either agent, for
+              example `cloned.tools.append(extra_tool)`, therefore also changes the other.
+            - An attribute you do pass is used exactly as given, so it shares a list or an entry
+              with the original agent only where you reused one. `agent.clone(tools=agent.tools)`
+              still shares that list, while `agent.clone(tools=[other_tool])` shares nothing.
+            - To give the clone a list that no other agent holds, pass a new one, for example
+              `agent.clone(tools=[*agent.tools, extra_tool])`. The entries copied into it remain
+              the same objects the original agent holds.
+
+        Example:
+            ```python
+            new_agent = agent.clone(instructions="New instructions")
+            ```
+        """
+        return dataclasses.replace(self, **kwargs)
+
+    async def get_system_prompt(self, run_context: RunContextWrapper[TContext]) -&gt; str | None:
+        """Get the system prompt for the agent."""
+        if isinstance(self.instructions, str):
+            return self.instructions
+        elif callable(self.instructions):
+            # Call once, then await if needed. Callable instances with async
+            # ``__call__`` are not coroutine functions, so checking
+            # ``iscoroutinefunction(self.instructions)`` would skip the await.
+            result = self.instructions(run_context, self)
+            if inspect.isawaitable(result):
+                return await result
+            return result
+        elif self.instructions is not None:
+            if _debug.DONT_LOG_MODEL_DATA:
+                logger.error("Instructions must be a string or a function")
+            else:
+                logger.error(
+                    "Instructions must be a string or a function, got %s", self.instructions
+                )
+
+        return None
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.agent.RealtimeAgent.instructions" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">hướng dẫn</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>instructions: (
+    str
+    | Callable[
+        [
+            RunContextWrapper[TContext],
+            RealtimeAgent[TContext],
+        ],
+        MaybeAwaitable[str],
+    ]
+    | None
+) = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Hướng dẫn dành cho agent. Sẽ được sử dụng làm "lời nhắc hệ thống" khi agent này được gọi. Mô tả những gì agent nên làm và cách nó phản hồi.</p>
+<p>Có thể là một chuỗi hoặc một hàm tạo động các hướng dẫn cho agent. Nếu bạn cung cấp một hàm, nó sẽ được gọi cùng với ngữ cảnh và phiên bản agent. Nó phải trả về một chuỗi.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.agent.RealtimeAgent.prompt" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">nhắc nhở</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>prompt: Prompt | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Một đối tượng nhắc nhở. Lời nhắc cho phép bạn định cấu hình động các hướng dẫn, công cụ và cấu hình khác cho một agent bên ngoài mã của bạn. Chỉ có thể sử dụng được với các mô hình OpenAI.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.agent.RealtimeAgent.handoffs" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">sự chuyển giao</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>handoffs: list[
+    RealtimeAgent[Any]
+    | Handoff[TContext, RealtimeAgent[Any]]
+] = field(default_factory=list)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Handoff là các agent phụ mà agent có thể ủy quyền. Bạn có thể cung cấp danh sách chuyển giao và đại diện có thể chọn ủy quyền cho họ nếu phù hợp. Cho phép tách biệt các mối quan tâm và tính mô-đun.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.agent.RealtimeAgent.output_guardrails" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">output_guardrails</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>output_guardrails: list[OutputGuardrail[TContext]] = field(
+    default_factory=list
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Danh sách các bước kiểm tra chạy trên đầu ra cuối cùng của agent, sau khi tạo phản hồi. Chỉ chạy nếu agent tạo ra đầu ra cuối cùng.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.agent.RealtimeAgent.hooks" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">móc</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>hooks: RealtimeAgentHooks | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Một lớp nhận các lệnh gọi lại về các sự kiện khác nhau trong vòng đời của agent này.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.agent.RealtimeAgent.name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tên</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>name: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tên của agent.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.agent.RealtimeAgent.handoff_description" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">handoff_description</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>handoff_description: str | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Một mô tả của agent. Điều này được sử dụng khi agent được sử dụng như một agent chuyển giao, để LLM biết nó làm gì và khi nào cần gọi nó.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.agent.RealtimeAgent.tools" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">công cụ</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>tools: list[Tool] = field(default_factory=list)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Danh sách các công cụ mà agent có thể sử dụng.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.agent.RealtimeAgent.mcp_servers" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">mcp_servers</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>mcp_servers: list[MCPServer] = field(default_factory=list)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Danh sách <a href="https://modelcontextprotocol.io/">Giao thức bối cảnh mô hình</a> máy chủ mà agent có thể sử dụng. Mỗi khi agent chạy, nó sẽ đưa các công cụ từ các máy chủ này vào danh sách các công cụ có sẵn.</p>
+<p>LƯU Ý: Bạn phải quản lý vòng đời của các máy chủ này. Cụ thể, bạn phải gọi <code>server.connect()</code> trước khi chuyển nó cho agent và <code>server.cleanup()</code> khi máy chủ không còn cần thiết nữa. Hãy cân nhắc sử dụng <code>MCPServerManager</code> từ <code>agents.mcp</code> để tiếp tục kết nối/dọn dẹp trong cùng một tác vụ.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="agents.realtime.agent.RealtimeAgent.mcp_config" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">mcp_config</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>mcp_config: MCPConfig = field(
+    default_factory=lambda: MCPConfig()
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Cấu hình cho máy chủ MCP.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.realtime.agent.RealtimeAgent.clone" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">nhân bản</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>clone(**kwargs: Any) -&gt; RealtimeAgent[TContext]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một bản sao của agent, với các đối số đã cho đã được thay đổi.</p>
+
+
+<details class="notes" open>
+  <summary>Ghi chú</summary>
+  <ul>
+<li>Sử dụng <code>dataclasses.replace</code>, thực hiện <strong>bản sao nông</strong> và không bao giờ sao chép thuộc tính danh sách như <code>tools</code>, <code>handoffs</code>, <code>mcp_servers</code> hoặc <code>output_guardrails</code>. Mỗi thuộc tính đó là bất kỳ thuộc tính nào mà đối số được hợp nhất nắm giữ.</li>
+<li>Một thuộc tính mà bạn không chuyển sẽ xuất hiện dưới dạng danh sách riêng của agent ban đầu, vì vậy cả hai agent đều giữ một danh sách đó và các mục nhập của nó. Việc bổ sung thông qua một trong hai agent, ví dụ <code>cloned.tools.append(extra_tool)</code>, do đó cũng làm thay đổi agent kia.</li>
+<li>Một thuộc tính bạn chuyển sẽ được sử dụng chính xác như đã cho, do đó nó chỉ chia sẻ danh sách hoặc mục nhập với agent ban đầu khi bạn sử dụng lại thuộc tính đó. <code>agent.clone(tools=agent.tools)</code> vẫn chia sẻ danh sách đó, trong khi <code>agent.clone(tools=[other_tool])</code> không chia sẻ gì.</li>
+<li>Để cung cấp cho bản sao một danh sách mà không có agent nào khác nắm giữ, hãy chuyển một danh sách mới, ví dụ: <code>agent.clone(tools=[*agent.tools, extra_tool])</code>. Các mục được sao chép vào đó vẫn giữ nguyên các đối tượng mà agent ban đầu nắm giữ.</li>
+</ul>
+</details>
+
+<details class="example" open>
+  <summary>Ví dụ</summary>
+  <div class="language-python highlight"><pre><code>new_agent = agent.clone(instructions="New instructions")
+</code></pre></div>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/realtime/agent.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def clone(self, **kwargs: Any) -&gt; RealtimeAgent[TContext]:
+    """Make a copy of the agent, with the given arguments changed.
+
+    Notes:
+        - Uses `dataclasses.replace`, which performs a **shallow copy** and never copies a
+          list attribute such as `tools`, `handoffs`, `mcp_servers`, or `output_guardrails`.
+          Each of those attributes is whatever the merged arguments hold.
+        - An attribute you do not pass arrives as the original agent's own list, so both
+          agents hold that one list and its entries. Appending through either agent, for
+          example `cloned.tools.append(extra_tool)`, therefore also changes the other.
+        - An attribute you do pass is used exactly as given, so it shares a list or an entry
+          with the original agent only where you reused one. `agent.clone(tools=agent.tools)`
+          still shares that list, while `agent.clone(tools=[other_tool])` shares nothing.
+        - To give the clone a list that no other agent holds, pass a new one, for example
+          `agent.clone(tools=[*agent.tools, extra_tool])`. The entries copied into it remain
+          the same objects the original agent holds.
+
+    Example:
+        ```python
+        new_agent = agent.clone(instructions="New instructions")
+        ```
+    """
+    return dataclasses.replace(self, **kwargs)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.realtime.agent.RealtimeAgent.get_system_prompt" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_system_prompt</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>get_system_prompt(
+    run_context: RunContextWrapper[TContext],
+) -&gt; str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Nhận lời nhắc hệ thống cho agent.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/realtime/agent.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def get_system_prompt(self, run_context: RunContextWrapper[TContext]) -&gt; str | None:
+    """Get the system prompt for the agent."""
+    if isinstance(self.instructions, str):
+        return self.instructions
+    elif callable(self.instructions):
+        # Call once, then await if needed. Callable instances with async
+        # ``__call__`` are not coroutine functions, so checking
+        # ``iscoroutinefunction(self.instructions)`` would skip the await.
+        result = self.instructions(run_context, self)
+        if inspect.isawaitable(result):
+            return await result
+        return result
+    elif self.instructions is not None:
+        if _debug.DONT_LOG_MODEL_DATA:
+            logger.error("Instructions must be a string or a function")
+        else:
+            logger.error(
+                "Instructions must be a string or a function, got %s", self.instructions
+            )
+
+    return None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.realtime.agent.RealtimeAgent.get_mcp_tools" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_mcp_tools</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>get_mcp_tools(
+    run_context: RunContextWrapper[TContext],
+) -&gt; list[Tool]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tìm nạp các công cụ có sẵn từ máy chủ MCP.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/agent.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def get_mcp_tools(self, run_context: RunContextWrapper[TContext]) -&gt; list[Tool]:
+    """Fetches the available tools from the MCP servers."""
+    from ._public_agent import get_public_agent
+
+    convert_schemas_to_strict = self.mcp_config.get("convert_schemas_to_strict", False)
+    failure_error_function = self.mcp_config.get(
+        "failure_error_function", default_tool_error_function
+    )
+    include_server_in_tool_names = self.mcp_config.get("include_server_in_tool_names", False)
+    reserved_tool_names = (
+        await self._get_mcp_tool_reserved_names(run_context)
+        if include_server_in_tool_names
+        else None
+    )
+    return await MCPUtil.get_all_function_tools(
+        self.mcp_servers,
+        convert_schemas_to_strict,
+        run_context,
+        get_public_agent(self),
+        failure_error_function=failure_error_function,
+        include_server_in_tool_names=include_server_in_tool_names,
+        reserved_tool_names=reserved_tool_names,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.realtime.agent.RealtimeAgent.get_all_tools" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_all_tools</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>get_all_tools(
+    run_context: RunContextWrapper[TContext],
+) -&gt; list[Tool]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tất cả các công cụ agent, bao gồm các công cụ MCP và các công cụ chức năng.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/agent.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def get_all_tools(self, run_context: RunContextWrapper[TContext]) -&gt; list[Tool]:
+    """All agent tools, including MCP tools and function tools."""
+    from ._public_agent import get_public_agent
+    from .run_internal.agent_tool_configuration import (
+        register_agent_tool_configuration,
+        snapshot_agent_tools,
+    )
+
+    register_agent_tool_configuration(get_public_agent(self))
+    tools = snapshot_agent_tools(self)
+    mcp_tools = await self.get_mcp_tools(run_context)
+
+    async def _check_tool_enabled(tool: Tool) -&gt; bool:
+        if not isinstance(tool, FunctionTool):
+            return True
+
+        attr = tool.is_enabled
+        if isinstance(attr, bool):
+            return attr
+        res = attr(run_context, get_public_agent(self))
+        if inspect.isawaitable(res):
+            return bool(await res)
+        return bool(res)
+
+    results = await gather_with_cancel(*(_check_tool_enabled(t) for t in tools))
+    enabled: list[Tool] = [t for t, ok in zip(tools, results, strict=False) if ok]
+    all_tools: list[Tool] = prune_orphaned_tool_search_tools([*mcp_tools, *enabled])
+    _validate_codex_tool_name_collisions(all_tools)
+    snapshot_agent_tools(get_public_agent(self))
+    return all_tools
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/realtime/agent/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/realtime/agent/">Bản nguồn đã dùng</a> · <a href="../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../ref/tracing/util/"><small>← Trang trước</small>Tiện ích theo dõi</a><a href="../../../ref/realtime/runner/"><small>Trang tiếp →</small>RealtimeRunner</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

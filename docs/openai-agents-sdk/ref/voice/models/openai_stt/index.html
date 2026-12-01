@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nhận dạng tiếng nói OpenAI · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Đọc câu chứa một mã đơn rồi so bản chép với âm thanh gốc. Nếu ký tự số bị nhận nhầm, xử lý ngay ở giao diện xác nhận trước khi tra đơn.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../../assets/aidex-robot.svg">
+<script src="../../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../../"><img src="../../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../../">Bài học</a><a href="../../../../../chuong/">Chương</a><a href="../../../../../ky-nang/">Kỹ năng</a><a href="../../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../../tai-lieu/">Tài liệu</a> / <a href="../../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Giọng nói · 119 / 135</p><h1 id="openai-stt">Nhận dạng tiếng nói OpenAI</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../../muc-luc/#extensions">Extensions</a><a href="../../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Đọc câu chứa một mã đơn rồi so bản chép với âm thanh gốc. Nếu ký tự số bị nhận nhầm, xử lý ngay ở giao diện xác nhận trước khi tra đơn.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.voice.models.openai_stt"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.voice.models.openai_stt.OpenAISTTTranscriptionSession" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">OpenAISTTTranscriptionSession</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="../../model/#agents.voice.model.StreamedTranscriptionSession">StreamedTranscriptionSession</a></code></p>
+
+
+
+        <p>Phiên phiên âm cho mô hình STT của OpenAI.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/voice/models/openai_stt.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class OpenAISTTTranscriptionSession(StreamedTranscriptionSession):
+    """A transcription session for OpenAI's STT model."""
+
+    def __init__(
+        self,
+        input: StreamedAudioInput,
+        client: AsyncOpenAI,
+        model: str,
+        settings: STTModelSettings,
+        trace_include_sensitive_data: bool,
+        trace_include_sensitive_audio_data: bool,
+    ):
+        self.connected: bool = False
+        self._client = client
+        self._model = model
+        self._settings = settings
+        self._turn_detection = settings.turn_detection or DEFAULT_TURN_DETECTION
+        self._trace_include_sensitive_data = trace_include_sensitive_data
+        self._trace_include_sensitive_audio_data = trace_include_sensitive_audio_data
+
+        self._input_queue: asyncio.Queue[npt.NDArray[np.int16 | np.float32] | None] = input.queue
+        self._output_queue: asyncio.Queue[str | ErrorSentinel | SessionCompleteSentinel] = (
+            asyncio.Queue()
+        )
+        self._websocket: websockets.ClientConnection | None = None
+        self._event_queue: asyncio.Queue[
+            dict[str, Any] | ErrorSentinel | WebsocketDoneSentinel | _InputCompleteSentinel
+        ] = asyncio.Queue()
+        self._state_queue: asyncio.Queue[dict[str, Any] | ErrorSentinel] = asyncio.Queue()
+        self._turn_audio_buffer: list[npt.NDArray[np.int16 | np.float32]] = []
+        self._tracing_span: Span[TranscriptionSpanData] | None = None
+        self._transcription_config: dict[str, Any] | None = None
+
+        # tasks
+        self._listener_task: asyncio.Task[Any] | None = None
+        self._process_events_task: asyncio.Task[Any] | None = None
+        self._stream_audio_task: asyncio.Task[Any] | None = None
+        self._connection_task: asyncio.Task[Any] | None = None
+        self._stored_exception: Exception | None = None
+        self._completion_signaled = False
+        self._final_commit_id: str | None = None
+        self._closing = False
+
+    def _get_transcription_config(self) -&gt; dict[str, Any]:
+        transcription_config: dict[str, Any] = {"model": self._model}
+        if self._settings.languages is not None:
+            transcription_config["languages"] = list(self._settings.languages)
+        elif self._settings.language is not None:
+            if self._model in {"gpt-transcribe", "gpt-live-transcribe"}:
+                transcription_config["languages"] = [self._settings.language]
+            else:
+                transcription_config["language"] = self._settings.language
+        if self._settings.prompt is not None:
+            transcription_config["prompt"] = self._settings.prompt
+        if self._settings.keywords is not None:
+            transcription_config["keywords"] = list(self._settings.keywords)
+        return transcription_config
+
+    def _start_turn(self) -&gt; None:
+        # A listener failure can surface a buffered transcript before session.update completes.
+        # Once configured, every normal turn reuses the exact detached request snapshot.
+        transcription_config = self._transcription_config or self._get_transcription_config()
+        self._tracing_span = transcription_span(
+            model=self._model,
+            model_config={
+                "temperature": self._settings.temperature,
+                "language": transcription_config.get("language"),
+                "languages": transcription_config.get("languages"),
+                "keywords": (
+                    transcription_config.get("keywords")
+                    if self._trace_include_sensitive_data
+                    else None
+                ),
+                "prompt": (
+                    transcription_config.get("prompt")
+                    if self._trace_include_sensitive_data
+                    else None
+                ),
+                "turn_detection": self._turn_detection,
+            },
+        )
+        self._tracing_span.start()
+
+    def _end_turn(self, _transcript: str) -&gt; None:
+        if self._tracing_span is not None:
+            # Only encode audio if tracing is enabled AND buffer is not empty
+            if self._trace_include_sensitive_audio_data and self._turn_audio_buffer:
+                self._tracing_span.span_data.input = _audio_to_base64(self._turn_audio_buffer)
+
+            self._tracing_span.span_data.input_format = "pcm"
+
+            if self._trace_include_sensitive_data:
+                self._tracing_span.span_data.output = _transcript
+
+            self._tracing_span.finish()
+            self._turn_audio_buffer = []
+            self._tracing_span = None
+
+    async def _event_listener(self) -&gt; None:
+        assert self._websocket is not None, "Websocket not initialized"
+
+        try:
+            async for message in self._websocket:
+                event = json.loads(message)
+
+                if event.get("type") == "error":
+                    error = event.get("error", {})
+                    if (
+                        self._final_commit_id is not None
+                        and error.get("event_id") == self._final_commit_id
+                        and error.get("code") == "input_audio_buffer_commit_empty"
+                    ):
+                        # VAD may already have committed the final buffer. Only this
+                        # specific response to our EOF commit is an expected no-op.
+                        continue
+                    raise STTWebsocketConnectionError(f"Error event: {event.get('error')}")
+
+                if event.get("type") in [
+                    "session.updated",
+                    "transcription_session.updated",
+                    "session.created",
+                    "transcription_session.created",
+                ]:
+                    await self._state_queue.put(event)
+
+                await self._event_queue.put(event)
+        except Exception as e:
+            error = ErrorSentinel(e)
+            await self._event_queue.put(error)
+            await self._state_queue.put(error)
+        finally:
+            await self._event_queue.put(WebsocketDoneSentinel())
+
+    async def _configure_session(self) -&gt; None:
+        assert self._websocket is not None, "Websocket not initialized"
+        transcription_config = self._get_transcription_config()
+        session_update = json.dumps(
+            {
+                "type": "session.update",
+                "session": {
+                    "type": "transcription",
+                    "audio": {
+                        "input": {
+                            "format": {"type": "audio/pcm", "rate": 24000},
+                            "transcription": transcription_config,
+                            "turn_detection": self._turn_detection,
+                        }
+                    },
+                },
+            }
+        )
+        self._transcription_config = transcription_config
+
+        await self._websocket.send(session_update)
+
+    async def _setup_connection(self, ws: websockets.ClientConnection) -&gt; None:
+        self._websocket = ws
+        self._listener_task = asyncio.create_task(self._event_listener())
+
+        try:
+            event = await _wait_for_event(
+                self._state_queue,
+                ["session.created", "transcription_session.created"],
+                SESSION_CREATION_TIMEOUT,
+            )
+        except _ListenerError:
+            raise
+        except TimeoutError as e:
+            wrapped_err = STTWebsocketConnectionError(
+                "Timeout waiting for transcription_session.created event"
+            )
+            await self._output_queue.put(ErrorSentinel(wrapped_err))
+            raise wrapped_err from e
+        except Exception as e:
+            await self._output_queue.put(ErrorSentinel(e))
+            raise
+
+        await self._configure_session()
+
+        try:
+            event = await _wait_for_event(
+                self._state_queue,
+                ["session.updated", "transcription_session.updated"],
+                SESSION_UPDATE_TIMEOUT,
+            )
+            if _debug.DONT_LOG_MODEL_DATA:
+                logger.debug("Session updated")
+            else:
+                logger.debug("Session updated: %s", event)
+        except _ListenerError:
+            raise
+        except TimeoutError as e:
+            wrapped_err = STTWebsocketConnectionError(
+                "Timeout waiting for transcription_session.updated event"
+            )
+            await self._output_queue.put(ErrorSentinel(wrapped_err))
+            raise wrapped_err from e
+        except Exception as e:
+            await self._output_queue.put(ErrorSentinel(e))
+            raise
+
+    async def _handle_events(self) -&gt; None:
+        pending_transcripts: set[str] = set()
+        input_cleared = False
+        while True:
+            try:
+                event = await asyncio.wait_for(
+                    self._event_queue.get(), timeout=EVENT_INACTIVITY_TIMEOUT
+                )
+                if isinstance(event, _InputCompleteSentinel):
+                    self._final_commit_id = uuid4().hex
+                    assert self._websocket is not None, "Websocket not initialized"
+                    await self._websocket.send(
+                        json.dumps(
+                            {"type": "input_audio_buffer.commit", "event_id": self._final_commit_id}
+                        )
+                    )
+                    # The clear acknowledgement follows the final commit (or its
+                    # empty-buffer error), even when VAD wins the commit race. It
+                    # ends input without cancelling already committed transcripts.
+                    await self._websocket.send(json.dumps({"type": "input_audio_buffer.clear"}))
+                    continue
+                if isinstance(event, WebsocketDoneSentinel):
+                    if (
+                        not self._closing
+                        and self._final_commit_id is not None
+                        and (not input_cleared or pending_transcripts)
+                    ):
+                        raise STTWebsocketConnectionError(
+                            "Websocket closed before final transcription completed"
+                        )
+                    # processed all events and websocket is done
+                    break
+                if isinstance(event, ErrorSentinel):
+                    raise STTWebsocketConnectionError("Error parsing events") from event.error
+
+                event_type = event.get("type", "unknown")
+                if event_type == "input_audio_buffer.committed":
+                    pending_transcripts.add(event["item_id"])
+                elif event_type == "input_audio_buffer.cleared":
+                    input_cleared = True
+                elif event_type == "conversation.item.input_audio_transcription.failed":
+                    raise STTWebsocketConnectionError("Input audio transcription failed")
+                if event_type in [
+                    "input_audio_transcription_completed",  # legacy
+                    "conversation.item.input_audio_transcription.completed",
+                ]:
+                    if (
+                        event_type == "input_audio_transcription_completed"
+                        and "item_id" not in event
+                    ):
+                        # Legacy sessions don't identify individual completed items;
+                        # each completion still settles one outstanding transcript.
+                        if pending_transcripts:
+                            pending_transcripts.pop()
+                    else:
+                        pending_transcripts.discard(event.get("item_id", ""))
+                    transcript = cast(str, event.get("transcript", ""))
+                    if len(transcript) &gt; 0:
+                        self._end_turn(transcript)
+                        self._start_turn()
+                        await self._output_queue.put(transcript)
+                if self._final_commit_id is not None and input_cleared and not pending_transcripts:
+                    break
+                await asyncio.sleep(0)  # yield control
+            except asyncio.TimeoutError as e:
+                if self._final_commit_id is not None:
+                    error = STTWebsocketConnectionError("Timeout waiting for final transcription")
+                    await self._output_queue.put(ErrorSentinel(error))
+                    raise error from e
+                # No new events for a while. Assume the session is done.
+                break
+            except Exception as e:
+                await self._output_queue.put(ErrorSentinel(e))
+                raise
+        self._signal_completion()
+
+    def _signal_completion(self) -&gt; None:
+        if not self._completion_signaled:
+            self._completion_signaled = True
+            self._output_queue.put_nowait(SessionCompleteSentinel())
+
+    async def _stream_audio(
+        self, audio_queue: asyncio.Queue[npt.NDArray[np.int16 | np.float32] | None]
+    ) -&gt; None:
+        assert self._websocket is not None, "Websocket not initialized"
+        self._start_turn()
+        while True:
+            buffer = await audio_queue.get()
+            if buffer is None:
+                await self._event_queue.put(_InputCompleteSentinel())
+                break
+
+            if self._trace_include_sensitive_audio_data:
+                # The buffer is only read back to populate the span input, so retaining it
+                # when audio tracing is off would hold a whole turn of PCM for nothing.
+                self._turn_audio_buffer.append(buffer)
+            try:
+                await self._websocket.send(
+                    json.dumps(
+                        {
+                            "type": "input_audio_buffer.append",
+                            "audio": _audio_buffer_to_base64(buffer),
+                        }
+                    )
+                )
+            except websockets.ConnectionClosed:
+                break
+            except Exception as e:
+                await self._output_queue.put(ErrorSentinel(e))
+                raise
+
+            await asyncio.sleep(0)  # yield control
+
+    async def _process_websocket_connection(self) -&gt; None:
+        try:
+            await refresh_openai_client_api_key_if_supported(self._client)
+            async with websockets.connect(
+                _prepare_websocket_url(self._client),
+                additional_headers=_prepare_websocket_headers(self._client),
+                logger=get_openai_websocket_logger(),
+            ) as ws:
+                await self._setup_connection(ws)
+                self._process_events_task = asyncio.create_task(self._handle_events())
+                self._stream_audio_task = asyncio.create_task(self._stream_audio(self._input_queue))
+                self.connected = True
+                if self._listener_task:
+                    await self._listener_task
+                else:
+                    logger.error("Listener task not initialized")
+                    raise AgentsException("Listener task not initialized")
+        except _ListenerError as e:
+            if self._process_events_task is None:
+                self._process_events_task = asyncio.create_task(self._handle_events())
+            await self._process_events_task
+            raise STTWebsocketConnectionError("Error parsing events") from e.__cause__
+        except Exception as e:
+            await self._output_queue.put(ErrorSentinel(e))
+            raise
+
+    def _check_errors(self) -&gt; None:
+        if (
+            self._connection_task
+            and self._connection_task.done()
+            and not self._connection_task.cancelled()
+        ):
+            exc = self._connection_task.exception()
+            if isinstance(exc, Exception):
+                self._stored_exception = exc
+
+        if (
+            self._process_events_task
+            and self._process_events_task.done()
+            and not self._process_events_task.cancelled()
+        ):
+            exc = self._process_events_task.exception()
+            if isinstance(exc, Exception):
+                self._stored_exception = exc
+
+        if (
+            self._stream_audio_task
+            and self._stream_audio_task.done()
+            and not self._stream_audio_task.cancelled()
+        ):
+            exc = self._stream_audio_task.exception()
+            if isinstance(exc, Exception):
+                self._stored_exception = exc
+
+        if (
+            self._listener_task
+            and self._listener_task.done()
+            and not self._listener_task.cancelled()
+        ):
+            exc = self._listener_task.exception()
+            if isinstance(exc, Exception):
+                self._stored_exception = exc
+
+    async def _cleanup_tasks(self) -&gt; None:
+        owned_tasks = [
+            task
+            for task in (
+                self._listener_task,
+                self._process_events_task,
+                self._stream_audio_task,
+                self._connection_task,
+            )
+            if task is not None and task is not asyncio.current_task()
+        ]
+        for task in owned_tasks:
+            if not task.done():
+                task.cancel()
+
+        if owned_tasks:
+            await asyncio.gather(*owned_tasks, return_exceptions=True)
+
+    async def transcribe_turns(self) -&gt; AsyncIterator[str]:
+        self._connection_task = asyncio.create_task(self._process_websocket_connection())
+
+        primary_exception: BaseException | None = None
+        try:
+            while True:
+                turn = await self._output_queue.get()
+                if (
+                    turn is None
+                    or isinstance(turn, ErrorSentinel)
+                    or isinstance(turn, SessionCompleteSentinel)
+                ):
+                    self._output_queue.task_done()
+                    break
+                try:
+                    yield turn
+                finally:
+                    self._output_queue.task_done()
+        except BaseException as exc:
+            primary_exception = exc
+            raise
+        finally:
+            cleanup_exception: BaseException | None = None
+            try:
+                await self.close()
+            except BaseException as exc:
+                cleanup_exception = exc
+
+            # Closing drains the owned tasks, so inspect their final outcomes before choosing
+            # between the session error and a secondary cleanup failure.
+            self._check_errors()
+            task_exception = self._stored_exception
+            preserve_primary_exception = primary_exception is not None
+            exception_to_raise: BaseException | None = None
+            if isinstance(primary_exception, asyncio.CancelledError):
+                pass
+            elif isinstance(cleanup_exception, asyncio.CancelledError):
+                exception_to_raise = cleanup_exception
+            elif preserve_primary_exception:
+                pass
+            elif task_exception is not None:
+                exception_to_raise = task_exception
+            elif cleanup_exception is not None:
+                exception_to_raise = cleanup_exception
+
+            cleanup_exception_was_suppressed = (
+                cleanup_exception is not None
+                and not isinstance(cleanup_exception, asyncio.CancelledError)
+                and cleanup_exception is not exception_to_raise
+            )
+            if cleanup_exception_was_suppressed:
+                try:
+                    logger.warning("STT session cleanup failed while preserving another exception")
+                except Exception:
+                    # Logging must not replace the selected exception.
+                    pass
+
+            if exception_to_raise is not None:
+                raise exception_to_raise
+
+    async def close(self) -&gt; None:
+        self._closing = True
+        try:
+            if self._websocket:
+                await self._websocket.close()
+        finally:
+            try:
+                await self._cleanup_tasks()
+            finally:
+                self._end_turn("")
+                # Closing during setup may leave no event processor to notify the consumer.
+                self._signal_completion()
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.voice.models.openai_stt.OpenAISTTModel" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">OpenAISTTModel</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="../../model/#agents.voice.model.STTModel">STTModel</a></code></p>
+
+
+
+        <p>Mô hình chuyển giọng nói thành văn bản cho OpenAI.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/voice/models/openai_stt.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class OpenAISTTModel(STTModel):
+    """A speech-to-text model for OpenAI."""
+
+    def __init__(
+        self,
+        model: str,
+        openai_client: AsyncOpenAI,
+    ):
+        """Create a new OpenAI speech-to-text model.
+
+        Args:
+            model: The name of the model to use.
+            openai_client: The OpenAI client to use.
+        """
+        self.model = model
+        self._client = openai_client
+
+    @property
+    def model_name(self) -&gt; str:
+        return self.model
+
+    def _non_null_or_not_given(self, value: Any) -&gt; Any:
+        return value if value is not None else None  # NOT_GIVEN
+
+    async def transcribe(
+        self,
+        input: AudioInput,
+        settings: STTModelSettings,
+        trace_include_sensitive_data: bool,
+        trace_include_sensitive_audio_data: bool,
+    ) -&gt; str:
+        """Transcribe an audio input.
+
+        Args:
+            input: The audio input to transcribe.
+            settings: The settings to use for the transcription.
+
+        Returns:
+            The transcribed text.
+        """
+        with transcription_span(
+            model=self.model,
+            input=input.to_base64() if trace_include_sensitive_audio_data else "",
+            input_format="pcm",
+            model_config={
+                "temperature": self._non_null_or_not_given(settings.temperature),
+                "language": self._non_null_or_not_given(settings.language),
+                "prompt": (
+                    self._non_null_or_not_given(settings.prompt)
+                    if trace_include_sensitive_data
+                    else None
+                ),
+            },
+        ) as span:
+            try:
+                response = await self._client.audio.transcriptions.create(
+                    model=self.model,
+                    file=input.to_audio_file(),
+                    prompt=self._non_null_or_not_given(settings.prompt),
+                    language=(
+                        omit
+                        if self.model == "gpt-transcribe"
+                        else self._non_null_or_not_given(settings.language)
+                    ),
+                    extra_body=(
+                        {"languages": [settings.language]}
+                        if self.model == "gpt-transcribe" and settings.language is not None
+                        else None
+                    ),
+                    temperature=self._non_null_or_not_given(settings.temperature),
+                )
+                if trace_include_sensitive_data:
+                    span.span_data.output = response.text
+                return response.text
+            except Exception as e:
+                span.span_data.output = ""
+                span.set_error(
+                    SpanError(
+                        message=get_trace_error(
+                            trace_include_sensitive_data=trace_include_sensitive_data,
+                            error_message=str(e),
+                        ),
+                        data={},
+                    )
+                )
+                raise
+
+    async def create_session(
+        self,
+        input: StreamedAudioInput,
+        settings: STTModelSettings,
+        trace_include_sensitive_data: bool,
+        trace_include_sensitive_audio_data: bool,
+    ) -&gt; StreamedTranscriptionSession:
+        """Create a new transcription session.
+
+        Args:
+            input: The audio input to transcribe.
+            settings: The settings to use for the transcription.
+            trace_include_sensitive_data: Whether to include sensitive data in traces.
+            trace_include_sensitive_audio_data: Whether to include sensitive audio data in traces.
+
+        Returns:
+            A new transcription session.
+        """
+        return OpenAISTTTranscriptionSession(
+            input,
+            self._client,
+            self.model,
+            settings,
+            trace_include_sensitive_data,
+            trace_include_sensitive_audio_data,
+        )
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.voice.models.openai_stt.OpenAISTTModel.__init__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">__init__</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>__init__(model: str, openai_client: AsyncOpenAI)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo mô hình chuyển giọng nói thành văn bản OpenAI mới.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>model</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên của mô hình sẽ sử dụng.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>openai_client</code>
+            </td>
+            <td>
+                  <code>AsyncOpenAI</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Ứng dụng khách OpenAI để sử dụng.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/voice/models/openai_stt.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def __init__(
+    self,
+    model: str,
+    openai_client: AsyncOpenAI,
+):
+    """Create a new OpenAI speech-to-text model.
+
+    Args:
+        model: The name of the model to use.
+        openai_client: The OpenAI client to use.
+    """
+    self.model = model
+    self._client = openai_client
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.voice.models.openai_stt.OpenAISTTModel.transcribe" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">chép lại</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>transcribe(
+    input: AudioInput,
+    settings: STTModelSettings,
+    trace_include_sensitive_data: bool,
+    trace_include_sensitive_audio_data: bool,
+) -&gt; str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Phiên âm một đầu vào âm thanh.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>input</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../../input/#agents.voice.input.AudioInput">AudioInput</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đầu vào âm thanh để phiên âm.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>settings</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../../model/#agents.voice.model.STTModelSettings">STTModelSettings</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Các cài đặt sẽ sử dụng cho phiên âm.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Văn bản được phiên âm.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/voice/models/openai_stt.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def transcribe(
+    self,
+    input: AudioInput,
+    settings: STTModelSettings,
+    trace_include_sensitive_data: bool,
+    trace_include_sensitive_audio_data: bool,
+) -&gt; str:
+    """Transcribe an audio input.
+
+    Args:
+        input: The audio input to transcribe.
+        settings: The settings to use for the transcription.
+
+    Returns:
+        The transcribed text.
+    """
+    with transcription_span(
+        model=self.model,
+        input=input.to_base64() if trace_include_sensitive_audio_data else "",
+        input_format="pcm",
+        model_config={
+            "temperature": self._non_null_or_not_given(settings.temperature),
+            "language": self._non_null_or_not_given(settings.language),
+            "prompt": (
+                self._non_null_or_not_given(settings.prompt)
+                if trace_include_sensitive_data
+                else None
+            ),
+        },
+    ) as span:
+        try:
+            response = await self._client.audio.transcriptions.create(
+                model=self.model,
+                file=input.to_audio_file(),
+                prompt=self._non_null_or_not_given(settings.prompt),
+                language=(
+                    omit
+                    if self.model == "gpt-transcribe"
+                    else self._non_null_or_not_given(settings.language)
+                ),
+                extra_body=(
+                    {"languages": [settings.language]}
+                    if self.model == "gpt-transcribe" and settings.language is not None
+                    else None
+                ),
+                temperature=self._non_null_or_not_given(settings.temperature),
+            )
+            if trace_include_sensitive_data:
+                span.span_data.output = response.text
+            return response.text
+        except Exception as e:
+            span.span_data.output = ""
+            span.set_error(
+                SpanError(
+                    message=get_trace_error(
+                        trace_include_sensitive_data=trace_include_sensitive_data,
+                        error_message=str(e),
+                    ),
+                    data={},
+                )
+            )
+            raise
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.voice.models.openai_stt.OpenAISTTModel.create_session" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">create_session</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>create_session(
+    input: StreamedAudioInput,
+    settings: STTModelSettings,
+    trace_include_sensitive_data: bool,
+    trace_include_sensitive_audio_data: bool,
+) -&gt; StreamedTranscriptionSession
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một phiên phiên âm mới.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>input</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../../input/#agents.voice.input.StreamedAudioInput">StreamedAudioInput</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đầu vào âm thanh để phiên âm.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>settings</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../../model/#agents.voice.model.STTModelSettings">STTModelSettings</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Các cài đặt sẽ sử dụng cho phiên âm.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>trace_include_sensitive_data</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Có đưa dữ liệu nhạy cảm vào dấu vết hay không.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>trace_include_sensitive_audio_data</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Có đưa dữ liệu âm thanh nhạy cảm vào dấu vết hay không.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../../model/#agents.voice.model.StreamedTranscriptionSession">StreamedTranscriptionSession</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Một phiên phiên âm mới.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/voice/models/openai_stt.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def create_session(
+    self,
+    input: StreamedAudioInput,
+    settings: STTModelSettings,
+    trace_include_sensitive_data: bool,
+    trace_include_sensitive_audio_data: bool,
+) -&gt; StreamedTranscriptionSession:
+    """Create a new transcription session.
+
+    Args:
+        input: The audio input to transcribe.
+        settings: The settings to use for the transcription.
+        trace_include_sensitive_data: Whether to include sensitive data in traces.
+        trace_include_sensitive_audio_data: Whether to include sensitive audio data in traces.
+
+    Returns:
+        A new transcription session.
+    """
+    return OpenAISTTTranscriptionSession(
+        input,
+        self._client,
+        self.model,
+        settings,
+        trace_include_sensitive_data,
+        trace_include_sensitive_audio_data,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/voice/models/openai_stt/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/voice/models/openai_stt/">Bản nguồn đã dùng</a> · <a href="../../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../../ref/voice/models/openai_provider/"><small>← Trang trước</small>Nhà cung cấp giọng nói OpenAI</a><a href="../../../../ref/voice/models/openai_tts/"><small>Trang tiếp →</small>Tổng hợp tiếng nói OpenAI</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

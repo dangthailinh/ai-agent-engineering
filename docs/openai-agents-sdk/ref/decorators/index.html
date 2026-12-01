@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decorator · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Một hàm Python tra sách có thể được đánh dấu bằng function_tool để SDK mô tả nó cho mô hình. Chú thích kiểu và mô tả hàm giúp diễn giải đúng đối số.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../tai-lieu/">Tài liệu</a> / <a href="../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent · 66 / 135</p><h1 id="decorators">Decorator</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../muc-luc/#extensions">Extensions</a><a href="../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Một hàm Python tra sách có thể được đánh dấu bằng function_tool để SDK mô tả nó cho mô hình. Chú thích kiểu và mô tả hàm giúp diễn giải đúng đối số.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.decorators"></a>
+    <div class="doc doc-contents first">
+
+        <p>Trình trang trí công khai để xác định các thành phần Agents SDK.</p>
+<p><code>tool</code> là bí danh của <code>function_tool</code>.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.decorators.input_guardrail" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">input_guardrail</span>
+
+
+</h3>
+          <div class="doc-overloads">
+<div class="language-python doc-signature highlight"><pre><code>input_guardrail(
+    func: _InputGuardrailFuncSync[TContext_co],
+    *,
+    name: str | None = None,
+    run_in_parallel: bool = True,
+) -&gt; InputGuardrail[TContext_co]
+</code></pre></div><div class="language-python doc-signature highlight"><pre><code>input_guardrail(
+    func: _InputGuardrailFuncAsync[TContext_co],
+    *,
+    name: str | None = None,
+    run_in_parallel: bool = True,
+) -&gt; InputGuardrail[TContext_co]
+</code></pre></div><div class="language-python doc-signature highlight"><pre><code>input_guardrail(
+    *, name: str | None = None, run_in_parallel: bool = True
+) -&gt; Callable[
+    [
+        _InputGuardrailFuncSync[TContext_co]
+        | _InputGuardrailFuncAsync[TContext_co]
+    ],
+    InputGuardrail[TContext_co],
+]
+</code></pre></div>          </div>
+<div class="language-python doc-signature highlight"><pre><code>input_guardrail(
+    func: _InputGuardrailFuncSync[TContext_co]
+    | _InputGuardrailFuncAsync[TContext_co]
+    | None = None,
+    *,
+    name: str | None = None,
+    run_in_parallel: bool = True,
+) -&gt; (
+    InputGuardrail[TContext_co]
+    | Callable[
+        [
+            _InputGuardrailFuncSync[TContext_co]
+            | _InputGuardrailFuncAsync[TContext_co]
+        ],
+        InputGuardrail[TContext_co],
+    ]
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Công cụ trang trí chuyển đổi hàm đồng bộ hóa hoặc không đồng bộ thành <code>InputGuardrail</code>. Nó có thể được sử dụng trực tiếp (không có dấu ngoặc đơn) hoặc với từ khóa args, ví dụ:</p>
+<div class="language-text highlight"><pre><code>@input_guardrail
+def my_sync_guardrail(...): ...
+
+@input_guardrail(name="guardrail_name", run_in_parallel=False)
+async def my_async_guardrail(...): ...
+</code></pre></div>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>func</code>
+            </td>
+            <td>
+                  <code>_InputGuardrailFuncSync[TContext_co] | _InputGuardrailFuncAsync[TContext_co] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Chức năng quy tắc kiểm tra để bọc.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>name</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên tùy chọn cho quy tắc kiểm tra. Nếu không được cung cấp, hãy sử dụng tên của hàm.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>run_in_parallel</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Chạy quy tắc kiểm tra đồng thời với agent (Đúng, mặc định) hay trước khi agent bắt đầu (Sai).</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/guardrail.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def input_guardrail(
+    func: _InputGuardrailFuncSync[TContext_co]
+    | _InputGuardrailFuncAsync[TContext_co]
+    | None = None,
+    *,
+    name: str | None = None,
+    run_in_parallel: bool = True,
+) -&gt; (
+    InputGuardrail[TContext_co]
+    | Callable[
+        [_InputGuardrailFuncSync[TContext_co] | _InputGuardrailFuncAsync[TContext_co]],
+        InputGuardrail[TContext_co],
+    ]
+):
+    """
+    Decorator that transforms a sync or async function into an `InputGuardrail`.
+    It can be used directly (no parentheses) or with keyword args, e.g.:
+
+        @input_guardrail
+        def my_sync_guardrail(...): ...
+
+        @input_guardrail(name="guardrail_name", run_in_parallel=False)
+        async def my_async_guardrail(...): ...
+
+    Args:
+        func: The guardrail function to wrap.
+        name: Optional name for the guardrail. If not provided, uses the function's name.
+        run_in_parallel: Whether to run the guardrail concurrently with the agent (True, default)
+            or before the agent starts (False).
+    """
+
+    def decorator(
+        f: _InputGuardrailFuncSync[TContext_co] | _InputGuardrailFuncAsync[TContext_co],
+    ) -&gt; InputGuardrail[TContext_co]:
+        return InputGuardrail(
+            guardrail_function=f,
+            # If not set, guardrail name uses the function’s name by default.
+            name=name if name else f.__name__,
+            run_in_parallel=run_in_parallel,
+        )
+
+    if func is not None:
+        # Decorator was used without parentheses
+        return decorator(func)
+
+    # Decorator used with keyword arguments
+    return decorator
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.decorators.output_guardrail" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">output_guardrail</span>
+
+
+</h3>
+          <div class="doc-overloads">
+<div class="language-python doc-signature highlight"><pre><code>output_guardrail(
+    func: _OutputGuardrailFuncSync[TContext_co],
+    *,
+    name: str | None = None,
+) -&gt; OutputGuardrail[TContext_co]
+</code></pre></div><div class="language-python doc-signature highlight"><pre><code>output_guardrail(
+    func: _OutputGuardrailFuncAsync[TContext_co],
+    *,
+    name: str | None = None,
+) -&gt; OutputGuardrail[TContext_co]
+</code></pre></div><div class="language-python doc-signature highlight"><pre><code>output_guardrail(
+    *, name: str | None = None
+) -&gt; Callable[
+    [
+        _OutputGuardrailFuncSync[TContext_co]
+        | _OutputGuardrailFuncAsync[TContext_co]
+    ],
+    OutputGuardrail[TContext_co],
+]
+</code></pre></div>          </div>
+<div class="language-python doc-signature highlight"><pre><code>output_guardrail(
+    func: _OutputGuardrailFuncSync[TContext_co]
+    | _OutputGuardrailFuncAsync[TContext_co]
+    | None = None,
+    *,
+    name: str | None = None,
+) -&gt; (
+    OutputGuardrail[TContext_co]
+    | Callable[
+        [
+            _OutputGuardrailFuncSync[TContext_co]
+            | _OutputGuardrailFuncAsync[TContext_co]
+        ],
+        OutputGuardrail[TContext_co],
+    ]
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Công cụ trang trí chuyển đổi hàm đồng bộ hóa hoặc không đồng bộ thành <code>OutputGuardrail</code>. Nó có thể được sử dụng trực tiếp (không có dấu ngoặc đơn) hoặc với từ khóa args, ví dụ:</p>
+<div class="language-text highlight"><pre><code>@output_guardrail
+def my_sync_guardrail(...): ...
+
+@output_guardrail(name="guardrail_name")
+async def my_async_guardrail(...): ...
+</code></pre></div>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/guardrail.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def output_guardrail(
+    func: _OutputGuardrailFuncSync[TContext_co]
+    | _OutputGuardrailFuncAsync[TContext_co]
+    | None = None,
+    *,
+    name: str | None = None,
+) -&gt; (
+    OutputGuardrail[TContext_co]
+    | Callable[
+        [_OutputGuardrailFuncSync[TContext_co] | _OutputGuardrailFuncAsync[TContext_co]],
+        OutputGuardrail[TContext_co],
+    ]
+):
+    """
+    Decorator that transforms a sync or async function into an `OutputGuardrail`.
+    It can be used directly (no parentheses) or with keyword args, e.g.:
+
+        @output_guardrail
+        def my_sync_guardrail(...): ...
+
+        @output_guardrail(name="guardrail_name")
+        async def my_async_guardrail(...): ...
+    """
+
+    def decorator(
+        f: _OutputGuardrailFuncSync[TContext_co] | _OutputGuardrailFuncAsync[TContext_co],
+    ) -&gt; OutputGuardrail[TContext_co]:
+        return OutputGuardrail(
+            guardrail_function=f,
+            # Guardrail name defaults to function's name when not specified (None).
+            name=name if name else f.__name__,
+        )
+
+    if func is not None:
+        # Decorator was used without parentheses
+        return decorator(func)
+
+    # Decorator used with keyword arguments
+    return decorator
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.decorators.function_tool" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">function_tool</span>
+
+
+</h3>
+          <div class="doc-overloads">
+<div class="language-python doc-signature highlight"><pre><code>function_tool(
+    func: ToolFunction[...],
+    *,
+    name_override: str | None = None,
+    description_override: str | None = None,
+    docstring_style: DocstringStyle | None = None,
+    use_docstring_info: bool = True,
+    failure_error_function: ToolErrorFunction | None = None,
+    strict_mode: bool = True,
+    is_enabled: bool
+    | Callable[
+        [RunContextWrapper[Any], AgentBase],
+        MaybeAwaitable[bool],
+    ] = True,
+    needs_approval: bool
+    | Callable[
+        [RunContextWrapper[Any], dict[str, Any], str],
+        Awaitable[bool],
+    ] = False,
+    tool_input_guardrails: list[ToolInputGuardrail[Any]]
+    | None = None,
+    tool_output_guardrails: list[ToolOutputGuardrail[Any]]
+    | None = None,
+    timeout: float | None = None,
+    timeout_behavior: ToolTimeoutBehavior = "error_as_result",
+    timeout_error_function: ToolErrorFunction | None = None,
+    defer_loading: bool = False,
+    custom_data_extractor: FunctionToolCustomDataExtractor
+    | None = None,
+    allowed_callers: list[ToolCaller] | None = None,
+    output_type: Any | None = None,
+    output_json_schema: dict[str, Any] | None = None,
+) -&gt; FunctionTool
+</code></pre></div><div class="language-python doc-signature highlight"><pre><code>function_tool(
+    *,
+    name_override: str | None = None,
+    description_override: str | None = None,
+    docstring_style: DocstringStyle | None = None,
+    use_docstring_info: bool = True,
+    failure_error_function: ToolErrorFunction | None = None,
+    strict_mode: bool = True,
+    is_enabled: bool
+    | Callable[
+        [RunContextWrapper[Any], AgentBase],
+        MaybeAwaitable[bool],
+    ] = True,
+    needs_approval: bool
+    | Callable[
+        [RunContextWrapper[Any], dict[str, Any], str],
+        Awaitable[bool],
+    ] = False,
+    tool_input_guardrails: list[ToolInputGuardrail[Any]]
+    | None = None,
+    tool_output_guardrails: list[ToolOutputGuardrail[Any]]
+    | None = None,
+    timeout: float | None = None,
+    timeout_behavior: ToolTimeoutBehavior = "error_as_result",
+    timeout_error_function: ToolErrorFunction | None = None,
+    defer_loading: bool = False,
+    custom_data_extractor: FunctionToolCustomDataExtractor
+    | None = None,
+    allowed_callers: list[ToolCaller] | None = None,
+    output_type: Any | None = None,
+    output_json_schema: dict[str, Any] | None = None,
+) -&gt; Callable[[ToolFunction[...]], FunctionTool]
+</code></pre></div>          </div>
+<div class="language-python doc-signature highlight"><pre><code>function_tool(
+    func: ToolFunction[...] | None = None,
+    *,
+    name_override: str | None = None,
+    description_override: str | None = None,
+    docstring_style: DocstringStyle | None = None,
+    use_docstring_info: bool = True,
+    failure_error_function: ToolErrorFunction
+    | None
+    | object = _UNSET_FAILURE_ERROR_FUNCTION,
+    strict_mode: bool = True,
+    is_enabled: bool
+    | Callable[
+        [RunContextWrapper[Any], AgentBase],
+        MaybeAwaitable[bool],
+    ] = True,
+    needs_approval: bool
+    | Callable[
+        [RunContextWrapper[Any], dict[str, Any], str],
+        Awaitable[bool],
+    ] = False,
+    tool_input_guardrails: list[ToolInputGuardrail[Any]]
+    | None = None,
+    tool_output_guardrails: list[ToolOutputGuardrail[Any]]
+    | None = None,
+    timeout: float | None = None,
+    timeout_behavior: ToolTimeoutBehavior = "error_as_result",
+    timeout_error_function: ToolErrorFunction | None = None,
+    defer_loading: bool = False,
+    custom_data_extractor: FunctionToolCustomDataExtractor
+    | None = None,
+    allowed_callers: list[ToolCaller] | None = None,
+    output_type: Any | None = None,
+    output_json_schema: dict[str, Any] | None = None,
+) -&gt; (
+    FunctionTool
+    | Callable[[ToolFunction[...]], FunctionTool]
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trình trang trí để tạo FunctionTool từ một hàm. Theo mặc định, chúng tôi sẽ: 1. Phân tích chữ ký hàm để tạo lược đồ JSON cho các tham số của công cụ. 2. Sử dụng chuỗi tài liệu của hàm để điền mô tả của công cụ. 3. Sử dụng chuỗi tài liệu của hàm để điền mô tả đối số. Kiểu chuỗi tài liệu được phát hiện tự động nhưng bạn có thể ghi đè kiểu đó.</p>
+<p>Nếu hàm lấy <code>RunContextWrapper</code> làm đối số đầu tiên thì hàm đó <em>phải</em> khớp với loại ngữ cảnh của agent sử dụng công cụ.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>func</code>
+            </td>
+            <td>
+                  <code>ToolFunction[...] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Chức năng bao bọc.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>name_override</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu được cung cấp, hãy sử dụng tên này cho công cụ thay vì tên của hàm.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>description_override</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu được cung cấp, hãy sử dụng mô tả này cho công cụ thay vì chuỗi tài liệu của hàm.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>docstring_style</code>
+            </td>
+            <td>
+                  <code>DocstringStyle | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu được cung cấp, hãy sử dụng kiểu này cho chuỗi tài liệu của công cụ. Nếu không được cung cấp, chúng tôi sẽ cố gắng tự động phát hiện kiểu đó.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>use_docstring_info</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu Đúng, hãy sử dụng chuỗi tài liệu của hàm để điền mô tả và mô tả đối số của công cụ.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>failure_error_function</code>
+            </td>
+            <td>
+                  <code>ToolErrorFunction | None | object</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu được cung cấp, hãy sử dụng chức năng này để tạo thông báo lỗi khi lệnh gọi công cụ không thành công. Thông báo lỗi được gửi đến LLM. Nếu bạn vượt qua Không thì sẽ không có thông báo lỗi nào được gửi và thay vào đó, Ngoại lệ sẽ được đưa ra.</p>
+              </div>
+            </td>
+            <td>
+                  <code>_UNSET_FAILURE_ERROR_FUNCTION</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>strict_mode</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Có bật chế độ nghiêm ngặt cho lược đồ JSON của công cụ hay không. Chúng tôi <em>mạnh mẽ</em> khuyên bạn nên đặt giá trị này thành True vì nó làm tăng khả năng nhập JSON chính xác. Nếu sai, nó cho phép các lược đồ JSON không nghiêm ngặt. Ví dụ: nếu một tham số có giá trị mặc định, nó sẽ là tùy chọn, các thuộc tính bổ sung được cho phép, v.v. Xem tại đây để biết thêm: https://platform.openai.com/docs/guides/structured-outputs?api-mode=responses#supported-schemas</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>is_enabled</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span> | <span title="collections.abc.Callable">Callable</span>[[<a class="autorefs autorefs-internal" href="../run_context/#agents.run_context.RunContextWrapper">RunContextWrapper</a>[<span title="typing.Any">Any</span>], <a class="autorefs autorefs-internal" href="../agent/#agents.agent.AgentBase">AgentBase</a>], <span title="agents.util._types.MaybeAwaitable">MaybeAwaitable</span>[<span title="bool">bool</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Liệu công cụ này có được kích hoạt hay không. Có thể là bool hoặc có thể gọi được, lấy bối cảnh và agent đang chạy rồi trả về xem công cụ có được bật hay không. Các công cụ bị vô hiệu hóa sẽ bị ẩn khỏi LLM khi chạy.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>needs_approval</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span> | <span title="collections.abc.Callable">Callable</span>[[<a class="autorefs autorefs-internal" href="../run_context/#agents.run_context.RunContextWrapper">RunContextWrapper</a>[<span title="typing.Any">Any</span>], <span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>], <span title="str">str</span>], <span title="collections.abc.Awaitable">Awaitable</span>[<span title="bool">bool</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Liệu công cụ có cần phê duyệt trước khi thực hiện hay không. Nếu Đúng, quá trình chạy sẽ bị gián đoạn và lệnh gọi công cụ sẽ cần được phê duyệt bằng RunState.approve() hoặc bị từ chối bằng RunState.reject() trước khi tiếp tục. Có thể là bool (luôn luôn/không bao giờ cần phê duyệt) hoặc một hàm nhận (run_context, tool_parameters, call_id) và trả về xem lệnh gọi cụ thể này có cần phê duyệt hay không.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>tool_input_guardrails</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="../tool_guardrails/#agents.tool_guardrails.ToolInputGuardrail">ToolInputGuardrail</a>[<span title="typing.Any">Any</span>]] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Danh sách các quy tắc kiểm tra tùy chọn để chạy trước khi gọi công cụ.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>tool_output_guardrails</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="../tool_guardrails/#agents.tool_guardrails.ToolOutputGuardrail">ToolOutputGuardrail</a>[<span title="typing.Any">Any</span>]] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Danh sách các quy tắc kiểm tra tùy chọn sẽ chạy sau khi công cụ quay trở lại.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>timeout</code>
+            </td>
+            <td>
+                  <code>float | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Thời gian chờ tùy chọn tính bằng giây cho mỗi lệnh gọi công cụ.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>timeout_behavior</code>
+            </td>
+            <td>
+                  <code>ToolTimeoutBehavior</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Chế độ xử lý thời gian chờ. "error_as_result" trả về thông báo hiển thị trên mô hình, trong khi "raise_Exception" tăng ToolTimeoutError và chạy không thành công.</p>
+              </div>
+            </td>
+            <td>
+                  <code>'error_as_result'</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>timeout_error_function</code>
+            </td>
+            <td>
+                  <code>ToolErrorFunction | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Trình định dạng tùy chọn được sử dụng cho các thông báo hết thời gian chờ khi timeout_behavior="error_as_result".</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>defer_loading</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Có ẩn định nghĩa công cụ này cho đến khi tìm kiếm công cụ Responses API tải nó một cách rõ ràng hay không.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>custom_data_extractor</code>
+            </td>
+            <td>
+                  <code>FunctionToolCustomDataExtractor | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Lệnh gọi lại tùy chọn trả về dữ liệu tùy chỉnh chỉ SDK để đính kèm vào <code>ToolCallOutputItem</code> được phát ra. Ánh xạ trả về không được gửi đến mô hình.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>allowed_callers</code>
+            </td>
+            <td>
+                  <code>list[ToolCaller] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Người gọi có thể gọi công cụ trên các mô hình Phản hồi OpenAI. Bao gồm <code>"programmatic"</code> để cho phép các chương trình được tạo gọi nó.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output_type</code>
+            </td>
+            <td>
+                  <code>Any | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Loại đầu ra Python tùy chọn được sử dụng để tạo và xác thực lược đồ đầu ra nghiêm ngặt. Đối với các công cụ có lập trình, điều này được suy ra từ chú thích trả về có cấu trúc khi bị bỏ qua. Sử dụng ghi đè này khi có thể gọi được không có chú thích trả về có thể sử dụng được.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output_json_schema</code>
+            </td>
+            <td>
+                  <code>dict[str, Any] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Lược đồ JSON tùy chọn mô tả đầu ra của công cụ cho người gọi có lập trình. Cửa thoát hiểm cấp thấp này loại trừ lẫn nhau với <code>output_type</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tool.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def function_tool(
+    func: ToolFunction[...] | None = None,
+    *,
+    name_override: str | None = None,
+    description_override: str | None = None,
+    docstring_style: DocstringStyle | None = None,
+    use_docstring_info: bool = True,
+    failure_error_function: ToolErrorFunction | None | object = _UNSET_FAILURE_ERROR_FUNCTION,
+    strict_mode: bool = True,
+    is_enabled: bool | Callable[[RunContextWrapper[Any], AgentBase], MaybeAwaitable[bool]] = True,
+    needs_approval: bool
+    | Callable[[RunContextWrapper[Any], dict[str, Any], str], Awaitable[bool]] = False,
+    tool_input_guardrails: list[ToolInputGuardrail[Any]] | None = None,
+    tool_output_guardrails: list[ToolOutputGuardrail[Any]] | None = None,
+    timeout: float | None = None,
+    timeout_behavior: ToolTimeoutBehavior = "error_as_result",
+    timeout_error_function: ToolErrorFunction | None = None,
+    defer_loading: bool = False,
+    custom_data_extractor: FunctionToolCustomDataExtractor | None = None,
+    allowed_callers: list[ToolCaller] | None = None,
+    output_type: Any | None = None,
+    output_json_schema: dict[str, Any] | None = None,
+) -&gt; FunctionTool | Callable[[ToolFunction[...]], FunctionTool]:
+    """
+    Decorator to create a FunctionTool from a function. By default, we will:
+    1. Parse the function signature to create a JSON schema for the tool's parameters.
+    2. Use the function's docstring to populate the tool's description.
+    3. Use the function's docstring to populate argument descriptions.
+    The docstring style is detected automatically, but you can override it.
+
+    If the function takes a `RunContextWrapper` as the first argument, it *must* match the
+    context type of the agent that uses the tool.
+
+    Args:
+        func: The function to wrap.
+        name_override: If provided, use this name for the tool instead of the function's name.
+        description_override: If provided, use this description for the tool instead of the
+            function's docstring.
+        docstring_style: If provided, use this style for the tool's docstring. If not provided,
+            we will attempt to auto-detect the style.
+        use_docstring_info: If True, use the function's docstring to populate the tool's
+            description and argument descriptions.
+        failure_error_function: If provided, use this function to generate an error message when
+            the tool call fails. The error message is sent to the LLM. If you pass None, then no
+            error message will be sent and instead an Exception will be raised.
+        strict_mode: Whether to enable strict mode for the tool's JSON schema. We *strongly*
+            recommend setting this to True, as it increases the likelihood of correct JSON input.
+            If False, it allows non-strict JSON schemas. For example, if a parameter has a default
+            value, it will be optional, additional properties are allowed, etc. See here for more:
+            https://platform.openai.com/docs/guides/structured-outputs?api-mode=responses#supported-schemas
+        is_enabled: Whether the tool is enabled. Can be a bool or a callable that takes the run
+            context and agent and returns whether the tool is enabled. Disabled tools are hidden
+            from the LLM at runtime.
+        needs_approval: Whether the tool needs approval before execution. If True, the run will
+            be interrupted and the tool call will need to be approved using RunState.approve() or
+            rejected using RunState.reject() before continuing. Can be a bool (always/never needs
+            approval) or a function that takes (run_context, tool_parameters, call_id) and returns
+            whether this specific call needs approval.
+        tool_input_guardrails: Optional list of guardrails to run before invoking the tool.
+        tool_output_guardrails: Optional list of guardrails to run after the tool returns.
+        timeout: Optional timeout in seconds for each tool call.
+        timeout_behavior: Timeout handling mode. "error_as_result" returns a model-visible message,
+            while "raise_exception" raises ToolTimeoutError and fails the run.
+        timeout_error_function: Optional formatter used for timeout messages when
+            timeout_behavior="error_as_result".
+        defer_loading: Whether to hide this tool definition until Responses API tool search
+            explicitly loads it.
+        custom_data_extractor: Optional callback that returns SDK-only custom data to attach to
+            the emitted ``ToolCallOutputItem``. The returned mapping is not sent to the model.
+        allowed_callers: Callers that may invoke the tool on OpenAI Responses models. Include
+            ``"programmatic"`` to allow generated programs to call it.
+        output_type: Optional Python output type used to generate and validate a strict output
+            schema. For programmatic tools this is inferred from a structured return annotation
+            when omitted. Use this override when the callable has no usable return annotation.
+        output_json_schema: Optional JSON Schema describing the tool's output for programmatic
+            callers. This low-level escape hatch is mutually exclusive with ``output_type``.
+    """
+
+    def _create_function_tool(the_func: ToolFunction[...]) -&gt; FunctionTool:
+        original_callable = the_func
+        the_func, callable_description = _normalize_function_tool_callable(
+            the_func,
+            docstring_style,
+            name_override,
+            use_docstring_info,
+        )
+        is_sync_function_tool = not inspect.iscoroutinefunction(the_func)
+        schema = _build_function_schema(
+            func=the_func,
+            name_override=name_override,
+            description_override=description_override
+            or (callable_description if use_docstring_info else None),
+            docstring_style=docstring_style,
+            use_docstring_info=use_docstring_info,
+            strict_json_schema=strict_mode,
+            validators={
+                "_prepare_strict_json_values": model_validator(mode="before")(
+                    _prepare_strict_json_values
+                )
+            },
+        )
+        resolved_output_json_schema, output_type_adapter = _resolve_function_tool_output(
+            return_annotation=schema.return_annotation,
+            allowed_callers=allowed_callers,
+            output_type=output_type,
+            output_json_schema=output_json_schema,
+        )
+
+        def _prepare_arguments(
+            input: str, tool_name: str, *, inspect_approval: bool = False
+        ) -&gt; PreparedFunctionArguments:
+            json_data = _parse_function_tool_json_input(tool_name=tool_name, input_json=input)
+            # Keep mutable policy input separate from prepared execution values.
+            validation_input = copy.deepcopy(json_data) if inspect_approval else json_data
+            base_message = f"Invalid JSON input for tool {tool_name}"
+            validation_failed = False
+            try:
+                parsed = (
+                    schema.params_pydantic_model(**validation_input)
+                    if validation_input
+                    else schema.params_pydantic_model()
+                )
+            except ValidationError as e:
+                if not _debug.DONT_LOG_TOOL_DATA:
+                    raise ModelBehaviorError(f"{base_message}: {e}") from e
+                validation_failed = True
+
+            if validation_failed:
+                raise ModelBehaviorError(base_message)
+
+            args, kwargs_dict = schema.to_call_args(parsed)
+            return PreparedFunctionArguments(
+                owner=_prepare_arguments,
+                arguments=input,
+                args=args,
+                kwargs=kwargs_dict,
+                unchanged=inspect_approval and arguments_unchanged(parsed, json_data),
+            )
+
+        async def _on_invoke_tool_impl(ctx: ToolContext[Any], input: str) -&gt; Any:
+            tool_name = ctx.tool_name
+            prepared = ctx._function_tool_arguments
+            ctx._function_tool_arguments = None
+            if prepared is None:
+                prepared = _prepare_arguments(input, tool_name)
+            elif prepared.owner is not _prepare_arguments or prepared.arguments != input:
+                raise UserError("Prepared function arguments do not match this invocation.")
+            _log_function_tool_invocation(tool_name=tool_name, input_json=input)
+            args, kwargs_dict = prepared.args, prepared.kwargs
+
+            if not _debug.DONT_LOG_TOOL_DATA:
+                logger.debug("Tool call args: %s, kwargs: %s", args, kwargs_dict)
+
+            if not is_sync_function_tool:
+                if schema.takes_context:
+                    result = await the_func(ctx, *args, **kwargs_dict)
+                else:
+                    result = await the_func(*args, **kwargs_dict)
+            else:
+                if schema.takes_context:
+                    result = await asyncio.to_thread(the_func, ctx, *args, **kwargs_dict)
+                else:
+                    result = await asyncio.to_thread(the_func, *args, **kwargs_dict)
+
+            try:
+                result = _validate_function_tool_output(
+                    tool_name=tool_name,
+                    output=result,
+                    output_type_adapter=output_type_adapter,
+                )
+            except UserError:
+                # Output validation failed. Drop the payload-bearing local so a redacted error
+                # cannot leak the raw output through this frame's traceback locals.
+                result = None
+                raise
+
+            if _debug.DONT_LOG_TOOL_DATA:
+                logger.debug("Tool %s completed.", tool_name)
+            else:
+                logger.debug("Tool %s returned %s", tool_name, result)
+
+            return result
+
+        def _prepare_for_approval(input: str, tool_name: str) -&gt; PreparedFunctionArguments:
+            if not can_prepare_without_user_code(schema.params_pydantic_model):
+                return PreparedFunctionArguments(
+                    owner=_prepare_arguments, arguments=input, args=[], kwargs={}
+                )
+            try:
+                return _prepare_arguments(input, tool_name, inspect_approval=True)
+            except Exception:
+                # Failed inspection cannot authorize the invocation's error handler.
+                # Revalidate through the ordinary invocation path after approval.
+                return PreparedFunctionArguments(
+                    owner=_prepare_arguments, arguments=input, args=[], kwargs={}
+                )
+
+        cast(Any, _on_invoke_tool_impl).__agents_prepare_arguments__ = _prepare_for_approval
+        setattr(
+            _on_invoke_tool_impl,
+            _FUNCTION_TOOL_WRAPPED_CALLABLE_MARKER,
+            original_callable,
+        )
+        function_tool = _build_wrapped_function_tool(
+            name=schema.name,
+            description=schema.description or "",
+            params_json_schema=schema.params_json_schema,
+            invoke_tool_impl=_on_invoke_tool_impl,
+            on_handled_error=_build_handled_function_tool_error_handler(
+                span_message="Error running tool (non-fatal)",
+                span_message_for_json_decode_error="Error running tool",
+                log_label="Tool",
+            ),
+            failure_error_function=failure_error_function,
+            strict_json_schema=strict_mode,
+            is_enabled=is_enabled,
+            needs_approval=needs_approval,
+            tool_input_guardrails=tool_input_guardrails,
+            tool_output_guardrails=tool_output_guardrails,
+            timeout_seconds=timeout,
+            timeout_behavior=timeout_behavior,
+            timeout_error_function=timeout_error_function,
+            defer_loading=defer_loading,
+            custom_data_extractor=custom_data_extractor,
+            allowed_callers=allowed_callers,
+            output_json_schema=resolved_output_json_schema,
+            output_type_adapter=output_type_adapter,
+            sync_invoker=is_sync_function_tool,
+        )
+        return function_tool
+
+    # If func is actually a callable, we were used as @function_tool with no parentheses
+    if callable(func):
+        return _create_function_tool(func)
+
+    # Otherwise, we were used as @function_tool(...), so return a decorator
+    def decorator(real_func: ToolFunction[...]) -&gt; FunctionTool:
+        return _create_function_tool(real_func)
+
+    return decorator
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.decorators.tool_input_guardrail" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">tool_input_guardrail</span>
+
+
+</h3>
+          <div class="doc-overloads">
+<div class="language-python doc-signature highlight"><pre><code>tool_input_guardrail(
+    func: _ToolInputFuncSync, *, name: str | None = None
+) -&gt; ToolInputGuardrail[Any]
+</code></pre></div><div class="language-python doc-signature highlight"><pre><code>tool_input_guardrail(
+    func: _ToolInputFuncAsync, *, name: str | None = None
+) -&gt; ToolInputGuardrail[Any]
+</code></pre></div><div class="language-python doc-signature highlight"><pre><code>tool_input_guardrail(
+    *, name: str | None = None
+) -&gt; Callable[
+    [_ToolInputFuncSync | _ToolInputFuncAsync],
+    ToolInputGuardrail[Any],
+]
+</code></pre></div>          </div>
+<div class="language-python doc-signature highlight"><pre><code>tool_input_guardrail(
+    func: _ToolInputFuncSync
+    | _ToolInputFuncAsync
+    | None = None,
+    *,
+    name: str | None = None,
+) -&gt; (
+    ToolInputGuardrail[Any]
+    | Callable[
+        [_ToolInputFuncSync | _ToolInputFuncAsync],
+        ToolInputGuardrail[Any],
+    ]
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trình trang trí để tạo ToolInputGuardrail từ một hàm.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tool_guardrails.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def tool_input_guardrail(
+    func: _ToolInputFuncSync | _ToolInputFuncAsync | None = None,
+    *,
+    name: str | None = None,
+) -&gt; (
+    ToolInputGuardrail[Any]
+    | Callable[[_ToolInputFuncSync | _ToolInputFuncAsync], ToolInputGuardrail[Any]]
+):
+    """Decorator to create a ToolInputGuardrail from a function."""
+
+    def decorator(f: _ToolInputFuncSync | _ToolInputFuncAsync) -&gt; ToolInputGuardrail[Any]:
+        return ToolInputGuardrail(guardrail_function=f, name=name or f.__name__)
+
+    if func is not None:
+        return decorator(func)
+    return decorator
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.decorators.tool_output_guardrail" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">tool_output_guardrail</span>
+
+
+</h3>
+          <div class="doc-overloads">
+<div class="language-python doc-signature highlight"><pre><code>tool_output_guardrail(
+    func: _ToolOutputFuncSync, *, name: str | None = None
+) -&gt; ToolOutputGuardrail[Any]
+</code></pre></div><div class="language-python doc-signature highlight"><pre><code>tool_output_guardrail(
+    func: _ToolOutputFuncAsync, *, name: str | None = None
+) -&gt; ToolOutputGuardrail[Any]
+</code></pre></div><div class="language-python doc-signature highlight"><pre><code>tool_output_guardrail(
+    *, name: str | None = None
+) -&gt; Callable[
+    [_ToolOutputFuncSync | _ToolOutputFuncAsync],
+    ToolOutputGuardrail[Any],
+]
+</code></pre></div>          </div>
+<div class="language-python doc-signature highlight"><pre><code>tool_output_guardrail(
+    func: _ToolOutputFuncSync
+    | _ToolOutputFuncAsync
+    | None = None,
+    *,
+    name: str | None = None,
+) -&gt; (
+    ToolOutputGuardrail[Any]
+    | Callable[
+        [_ToolOutputFuncSync | _ToolOutputFuncAsync],
+        ToolOutputGuardrail[Any],
+    ]
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trình trang trí để tạo ToolOutputGuardrail từ một hàm.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tool_guardrails.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def tool_output_guardrail(
+    func: _ToolOutputFuncSync | _ToolOutputFuncAsync | None = None,
+    *,
+    name: str | None = None,
+) -&gt; (
+    ToolOutputGuardrail[Any]
+    | Callable[[_ToolOutputFuncSync | _ToolOutputFuncAsync], ToolOutputGuardrail[Any]]
+):
+    """Decorator to create a ToolOutputGuardrail from a function."""
+
+    def decorator(f: _ToolOutputFuncSync | _ToolOutputFuncAsync) -&gt; ToolOutputGuardrail[Any]:
+        return ToolOutputGuardrail(guardrail_function=f, name=name or f.__name__)
+
+    if func is not None:
+        return decorator(func)
+    return decorator
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/decorators/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/decorators/">Bản nguồn đã dùng</a> · <a href="../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../ref/tool/"><small>← Trang trước</small>API công cụ</a><a href="../../ref/tool_context/"><small>Trang tiếp →</small>Ngữ cảnh của lần gọi công cụ</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

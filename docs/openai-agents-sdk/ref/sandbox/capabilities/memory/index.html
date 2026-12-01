@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khả năng lưu bộ nhớ · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Agent ghi lại quy ước “cột tiền dùng VND” trong quá trình soát bảng. Sau một nhiệm vụ kế tiếp, kiểm tra quy ước được nạp lại đúng phạm vi.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../../assets/aidex-robot.svg">
+<script src="../../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../../"><img src="../../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../../">Bài học</a><a href="../../../../../chuong/">Chương</a><a href="../../../../../ky-nang/">Kỹ năng</a><a href="../../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../../tai-lieu/">Tài liệu</a> / <a href="../../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent / Sandbox / Khả năng của sandbox · 53 / 135</p><h1 id="memory">Khả năng lưu bộ nhớ</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../../muc-luc/#extensions">Extensions</a><a href="../../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Agent ghi lại quy ước “cột tiền dùng VND” trong quá trình soát bảng. Sau một nhiệm vụ kế tiếp, kiểm tra quy ước được nạp lại đúng phạm vi.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.sandbox.capabilities.memory"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.capabilities.memory.Memory" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Bộ nhớ</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="../capability/#agents.sandbox.capabilities.capability.Capability">Capability</a></code></p>
+
+
+
+        <p>Đọc và tạo các tạo phẩm bộ nhớ sandbox cho một agent.</p>
+<p><code>Shell</code> là bắt buộc để đọc bộ nhớ. <code>Filesystem</code> là bắt buộc khi bật cập nhật trực tiếp.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/capabilities/memory.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class Memory(Capability):
+    """Read and generate sandbox memory artifacts for an agent.
+
+    `Shell` is required for memory reads. `Filesystem` is required when live updates are enabled.
+    """
+
+    type: Literal["memory"] = "memory"
+    layout: MemoryLayoutConfig = Field(default_factory=MemoryLayoutConfig)
+    """Filesystem layout used for rollout and memory files."""
+    read: MemoryReadConfig | None = Field(default_factory=MemoryReadConfig)
+    """Read-side configuration. Set to `None` to disable memory reads."""
+    generate: MemoryGenerateConfig | None = Field(default_factory=MemoryGenerateConfig)
+    """Generation configuration. Set to `None` to disable background memory generation."""
+
+    def clone(self) -&gt; Memory:
+        """Return a per-run copy without deep-copying stateful memory model objects."""
+        return self.model_copy(deep=False, update={"session": None})
+
+    def model_post_init(self, context: object, /) -&gt; None:
+        _ = context
+        if self.read is None and self.generate is None:
+            raise ValueError("Memory requires at least one of `read` or `generate`.")
+        _validate_relative_path(name="layout.memories_dir", path=Path(self.layout.memories_dir))
+        _validate_relative_path(name="layout.sessions_dir", path=Path(self.layout.sessions_dir))
+
+    def required_capability_types(self) -&gt; set[str]:
+        if self.read is None:
+            return set()
+        if self.read.live_update:
+            return {"filesystem", "shell"}
+        return {"shell"}
+
+    async def instructions(self, manifest: Manifest) -&gt; str | None:
+        _ = manifest
+        if self.read is None:
+            return None
+        if self.session is None:
+            raise ValueError("Memory capability is not bound to a SandboxSession")
+
+        memory_dir_path = Path(self.layout.memories_dir)
+        memory_summary_path = memory_dir_path / "memory_summary.md"
+        try:
+            handle = await self.session.read(memory_summary_path, user=self.run_as)
+        except WorkspaceReadNotFoundError:
+            return None
+
+        try:
+            payload = handle.read()
+        finally:
+            handle.close()
+
+        memory_summary = truncate_text(
+            cast(bytes, payload).decode("utf-8", errors="replace").strip(),
+            TruncationPolicy.tokens(_MEMORY_SUMMARY_MAX_TOKENS),
+        )
+        if not memory_summary:
+            return None
+
+        model_memory_dir = (
+            self.layout.memories_dir
+            if self.workspace_scope.cwd is None
+            else self.workspace_scope.model_resource_path(
+                workspace_root=manifest.root,
+                workspace_relative_path=memory_dir_path,
+            ).as_posix()
+        )
+        return render_memory_read_prompt(
+            memory_dir=model_memory_dir,
+            memory_summary=memory_summary,
+            live_update=self.read.live_update,
+        )
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.capabilities.memory.Memory.layout" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">bố cục</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>layout: MemoryLayoutConfig = Field(
+    default_factory=MemoryLayoutConfig
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Bố cục hệ thống tập tin được sử dụng cho các tập tin triển khai và bộ nhớ.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.capabilities.memory.Memory.read" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">đọc</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>read: MemoryReadConfig | None = Field(
+    default_factory=MemoryReadConfig
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Cấu hình bên đọc. Đặt thành <code>None</code> để tắt tính năng đọc bộ nhớ.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.capabilities.memory.Memory.generate" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tạo ra</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>generate: MemoryGenerateConfig | None = Field(
+    default_factory=MemoryGenerateConfig
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Cấu hình thế hệ. Đặt thành <code>None</code> để tắt tính năng tạo bộ nhớ nền.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.capabilities.memory.Memory.clone" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">nhân bản</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>clone() -&gt; Memory
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về một bản sao mỗi lần chạy mà không sao chép sâu các đối tượng mô hình bộ nhớ trạng thái.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/capabilities/memory.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def clone(self) -&gt; Memory:
+    """Return a per-run copy without deep-copying stateful memory model objects."""
+    return self.model_copy(deep=False, update={"session": None})
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.capabilities.memory.Memory.bind" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">ràng buộc</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>bind(session: BaseSandboxSession) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Liên kết phiên trực tiếp với plugin này (mặc định là không hoạt động).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/capabilities/capability.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def bind(self, session: BaseSandboxSession) -&gt; None:
+    """Bind a live session to this plugin (default no-op)."""
+    self.session = session
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.capabilities.memory.Memory.bind_run_as" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">bind_run_as</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>bind_run_as(user: User | None) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Liên kết danh tính người dùng sandbox cho các hoạt động hướng tới mô hình.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/capabilities/capability.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def bind_run_as(self, user: User | None) -&gt; None:
+    """Bind the sandbox user identity for model-facing operations."""
+    self.run_as = user
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.capabilities.memory.Memory.bind_workspace_scope" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">bind_workspace_scope</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>bind_workspace_scope(scope: SandboxWorkspaceScope) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Liên kết phạm vi đường dẫn hướng tới mô hình bất biến cho lần chạy này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/capabilities/capability.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def bind_workspace_scope(self, scope: SandboxWorkspaceScope) -&gt; None:
+    """Bind the immutable model-facing path scope for this run."""
+    self.workspace_scope = scope
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.capabilities.memory.Memory.sampling_params" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">sampling_params</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>sampling_params(
+    sampling_params: dict[str, Any],
+) -&gt; dict[str, Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về các tham số yêu cầu mô hình bổ sung cần thiết cho khả năng này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/capabilities/capability.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def sampling_params(self, sampling_params: dict[str, Any]) -&gt; dict[str, Any]:
+    """Return additional model request parameters needed for this capability."""
+    _ = sampling_params
+    return {}
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.capabilities.memory.Memory.process_context" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">process_context</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>process_context(
+    context: list[TResponseInputItem],
+) -&gt; list[TResponseInputItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi bối cảnh đầu vào của mô hình trước khi lấy mẫu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/capabilities/capability.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def process_context(self, context: list[TResponseInputItem]) -&gt; list[TResponseInputItem]:
+    """Transform the model input context before sampling."""
+    return context
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/sandbox/capabilities/memory/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/sandbox/capabilities/memory/">Bản nguồn đã dùng</a> · <a href="../../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../../ref/sandbox/capabilities/shell/"><small>← Trang trước</small>Khả năng chạy shell</a><a href="../../../../ref/sandbox/capabilities/skills/"><small>Trang tiếp →</small>Khả năng dùng skill</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

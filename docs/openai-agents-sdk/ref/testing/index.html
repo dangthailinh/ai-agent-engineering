@@ -1,0 +1,3111 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API kiểm thử · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Viết kịch bản mô hình gồm hai bước: đề nghị gọi công cụ rồi phát câu trả lời. Kiểm tra lần chạy tiêu thụ đúng hai bước để phát hiện vòng lặp phát sinh ngoài dự kiến.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../tai-lieu/">Tài liệu</a> / <a href="../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent · 42 / 135</p><h1 id="testing">API kiểm thử</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../muc-luc/#extensions">Extensions</a><a href="../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Viết kịch bản mô hình gồm hai bước: đề nghị gọi công cụ rồi phát câu trả lời. Kiểm tra lần chạy tiêu thụ đúng hai bước để phát hiện vòng lặp phát sinh ngoài dự kiến.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.testing"></a>
+    <div class="doc doc-contents first">
+
+        <p>Kiểm tra xác định tăng gấp đôi cho quy trình công việc Agents SDK.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.testing.InvalidModelStep" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">InvalidModelStep</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/testing/model/#agents.testing.model.ModelScriptError">ModelScriptError</a></code></p>
+
+
+
+        <p>Xảy ra khi một bước mô hình không hợp lệ trước khi bước vào hàng đợi tập lệnh.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/testing/model.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class InvalidModelStep(ModelScriptError):
+    """Raised when a model step is invalid before it enters the script queue."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        reason: ModelStepReason,
+        input_index: int,
+    ) -&gt; None:
+        super().__init__(message)
+        self.reason = reason
+        self.input_index = input_index
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.testing.ModelCall" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ModelCall</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Một cuộc gọi được ghi âm ở ranh giới <code>Model</code> trung lập với nhà cung cấp.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/testing/model.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass(frozen=True)
+class ModelCall:
+    """A recorded call at the provider-neutral ``Model`` boundary."""
+
+    system_instructions: str | None
+    input: Any
+    model_settings: ModelSettings
+    tools: list[Tool]
+    output_schema: AgentOutputSchemaBase | None
+    handoffs: list[Handoff]
+    tracing: ModelTracing
+    previous_response_id: str | None
+    conversation_id: str | None
+    prompt: ResponsePromptParam | None
+    streamed: bool
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.testing.ModelScriptError" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ModelScriptError</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>Exception</code></p>
+
+
+
+        <p>Ngoại lệ cơ sở cho tập lệnh mô hình không hợp lệ hoặc được sử dụng không đầy đủ.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/testing/model.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class ModelScriptError(Exception):
+    """Base exception for an invalid or incompletely consumed model script."""
+</code></pre></div></td></tr></table></div>
+              </details>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.testing.ModelStep" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ModelStep</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Một kết quả cuộc gọi mô hình xác định.</p>
+<p><code>output</code> sử dụng ranh giới mục đầu ra SDK được chuẩn hóa. Đặt <code>error</code> để tăng từ lệnh gọi mô hình, <code>responder</code> để lấy kết quả từ cuộc gọi được ghi lại hoặc <code>stream_events</code> để cung cấp luồng sự kiện chuẩn hóa chính xác cho các thử nghiệm phát trực tuyến nâng cao. <code>ScriptedModel</code> cũng chấp nhận dạng từ điển tương đương được mô tả bởi <code>ModelStepSpec</code>.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/testing/model.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class ModelStep:
+    """One deterministic model call result.
+
+    ``output`` uses the normalized SDK output-item boundary. Set ``error`` to raise from the model
+    call, ``responder`` to derive the result from the recorded call, or ``stream_events`` to supply
+    an exact normalized event stream for advanced streaming tests. ``ScriptedModel`` also accepts
+    the equivalent dictionary form described by ``ModelStepSpec``.
+    """
+
+    output: Sequence[TResponseOutputItem] = field(default_factory=tuple)
+    usage: Usage = field(default_factory=Usage)
+    response_id: str | None = "resp-789"
+    request_id: str | None = None
+    raw_usage: dict[str, Any] | None = None
+    error: Exception | None = None
+    responder: ModelResponder | None = None
+    stream_events: Sequence[TResponseStreamEvent] | ModelStreamFactory | None = None
+    retry_advice: ModelRetryAdvice | None = None
+
+    @classmethod
+    def raise_error(
+        cls,
+        error: Exception,
+        *,
+        retry_advice: ModelRetryAdvice | None = None,
+    ) -&gt; ModelStep:
+        """Create a step that raises ``error`` with optional provider retry guidance."""
+        return cls(error=error, retry_advice=retry_advice)
+
+    @classmethod
+    def respond(cls, responder: ModelResponder) -&gt; ModelStep:
+        """Create a step whose result is derived from the recorded call."""
+        return cls(responder=responder)
+
+    @classmethod
+    def stream(
+        cls,
+        events: Sequence[TResponseStreamEvent] | ModelStreamFactory,
+        *,
+        output: Sequence[TResponseOutputItem] = (),
+        usage: Usage | None = None,
+        response_id: str | None = "resp-789",
+    ) -&gt; ModelStep:
+        """Create a step with an exact normalized stream-event sequence or factory."""
+        stream_events = events if callable(events) else tuple(events)
+        return cls(
+            output=output,
+            usage=usage or Usage(),
+            response_id=response_id,
+            stream_events=stream_events,
+        )
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ModelStep.raise_error" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">raise_error</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>raise_error(
+    error: Exception,
+    *,
+    retry_advice: ModelRetryAdvice | None = None,
+) -&gt; ModelStep
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một bước tăng <code>error</code> với hướng dẫn thử lại của nhà cung cấp tùy chọn.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/testing/model.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def raise_error(
+    cls,
+    error: Exception,
+    *,
+    retry_advice: ModelRetryAdvice | None = None,
+) -&gt; ModelStep:
+    """Create a step that raises ``error`` with optional provider retry guidance."""
+    return cls(error=error, retry_advice=retry_advice)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ModelStep.respond" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">đáp lại</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>respond(responder: ModelResponder) -&gt; ModelStep
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một bước có kết quả được lấy từ cuộc gọi được ghi lại.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/testing/model.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def respond(cls, responder: ModelResponder) -&gt; ModelStep:
+    """Create a step whose result is derived from the recorded call."""
+    return cls(responder=responder)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ModelStep.stream" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">dòng suối</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>stream(
+    events: Sequence[TResponseStreamEvent]
+    | ModelStreamFactory,
+    *,
+    output: Sequence[TResponseOutputItem] = (),
+    usage: Usage | None = None,
+    response_id: str | None = "resp-789",
+) -&gt; ModelStep
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một bước với trình tự hoặc nhà máy sự kiện phát trực tuyến được chuẩn hóa chính xác.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/testing/model.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def stream(
+    cls,
+    events: Sequence[TResponseStreamEvent] | ModelStreamFactory,
+    *,
+    output: Sequence[TResponseOutputItem] = (),
+    usage: Usage | None = None,
+    response_id: str | None = "resp-789",
+) -&gt; ModelStep:
+    """Create a step with an exact normalized stream-event sequence or factory."""
+    stream_events = events if callable(events) else tuple(events)
+    return cls(
+        output=output,
+        usage=usage or Usage(),
+        response_id=response_id,
+        stream_events=stream_events,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.testing.ModelStepSpec" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ModelStepSpec</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>TypedDict</code></p>
+
+
+
+        <p>Dạng từ điển của <code>ModelStep</code> được chấp nhận bởi <code>ScriptedModel</code>.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/testing/model.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class ModelStepSpec(TypedDict, total=False):
+    """Dictionary form of ``ModelStep`` accepted by ``ScriptedModel``."""
+
+    output: Sequence[TResponseOutputItem]
+    usage: Usage
+    response_id: str | None
+    request_id: str | None
+    raw_usage: dict[str, Any] | None
+    error: Exception | None
+    responder: ModelResponder | None
+    stream_events: Sequence[TResponseStreamEvent] | ModelStreamFactory | None
+    retry_advice: ModelRetryAdvice | None
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.testing.ScriptedModel" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ScriptedModel</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="../models/interface/#agents.models.interface.Model">Model</a></code></p>
+
+
+
+        <p>Một mô hình trung lập với nhà cung cấp mang tính quyết định dành cho quy trình làm việc của agent thử nghiệm.</p>
+<p>Mỗi bước có thể là một <code>ModelStep</code>, một từ điển <code>ModelStepSpec</code> tương đương, một <code>ModelResponse</code>, một chuỗi mục đầu ra được chuẩn hóa hoặc một ngoại lệ.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/testing/model.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class ScriptedModel(Model):
+    """A deterministic provider-neutral model for testing agent workflows.
+
+    Each step may be a ``ModelStep``, an equivalent ``ModelStepSpec`` dictionary, a
+    ``ModelResponse``, a normalized output-item sequence, or an exception.
+    """
+
+    def __init__(
+        self,
+        steps: Iterable[ModelScriptItem] = (),
+        *,
+        emit_traces: bool = False,
+        default_usage: Usage | None = None,
+    ) -&gt; None:
+        self._steps = [
+            self._coerce_step(step, input_index) for input_index, step in enumerate(steps)
+        ]
+        self._emit_traces = emit_traces
+        self._default_usage = copy.deepcopy(default_usage)
+        self._calls: list[ModelCall] = []
+        self._retry_advice_by_error_id: dict[int, tuple[Exception, ModelRetryAdvice]] = {}
+
+    @property
+    def calls(self) -&gt; tuple[ModelCall, ...]:
+        """Return detached snapshots of recorded model calls."""
+        return tuple(_snapshot_model_call(call) for call in self._calls)
+
+    @property
+    def remaining_steps(self) -&gt; int:
+        """Return the number of configured model calls that have not run yet."""
+        return len(self._steps)
+
+    @property
+    def first_call(self) -&gt; ModelCall | None:
+        """Return the first recorded call, if any."""
+        return _snapshot_model_call(self._calls[0]) if self._calls else None
+
+    @property
+    def last_call(self) -&gt; ModelCall | None:
+        """Return the most recent recorded call, if any."""
+        return _snapshot_model_call(self._calls[-1]) if self._calls else None
+
+    def enqueue(self, step: ModelScriptItem) -&gt; None:
+        """Append one model step."""
+        self._steps.append(self._coerce_step(step, 0))
+
+    def extend(self, steps: Iterable[ModelScriptItem]) -&gt; None:
+        """Append multiple model steps."""
+        normalized = [
+            self._coerce_step(step, input_index) for input_index, step in enumerate(steps)
+        ]
+        self._steps.extend(normalized)
+
+    def set_default_usage(self, usage: Usage | None) -&gt; None:
+        """Set usage for scripted steps that do not provide their own usage."""
+        self._default_usage = copy.deepcopy(usage)
+
+    def get_retry_advice(self, request: ModelRetryAdviceRequest) -&gt; ModelRetryAdvice | None:
+        """Return retry advice attached to the exact scripted error that was raised."""
+        configured = self._retry_advice_by_error_id.get(id(request.error))
+        if configured is None or configured[0] is not request.error:
+            return None
+        return copy.deepcopy(configured[1])
+
+    def assert_complete(self) -&gt; None:
+        """Raise when configured steps remain unconsumed."""
+        if self._steps:
+            raise UnconsumedModelSteps(
+                f"{len(self._steps)} scripted model step(s) were not consumed.",
+                remaining_steps=len(self._steps),
+            )
+
+    async def get_response(
+        self,
+        system_instructions: str | None,
+        input: str | list[TResponseInputItem],
+        model_settings: ModelSettings,
+        tools: list[Tool],
+        output_schema: AgentOutputSchemaBase | None,
+        handoffs: list[Handoff],
+        tracing: ModelTracing,
+        *,
+        previous_response_id: str | None,
+        conversation_id: str | None,
+        prompt: ResponsePromptParam | None,
+    ) -&gt; ModelResponse:
+        call = self._record_call(
+            system_instructions=system_instructions,
+            input=input,
+            model_settings=model_settings,
+            tools=tools,
+            output_schema=output_schema,
+            handoffs=handoffs,
+            tracing=tracing,
+            previous_response_id=previous_response_id,
+            conversation_id=conversation_id,
+            prompt=prompt,
+            streamed=False,
+        )
+        with generation_span(disabled=not self._emit_traces) as span:
+            retry_advice_synced = False
+            try:
+                step = await self._next_resolved_step(call)
+                if step.error is not None:
+                    self._remember_retry_advice(step)
+                    retry_advice_synced = True
+                    raise step.error
+                return self._model_response(step, call.model_settings)
+            except asyncio.CancelledError:
+                record_current_task_model_timeout_on_span(
+                    span,
+                    message="Error",
+                    trace_include_sensitive_data=call.tracing.include_data(),
+                )
+                raise
+            except Exception as error:
+                if not retry_advice_synced:
+                    self._forget_retry_advice(error)
+                self._set_span_error(span, error, call.tracing)
+                raise
+
+    async def stream_response(
+        self,
+        system_instructions: str | None,
+        input: str | list[TResponseInputItem],
+        model_settings: ModelSettings,
+        tools: list[Tool],
+        output_schema: AgentOutputSchemaBase | None,
+        handoffs: list[Handoff],
+        tracing: ModelTracing,
+        *,
+        previous_response_id: str | None,
+        conversation_id: str | None,
+        prompt: ResponsePromptParam | None,
+    ) -&gt; AsyncIterator[TResponseStreamEvent]:
+        call = self._record_call(
+            system_instructions=system_instructions,
+            input=input,
+            model_settings=model_settings,
+            tools=tools,
+            output_schema=output_schema,
+            handoffs=handoffs,
+            tracing=tracing,
+            previous_response_id=previous_response_id,
+            conversation_id=conversation_id,
+            prompt=prompt,
+            streamed=True,
+        )
+        span = generation_span(disabled=not self._emit_traces)
+        span.start(mark_as_current=False)
+        retry_advice_synced = False
+        try:
+            with _mark_span_current(span):
+                step = await self._next_resolved_step(call)
+            if step.error is not None:
+                self._remember_retry_advice(step)
+                retry_advice_synced = True
+                raise step.error
+            if callable(step.stream_events):
+                with _mark_span_current(span):
+                    stream = step.stream_events(call)
+                try:
+                    while True:
+                        try:
+                            with _mark_span_current(span):
+                                event = await anext(stream)
+                        except StopAsyncIteration:
+                            break
+                        yield event
+                finally:
+                    aclose = getattr(stream, "aclose", None)
+                    if callable(aclose):
+                        active_error = sys.exc_info()[1]
+                        try:
+                            with _mark_span_current(span):
+                                await aclose()
+                        except BaseException:
+                            if active_error is None:
+                                raise
+                return
+            if step.stream_events is not None:
+                for event in step.stream_events:
+                    yield event
+                return
+            with _mark_span_current(span):
+                events = _stream_events_for_step(
+                    step,
+                    preserve_raw_usage=call.model_settings.preserve_raw_usage is True,
+                )
+            for event in events:
+                yield event
+        except asyncio.CancelledError:
+            record_current_task_model_timeout_on_span(
+                span,
+                message="Error",
+                trace_include_sensitive_data=call.tracing.include_data(),
+            )
+            raise
+        except Exception as error:
+            if not retry_advice_synced:
+                self._forget_retry_advice(error)
+            self._set_span_error(span, error, call.tracing)
+            raise
+        finally:
+            span.finish(reset_current=False)
+
+    def _record_call(
+        self,
+        *,
+        system_instructions: str | None,
+        input: str | list[TResponseInputItem],
+        model_settings: ModelSettings,
+        tools: list[Tool],
+        output_schema: AgentOutputSchemaBase | None,
+        handoffs: list[Handoff],
+        tracing: ModelTracing,
+        previous_response_id: str | None,
+        conversation_id: str | None,
+        prompt: ResponsePromptParam | None,
+        streamed: bool,
+    ) -&gt; ModelCall:
+        recorded_input = copy.deepcopy(input)
+        call = ModelCall(
+            system_instructions=system_instructions,
+            input=recorded_input,
+            model_settings=copy.deepcopy(model_settings),
+            tools=list(tools),
+            output_schema=output_schema,
+            handoffs=list(handoffs),
+            tracing=tracing,
+            previous_response_id=previous_response_id,
+            conversation_id=conversation_id,
+            prompt=copy.deepcopy(prompt),
+            streamed=streamed,
+        )
+        execution_call = _snapshot_model_call(call)
+        self._calls.append(call)
+        return execution_call
+
+    async def _next_resolved_step(self, call: ModelCall) -&gt; ModelStep:
+        if not self._steps:
+            mode = "streaming" if call.streamed else "non-streaming"
+            call_index = len(self._calls) - 1
+            raise UnexpectedModelCall(
+                f"Unexpected {mode} model call #{call_index + 1}: no scripted steps remain.",
+                call=call,
+                call_index=call_index,
+            )
+        step = self._steps.pop(0)
+        while step.responder is not None:
+            result = step.responder(call)
+            if inspect.isawaitable(result):
+                result = await result
+            step = self._coerce_step(result, 0)
+        if step.usage == Usage():
+            usage = self._default_usage if self._default_usage is not None else Usage(requests=1)
+        else:
+            usage = step.usage
+        return replace(step, usage=copy.deepcopy(usage))
+
+    @staticmethod
+    def _coerce_step(
+        step: ModelScriptItem | ModelStepResult,
+        input_index: int,
+    ) -&gt; ModelStep:
+        if isinstance(step, ModelStep):
+            normalized = step
+        elif isinstance(step, ModelResponse):
+            normalized = ModelStep(
+                output=step.output,
+                usage=step.usage,
+                response_id=step.response_id,
+                request_id=step.request_id,
+                raw_usage=step.raw_usage,
+            )
+        elif isinstance(step, Exception):
+            normalized = ModelStep.raise_error(step)
+        elif isinstance(step, Mapping):
+            unsupported = [field for field in step if field not in _MODEL_STEP_FIELDS]
+            if unsupported:
+                raise _invalid_model_step(
+                    reason="unsupported_field",
+                    input_index=input_index,
+                    detail="contains unsupported fields",
+                )
+            normalized = ModelStep(**cast(ModelStepSpec, dict(step)))
+        else:
+            normalized = ModelStep(output=step)
+        _validate_model_step(normalized, input_index=input_index)
+        return _snapshot_model_step(normalized)
+
+    def _remember_retry_advice(self, step: ModelStep) -&gt; None:
+        if step.error is None:
+            return
+        if step.retry_advice is None:
+            self._forget_retry_advice(step.error)
+            return
+        self._retry_advice_by_error_id[id(step.error)] = (
+            step.error,
+            copy.deepcopy(step.retry_advice),
+        )
+
+    def _forget_retry_advice(self, error: Exception) -&gt; None:
+        self._retry_advice_by_error_id.pop(id(error), None)
+
+    @staticmethod
+    def _model_response(step: ModelStep, model_settings: ModelSettings) -&gt; ModelResponse:
+        return ModelResponse(
+            output=_convert_output_items(step.output),
+            usage=step.usage,
+            response_id=step.response_id,
+            request_id=step.request_id,
+            raw_usage=(
+                _raw_usage_snapshot(step.raw_usage)
+                if model_settings.preserve_raw_usage is True
+                else None
+            ),
+        )
+
+    @staticmethod
+    def _set_span_error(span: Any, error: Exception, tracing: ModelTracing) -&gt; None:
+        try:
+            if tracing.include_data():
+                try:
+                    error_message = str(error)
+                except BaseException:
+                    error_message = f"Unrenderable {type(error).__name__}"
+            else:
+                error_message = REDACTED_TRACE_ERROR_MESSAGE
+            span.set_error(
+                SpanError(
+                    message="Error",
+                    data={"name": error.__class__.__name__, "message": error_message},
+                )
+            )
+        except BaseException:
+            pass
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.testing.ScriptedModel.calls" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">cuộc gọi</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>calls: tuple[ModelCall, ...]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả lại ảnh chụp nhanh tách rời của các cuộc gọi mô hình đã ghi.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.testing.ScriptedModel.remaining_steps" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">remaining_steps</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>remaining_steps: int
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về số lượng lệnh gọi mô hình đã định cấu hình chưa chạy.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.testing.ScriptedModel.first_call" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">first_call</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>first_call: ModelCall | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả lại cuộc gọi được ghi âm đầu tiên, nếu có.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.testing.ScriptedModel.last_call" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">last_call</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>last_call: ModelCall | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả lại cuộc gọi được ghi gần đây nhất, nếu có.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedModel.get_default_model_settings" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_default_model_settings</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>get_default_model_settings() -&gt; ModelSettings | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về giá trị mặc định cho mô hình này hoặc Không có để giữ lại giá trị mặc định ngầm của agent.</p>
+<p>Việc triển khai mặc định nhận dạng các bộ điều hợp hiển thị tên chuỗi <code>model</code>. Bộ điều hợp có mã định danh được đặt tên có thể ghi đè điều này bằng cách sử dụng tên mẫu chuẩn của chúng. Cài đặt agent rõ ràng và lựa chọn mô hình rõ ràng được ưu tiên hơn hook này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/interface.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def get_default_model_settings(self) -&gt; ModelSettings | None:
+    """Return defaults for this model, or None to retain the agent's implicit defaults.
+
+    The default implementation recognizes adapters exposing a string ``model`` name.
+    Adapters with namespaced identifiers can override this using their canonical model name.
+    Explicit agent settings and explicit model selections take precedence over this hook.
+    """
+    from .default_models import get_default_model_settings
+
+    name = getattr(self, "model", None)
+    return get_default_model_settings(name) if isinstance(name, str) else None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedModel.close" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">đóng</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>close() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải phóng mọi tài nguyên do mô hình nắm giữ.</p>
+<p>Các mô hình duy trì kết nối liên tục có thể ghi đè điều này. Việc triển khai mặc định là không hoạt động.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/interface.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def close(self) -&gt; None:
+    """Release any resources held by the model.
+
+    Models that maintain persistent connections can override this. The default implementation
+    is a no-op.
+    """
+    return None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedModel.enqueue" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">xếp hàng</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>enqueue(step: ModelScriptItem) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Nối thêm một bước mô hình.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/testing/model.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def enqueue(self, step: ModelScriptItem) -&gt; None:
+    """Append one model step."""
+    self._steps.append(self._coerce_step(step, 0))
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedModel.extend" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">mở rộng</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>extend(steps: Iterable[ModelScriptItem]) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Nối nhiều bước mô hình.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/testing/model.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def extend(self, steps: Iterable[ModelScriptItem]) -&gt; None:
+    """Append multiple model steps."""
+    normalized = [
+        self._coerce_step(step, input_index) for input_index, step in enumerate(steps)
+    ]
+    self._steps.extend(normalized)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedModel.set_default_usage" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">set_default_usage</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>set_default_usage(usage: Usage | None) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đặt mức sử dụng cho các bước theo kịch bản không cung cấp cách sử dụng riêng.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/testing/model.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def set_default_usage(self, usage: Usage | None) -&gt; None:
+    """Set usage for scripted steps that do not provide their own usage."""
+    self._default_usage = copy.deepcopy(usage)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedModel.get_retry_advice" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_retry_advice</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>get_retry_advice(
+    request: ModelRetryAdviceRequest,
+) -&gt; ModelRetryAdvice | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả lại lời khuyên thử lại kèm theo lỗi chính xác theo kịch bản đã được nêu ra.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/testing/model.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def get_retry_advice(self, request: ModelRetryAdviceRequest) -&gt; ModelRetryAdvice | None:
+    """Return retry advice attached to the exact scripted error that was raised."""
+    configured = self._retry_advice_by_error_id.get(id(request.error))
+    if configured is None or configured[0] is not request.error:
+        return None
+    return copy.deepcopy(configured[1])
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedModel.assert_complete" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">assert_complete</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>assert_complete() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tăng khi các bước được định cấu hình vẫn chưa được sử dụng.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/testing/model.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def assert_complete(self) -&gt; None:
+    """Raise when configured steps remain unconsumed."""
+    if self._steps:
+        raise UnconsumedModelSteps(
+            f"{len(self._steps)} scripted model step(s) were not consumed.",
+            remaining_steps=len(self._steps),
+        )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.testing.UnconsumedModelSteps" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">UnconsumedModelSteps</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/testing/model/#agents.testing.model.ModelScriptError">ModelScriptError</a></code></p>
+
+
+
+        <p>Xảy ra khi quá trình kiểm tra kết thúc trước khi thực hiện từng bước được định cấu hình.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/testing/model.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class UnconsumedModelSteps(ModelScriptError):
+    """Raised when a test finishes before consuming every configured step."""
+
+    def __init__(self, message: str, *, remaining_steps: int) -&gt; None:
+        super().__init__(message)
+        self.remaining_steps = remaining_steps
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.testing.UnexpectedModelCall" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">UnexpectedModelCall</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/testing/model/#agents.testing.model.ModelScriptError">ModelScriptError</a></code></p>
+
+
+
+        <p>Tăng lên khi mô hình được gọi sau khi tất cả các bước được định cấu hình đã được thực hiện.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/testing/model.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class UnexpectedModelCall(ModelScriptError):
+    """Raised when the model is called after all configured steps were consumed."""
+
+    def __init__(self, message: str, *, call: ModelCall, call_index: int) -&gt; None:
+        super().__init__(message)
+        self.call = call
+        self.call_index = call_index
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.testing.InvalidSandboxStep" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">InvalidSandboxStep</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/testing/sandbox/#agents.testing.sandbox.SandboxScriptError">SandboxScriptError</a></code></p>
+
+
+
+        <p>Xảy ra khi bước sandbox không hợp lệ tại thời điểm xây dựng nhà máy.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/testing/sandbox.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class InvalidSandboxStep(SandboxScriptError):
+    """Raised when a sandbox step is invalid at factory construction time."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        reason: SandboxStepReason,
+        input_index: int,
+        method: str | None,
+    ) -&gt; None:
+        super().__init__(message)
+        self.reason = reason
+        self.input_index = input_index
+        self.method = method
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.testing.SandboxCall" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">SandboxCall</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Ảnh chụp nhanh cuộc gọi sandbox thời gian gọi tách rời.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/testing/sandbox.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass(frozen=True)
+class SandboxCall:
+    """A detached invocation-time sandbox call snapshot."""
+
+    call_index: int
+    method: str
+    args: tuple[Any, ...]
+    kwargs: Mapping[str, Any]
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.testing.SandboxCallMatcherError" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">SandboxCallMatcherError</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/testing/sandbox/#agents.testing.sandbox.SandboxScriptError">SandboxScriptError</a></code></p>
+
+
+
+        <p>Xảy ra khi trình so khớp bước sandbox từ chối lệnh gọi của nó.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/testing/sandbox.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class SandboxCallMatcherError(SandboxScriptError):
+    """Raised when a sandbox step matcher rejects its call."""
+
+    def __init__(self, message: str, *, call: SandboxCall, call_index: int) -&gt; None:
+        super().__init__(message)
+        self.call = call
+        self.call_index = call_index
+        self.method: str = call.method
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.testing.SandboxScriptError" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">SandboxScriptError</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>Exception</code></p>
+
+
+
+        <p>Ngoại lệ cơ sở cho tập lệnh sandbox không hợp lệ hoặc được sử dụng không đầy đủ.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/testing/sandbox.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class SandboxScriptError(Exception):
+    """Base exception for an invalid or incompletely consumed sandbox script."""
+</code></pre></div></td></tr></table></div>
+              </details>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.testing.SandboxStepSpec" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">SandboxStepSpec</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>TypedDict</code></p>
+
+
+
+        <p>Dạng từ điển của một cuộc gọi sandbox theo kịch bản FIFO.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/testing/sandbox.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class SandboxStepSpec(TypedDict, total=False):
+    """Dictionary form of one FIFO scripted sandbox call."""
+
+    method: SandboxMethod
+    match: SandboxMatcher
+    result: Any
+    responder: SandboxResponder
+    error: Exception
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.testing.ScriptedSandboxSession" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ScriptedSandboxSession</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Căn cứ: <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/sandbox/session/base_sandbox_session/#agents.sandbox.session.base_sandbox_session.BaseSandboxSession">BaseSandboxSession</a></code>, <code>ABC</code></p>
+
+
+
+        <p>Giao diện kết quả gõ cho <code>scripted_sandbox_session</code>.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/testing/sandbox.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class ScriptedSandboxSession(BaseSandboxSession, abc.ABC):
+    """The typed result interface for ``scripted_sandbox_session``."""
+
+    @property
+    @abc.abstractmethod
+    def calls(self) -&gt; tuple[SandboxCall, ...]:
+        """Return detached call-history snapshots in invocation order."""
+
+    @property
+    @abc.abstractmethod
+    def remaining_steps(self) -&gt; int:
+        """Return the number of configured calls that remain."""
+
+    @abc.abstractmethod
+    def assert_complete(self) -&gt; None:
+        """Raise when configured sandbox calls remain unconsumed."""
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.calls" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">cuộc gọi</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>calls: tuple[SandboxCall, ...]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả lại ảnh chụp nhanh lịch sử cuộc gọi đã tách rời theo thứ tự gọi.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.remaining_steps" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">remaining_steps</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>remaining_steps: int
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về số lượng cuộc gọi đã định cấu hình còn lại.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.stop" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">dừng lại</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>stop() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Kiên trì/chụp nhanh không gian làm việc.</p>
+<p>Lưu ý: <code>stop()</code> chỉ nhằm mục đích duy trì sự kiên trì. Thay vào đó, các sandbox cần chia nhỏ tài nguyên sandbox (bộ chứa Docker, phiên từ xa, v.v.) nên triển khai <code>shutdown()</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@redact_mount_error_data
+async def stop(self) -&gt; None:
+    """
+    Persist/snapshot the workspace.
+
+    Note: `stop()` is intentionally persistence-only. Sandboxes that need to tear down
+    sandbox resources (Docker containers, remote sessions, etc.) should implement
+    `shutdown()` instead.
+    """
+    validate_manifest_mount_credential_boundaries(
+        self.state.manifest,
+        provider_backend_id=self.state.type,
+    )
+    try:
+        try:
+            await self._before_stop()
+            await self._persist_snapshot()
+        except Exception as e:
+            wrapped = self._wrap_stop_error(e)
+            if wrapped is e:
+                raise
+            raise wrapped from e
+    finally:
+        await self._after_stop()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.supports_docker_volume_mounts" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">supports_docker_volume_mounts</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>supports_docker_volume_mounts() -&gt; bool
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về xem phần phụ trợ này có gắn các ổ đĩa Docker hay không trước khi áp dụng bảng kê khai.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def supports_docker_volume_mounts(self) -&gt; bool:
+    """Return whether this backend attaches Docker volume mounts before manifest apply."""
+
+    return False
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.shutdown" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">tắt máy</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>shutdown() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xé nhỏ tài nguyên sandbox (nỗ lực tốt nhất).</p>
+<p>Mặc định là không hoạt động. Các phiên dành riêng cho sandbox (ví dụ: Docker) sẽ ghi đè.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@redact_mount_error_data
+async def shutdown(self) -&gt; None:
+    """
+    Tear down sandbox resources (best-effort).
+
+    Default is a no-op. Sandbox-specific sessions (e.g. Docker) should override.
+    """
+    await self._before_shutdown()
+    await self._shutdown_backend()
+    await self._after_shutdown()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.aclose" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">đến gần</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>aclose() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chạy vòng đời dọn dẹp phiên bên ngoài <code>async with</code>.</p>
+<p>Thao tác này thực hiện quá trình dọn dẹp thuộc sở hữu phiên tương tự như <code>__aexit__()</code>: duy trì/chụp nhanh không gian làm việc thông qua <code>stop()</code>, chia nhỏ tài nguyên phiên thông qua <code>shutdown()</code> và đóng các phần phụ thuộc trong phạm vi phiên. Nếu phiên đến từ máy khách sandbox, hãy gọi riêng <code>delete()</code> của máy khách để xóa dành riêng cho phần phụ trợ, chẳng hạn như xóa bộ chứa Docker hoặc xóa không gian làm việc máy chủ tạm thời.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@redact_mount_error_data
+async def aclose(self) -&gt; None:
+    """Run the session cleanup lifecycle outside of ``async with``.
+
+    This performs the same session-owned cleanup as ``__aexit__()``: persist/snapshot the
+    workspace via ``stop()``, tear down session resources via ``shutdown()``, and close
+    session-scoped dependencies. If the session came from a sandbox client, call the client's
+    ``delete()`` separately for backend-specific deletion such as removing a Docker container
+    or deleting a temporary host workspace.
+    """
+
+    lock = self._aclose_lock
+    if lock is None:
+        lock = asyncio.Lock()
+        self._aclose_lock = lock
+    async with lock:
+        await self._aclose_impl()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.register_pre_stop_hook" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">register_pre_stop_hook</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>register_pre_stop_hook(
+    hook: Callable[[], Awaitable[None]],
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đăng ký một hook không đồng bộ để chạy một lần trước khi không gian làm việc của phiên được duy trì.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def register_pre_stop_hook(self, hook: Callable[[], Awaitable[None]]) -&gt; None:
+    """Register an async hook to run once before the session workspace is persisted."""
+
+    hooks = self._pre_stop_hooks
+    if hooks is None:
+        hooks = []
+        self._pre_stop_hooks = hooks
+    hooks.append(hook)
+    self._pre_stop_hooks_ran = False
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.run_pre_stop_hooks" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">run_pre_stop_hooks</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>run_pre_stop_hooks() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chạy các hook pre-stop đã đăng ký một lần trước khi duy trì không gian làm việc.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@redact_mount_error_data
+async def run_pre_stop_hooks(self) -&gt; None:
+    """Run registered pre-stop hooks once before workspace persistence."""
+
+    lock = self._pre_stop_hooks_lock
+    if lock is None:
+        lock = asyncio.Lock()
+        self._pre_stop_hooks_lock = lock
+    async with lock:
+        hooks = self._pre_stop_hooks
+        if hooks is None or self._pre_stop_hooks_ran:
+            return
+        self._pre_stop_hooks_ran = True
+        cleanup_error: BaseException | None = None
+        for hook in hooks:
+            try:
+                await hook()
+            except BaseException as exc:
+                if cleanup_error is None:
+                    cleanup_error = exc
+        if cleanup_error is not None:
+            self._pre_stop_hooks_failed = True
+            raise cleanup_error
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.register_persist_workspace_skip_path" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">register_persist_workspace_skip_path</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>register_persist_workspace_skip_path(
+    path: Path | str,
+) -&gt; Path
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Loại trừ đường dẫn không gian làm việc được tạo trong thời gian chạy khỏi ảnh chụp nhanh không gian làm việc trong tương lai.</p>
+<p>Sử dụng tùy chọn này cho các tác dụng phụ của phiên không nằm trong trạng thái không gian làm việc lâu bền, chẳng hạn như cấu hình gắn kết được tạo hoặc đầu ra chìm tạm thời.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def register_persist_workspace_skip_path(self, path: Path | str) -&gt; Path:
+    """Exclude a runtime-created workspace path from future workspace snapshots.
+
+    Use this for session side effects that are not part of durable workspace state, such as
+    generated mount config or ephemeral sink output.
+    """
+
+    rel_path = Manifest._coerce_rel_path(path)
+    Manifest._validate_rel_path(rel_path)
+    if rel_path in (Path(""), Path(".")):
+        raise ValueError("Persist workspace skip paths must target a concrete relative path.")
+    overlapping_mounts = self._overlapping_mount_relpaths(rel_path)
+    if overlapping_mounts:
+        overlapping_mount = min(overlapping_mounts, key=lambda p: (len(p.parts), p.as_posix()))
+        raise MountConfigError(
+            message="persist workspace skip path must not overlap mount path",
+            context={
+                "skip_path": rel_path.as_posix(),
+                "mount_path": overlapping_mount.as_posix(),
+            },
+        )
+
+    if self._runtime_persist_workspace_skip_relpaths is None:
+        self._runtime_persist_workspace_skip_relpaths = set()
+    self._runtime_persist_workspace_skip_relpaths.add(rel_path)
+    return rel_path
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.exec" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">người điều hành</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>exec(
+    *command: str | Path,
+    timeout: float | None = None,
+    shell: bool | list[str] = True,
+    user: str | User | None = None,
+) -&gt; ExecResult
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thực hiện một lệnh bên trong phiên.</p>
+<p>:param command: Lệnh và đối số (sẽ được xâu chuỗi). :param timeout: Thời gian chờ của đồng hồ treo tường tùy chọn tính bằng giây. :param shell: Có chạy lệnh này trong shell hay không. Nếu <code>True</code> được cung cấp, lệnh sẽ được chạy với tiền tố <code>sh -lc</code>. Tiền tố shell tùy chỉnh có thể được sử dụng bằng cách cung cấp danh sách.</p>
+<p>:returns: Một <code>ExecResult</code> chứa stdout/stderr và mã thoát.</p>
+<p>:tăng TimeoutError: Nếu sandbox không thể hoàn thành trong vòng <code>timeout</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@redact_mount_error_data
+async def exec(
+    self,
+    *command: str | Path,
+    timeout: float | None = None,
+    shell: bool | list[str] = True,
+    user: str | User | None = None,
+) -&gt; ExecResult:
+    """Execute a command inside the session.
+
+    :param command: Command and args (will be stringified).
+    :param timeout: Optional wall-clock timeout in seconds.
+    :param shell: Whether to run this command in a shell. If ``True`` is provided,
+        the command will be run prefixed by ``sh -lc``. A custom shell prefix may be used
+        by providing a list.
+
+    :returns: An ``ExecResult`` containing stdout/stderr and exit code.
+
+    :raises TimeoutError: If the sandbox cannot complete within `timeout`.
+    """
+
+    sanitized_command = self._prepare_exec_command(*command, shell=shell, user=user)
+    return await self._exec_internal(*sanitized_command, timeout=timeout)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.read" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">đọc</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>read(
+    path: Path, *, user: str | User | None = None
+) -&gt; IOBase
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đọc một tập tin từ không gian làm việc của phiên.</p>
+<p>:param path: Đường dẫn tuyệt đối trong vùng chứa hoặc đường dẫn tương ứng với thư mục gốc của không gian làm việc. :param user: Người dùng sandbox tùy chọn để thực hiện đọc dưới dạng. :returns: Một đối tượng giống như tập tin có thể đọc được. :raises: FileNotFoundError: Nếu đường dẫn không tồn tại.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+async def read(self, path: Path, *, user: str | User | None = None) -&gt; io.IOBase:
+    """Read a file from the session's workspace.
+
+    :param path: Absolute path in the container or path relative to the
+            workspace root.
+    :param user: Optional sandbox user to perform the read as.
+    :returns: A readable file-like object.
+    :raises: FileNotFoundError: If the path does not exist.
+    """
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.read_bounded" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_bounded</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>read_bounded(path: Path, *, max_bytes: int) -&gt; bytes
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đọc tiền tố tối đa <code>max_bytes</code> byte.</p>
+<p>Sử dụng danh tính phiên và phạm vi đường dẫn giống như <code>read(path)</code>. Kết quả chính xác <code>max_bytes</code> byte không biểu thị EOF. Phần phụ trợ được cung cấp bởi SDK ràng buộc việc mua lại từ nguồn. Để tương thích, phần phụ trợ tùy chỉnh kế thừa một bản dự phòng sử dụng và đóng luồng được trả về bởi <code>read()</code>. Dự phòng đó không thể ràng buộc bất kỳ dữ liệu nào thu được bên trong <code>read()</code> trước khi dữ liệu đó trả về. Ghi đè <code>_read_bounded</code> để cung cấp sự đảm bảo đó. Các phương tiện truyền tải được mã hóa có thể từ chối các phản hồi vượt quá ngân sách đóng khung giới hạn của chúng. Lỗi sử dụng chẩn đoán <code>WorkspaceArchiveReadError</code> không tải trọng.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def read_bounded(self, path: Path, *, max_bytes: int) -&gt; bytes:
+    """Read a prefix of at most ``max_bytes`` bytes.
+
+    Uses the session identity and the same path scope as ``read(path)``.
+    A result of exactly ``max_bytes`` bytes does not indicate EOF. Backends
+    provided by the SDK bound acquisition from the source. For compatibility,
+    custom backends inherit a fallback that consumes and closes the stream
+    returned by ``read()``. That fallback cannot bound any data acquired inside
+    ``read()`` before it returns. Override ``_read_bounded`` to provide that
+    guarantee. Encoded transports may reject responses exceeding their bounded
+    framing budget. Failures use payload-free ``WorkspaceArchiveReadError``
+    diagnostics.
+    """
+    if max_bytes &lt;= 0:
+        raise ValueError("max_bytes must be positive")
+    # Raise outside the handler: provider exceptions may retain response bodies.
+    reason = "bounded_read_failed"
+    retryable: bool | None = None
+    missing = False
+    try:
+        return await self._read_bounded(path, max_bytes=max_bytes)
+    except (FileNotFoundError, WorkspaceReadNotFoundError):
+        missing = True
+    except SandboxError as error:
+        retryable = error.retryable
+        if error.context.get("reason") == "bounded_read_wire_limit":
+            reason = "bounded_read_wire_limit"
+    except Exception:
+        # Discard payload-bearing provider diagnostics at this boundary.
+        reason = "bounded_read_failed"
+    if missing:
+        raise WorkspaceReadNotFoundError(path=path)
+    raise WorkspaceArchiveReadError(path=path, context={"reason": reason}, retryable=retryable)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.write" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">viết</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>write(
+    path: Path,
+    data: IOBase,
+    *,
+    user: str | User | None = None,
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Viết một tập tin vào không gian làm việc của phiên.</p>
+<p>:param path: Đường dẫn tuyệt đối trong vùng chứa hoặc đường dẫn liên quan đến thư mục gốc của không gian làm việc. :param data: Một đối tượng giống như tệp được đặt ở đầu tải trọng. :param user: Người dùng sandbox tùy chọn để thực hiện ghi dưới dạng.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+async def write(
+    self,
+    path: Path,
+    data: io.IOBase,
+    *,
+    user: str | User | None = None,
+) -&gt; None:
+    """Write a file into the session's workspace.
+
+    :param path: Absolute path in the container or path relative to the
+            workspace root.
+    :param data: A file-like object positioned at the start of the payload.
+    :param user: Optional sandbox user to perform the write as.
+    """
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.running" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">đang chạy</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>running() -&gt; bool
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>:returns: sandbox cơ bản hiện có đang chạy hay không.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+async def running(self) -&gt; bool:
+    """
+    :returns: whether the underlying sandbox is currently running.
+    """
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.persist_workspace" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">persist_workspace</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>persist_workspace() -&gt; IOBase
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tuần tự hóa không gian làm việc của phiên thành luồng byte.</p>
+<p>:returns: Luồng byte có thể đọc được biểu thị nội dung của không gian làm việc. Các luồng tar di động phải sử dụng các đường dẫn thành viên tương đối với không gian làm việc thay vì nhúng thư mục gốc không gian làm việc của chương trình phụ trợ nguồn.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+async def persist_workspace(self) -&gt; io.IOBase:
+    """Serialize the session's workspace into a byte stream.
+
+    :returns: A readable byte stream representing the workspace contents.
+        Portable tar streams must use workspace-relative member paths rather than
+        embedding the source backend's workspace root directory.
+    """
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.hydrate_workspace" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">hydrate_workspace</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>hydrate_workspace(data: IOBase) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Điền vào không gian làm việc của phiên từ luồng byte được tuần tự hóa.</p>
+<p>:param data: Luồng byte có thể đọc được do <code>persist_workspace</code> tạo ra. Các luồng tar di động được trích xuất bên dưới thư mục gốc của không gian làm việc của phiên này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+async def hydrate_workspace(self, data: io.IOBase) -&gt; None:
+    """Populate the session's workspace from a serialized byte stream.
+
+    :param data: A readable byte stream as produced by `persist_workspace`.
+        Portable tar streams are extracted underneath this session's workspace root.
+    """
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.ls" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">ls</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>ls(
+    path: Path | str, *, user: str | User | None = None
+) -&gt; list[FileEntry]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Liệt kê nội dung thư mục.</p>
+<p>:param path: Đường dẫn đến danh sách. :param user: Người dùng sandbox tùy chọn để liệt kê dưới dạng. :returns: Danh sách các đối tượng <code>FileEntry</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def ls(
+    self,
+    path: Path | str,
+    *,
+    user: str | User | None = None,
+) -&gt; list[FileEntry]:
+    """List directory contents.
+
+    :param path: Path to list.
+    :param user: Optional sandbox user to list as.
+    :returns: A list of `FileEntry` objects.
+    """
+    path = await self._validate_path_access(path)
+
+    path_arg = sandbox_path_str(path)
+    cmd = ("ls", "-la", "--", path_arg)
+    result = await self.exec(*cmd, shell=False, user=user)
+    if not result.ok():
+        raise ExecNonZeroError(result, command=cmd)
+
+    return parse_ls_la(result.stdout.decode("utf-8", errors="replace"), base=path_arg)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.rm" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">rm</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>rm(
+    path: Path | str,
+    *,
+    recursive: bool = False,
+    user: str | User | None = None,
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xóa một tập tin hoặc thư mục.</p>
+<p>:param path: Đường dẫn cần xóa. :param đệ quy: Nếu đúng, hãy xóa các thư mục theo cách đệ quy. :param user: Người dùng sandbox tùy chọn để xóa as.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def rm(
+    self,
+    path: Path | str,
+    *,
+    recursive: bool = False,
+    user: str | User | None = None,
+) -&gt; None:
+    """Remove a file or directory.
+
+    :param path: Path to remove.
+    :param recursive: If true, remove directories recursively.
+    :param user: Optional sandbox user to remove as.
+    """
+    path = await self._validate_path_access(path, for_write=True)
+
+    cmd: list[str] = ["rm"]
+    if recursive:
+        if any(grant.read_only for grant in self.state.manifest.extra_path_grants):
+            await self._validate_remote_path_access(path, for_write=True, recursive_remove=True)
+        cmd.append("-rf")
+    cmd.extend(["--", sandbox_path_str(path)])
+
+    result = await self.exec(*cmd, shell=False, user=user)
+    if not result.ok():
+        raise ExecNonZeroError(result, command=cmd)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.mv" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">mv</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>mv(
+    source: Path | str,
+    destination: Path | str,
+    *,
+    user: str | User | None = None,
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đổi tên một tệp thông thường hoặc liên kết tượng trưng, ​​​​thay thế mục đích nếu nó tồn tại.</p>
+<p>Các nguồn thư mục và tệp đặc biệt không được hỗ trợ và bị từ chối trước khi di chuyển. Giống như các API tệp không gian làm việc khác, người gọi phải tuần tự hóa các đột biến xung đột.</p>
+<p>Dự phòng thực thi yêu cầu <code>mv -T</code> (GNU hoặc tương thích). Một công cụ không có tùy chọn đó sẽ không thành công nếu không di chuyển nguồn. Không thay thế nó bằng kiểm tra trước đích: một thư mục được tạo đồng thời có thể nhận nguồn khi còn nhỏ.</p>
+<p>Đây là dự phòng shell cho các chương trình phụ trợ chỉ cung cấp <code>exec</code>. Một phần phụ trợ có quyền truy cập trực tiếp vào hệ thống tệp, chẳng hạn như UnixLocal, sẽ ghi đè nó bằng mô tả tương đối <code>os.rename</code>, vì vậy đường dẫn mà nó xác thực là mục nhập mà nó đổi tên.</p>
+<p>:param source: Tệp thông thường hoặc liên kết tượng trưng để di chuyển. :param đích: Đường dẫn để di chuyển nó tới. :param user: Người dùng sandbox tùy chọn để di chuyển. :raises ExecNonZeroError: Nếu đích đến là một thư mục hiện có hoặc việc di chuyển không thành công.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def mv(
+    self,
+    source: Path | str,
+    destination: Path | str,
+    *,
+    user: str | User | None = None,
+) -&gt; None:
+    """Rename a regular file or symlink, replacing the destination entry if it exists.
+
+    Directory and special-file sources are unsupported and rejected before the move.
+    As with other workspace file APIs, callers must serialize conflicting mutations.
+
+    The exec fallback requires ``mv -T`` (GNU or compatible). A tool without that option
+    fails without moving the source. Do not replace it with a destination precheck: a
+    concurrently created directory could otherwise receive the source as a child.
+
+    This is the shell fallback for backends that only offer `exec`. A backend with
+    direct filesystem access, such as UnixLocal, overrides it with a descriptor-relative
+    `os.rename`, so the path it validated is the entry it renames.
+
+    :param source: Regular file or symlink to move.
+    :param destination: Path to move it to.
+    :param user: Optional sandbox user to move as.
+    :raises ExecNonZeroError: If the destination is an existing directory, or the move
+            fails.
+    """
+    source = await self._validate_path_access(source, for_write=True)
+    destination = await self._validate_path_access(destination, for_write=True)
+    source_arg = sandbox_path_str(source)
+    destination_arg = sandbox_path_str(destination)
+    script = (
+        'if [ ! -L "$1" ] &amp;&amp; [ ! -f "$1" ]; then '
+        'printf "%s\\n" "Move source must be a regular file or symlink" &gt;&amp;2; exit 1; fi; '
+        'exec mv -fT -- "$1" "$2"'
+    )
+    cmd = ("sh", "-c", script, "sh", source_arg, destination_arg)
+    result = await self.exec(*cmd, shell=False, user=user)
+    if not result.ok():
+        raise ExecNonZeroError(
+            result, command=("sh", "-c", "&lt;mv&gt;", source_arg, destination_arg)
+        )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.same_file" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">same_file</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>same_file(
+    left: Path | str,
+    right: Path | str,
+    *,
+    follow_symlinks: bool = True,
+    user: str | User | None = None,
+) -&gt; bool
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về xem hai đường dẫn có đặt tên cùng một tệp trên hệ thống tệp sandbox hay không.</p>
+<p>Điều này sẽ yêu cầu hệ thống tập tin, thông qua <code>test -ef</code>, so sánh thiết bị và inode. Hai đường dẫn khác nhau dưới dạng chuỗi có thể là một tệp: một hệ thống tệp gấp các cửa hàng viết chữ hoa <code>notes.txt</code> và <code>Notes.txt</code> dưới dạng một mục nhập duy nhất và APFS cũng gấp chuẩn hóa Unicode, do đó cách viết NFC và NFD của một tên có dấu cũng là một mục nhập duy nhất. Không có so sánh chuỗi nào có thể trả lời câu hỏi này và máy chủ đang điều khiển phiên cũng không thể trả lời, đây có thể không phải là loại hệ thống mà sandbox đang chạy.</p>
+<p><code>test -ef</code> giải quyết các liên kết tượng trưng. Với <code>follow_symlinks=False</code>, trả về false nếu một trong hai lá là liên kết tượng trưng, ​​​​bao gồm hai đường dẫn đặt tên cho cùng một liên kết tượng trưng. Chế độ này chỉ so sánh các mục không liên kết tượng trưng và được sử dụng trước khi xóa nguồn bản vá áp dụng.</p>
+<p>Đây là dự phòng shell cho các chương trình phụ trợ chỉ cung cấp <code>exec</code>. UnixLocal ghi đè nó bằng mô tả tương đối <code>stat</code> trên cả hai mục.</p>
+<p>:param left: Đường dẫn đầu tiên để so sánh. :param right: Đường dẫn thứ hai để so sánh. :param follow_symlinks: Nếu sai, trả về sai khi một trong hai lá là liên kết tượng trưng. :param user: Người dùng sandbox tùy chọn để so sánh. :returns: Đúng khi cả hai đường dẫn đều phân giải đến cùng một tệp.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def same_file(
+    self,
+    left: Path | str,
+    right: Path | str,
+    *,
+    follow_symlinks: bool = True,
+    user: str | User | None = None,
+) -&gt; bool:
+    """Return whether two paths name the same file on the sandbox filesystem.
+
+    This asks the filesystem, through `test -ef`, which compares device and inode. Two
+    paths that differ as strings can be one file: a filesystem that folds case stores
+    `notes.txt` and `Notes.txt` as a single entry, and APFS folds Unicode normalization
+    as well, so the NFC and NFD spellings of one accented name are also a single entry.
+    No string comparison can answer this, and neither can the host that is driving the
+    session, which may not be the kind of system the sandbox is running on.
+
+    `test -ef` resolves symlinks. With ``follow_symlinks=False``, return false if either
+    leaf is a symlink, including two paths naming the same symlink. This mode compares
+    only non-symlink entries and is used before removing an apply-patch source.
+
+    This is the shell fallback for backends that only offer `exec`. UnixLocal overrides
+    it with a descriptor-relative `stat` on both entries.
+
+    :param left: First path to compare.
+    :param right: Second path to compare.
+    :param follow_symlinks: If false, return false when either leaf is a symlink.
+    :param user: Optional sandbox user to compare as.
+    :returns: True when both paths resolve to the same file.
+    """
+    left = await self._validate_path_access(left)
+    right = await self._validate_path_access(right)
+
+    left_arg = sandbox_path_str(left)
+    right_arg = sandbox_path_str(right)
+    test = '[ "$1" -ef "$2" ]'
+    if not follow_symlinks:
+        test = '[ ! -L "$1" ] &amp;&amp; [ ! -L "$2" ] &amp;&amp; ' + test
+    cmd = ("sh", "-c", test, "sh", left_arg, right_arg)
+    result = await self.exec(*cmd, shell=False, user=user)
+    if result.exit_code == 0:
+        return True
+    # `[` answers "different file" with 1 and reports its own failures with 2, and a
+    # missing shell exits 127. Only 1 is an answer; anything else is the session
+    # failing to tell us, and a caller about to delete a file on the strength of this
+    # must not read that as "different".
+    if result.exit_code == 1:
+        return False
+    raise ExecNonZeroError(
+        result, command=("sh", "-c", "&lt;same_file_check&gt;", left_arg, right_arg)
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.mkdir" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">mkdir</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>mkdir(
+    path: Path | str,
+    *,
+    parents: bool = False,
+    user: str | User | None = None,
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một thư mục.</p>
+<p>:param path: Thư mục cần tạo trên remote. :param parent: Nếu đúng, tạo thiếu cha mẹ. :param user: Người dùng sandbox tùy chọn để tạo thư mục.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def mkdir(
+    self,
+    path: Path | str,
+    *,
+    parents: bool = False,
+    user: str | User | None = None,
+) -&gt; None:
+    """Create a directory.
+
+    :param path: Directory to create on the remote.
+    :param parents: If true, create missing parents.
+    :param user: Optional sandbox user to create the directory as.
+    """
+    path = await self._validate_path_access(path, for_write=True)
+
+    cmd: list[str] = ["mkdir"]
+    if parents:
+        cmd.append("-p")
+    cmd.append(sandbox_path_str(path))
+
+    result = await self.exec(*cmd, shell=False, user=user)
+    if not result.ok():
+        raise ExecNonZeroError(result, command=cmd)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.extract" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">chiết xuất</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>extract(
+    path: Path | str,
+    data: IOBase,
+    *,
+    compression_scheme: Literal["tar", "zip"] | None = None,
+    archive_limits: SandboxArchiveLimits | None = None,
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Viết một kho lưu trữ nén vào đích trên điều khiển từ xa. Tùy chọn giải nén kho lưu trữ sau khi viết.</p>
+<p>:param path: Đường dẫn trên máy chủ để trích xuất tới :param data: luồng io giống như tệp. :param compression_scheme: "tar" hoặc "zip". Nếu không được cung cấp, nó sẽ cố gắng suy luận từ đường dẫn. :param archive_limits: giới hạn tài nguyên lưu trữ cho mỗi cuộc gọi tùy chọn. Nếu bị bỏ qua, mặc định phiên sẽ được sử dụng.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def extract(
+    self,
+    path: Path | str,
+    data: io.IOBase,
+    *,
+    compression_scheme: Literal["tar", "zip"] | None = None,
+    archive_limits: SandboxArchiveLimits | None = None,
+) -&gt; None:
+    """
+    Write a compressed archive to a destination on the remote.
+    Optionally extract the archive once written.
+
+    :param path: Path on the host machine to extract to
+    :param data: a file-like io stream.
+    :param compression_scheme: either "tar" or "zip". If not provided,
+        it will try to infer from the path.
+    :param archive_limits: optional per-call archive resource limits. If omitted,
+        the session default is used.
+    """
+    if archive_limits is not None:
+        archive_limits.validate()
+    effective_archive_limits = (
+        archive_limits if archive_limits is not None else self._archive_limits
+    )
+
+    await archive_ops.extract_archive(
+        self,
+        path,
+        data,
+        compression_scheme=compression_scheme,
+        archive_limits=effective_archive_limits,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.should_provision_manifest_accounts_on_resume" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">should_provision_manifest_accounts_on_resume</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>should_provision_manifest_accounts_on_resume() -&gt; bool
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về xem sơ yếu lý lịch có nên cấp lại người dùng và nhóm được quản lý bằng bảng kê khai hay không.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def should_provision_manifest_accounts_on_resume(self) -&gt; bool:
+    """Return whether resume should reprovision manifest-managed users and groups."""
+
+    return not self._system_state_preserved_on_start()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.testing.ScriptedSandboxSession.assert_complete" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">assert_complete</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>assert_complete() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tăng khi các cuộc gọi sandbox được định cấu hình vẫn không được thực hiện.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/testing/sandbox.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@abc.abstractmethod
+def assert_complete(self) -&gt; None:
+    """Raise when configured sandbox calls remain unconsumed."""
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.testing.UnconsumedSandboxSteps" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">UnconsumedSandboxSteps</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/testing/sandbox/#agents.testing.sandbox.SandboxScriptError">SandboxScriptError</a></code></p>
+
+
+
+        <p>Tăng lên khi các bước sandbox được định cấu hình vẫn không được sử dụng.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/testing/sandbox.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class UnconsumedSandboxSteps(SandboxScriptError):
+    """Raised when configured sandbox steps remain unconsumed."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        remaining_steps: int,
+        pending_methods: tuple[str, ...],
+    ) -&gt; None:
+        super().__init__(message)
+        self.remaining_steps = remaining_steps
+        self.pending_methods = pending_methods
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.testing.UnexpectedSandboxCall" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">UnexpectedSandboxCall</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/testing/sandbox/#agents.testing.sandbox.SandboxScriptError">SandboxScriptError</a></code></p>
+
+
+
+        <p>Xảy ra khi cuộc gọi không khớp với bước sandbox được định cấu hình tiếp theo.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/testing/sandbox.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class UnexpectedSandboxCall(SandboxScriptError):
+    """Raised when a call does not match the next configured sandbox step."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        call: SandboxCall,
+        call_index: int,
+        expected_method: str | None,
+        remaining_steps: int,
+    ) -&gt; None:
+        super().__init__(message)
+        self.call = call
+        self.call_index = call_index
+        self.actual_method: str = call.method
+        self.expected_method = expected_method
+        self.remaining_steps = remaining_steps
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.testing.assistant_message" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">assistant_message</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>assistant_message(
+    text: str, *, item_id: str = "scripted-message"
+) -&gt; TResponseOutputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xây dựng một mục đầu ra văn bản trợ lý được chuẩn hóa.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/testing/model.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def assistant_message(text: str, *, item_id: str = "scripted-message") -&gt; TResponseOutputItem:
+    """Build one normalized assistant text output item."""
+    return ResponseOutputMessage(
+        id=item_id,
+        type="message",
+        role="assistant",
+        status="completed",
+        content=[
+            ResponseOutputText(
+                text=text,
+                type="output_text",
+                annotations=[],
+                logprobs=[],
+            )
+        ],
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.testing.function_call" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">function_call</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>function_call(
+    name: str,
+    arguments: str | Mapping[str, Any],
+    *,
+    call_id: str,
+    item_id: str | None = None,
+    namespace: str | None = None,
+) -&gt; TResponseOutputItem
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xây dựng một mục đầu ra cuộc gọi công cụ chức năng được chuẩn hóa.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/testing/model.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def function_call(
+    name: str,
+    arguments: str | Mapping[str, Any],
+    *,
+    call_id: str,
+    item_id: str | None = None,
+    namespace: str | None = None,
+) -&gt; TResponseOutputItem:
+    """Build one normalized function-tool call output item."""
+    serialized_arguments = (
+        arguments
+        if isinstance(arguments, str)
+        else json.dumps(arguments, ensure_ascii=False, separators=(",", ":"))
+    )
+    kwargs: dict[str, Any] = {
+        "id": call_id if item_id is None else item_id,
+        "call_id": call_id,
+        "type": "function_call",
+        "name": name,
+        "arguments": serialized_arguments,
+    }
+    if namespace is not None:
+        kwargs["namespace"] = namespace
+    return ResponseFunctionToolCall(**kwargs)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.testing.scripted_sandbox_session" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">scripted_sandbox_session</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>scripted_sandbox_session(
+    steps: Iterable[
+        SandboxStepSpec | Mapping[str, Any]
+    ] = (),
+    *,
+    manifest: Manifest | None = None,
+) -&gt; ScriptedSandboxSession
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo phiên sandbox không có nhà cung cấp xác định để kiểm tra quy trình làm việc của agent.</p>
+<p>Mỗi bước FIFO xác định <code>method</code> cộng với chính xác một trong <code>result</code>, <code>responder</code> hoặc <code>error</code>. Một <code>match</code> tùy chọn có thể gọi được sẽ nhận được <code>SandboxCall</code> tách rời. Đối tượng được trả về chính là phiên đó, vì vậy hãy chuyển trực tiếp nó tới <code>SandboxRunConfig(session=session)</code>. Chỉ các phương thức đối mặt với mô hình đã được định cấu hình mới hiển thị. Hai phương thức PTY được hiển thị cùng nhau khi một trong hai phương thức được định cấu hình vì chúng tạo thành một khả năng phiên được quảng cáo. Sử dụng <code>BaseSandboxSession</code> tùy chỉnh hoặc nhà cung cấp thực sự cho hành vi của vòng đời, tính bền vững, gắn kết hoặc rộng hơn của hệ thống tệp.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/testing/sandbox.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def scripted_sandbox_session(
+    steps: Iterable[SandboxStepSpec | Mapping[str, Any]] = (),
+    *,
+    manifest: Manifest | None = None,
+) -&gt; ScriptedSandboxSession:
+    """Create a deterministic provider-free sandbox session for agent workflow tests.
+
+    Each FIFO step defines ``method`` plus exactly one of ``result``, ``responder``, or ``error``.
+    An optional ``match`` callable receives a detached ``SandboxCall``. The returned object is the
+    session itself, so pass it directly to ``SandboxRunConfig(session=session)``. Only configured
+    model-facing methods are visible. The two PTY methods are exposed together when either one is
+    configured because they form one advertised session capability. Use a custom
+    ``BaseSandboxSession`` or a real provider for lifecycle, persistence, mount, or broader
+    filesystem behavior.
+    """
+    normalized = [_normalize_step(step, index) for index, step in enumerate(steps)]
+    return _ScriptedSandboxSession(normalized, manifest=manifest)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/testing/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/testing/">Bản nguồn đã dùng</a> · <a href="../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../ref/run_state/"><small>← Trang trước</small>Trạng thái lần chạy</a><a href="../../ref/sandbox/"><small>Trang tiếp →</small>Tổng quan API sandbox</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

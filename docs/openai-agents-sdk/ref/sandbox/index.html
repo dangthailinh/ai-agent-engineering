@@ -1,0 +1,2968 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tổng quan API sandbox · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Một dịch vụ tạo báo cáo cần ghép agent, client cấp môi trường và phiên chạy. Dùng trang tổng quan để tìm đúng kiểu cho từng phần trước khi nối vào ứng dụng.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../tai-lieu/">Tài liệu</a> / <a href="../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent / Sandbox · 43 / 135</p><h1 id="sandbox">Tổng quan API sandbox</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../muc-luc/#extensions">Extensions</a><a href="../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Một dịch vụ tạo báo cáo cần ghép agent, client cấp môi trường và phiên chạy. Dùng trang tổng quan để tìm đúng kiểu cho từng phần trước khi nối vào ứng dụng.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.sandbox"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.SandboxAgent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">SandboxAgent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="../agent/#agents.agent.Agent">Agent</a>[<span title="agents.run_context.TContext">TContext</span>]</code></p>
+
+
+
+        <p>Một <code>Agent</code> với cấu hình dành riêng cho sandbox.</p>
+<p>Các chi tiết vận chuyển trong thời gian chạy như máy khách sandbox, tùy chọn máy khách và phiên trực tiếp được cung cấp tại thời điểm chạy cho đến <code>RunConfig(sandbox=...)</code>, không được lưu trữ trên chính agent.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/sandbox_agent.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class SandboxAgent(Agent[TContext]):
+    """An `Agent` with sandbox-specific configuration.
+
+    Runtime transport details such as the sandbox client, client options, and live session are
+    provided at run time through `RunConfig(sandbox=...)`, not stored on the agent itself.
+    """
+
+    default_manifest: Manifest | None = None
+    """Default sandbox manifest for new sessions created by `Runner` sandbox execution.
+
+    Dictionary inputs cannot authorize local host sources or extra path grants. Configure
+    these on a trusted `Manifest` instance after validating the host paths in application code.
+    """
+
+    base_instructions: (
+        str
+        | Callable[
+            [RunContextWrapper[TContext], Agent[TContext]], Awaitable[str | None] | str | None
+        ]
+        | None
+    ) = None
+    """Override for the SDK sandbox base prompt. Most callers should use `instructions`."""
+
+    capabilities: Sequence[Capability] = field(default_factory=Capabilities.default)
+    """Sandbox capabilities that can mutate the manifest, add instructions, and expose tools."""
+
+    run_as: User | str | None = None
+    """User identity used for model-facing sandbox tools such as shell, file reads, and patches."""
+
+    _sandbox_concurrency_guard: object | None = field(default=None, init=False, repr=False)
+    _sandbox_capability_tools: list[Tool] | None = field(
+        default=None, init=False, repr=False, compare=False
+    )
+
+    if TYPE_CHECKING:
+
+        def __init__(
+            self,
+            name: str,
+            handoff_description: str | None = None,
+            tools: list[Tool] = ...,
+            mcp_servers: list[MCPServer] = ...,
+            mcp_config: MCPConfig = ...,
+            instructions: (
+                str
+                | Callable[
+                    [RunContextWrapper[TContext], Agent[TContext]],
+                    MaybeAwaitable[str],
+                ]
+                | None
+            ) = None,
+            prompt: Prompt | DynamicPromptFunction | None = None,
+            handoffs: list[Agent[Any] | Handoff[TContext, Any]] = ...,
+            model: str | Model | None = None,
+            model_settings: ModelSettings | dict[str, Any] = ...,
+            input_guardrails: list[InputGuardrail[TContext]] = ...,
+            output_guardrails: list[OutputGuardrail[TContext]] = ...,
+            output_type: type[Any] | AgentOutputSchemaBase | None = None,
+            hooks: AgentHooks[TContext] | None = None,
+            tool_use_behavior: (
+                Literal["run_llm_again", "stop_on_first_tool"]
+                | StopAtTools
+                | ToolsToFinalOutputFunction
+            ) = "run_llm_again",
+            reset_tool_choice: bool = True,
+            default_manifest: Manifest | dict[str, Any] | None = None,
+            base_instructions: (
+                str
+                | Callable[
+                    [RunContextWrapper[TContext], Agent[TContext]],
+                    Awaitable[str | None] | str | None,
+                ]
+                | None
+            ) = None,
+            capabilities: Sequence[Capability] = ...,
+            run_as: User | dict[str, Any] | str | None = None,
+        ) -&gt; None: ...
+
+    async def get_all_tools(self, run_context: RunContextWrapper[TContext]) -&gt; list[Tool]:
+        if self._sandbox_capability_tools is not None:
+            # Refresh application tools without recreating the session-bound capability tools.
+            public_agent = get_public_agent(self)
+            self.tools = [*public_agent.tools, *self._sandbox_capability_tools]
+        return await super().get_all_tools(run_context)
+
+    def __post_init__(self) -&gt; None:
+        super().__post_init__()
+        if isinstance(self.default_manifest, dict):
+            self.default_manifest = _coerce_manifest(
+                self.default_manifest, parameter_name="sandbox.default_manifest"
+            )
+        if isinstance(self.run_as, dict):
+            self.run_as = coerce_pydantic_config(self.run_as, User, parameter_name="sandbox.run_as")
+        if (
+            self.base_instructions is not None
+            and not isinstance(self.base_instructions, str)
+            and not callable(self.base_instructions)
+        ):
+            raise TypeError(
+                f"SandboxAgent base_instructions must be a string, callable, or None, "
+                f"got {type(self.base_instructions).__name__}"
+            )
+        if self.run_as is not None and not isinstance(self.run_as, str | User):
+            raise TypeError(
+                f"SandboxAgent run_as must be a string, User, or None, "
+                f"got {type(self.run_as).__name__}"
+            )
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tên</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>name: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tên của agent.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.handoff_description" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">handoff_description</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>handoff_description: str | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Một mô tả của agent. Điều này được sử dụng khi agent được sử dụng như một agent chuyển giao, để LLM biết nó làm gì và khi nào cần gọi nó.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.tools" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">công cụ</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tools: list[Tool] = field(default_factory=list)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Danh sách các công cụ mà agent có thể sử dụng.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.mcp_servers" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">mcp_servers</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>mcp_servers: list[MCPServer] = field(default_factory=list)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Danh sách <a href="https://modelcontextprotocol.io/">Giao thức bối cảnh mô hình</a> máy chủ mà agent có thể sử dụng. Mỗi khi agent chạy, nó sẽ đưa các công cụ từ các máy chủ này vào danh sách các công cụ có sẵn.</p>
+<p>LƯU Ý: Bạn phải quản lý vòng đời của các máy chủ này. Cụ thể, bạn phải gọi <code>server.connect()</code> trước khi chuyển nó cho agent và <code>server.cleanup()</code> khi máy chủ không còn cần thiết nữa. Hãy cân nhắc sử dụng <code>MCPServerManager</code> từ <code>agents.mcp</code> để tiếp tục kết nối/dọn dẹp trong cùng một tác vụ.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.mcp_config" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">mcp_config</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>mcp_config: MCPConfig = field(
+    default_factory=lambda: MCPConfig()
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Cấu hình cho máy chủ MCP.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.instructions" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">hướng dẫn</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>instructions: (
+    str
+    | Callable[
+        [RunContextWrapper[TContext], Agent[TContext]],
+        MaybeAwaitable[str],
+    ]
+    | None
+) = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Hướng dẫn dành cho agent. Sẽ được sử dụng làm "lời nhắc hệ thống" khi agent này được gọi. Mô tả những gì agent nên làm và cách nó phản hồi.</p>
+<p>Có thể là một chuỗi hoặc một hàm tạo động các hướng dẫn cho agent. Nếu bạn cung cấp một hàm, nó sẽ được gọi cùng với ngữ cảnh và phiên bản agent. Nó phải trả về một chuỗi.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.prompt" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">nhắc nhở</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>prompt: Prompt | DynamicPromptFunction | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Một đối tượng nhắc nhở (hoặc một hàm trả về Lời nhắc). Lời nhắc cho phép bạn định cấu hình động các hướng dẫn, công cụ và cấu hình khác cho một agent bên ngoài mã của bạn. Chỉ sử dụng được với các mẫu OpenAI, sử dụng Responses API.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.handoffs" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">sự chuyển giao</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>handoffs: list[Agent[Any] | Handoff[TContext, Any]] = field(
+    default_factory=list
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Handoff là các agent phụ mà agent có thể ủy quyền. Bạn có thể cung cấp danh sách chuyển giao và đại diện có thể chọn ủy quyền cho họ nếu phù hợp. Cho phép tách biệt các mối quan tâm và tính mô-đun.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.model" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">người mẫu</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>model: str | Model | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Việc triển khai mô hình để sử dụng khi gọi LLM.</p>
+<p>Theo mặc định, nếu không được đặt, agent sẽ sử dụng mô hình mặc định được định cấu hình trong <code>agents.models.get_default_model()</code> (hiện tại là "gpt-5.6-luna").</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.model_settings" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">model_settings</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>model_settings: ModelSettings = field(
+    default_factory=_default_agent_model_settings
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Định cấu hình các thông số điều chỉnh dành riêng cho từng mô hình (ví dụ: nhiệt độ, top_p).</p>
+<p>Chấp nhận một phiên bản <code>ModelSettings</code> hoặc một từ điển chứa các trường của nó.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.input_guardrails" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">input_guardrails</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>input_guardrails: list[InputGuardrail[TContext]] = field(
+    default_factory=list
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Danh sách các hoạt động kiểm tra chạy song song với quá trình thực thi của agent trước khi tạo phản hồi. Chỉ chạy nếu agent là agent đầu tiên trong chuỗi.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.output_guardrails" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">output_guardrails</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>output_guardrails: list[OutputGuardrail[TContext]] = field(
+    default_factory=list
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Danh sách các bước kiểm tra chạy trên đầu ra cuối cùng của agent, sau khi tạo phản hồi. Chỉ chạy nếu agent tạo ra đầu ra cuối cùng.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.output_type" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">output_type</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>output_type: type[Any] | AgentOutputSchemaBase | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Loại đối tượng đầu ra. Nếu không được cung cấp, đầu ra sẽ là <code>str</code>. Trong hầu hết các trường hợp, bạn nên chuyển một loại Python thông thường (ví dụ: lớp dữ liệu, mô hình Pydantic, TypedDict, v.v.). Bạn có thể tùy chỉnh điều này theo hai cách: 1. Nếu bạn muốn các lược đồ không nghiêm ngặt, hãy chuyển <code>AgentOutputSchema(MyClass, strict_json_schema=False)</code>. 2. Nếu bạn muốn sử dụng lược đồ JSON tùy chỉnh (tức là không sử dụng lược đồ tự động của SDK), hãy phân lớp và chuyển một lớp con <code>AgentOutputSchemaBase</code>.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.hooks" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">móc</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>hooks: AgentHooks[TContext] | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Một lớp nhận các lệnh gọi lại về các sự kiện khác nhau trong vòng đời của agent này.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.tool_use_behavior" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_use_behavior</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_use_behavior: (
+    Literal["run_llm_again", "stop_on_first_tool"]
+    | StopAtTools
+    | ToolsToFinalOutputFunction
+) = "run_llm_again"
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Điều này cho phép bạn định cấu hình cách xử lý việc sử dụng công cụ. - "run_llm_again": Hành vi mặc định. Các công cụ được chạy, sau đó LLM nhận được kết quả và phản hồi. - "stop_on_first_tool": Đầu ra từ lệnh gọi công cụ đầu tiên được coi là kết quả cuối cùng. Nói cách khác, nó không được gửi trở lại LLM để xử lý tiếp mà được sử dụng trực tiếp làm đầu ra cuối cùng. - Đối tượng StopAtTools: Agent sẽ ngừng chạy nếu bất kỳ công cụ nào được liệt kê trong <code>stop_at_tool_names</code> được gọi. Đầu ra cuối cùng sẽ là đầu ra của lệnh gọi công cụ phù hợp đầu tiên. LLM không xử lý kết quả của lệnh gọi công cụ. - Một hàm: Nếu truyền vào một hàm thì nó sẽ được gọi cùng với run context và danh sách kết quả của tool. Nó phải trả về <code>ToolsToFinalOutputResult</code>, xác định xem lệnh gọi công cụ có dẫn đến kết quả cuối cùng hay không.</p>
+<p>LƯU Ý: Cấu hình này dành riêng cho FunctionTools. Các công cụ được lưu trữ, chẳng hạn như tìm kiếm tệp, tìm kiếm trên web, v.v. luôn được LLM xử lý.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.reset_tool_choice" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">reset_tool_choice</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>reset_tool_choice: bool = True
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Có đặt lại lựa chọn công cụ về giá trị mặc định sau khi công cụ được gọi hay không. Mặc định là True. Điều này đảm bảo rằng agent không tham gia vào vòng lặp sử dụng công cụ vô hạn.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.default_manifest" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">default_manifest</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>default_manifest: Manifest | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tệp kê khai sandbox mặc định cho các phiên mới được tạo bằng cách thực thi sandbox <code>Runner</code>.</p>
+<p>Đầu vào từ điển không thể ủy quyền các nguồn máy chủ cục bộ hoặc cấp đường dẫn bổ sung. Định cấu hình những thứ này trên phiên bản <code>Manifest</code> đáng tin cậy sau khi xác thực đường dẫn máy chủ trong mã ứng dụng.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.base_instructions" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">base_instructions</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>base_instructions: (
+    str
+    | Callable[
+        [RunContextWrapper[TContext], Agent[TContext]],
+        Awaitable[str | None] | str | None,
+    ]
+    | None
+) = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Ghi đè lời nhắc cơ sở sandbox SDK. Hầu hết người gọi nên sử dụng <code>instructions</code>.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.capabilities" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">khả năng</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>capabilities: Sequence[Capability] = field(
+    default_factory=default
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Các khả năng của sandbox có thể thay đổi bảng kê khai, thêm hướng dẫn và hiển thị các công cụ.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxAgent.run_as" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">run_as</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>run_as: User | str | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Danh tính người dùng được sử dụng cho các công cụ sandbox đối mặt với mô hình như shell, đọc tệp và bản vá.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.SandboxAgent.get_mcp_tools" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_mcp_tools</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>get_mcp_tools(
+    run_context: RunContextWrapper[TContext],
+) -&gt; list[Tool]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tìm nạp các công cụ có sẵn từ máy chủ MCP.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/agent.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def get_mcp_tools(self, run_context: RunContextWrapper[TContext]) -&gt; list[Tool]:
+    """Fetches the available tools from the MCP servers."""
+    from ._public_agent import get_public_agent
+
+    convert_schemas_to_strict = self.mcp_config.get("convert_schemas_to_strict", False)
+    failure_error_function = self.mcp_config.get(
+        "failure_error_function", default_tool_error_function
+    )
+    include_server_in_tool_names = self.mcp_config.get("include_server_in_tool_names", False)
+    reserved_tool_names = (
+        await self._get_mcp_tool_reserved_names(run_context)
+        if include_server_in_tool_names
+        else None
+    )
+    return await MCPUtil.get_all_function_tools(
+        self.mcp_servers,
+        convert_schemas_to_strict,
+        run_context,
+        get_public_agent(self),
+        failure_error_function=failure_error_function,
+        include_server_in_tool_names=include_server_in_tool_names,
+        reserved_tool_names=reserved_tool_names,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.SandboxAgent.clone" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">nhân bản</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>clone(**kwargs: Any) -&gt; Agent[TContext]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một bản sao của agent, với các đối số đã cho đã được thay đổi. Lưu ý: - Sử dụng <code>dataclasses.replace</code>, thực hiện <strong>bản sao nông</strong> và không bao giờ sao chép thuộc tính danh sách như <code>tools</code>, <code>handoffs</code>, <code>mcp_servers</code>, <code>input_guardrails</code> hoặc <code>output_guardrails</code>. Mỗi thuộc tính đó là bất kỳ thuộc tính nào mà đối số được hợp nhất nắm giữ. - Một thuộc tính mà bạn không chuyển sẽ xuất hiện dưới dạng danh sách riêng của agent ban đầu, vì vậy cả hai agent đều giữ một danh sách đó và các mục nhập của nó. Việc bổ sung thông qua một trong hai agent, chẳng hạn như <code>cloned.tools.append(extra_tool)</code>, do đó cũng làm thay đổi agent kia. - Một thuộc tính bạn chuyển sẽ được sử dụng chính xác như đã cho, do đó nó chỉ chia sẻ danh sách hoặc mục nhập với agent ban đầu khi bạn sử dụng lại thuộc tính đó. <code>agent.clone(tools=agent.tools)</code> vẫn chia sẻ danh sách đó, trong khi <code>agent.clone(tools=[other_tool])</code> không chia sẻ gì. - Để cung cấp cho bản sao một danh sách mà không có agent nào khác nắm giữ, hãy chuyển một danh sách mới, ví dụ <code>agent.clone(tools=[*agent.tools, extra_tool])</code>. Các mục được sao chép vào đó vẫn giữ nguyên các đối tượng mà agent ban đầu nắm giữ. Ví dụ:</p><div class="language-python highlight"><pre><code>new_agent = agent.clone(instructions="New instructions")
+</code></pre></div>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/agent.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def clone(self, **kwargs: Any) -&gt; Agent[TContext]:
+    """Make a copy of the agent, with the given arguments changed.
+    Notes:
+        - Uses `dataclasses.replace`, which performs a **shallow copy** and never copies a
+          list attribute such as `tools`, `handoffs`, `mcp_servers`, `input_guardrails`, or
+          `output_guardrails`. Each of those attributes is whatever the merged arguments hold.
+        - An attribute you do not pass arrives as the original agent's own list, so both
+          agents hold that one list and its entries. Appending through either agent, for
+          example `cloned.tools.append(extra_tool)`, therefore also changes the other.
+        - An attribute you do pass is used exactly as given, so it shares a list or an entry
+          with the original agent only where you reused one. `agent.clone(tools=agent.tools)`
+          still shares that list, while `agent.clone(tools=[other_tool])` shares nothing.
+        - To give the clone a list that no other agent holds, pass a new one, for example
+          `agent.clone(tools=[*agent.tools, extra_tool])`. The entries copied into it remain
+          the same objects the original agent holds.
+    Example:
+        ```python
+        new_agent = agent.clone(instructions="New instructions")
+        ```
+    """
+    inherit_implicit_settings = (
+        "model_settings" not in kwargs and self._uses_implicit_model_settings()
+    )
+    if inherit_implicit_settings and "model" in kwargs:
+        kwargs["model_settings"] = _initial_model_settings_for_model(kwargs["model"])
+    if "model_settings" in kwargs:
+        kwargs["model_settings"] = _coerce_model_settings(
+            kwargs["model_settings"],
+            parameter_name="Agent model_settings",
+            model_settings_type=type(self.model_settings),
+            inherited_model_settings=self.model_settings,
+        )
+    cloned = dataclasses.replace(self, **kwargs)
+    if inherit_implicit_settings:
+        cloned.model_settings.__dict__["_agent_assigned_fields"] = frozenset()
+        cloned._implicit_model_settings = (
+            cloned.model_settings,
+            copy.deepcopy(cloned.model_settings),
+        )
+    elif "model_settings" not in kwargs:
+        # A shallow clone shares the settings and their original defaults.
+        cloned._implicit_model_settings = self._implicit_model_settings
+    return cloned
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.SandboxAgent.as_tool" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">as_tool</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>as_tool(
+    tool_name: str | None,
+    tool_description: str | None,
+    custom_output_extractor: Callable[
+        [RunResult | RunResultStreaming], Awaitable[str]
+    ]
+    | None = None,
+    is_enabled: bool
+    | Callable[
+        [RunContextWrapper[Any], AgentBase[Any]],
+        MaybeAwaitable[bool],
+    ] = True,
+    on_stream: Callable[
+        [AgentToolStreamEvent], MaybeAwaitable[None]
+    ]
+    | None = None,
+    run_config: RunConfig | dict[str, Any] | None = None,
+    max_turns: int | None = None,
+    hooks: RunHooks[TContext] | None = None,
+    previous_response_id: str | None = None,
+    conversation_id: str | None = None,
+    session: Session | None = None,
+    failure_error_function: ToolErrorFunction
+    | None = default_tool_error_function,
+    needs_approval: bool
+    | Callable[
+        [RunContextWrapper[Any], dict[str, Any], str],
+        Awaitable[bool],
+    ] = False,
+    parameters: type[Any] | None = None,
+    input_builder: StructuredToolInputBuilder | None = None,
+    include_input_schema: bool = False,
+    on_stream_max_pending_events: int | None = 1024,
+) -&gt; FunctionTool
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi agent này thành một công cụ, có thể được gọi bởi các agent khác.</p>
+<p>Điều này khác với chuyển giao theo hai cách: 1. Trong chuyển giao, agent mới nhận được lịch sử hội thoại. Trong công cụ này, agent mới nhận được đầu vào được tạo. 2. Trong quá trình chuyển giao, agent mới sẽ tiếp quản cuộc trò chuyện. Trong công cụ này, agent mới được gọi như một công cụ và agent ban đầu sẽ tiếp tục cuộc trò chuyện.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>tool_name</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên của công cụ. Nếu không được cung cấp, tên của agent sẽ được sử dụng.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>tool_description</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mô tả về công cụ này sẽ chỉ ra chức năng của nó và khi nào nên sử dụng nó.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>custom_output_extractor</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Callable">Callable</span>[[<a class="autorefs autorefs-internal" href="../result/#agents.result.RunResult">RunResult</a> | <a class="autorefs autorefs-internal" href="../result/#agents.result.RunResultStreaming">RunResultStreaming</a>], <span title="collections.abc.Awaitable">Awaitable</span>[<span title="str">str</span>]] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Một hàm trích xuất đầu ra từ agent. Nếu không được cung cấp, đầu ra cuối cùng sẽ được sử dụng. Khi các rào cản đầu ra chạy, các đầu ra cuối cùng trống sẽ được giữ nguyên; nếu không, đầu ra cuối cùng trống sẽ quay trở lại đầu ra công cụ hoặc thông báo không trống mới nhất từ ​​lần chạy lồng nhau. Các kết quả chạy lồng nhau hiển thị siêu dữ liệu <code>agent_tool_invocation</code> khi agent này được gọi thông qua <code>as_tool()</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>is_enabled</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span> | <span title="collections.abc.Callable">Callable</span>[[<a class="autorefs autorefs-internal" href="../run_context/#agents.run_context.RunContextWrapper">RunContextWrapper</a>[<span title="typing.Any">Any</span>], <a class="autorefs autorefs-internal" href="../agent/#agents.agent.AgentBase">AgentBase</a>[<span title="typing.Any">Any</span>]], <span title="agents.util._types.MaybeAwaitable">MaybeAwaitable</span>[<span title="bool">bool</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Liệu công cụ này có được kích hoạt hay không. Có thể là bool hoặc có thể gọi được, lấy bối cảnh và agent đang chạy rồi trả về xem công cụ có được bật hay không. Các công cụ bị vô hiệu hóa sẽ bị ẩn khỏi LLM khi chạy.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>on_stream</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Callable">Callable</span>[[<a class="autorefs autorefs-internal" href="../agent/#agents.agent.AgentToolStreamEvent">AgentToolStreamEvent</a>], <span title="agents.util._types.MaybeAwaitable">MaybeAwaitable</span>[None]] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Lệnh gọi lại tùy chọn (đồng bộ hóa hoặc không đồng bộ) để nhận các sự kiện phát trực tuyến từ lần chạy agent lồng nhau. Lệnh gọi lại nhận được <code>AgentToolStreamEvent</code> chứa agent lồng nhau, lệnh gọi công cụ ban đầu (nếu có) và từng sự kiện luồng. Khi được cung cấp, agent lồng nhau sẽ được thực thi ở chế độ truyền phát.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>on_stream_max_pending_events</code>
+            </td>
+            <td>
+                  <code>int | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Số lượng sự kiện tối đa đang chờ <code>on_stream</code>, không bao gồm sự kiện hiện đang được xử lý. Mặc định là 1024. Sử dụng số nguyên dương để thay đổi giới hạn hoặc Không để cho phép tồn đọng không giới hạn. Nếu hàng đợi vẫn đầy sau khi cho trình xử lý cơ hội chạy, thì quá trình gửi lệnh gọi lại và chạy lồng nhau sẽ bị hủy và công cụ không vượt qua được <code>failure_error_function</code>. Điều này giới hạn số lượng sự kiện đang chờ xử lý, không phải kích thước sự kiện hoặc tổng bộ nhớ chạy. Không có hiệu lực khi <code>on_stream</code> không được cung cấp.</p>
+              </div>
+            </td>
+            <td>
+                  <code>1024</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>failure_error_function</code>
+            </td>
+            <td>
+                  <code>ToolErrorFunction | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu được cung cấp, hãy tạo thông báo lỗi khi chạy công cụ (agent) không thành công. Tin nhắn được gửi đến LLM. Nếu Không, thay vào đó, ngoại lệ sẽ được nêu ra.</p>
+              </div>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../tool/#agents.tool.default_tool_error_function">default_tool_error_function</a></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>needs_approval</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span> | <span title="collections.abc.Callable">Callable</span>[[<a class="autorefs autorefs-internal" href="../run_context/#agents.run_context.RunContextWrapper">RunContextWrapper</a>[<span title="typing.Any">Any</span>], <span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>], <span title="str">str</span>], <span title="collections.abc.Awaitable">Awaitable</span>[<span title="bool">bool</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Bool hoặc có thể gọi được để quyết định xem công cụ agent này có nên tạm dừng để phê duyệt hay không.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>parameters</code>
+            </td>
+            <td>
+                  <code>type[Any] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Kiểu đầu vào có cấu trúc cho các đối số công cụ (lớp dữ liệu hoặc mô hình Pydantic).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>input_builder</code>
+            </td>
+            <td>
+                  <code>StructuredToolInputBuilder | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Hàm tùy chọn để xây dựng đầu vào agent lồng nhau từ dữ liệu có cấu trúc.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>include_input_schema</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Có đưa lược đồ JSON đầy đủ vào dữ liệu đầu vào có cấu trúc hay không.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/agent.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def as_tool(
+    self,
+    tool_name: str | None,
+    tool_description: str | None,
+    custom_output_extractor: (
+        Callable[[RunResult | RunResultStreaming], Awaitable[str]] | None
+    ) = None,
+    is_enabled: bool
+    | Callable[[RunContextWrapper[Any], AgentBase[Any]], MaybeAwaitable[bool]] = True,
+    on_stream: Callable[[AgentToolStreamEvent], MaybeAwaitable[None]] | None = None,
+    run_config: RunConfig | dict[str, Any] | None = None,
+    max_turns: int | None = None,
+    hooks: RunHooks[TContext] | None = None,
+    previous_response_id: str | None = None,
+    conversation_id: str | None = None,
+    session: Session | None = None,
+    failure_error_function: ToolErrorFunction | None = default_tool_error_function,
+    needs_approval: bool
+    | Callable[[RunContextWrapper[Any], dict[str, Any], str], Awaitable[bool]] = False,
+    parameters: type[Any] | None = None,
+    input_builder: StructuredToolInputBuilder | None = None,
+    include_input_schema: bool = False,
+    on_stream_max_pending_events: int | None = 1024,
+) -&gt; FunctionTool:
+    """Transform this agent into a tool, callable by other agents.
+
+    This is different from handoffs in two ways:
+    1. In handoffs, the new agent receives the conversation history. In this tool, the new agent
+       receives generated input.
+    2. In handoffs, the new agent takes over the conversation. In this tool, the new agent is
+       called as a tool, and the conversation is continued by the original agent.
+
+    Args:
+        tool_name: The name of the tool. If not provided, the agent's name will be used.
+        tool_description: The description of the tool, which should indicate what it does and
+            when to use it.
+        custom_output_extractor: A function that extracts the output from the agent. If not
+            provided, the final output is used. When output guardrails ran, empty final
+            outputs are preserved; otherwise, empty final outputs fall back to the latest
+            nonempty message or tool output from the nested run. Nested run results expose
+            `agent_tool_invocation` metadata when this agent is invoked via `as_tool()`.
+        is_enabled: Whether the tool is enabled. Can be a bool or a callable that takes the run
+            context and agent and returns whether the tool is enabled. Disabled tools are hidden
+            from the LLM at runtime.
+        on_stream: Optional callback (sync or async) to receive streaming events from the nested
+            agent run. The callback receives an `AgentToolStreamEvent` containing the nested
+            agent, the originating tool call (when available), and each stream event. When
+            provided, the nested agent is executed in streaming mode.
+        on_stream_max_pending_events: Maximum number of events waiting for `on_stream`,
+            excluding the event currently being handled. Defaults to 1024. Use a positive
+            integer to change the limit or None to allow an unlimited backlog. If the queue
+            remains full after giving the handler an opportunity to run, the nested run and
+            callback dispatch are cancelled and the tool fails through `failure_error_function`.
+            This limits pending event count, not event sizes or total run memory. Has no effect
+            when `on_stream` is not provided.
+        failure_error_function: If provided, generate an error message when the tool (agent) run
+            fails. The message is sent to the LLM. If None, the exception is raised instead.
+        needs_approval: Bool or callable to decide if this agent tool should pause for approval.
+        parameters: Structured input type for the tool arguments (dataclass or Pydantic model).
+        input_builder: Optional function to build the nested agent input from structured data.
+        include_input_schema: Whether to include the full JSON schema in structured input.
+    """
+
+    if on_stream is not None and not callable(on_stream):
+        raise UserError(
+            "on_stream must be callable or None. Pass run configuration with run_config=... "
+            "instead of as the fifth positional argument."
+        )
+
+    if on_stream_max_pending_events is not None and on_stream_max_pending_events &lt;= 0:
+        raise UserError("on_stream_max_pending_events must be a positive integer or None")
+
+    if run_config is not None:
+        from .run_config import _coerce_run_config
+
+        run_config = _coerce_run_config(run_config)
+
+    def _is_supported_parameters(value: Any) -&gt; bool:
+        if not isinstance(value, type):
+            return False
+        if dataclasses.is_dataclass(value):
+            return True
+        return issubclass(value, BaseModel)
+
+    tool_name_resolved = tool_name or _transforms.transform_string_function_style(self.name)
+    tool_description_resolved = tool_description or ""
+    has_custom_parameters = parameters is not None
+    include_schema = bool(include_input_schema and has_custom_parameters)
+    should_capture_tool_input = bool(
+        has_custom_parameters or include_schema or input_builder is not None
+    )
+
+    params_adapter: TypeAdapter[Any]
+    if parameters is None:
+        params_adapter = TypeAdapter(AgentAsToolInput)
+        params_schema = ensure_strict_json_schema(params_adapter.json_schema())
+    else:
+        if not _is_supported_parameters(parameters):
+            raise TypeError("Agent tool parameters must be a dataclass or Pydantic model type.")
+        params_adapter = TypeAdapter(parameters)
+        params_schema = ensure_strict_json_schema(params_adapter.json_schema())
+
+    schema_info = build_structured_input_schema_info(
+        params_schema,
+        include_json_schema=include_schema,
+    )
+
+    def _normalize_tool_input(parsed: Any, tool_name: str) -&gt; Any:
+        # Prefer JSON mode so structured params (datetime/UUID/Decimal, etc.) serialize cleanly.
+        try:
+            return params_adapter.dump_python(parsed, mode="json")
+        except Exception as exc:
+            raise ModelBehaviorError(
+                f"Failed to serialize structured tool input for {tool_name}: {exc}"
+            ) from exc
+
+    async def _run_agent_impl(context: ToolContext, input_json: str) -&gt; Any:
+        from .run import DEFAULT_MAX_TURNS, Runner
+        from .tool_context import ToolContext
+
+        tool_name = (
+            context.tool_name if isinstance(context, ToolContext) else tool_name_resolved
+        )
+        json_data = _parse_function_tool_json_input(
+            tool_name=tool_name,
+            input_json=input_json,
+        )
+        _log_function_tool_invocation(tool_name=tool_name, input_json=input_json)
+
+        base_message = f"Invalid JSON input for tool {tool_name}"
+        validation_failed = False
+        try:
+            parsed_params = params_adapter.validate_python(json_data)
+        except ValidationError as exc:
+            if not _debug.DONT_LOG_TOOL_DATA:
+                raise ModelBehaviorError(f"{base_message}: {exc}") from exc
+            validation_failed = True
+
+        if validation_failed:
+            raise ModelBehaviorError(base_message)
+
+        params_data = _normalize_tool_input(parsed_params, tool_name)
+        resolved_input = await resolve_agent_tool_input(
+            params=params_data,
+            schema_info=schema_info if should_capture_tool_input else None,
+            input_builder=input_builder,
+        )
+        if not isinstance(resolved_input, str) and not isinstance(resolved_input, list):
+            raise ModelBehaviorError("Agent tool called with invalid input")
+
+        resolved_max_turns = max_turns if max_turns is not None else DEFAULT_MAX_TURNS
+        resolved_run_config = run_config
+        if resolved_run_config is None and isinstance(context, ToolContext):
+            resolved_run_config = context.run_config
+        tool_state_scope_id = get_agent_tool_state_scope(context)
+        if isinstance(context, ToolContext):
+            # Use a fresh ToolContext to avoid sharing approval state with parent runs.
+            nested_context = ToolContext(
+                context=context.context,
+                usage=context.usage,
+                tool_name=context.tool_name,
+                tool_call_id=context.tool_call_id,
+                tool_arguments=context.tool_arguments,
+                tool_call=context.tool_call,
+                tool_namespace=context.tool_namespace,
+                agent=context.agent,
+                run_config=resolved_run_config,
+            )
+            set_agent_tool_state_scope(nested_context, tool_state_scope_id)
+            if should_capture_tool_input:
+                nested_context.tool_input = params_data
+        elif isinstance(context, RunContextWrapper):
+            if should_capture_tool_input:
+                nested_context = RunContextWrapper(context=context.context)
+                set_agent_tool_state_scope(nested_context, tool_state_scope_id)
+                nested_context.tool_input = params_data
+            else:
+                nested_context = context.context
+        else:
+            if should_capture_tool_input:
+                nested_context = RunContextWrapper(context=context)
+                set_agent_tool_state_scope(nested_context, tool_state_scope_id)
+                nested_context.tool_input = params_data
+            else:
+                nested_context = context
+        run_result: RunResult | RunResultStreaming | None = None
+        resume_state: RunState | None = None
+        should_record_run_result = True
+
+        def _nested_approvals_status(
+            pending_run_result: RunResult | RunResultStreaming,
+        ) -&gt; Literal["approved", "pending", "rejected"]:
+            interruptions = pending_run_result.interruptions
+            nested_state = pending_run_result.to_state()
+            has_pending = False
+            has_decision = False
+            for interruption in interruptions:
+                find_nested_owner = getattr(
+                    nested_state,
+                    "_find_nested_approval_state",
+                    None,
+                )
+                nested_owner = (
+                    find_nested_owner(interruption) if callable(find_nested_owner) else None
+                )
+                decision_state, decision_item = nested_owner or (nested_state, interruption)
+                nested_decision_context = getattr(decision_state, "_context", None)
+                call_id = get_tool_approval_item_call_id(decision_item)
+                if not call_id:
+                    has_pending = True
+                    continue
+                tool_namespace = RunContextWrapper._resolve_tool_namespace(decision_item)
+                status = (
+                    nested_decision_context.get_approval_status(
+                        decision_item.tool_name or "",
+                        call_id,
+                        tool_namespace=tool_namespace,
+                        existing_pending=decision_item,
+                    )
+                    if nested_decision_context is not None
+                    else None
+                )
+                if (
+                    status is None
+                    and nested_decision_context is not None
+                    and context._allow_legacy_approval_binding_reconstruction
+                ):
+                    status = context.get_approval_status(
+                        decision_item.tool_name or "",
+                        call_id,
+                        tool_namespace=tool_namespace,
+                        existing_pending=decision_item,
+                    )
+                    if status is not None:
+                        legacy_namespace = RunContextWrapper._resolve_tool_namespace(
+                            decision_item
+                        )
+                        legacy_tool_name = RunContextWrapper._resolve_tool_name(decision_item)
+                        legacy_qualified_key = (
+                            f"{legacy_namespace}.{legacy_tool_name}"
+                            if legacy_namespace is not None
+                            else legacy_tool_name
+                        )
+                        approval_keys = (
+                            RunContextWrapper._resolve_approval_key(decision_item),
+                            *RunContextWrapper._resolve_approval_keys(decision_item),
+                            legacy_qualified_key,
+                        )
+                        approval_record = next(
+                            (
+                                context._approvals[key]
+                                for key in approval_keys
+                                if key in context._approvals
+                            ),
+                            None,
+                        )
+                        if status:
+                            RunContextWrapper.approve_tool(
+                                nested_decision_context,
+                                decision_item,
+                                always_approve=bool(
+                                    approval_record and approval_record.approved is True
+                                ),
+                            )
+                        else:
+                            RunContextWrapper.reject_tool(
+                                nested_decision_context,
+                                decision_item,
+                                always_reject=bool(
+                                    approval_record and approval_record.rejected is True
+                                ),
+                                rejection_message=context.get_rejection_message(
+                                    decision_item.tool_name or "",
+                                    call_id,
+                                    tool_namespace=tool_namespace,
+                                    existing_pending=decision_item,
+                                ),
+                            )
+                if status is False:
+                    return "rejected"
+                if status is True:
+                    has_decision = True
+                if status is None:
+                    has_pending = True
+            if has_decision:
+                return "approved"
+            if has_pending:
+                return "pending"
+            return "approved"
+
+        if isinstance(context, ToolContext) and context.tool_call is not None:
+            pending_run_result = peek_agent_tool_run_result(
+                context.tool_call,
+                scope_id=tool_state_scope_id,
+            )
+            pending_resume_state = get_agent_tool_resume_state(pending_run_result)
+            if pending_resume_state is not None:
+                resume_state = pending_resume_state
+            elif pending_run_result and getattr(pending_run_result, "interruptions", None):
+                resolved_pending_result = cast(
+                    "RunResult | RunResultStreaming",
+                    pending_run_result,
+                )
+                status = _nested_approvals_status(resolved_pending_result)
+                if status == "pending":
+                    run_result = resolved_pending_result
+                    should_record_run_result = False
+                elif status in ("approved", "rejected"):
+                    resume_state = resolved_pending_result.to_state()
+                    record_agent_tool_resume_state(
+                        context.tool_call,
+                        resume_state,
+                        scope_id=tool_state_scope_id,
+                        approval_items=resolved_pending_result.interruptions,
+                    )
+
+            # A cached nested Agent.as_tool() resume reuses resume_state without
+            # going through the branch above, so rebind usage on both paths: nested
+            # post-resume model turns must accrue on the current outer ToolContext,
+            # not on the detached copy _copy_for_run_state now isolates.
+            if resume_state is not None and resume_state._context is not None:
+                resume_state._context.usage = context.usage
+
+        if run_result is None:
+            if on_stream is not None:
+                stream_handler = on_stream
+                run_result_streaming = Runner.run_streamed(
+                    starting_agent=cast(Agent[Any], self),
+                    input=resume_state if resume_state is not None else resolved_input,
+                    # On resume, pass the parent application context so
+                    # resolve_resumed_context can update the nested restored
+                    # wrapper's .context without dropping nested approvals.
+                    context=cast(Any, nested_context),
+                    run_config=resolved_run_config,
+                    max_turns=resolved_max_turns,
+                    hooks=hooks,
+                    previous_response_id=None
+                    if resume_state is not None
+                    else previous_response_id,
+                    conversation_id=None if resume_state is not None else conversation_id,
+                    session=session,
+                )
+                # Keep callbacks decoupled from event consumption within a bounded backlog.
+                # Reserve one extra slot for completion, including on failure/cancellation.
+                event_queue: asyncio.Queue[AgentToolStreamEvent | None] = asyncio.Queue(
+                    maxsize=on_stream_max_pending_events + 1
+                    if on_stream_max_pending_events is not None
+                    else 0
+                )
+                stream_events = cast(
+                    AsyncGenerator["StreamEvent", None], run_result_streaming.stream_events()
+                )
+
+                async def _run_handler(payload: AgentToolStreamEvent) -&gt; None:
+                    """Execute the user callback while capturing exceptions."""
+                    try:
+                        maybe_result = stream_handler(payload)
+                        if inspect.isawaitable(maybe_result):
+                            await maybe_result
+                    except Exception as exc:
+
+                        def diagnostic_extra() -&gt; dict[str, object]:
+                            return {"agent_name": self.name}
+
+                        log_model_and_tool_action_error(
+                            logger,
+                            "Error while handling an agent tool on_stream event",
+                            exc,
+                            diagnostic_extra=diagnostic_extra,
+                        )
+
+                async def dispatch_stream_events() -&gt; None:
+                    while True:
+                        payload = await event_queue.get()
+                        is_sentinel = payload is None  # None marks the end of the stream.
+                        try:
+                            if payload is not None:
+                                await _run_handler(payload)
+                        finally:
+                            event_queue.task_done()
+
+                        if is_sentinel:
+                            break
+
+                async def enqueue_stream_events() -&gt; None:
+                    from .stream_events import AgentUpdatedStreamEvent
+
+                    current_agent = run_result_streaming.current_agent
+                    try:
+                        async for event in stream_events:
+                            if isinstance(event, AgentUpdatedStreamEvent):
+                                current_agent = event.new_agent
+
+                            payload: AgentToolStreamEvent = {
+                                "event": event,
+                                "agent": current_agent,
+                                "tool_call": context.tool_call,
+                            }
+                            if (
+                                on_stream_max_pending_events is not None
+                                and event_queue.qsize() &gt;= on_stream_max_pending_events
+                            ):
+                                # A burst of ready events must let a ready callback catch up.
+                                await asyncio.sleep(0)
+                                if event_queue.qsize() &gt;= on_stream_max_pending_events:
+                                    raise _AgentToolStreamOverflow(
+                                        "Agent tool on_stream backlog exceeded "
+                                        "on_stream_max_pending_events="
+                                        f"{on_stream_max_pending_events}. "
+                                        "Use a faster handler, increase the limit, "
+                                        "or set it to None."
+                                    )
+                            event_queue.put_nowait(payload)
+                    finally:
+                        event_queue.put_nowait(None)
+
+                try:
+                    await run_producer_consumer(
+                        enqueue_stream_events(),
+                        dispatch_stream_events(),
+                        fail_fast_exceptions=(_AgentToolStreamOverflow,),
+                        # Stop upstream work before awaiting callback cancellation cleanup.
+                        on_failure=lambda: run_result_streaming.cancel(),
+                    )
+                except BaseException:
+                    # Cancellation can interrupt the producer between iterator advances.
+                    # Explicitly close the iterator after its owning task has stopped.
+                    try:
+                        await stream_events.aclose()
+                    except BaseException as close_error:
+                        # Cleanup cancellation must not replace the primary failure either.
+                        log_model_and_tool_action_error(
+                            logger,
+                            "Error while closing an agent tool stream after failure",
+                            close_error,
+                        )
+                    raise
+                run_result = run_result_streaming
+            else:
+                run_result = await Runner.run(
+                    starting_agent=cast(Agent[Any], self),
+                    input=resume_state if resume_state is not None else resolved_input,
+                    # On resume, pass the parent application context so
+                    # resolve_resumed_context can update the nested restored
+                    # wrapper's .context without dropping nested approvals.
+                    context=cast(Any, nested_context),
+                    run_config=resolved_run_config,
+                    max_turns=resolved_max_turns,
+                    hooks=hooks,
+                    previous_response_id=None
+                    if resume_state is not None
+                    else previous_response_id,
+                    conversation_id=None if resume_state is not None else conversation_id,
+                    session=session,
+                )
+        assert run_result is not None
+
+        # Store the run result by tool call identity so nested interruptions can be read later.
+        interruptions = getattr(run_result, "interruptions", None)
+        if isinstance(context, ToolContext) and context.tool_call is not None and interruptions:
+            if should_record_run_result:
+                record_agent_tool_run_result(
+                    context.tool_call,
+                    run_result,
+                    scope_id=tool_state_scope_id,
+                )
+            return run_result.final_output
+
+        if custom_output_extractor is not None:
+            return await custom_output_extractor(run_result)
+
+        if run_result.final_output is not None and (
+            not isinstance(run_result.final_output, str) or run_result.final_output != ""
+        ):
+            return run_result.final_output
+
+        from .items import ItemHelpers, MessageOutputItem, ToolCallOutputItem
+
+        # Output guardrails validated the final output, not intermediate run items.
+        if run_result.output_guardrail_results:
+            return run_result.final_output
+
+        for item in reversed(run_result.new_items):
+            if isinstance(item, MessageOutputItem):
+                text_output = ItemHelpers.text_message_output(item)
+                if text_output:
+                    return text_output
+
+            if (
+                isinstance(item, ToolCallOutputItem)
+                and isinstance(item.output, str)
+                and item.output
+            ):
+                return item.output
+
+        return run_result.final_output
+
+    run_agent_tool = _build_wrapped_function_tool(
+        name=tool_name_resolved,
+        description=tool_description_resolved,
+        params_json_schema=params_schema,
+        invoke_tool_impl=_run_agent_impl,
+        on_handled_error=_build_handled_function_tool_error_handler(
+            span_message="Error running tool (non-fatal)",
+            span_message_for_json_decode_error="Error running tool",
+            log_label="Tool",
+        ),
+        failure_error_function=failure_error_function,
+        strict_json_schema=True,
+        is_enabled=is_enabled,
+        needs_approval=needs_approval,
+        tool_origin=ToolOrigin(
+            type=ToolOriginType.AGENT_AS_TOOL,
+            agent_name=self.name,
+            agent_tool_name=tool_name_resolved,
+        ),
+    )
+    run_agent_tool._is_agent_tool = True
+    if not tool_name:
+        run_agent_tool._agent_tool_default_identity = (self.name, tool_name_resolved)
+    run_agent_tool._agent_instance = self
+
+    return run_agent_tool
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.SandboxAgent.get_prompt" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_prompt</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>get_prompt(
+    run_context: RunContextWrapper[TContext],
+) -&gt; ResponsePromptParam | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Nhận lời nhắc cho agent.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/agent.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def get_prompt(
+    self, run_context: RunContextWrapper[TContext]
+) -&gt; ResponsePromptParam | None:
+    """Get the prompt for the agent."""
+    from ._public_agent import get_public_agent
+
+    return await PromptUtil.to_model_input(
+        self.prompt,
+        run_context,
+        get_public_agent(self),
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.Manifest" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Bản kê khai</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>BaseModel</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/manifest.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class Manifest(BaseModel):
+    version: Literal[1] = 1
+    root: str = Field(default="/workspace")
+    entries: dict[str | Path, BaseEntry] = Field(default_factory=dict)
+    environment: Environment = Field(default_factory=Environment)
+    users: list[User] = Field(default_factory=list)
+    groups: list[Group] = Field(default_factory=list)
+    extra_path_grants: tuple[SandboxPathGrant, ...] = Field(default_factory=tuple)
+    remote_mount_command_allowlist: list[str] = Field(
+        default_factory=lambda: list(DEFAULT_REMOTE_MOUNT_COMMAND_ALLOWLIST)
+    )
+    _mount_credential_exposure_policy: _MountCredentialExposurePolicy = PrivateAttr(
+        default_factory=_MountCredentialExposurePolicy
+    )
+
+    @model_validator(mode="before")
+    @classmethod
+    def _reject_mount_credential_exposure_policy_input(cls, value: object) -&gt; object:
+        if isinstance(value, Mapping) and _MOUNT_CREDENTIAL_EXPOSURE_POLICY_KEYS.intersection(
+            value
+        ):
+            raise TypeError(
+                "In-container mount credential exposure must be configured on a trusted "
+                "Manifest instance, not in manifest input."
+            )
+        return value
+
+    @field_validator("entries", mode="before")
+    @classmethod
+    def _parse_entries(cls, value: object) -&gt; dict[str | Path, BaseEntry]:
+        if value is None:
+            return {}
+        if not isinstance(value, Mapping):
+            raise TypeError(f"Artifact mapping must be a mapping, got {type(value).__name__}")
+        return {key: BaseEntry.parse(entry) for key, entry in value.items()}
+
+    @field_serializer("entries", when_used="json")
+    def _serialize_entries(self, entries: Mapping[str | Path, BaseEntry]) -&gt; dict[str, object]:
+        out: dict[str, object] = {}
+        for key, entry in entries.items():
+            key_str = key.as_posix() if isinstance(key, Path) else str(key)
+            out[key_str] = entry.model_dump(mode="json")
+        return out
+
+    def validated_entries(self) -&gt; dict[str | Path, BaseEntry]:
+        validated: dict[str | Path, BaseEntry] = dict(self.entries)
+        for _path, _artifact in self.iter_entries():
+            pass
+        return validated
+
+    @redact_mount_validation_error_data_sync
+    def with_in_container_mount_credential_exposure_acknowledged(
+        self, *mount_paths: str | PurePath
+    ) -&gt; "Manifest":
+        """Acknowledge mount-scoped credential exposure for exact in-container mount paths.
+
+        This trusted application-side policy is runtime-only and is not serialized.
+        """
+
+        return self._with_mount_credential_exposure_acknowledged(
+            "mount_scoped",
+            mount_paths,
+        )
+
+    @redact_mount_validation_error_data_sync
+    def with_in_container_mount_broad_credential_exposure_acknowledged(
+        self, *mount_paths: str | PurePath
+    ) -&gt; "Manifest":
+        """Acknowledge broad credential exposure for exact in-container mount paths.
+
+        Broad authority includes managed or workload identity and external credential files.
+        This trusted application-side policy is runtime-only and is not serialized.
+        """
+
+        return self._with_mount_credential_exposure_acknowledged(
+            "broad",
+            mount_paths,
+        )
+
+    def _with_mount_credential_exposure_acknowledged(
+        self,
+        authority: Literal["mount_scoped", "broad"],
+        mount_paths: tuple[str | PurePath, ...],
+    ) -&gt; "Manifest":
+        if not mount_paths:
+            raise TypeError("At least one in-container mount path is required.")
+
+        acknowledged: set[str] = set()
+        for path in mount_paths:
+            key = self._mount_credential_exposure_policy_key(path, reject_root=True)
+            assert key is not None
+            acknowledged.add(key)
+        from ._mount_security import _validate_manifest_mount_provenance
+
+        _validate_manifest_mount_provenance(self)
+        trusted = self.model_copy(deep=True)
+        current = self._mount_credential_exposure_policy
+        trusted._mount_credential_exposure_policy = _MountCredentialExposurePolicy(
+            mount_scoped=(
+                current.mount_scoped | acknowledged
+                if authority == "mount_scoped"
+                else current.mount_scoped
+            ),
+            broad=(current.broad | acknowledged if authority == "broad" else current.broad),
+        )
+        return trusted
+
+    def _acknowledges_in_container_mount_credential_exposure(
+        self,
+        mount_path: str | PurePath,
+        authority: Literal["mount_scoped", "broad"],
+    ) -&gt; bool:
+        key = self._mount_credential_exposure_policy_key(mount_path, reject_root=False)
+        if key is None:
+            return False
+        lookup_keys = {key}
+        kind, _, path_text = key.partition(":")
+        root = coerce_posix_path(self.root)
+        root_normalized = PurePosixPath(
+            "/",
+            *[part for part in root.parts if part not in {"/", ""}],
+        )
+        if kind == "absolute":
+            try:
+                relative = PurePosixPath(path_text).relative_to(root_normalized)
+            except ValueError:
+                pass
+            else:
+                if relative.parts:
+                    lookup_keys.add(f"relative:{relative.as_posix()}")
+        else:
+            absolute = root_normalized / PurePosixPath(path_text)
+            lookup_keys.add(f"absolute:{absolute.as_posix()}")
+        acknowledged = getattr(self._mount_credential_exposure_policy, authority)
+        return not lookup_keys.isdisjoint(acknowledged)
+
+    def _copy_mount_credential_exposure_policy_from(self, *sources: "Manifest") -&gt; None:
+        mount_scoped: set[str] = set()
+        broad: set[str] = set()
+        for source in sources:
+            mount_scoped.update(source._mount_credential_exposure_policy.mount_scoped)
+            broad.update(source._mount_credential_exposure_policy.broad)
+        self._mount_credential_exposure_policy = _MountCredentialExposurePolicy(
+            mount_scoped=frozenset(mount_scoped),
+            broad=frozenset(broad),
+        )
+
+    def _merge_mount_credential_exposure_policy(
+        self,
+        policy: _MountCredentialExposurePolicy,
+    ) -&gt; _MountCredentialExposurePolicy:
+        current = self._mount_credential_exposure_policy
+        merged = _MountCredentialExposurePolicy(
+            mount_scoped=current.mount_scoped | policy.mount_scoped,
+            broad=current.broad | policy.broad,
+        )
+        self._mount_credential_exposure_policy = merged
+        return merged
+
+    def _mount_credential_exposure_policy_key(
+        self,
+        value: str | PurePath,
+        *,
+        reject_root: bool,
+    ) -&gt; str | None:
+        text = value.as_posix() if isinstance(value, PurePath) else value
+        if not text:
+            if reject_root:
+                raise ValueError("Mount credential exposure path must identify a non-root path.")
+            return None
+        if "\\" in text:
+            raise ValueError("Mount credential exposure paths must use '/' separators.")
+        if reject_root and any(character in text for character in "*?[]"):
+            raise ValueError("Mount credential exposure paths must not contain wildcard syntax.")
+
+        raw = PurePosixPath(text)
+        if reject_root and ".." in raw.parts:
+            raise ValueError("Mount credential exposure paths must not contain parent segments.")
+        if not raw.is_absolute():
+            rel = self._normalize_rel_path_within_root(
+                posix_path_as_path(raw),
+                original=posix_path_as_path(raw),
+            )
+            if not rel.parts:
+                if reject_root:
+                    raise ValueError(
+                        "Mount credential exposure path must identify a non-root path."
+                    )
+                return None
+            return f"relative:{coerce_posix_path(rel).as_posix()}"
+
+        normalized_parts: list[str] = []
+        for part in raw.parts:
+            if part in {"", ".", "/"}:
+                continue
+            if part == "..":
+                if normalized_parts:
+                    normalized_parts.pop()
+                continue
+            normalized_parts.append(part)
+        normalized = PurePosixPath("/", *normalized_parts)
+        root = coerce_posix_path(self.root)
+        root_normalized = PurePosixPath(
+            "/",
+            *[part for part in root.parts if part not in {"/", ""}],
+        )
+        if normalized == PurePosixPath("/") or normalized == root_normalized:
+            if reject_root:
+                raise ValueError("Mount credential exposure path must identify a non-root path.")
+            return None
+        return f"absolute:{normalized.as_posix()}"
+
+    def ephemeral_entry_paths(self, depth: int | None = 1) -&gt; set[Path]:
+        _ = depth
+        return {path for path, artifact in self.iter_entries() if artifact.ephemeral}
+
+    def mount_targets(self) -&gt; list[tuple[Mount, Path]]:
+        root = posix_path_as_path(coerce_posix_path(self.root))
+        mounts: list[tuple[Mount, Path]] = []
+        for rel_path, artifact in self.iter_entries():
+            if not isinstance(artifact, Mount):
+                continue
+            dest = resolve_workspace_path(root, rel_path)
+            mount_path = artifact._resolve_mount_path_for_root(root, dest)
+            normalized_mount_path = self._normalize_in_workspace_path(root, mount_path)
+            if normalized_mount_path is not None:
+                mount_path = normalized_mount_path
+            mounts.append((artifact, mount_path))
+        mounts.sort(key=lambda item: len(item[1].parts), reverse=True)
+        return mounts
+
+    def ephemeral_mount_targets(self) -&gt; list[tuple[Mount, Path]]:
+        return [(artifact, path) for artifact, path in self.mount_targets() if artifact.ephemeral]
+
+    def ephemeral_persistence_paths(self, depth: int | None = 1) -&gt; set[Path]:
+        _ = depth
+        root = posix_path_as_path(coerce_posix_path(self.root))
+        skip = self.ephemeral_entry_paths(depth=depth)
+        for _mount, mount_path in self.ephemeral_mount_targets():
+            try:
+                rel_mount_path = mount_path.relative_to(root)
+            except ValueError:
+                continue
+            if rel_mount_path.parts:
+                skip.add(rel_mount_path)
+        return skip
+
+    @staticmethod
+    def _coerce_rel_path(path: str | PurePath) -&gt; Path:
+        if (windows_path := windows_absolute_path(path)) is not None:
+            raise InvalidManifestPathError(rel=windows_path.as_posix(), reason="absolute")
+        return posix_path_as_path(coerce_posix_path(path))
+
+    @staticmethod
+    def _validate_rel_path(rel: Path) -&gt; None:
+        if (windows_path := windows_absolute_path(rel)) is not None:
+            raise InvalidManifestPathError(rel=windows_path.as_posix(), reason="absolute")
+        rel_path = coerce_posix_path(rel)
+        if rel_path.is_absolute():
+            raise InvalidManifestPathError(rel=rel_path.as_posix(), reason="absolute")
+        if ".." in rel_path.parts:
+            raise InvalidManifestPathError(rel=rel_path.as_posix(), reason="escape_root")
+
+    @staticmethod
+    def _normalize_rel_path_within_root(rel: Path, *, original: Path) -&gt; Path:
+        rel_path = coerce_posix_path(rel)
+        original_path = coerce_posix_path(original)
+        if (windows_path := windows_absolute_path(original)) is not None:
+            raise InvalidManifestPathError(rel=windows_path.as_posix(), reason="absolute")
+        if rel_path.is_absolute():
+            raise InvalidManifestPathError(rel=original_path.as_posix(), reason="absolute")
+
+        normalized_parts: list[str] = []
+        for part in rel_path.parts:
+            if part in ("", "."):
+                continue
+            if part == "..":
+                if not normalized_parts:
+                    raise InvalidManifestPathError(
+                        rel=original_path.as_posix(), reason="escape_root"
+                    )
+                normalized_parts.pop()
+                continue
+            normalized_parts.append(part)
+
+        return posix_path_as_path(PurePosixPath(*normalized_parts))
+
+    @classmethod
+    def _normalize_in_workspace_path(cls, root: Path, path: Path) -&gt; Path | None:
+        root_path = coerce_posix_path(root)
+        if (windows_path := windows_absolute_path(path)) is not None:
+            raise InvalidManifestPathError(rel=windows_path.as_posix(), reason="absolute")
+        path_posix = coerce_posix_path(path)
+        if not path_posix.is_absolute():
+            normalized_rel = cls._normalize_rel_path_within_root(
+                posix_path_as_path(path_posix),
+                original=posix_path_as_path(path_posix),
+            )
+            return root / normalized_rel if normalized_rel.parts else root
+
+        try:
+            rel_path = path_posix.relative_to(root_path)
+        except ValueError:
+            return None
+
+        normalized_rel = cls._normalize_rel_path_within_root(
+            posix_path_as_path(rel_path),
+            original=posix_path_as_path(path_posix),
+        )
+        root_as_path = posix_path_as_path(root_path)
+        return root_as_path / normalized_rel if normalized_rel.parts else root_as_path
+
+    def iter_entries(self) -&gt; Iterator[tuple[Path, BaseEntry]]:
+        stack = [
+            (self._coerce_rel_path(path), artifact)
+            for path, artifact in reversed(list(self.entries.items()))
+        ]
+        while stack:
+            rel_path, artifact = stack.pop()
+            self._validate_rel_path(rel_path)
+            yield rel_path, artifact
+            if not isinstance(artifact, Dir):
+                continue
+
+            for child_name, child_artifact in reversed(list(artifact.children.items())):
+                child_rel_path = rel_path / self._coerce_rel_path(child_name)
+                stack.append((child_rel_path, child_artifact))
+
+    def describe(self, depth: int | None = 1) -&gt; str:
+        """
+        print a nice fs representation of things inside root with inline descriptions
+        depth controls how deep the tree is rendered; None renders all levels
+        eg:
+
+        /workspace                      (root)
+        ├── repo/                       # /workspace/repo — my repo
+        │   └── README.md               # /workspace/repo/README.md
+        ├── data/                       # /workspace/data
+        │   └── config.json             # /workspace/data/config.json — config
+        ├── mount-data/                 # /workspace/mount-data (mount)
+        └── notes.txt                   # /workspace/notes.txt
+        ...
+        """
+        return render_manifest_description(
+            root=self.root,
+            entries=self.validated_entries(),
+            coerce_rel_path=self._coerce_rel_path,
+            depth=depth,
+        )
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.Manifest.with_in_container_mount_credential_exposure_acknowledged" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">with_in_container_mount_credential_exposure_acknowledged</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>with_in_container_mount_credential_exposure_acknowledged(
+    *mount_paths: str | PurePath,
+) -&gt; Manifest
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xác nhận việc hiển thị thông tin xác thực trong phạm vi gắn kết cho các đường dẫn gắn kết chính xác trong vùng chứa.</p>
+<p>Chính sách phía ứng dụng đáng tin cậy này chỉ dành cho thời gian chạy và không được tuần tự hóa.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/manifest.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@redact_mount_validation_error_data_sync
+def with_in_container_mount_credential_exposure_acknowledged(
+    self, *mount_paths: str | PurePath
+) -&gt; "Manifest":
+    """Acknowledge mount-scoped credential exposure for exact in-container mount paths.
+
+    This trusted application-side policy is runtime-only and is not serialized.
+    """
+
+    return self._with_mount_credential_exposure_acknowledged(
+        "mount_scoped",
+        mount_paths,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.Manifest.with_in_container_mount_broad_credential_exposure_acknowledged" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">with_in_container_mount_broad_credential_exposure_acknowledged</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>with_in_container_mount_broad_credential_exposure_acknowledged(
+    *mount_paths: str | PurePath,
+) -&gt; Manifest
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xác nhận khả năng hiển thị thông tin xác thực rộng rãi cho các đường dẫn gắn kết chính xác trong vùng chứa.</p>
+<p>Quyền hạn rộng bao gồm danh tính được quản lý hoặc khối lượng công việc và các tệp thông tin xác thực bên ngoài. Chính sách phía ứng dụng đáng tin cậy này chỉ dành cho thời gian chạy và không được tuần tự hóa.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/manifest.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@redact_mount_validation_error_data_sync
+def with_in_container_mount_broad_credential_exposure_acknowledged(
+    self, *mount_paths: str | PurePath
+) -&gt; "Manifest":
+    """Acknowledge broad credential exposure for exact in-container mount paths.
+
+    Broad authority includes managed or workload identity and external credential files.
+    This trusted application-side policy is runtime-only and is not serialized.
+    """
+
+    return self._with_mount_credential_exposure_acknowledged(
+        "broad",
+        mount_paths,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.Manifest.describe" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">mô tả</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>describe(depth: int | None = 1) -&gt; str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>in một bản trình bày fs đẹp mắt về những thứ bên trong thư mục gốc với các mô tả nội tuyến kiểm soát độ sâu của cây được hiển thị sâu như thế nào; Không có biểu hiện tất cả các cấp độ, ví dụ:</p>
+<p>/workspace (root) ├── repo/ # /workspace/repo — repo của tôi │ └── README.md # /workspace/repo/README.md ├── data/ # /workspace/data │ └── config.json # /workspace/data/config.json — config ├── mount-data/ # /workspace/mount-data (mount) └── Notes.txt # /workspace/notes.txt ...</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/manifest.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def describe(self, depth: int | None = 1) -&gt; str:
+    """
+    print a nice fs representation of things inside root with inline descriptions
+    depth controls how deep the tree is rendered; None renders all levels
+    eg:
+
+    /workspace                      (root)
+    ├── repo/                       # /workspace/repo — my repo
+    │   └── README.md               # /workspace/repo/README.md
+    ├── data/                       # /workspace/data
+    │   └── config.json             # /workspace/data/config.json — config
+    ├── mount-data/                 # /workspace/mount-data (mount)
+    └── notes.txt                   # /workspace/notes.txt
+    ...
+    """
+    return render_manifest_description(
+        root=self.root,
+        entries=self.validated_entries(),
+        coerce_rel_path=self._coerce_rel_path,
+        depth=depth,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.SandboxRunConfig" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">SandboxRunConfig</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Cấu hình thời gian chạy sandbox được nhóm cho <code>Runner</code>.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/run_config.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class SandboxRunConfig:
+    """Grouped sandbox runtime configuration for `Runner`."""
+
+    client: BaseSandboxClient[Any] | None = None
+    """Sandbox client used to create or resume sandbox sessions."""
+
+    options: Any | None = None
+    """Sandbox-client-specific options used when creating a fresh session."""
+
+    session: BaseSandboxSession | None = None
+    """Live sandbox session override for the current process."""
+
+    session_state: SandboxSessionState | None = None
+    """Explicit sandbox session state to resume from when not using `RunState` payloads."""
+
+    manifest: Manifest | None = None
+    """Optional sandbox manifest override for fresh session creation.
+
+    Dictionary inputs cannot authorize local host sources or extra path grants. Configure
+    these on a trusted `Manifest` instance after validating the host paths in application code.
+    """
+
+    snapshot: SnapshotSpec | SnapshotBase | None = None
+    """Optional sandbox snapshot used for fresh session creation."""
+
+    concurrency_limits: SandboxConcurrencyLimits = field(default_factory=SandboxConcurrencyLimits)
+    """Concurrency limits for sandbox materialization work."""
+
+    archive_limits: SandboxArchiveLimits | None = None
+    """Resource limits for sandbox archive extraction.
+
+    Set to `None` to preserve the default behavior with no SDK archive resource limits.
+    Use `SandboxArchiveLimits()` to enable SDK defaults.
+    """
+
+    cwd: str | PurePath | None = None
+    """Optional model-facing working directory relative to the sandbox workspace root.
+
+    Relative paths used by the built-in `exec_command`, `view_image`, and `apply_patch` tools
+    resolve from this directory. Custom path-bearing capabilities must apply their bound
+    `SandboxWorkspaceScope` explicitly. The directory must exist and be accessible to the
+    configured sandbox user when the runner validates `cwd`; for a fresh session, the runner
+    materializes the manifest before that validation.
+    This setting changes relative-path resolution only. It does not confine the run to `cwd`,
+    prevent access to other paths allowed by the shared session's workspace policy, change
+    `Manifest.root`, or change direct `BaseSandboxSession` path behavior.
+    """
+
+    if TYPE_CHECKING:
+
+        def __init__(
+            self,
+            client: BaseSandboxClient[Any] | None = None,
+            options: Any | None = None,
+            session: BaseSandboxSession | None = None,
+            session_state: SandboxSessionState | None = None,
+            manifest: Manifest | dict[str, Any] | None = None,
+            snapshot: SnapshotSpec | SnapshotBase | dict[str, Any] | None = None,
+            concurrency_limits: SandboxConcurrencyLimits | dict[str, Any] = ...,
+            archive_limits: SandboxArchiveLimits | dict[str, Any] | None = None,
+            cwd: str | PurePath | None = None,
+        ) -&gt; None: ...
+
+    def __post_init__(self) -&gt; None:
+        if self.cwd is not None:
+            from .sandbox.workspace_paths import normalize_sandbox_cwd
+
+            self.cwd = normalize_sandbox_cwd(self.cwd).as_posix()
+        if isinstance(self.manifest, dict):
+            from .sandbox.manifest import _coerce_manifest
+
+            self.manifest = _coerce_manifest(self.manifest, parameter_name="sandbox.manifest")
+        if isinstance(self.snapshot, dict):
+            from .sandbox.snapshot import SnapshotBase, SnapshotSpecUnion
+
+            if "id" in self.snapshot:
+                self.snapshot = SnapshotBase.parse(self.snapshot)
+            else:
+                self.snapshot = TypeAdapter(SnapshotSpecUnion).validate_python(self.snapshot)
+        if isinstance(self.options, dict) and self.client is not None:
+            from .sandbox.session.sandbox_client import BaseSandboxClientOptions
+
+            options_type = BaseSandboxClientOptions._options_class_for_type(self.client.backend_id)
+            if options_type is not None:
+                options = self.options
+                explicit_type = options.get("type")
+                if explicit_type is not None and explicit_type != self.client.backend_id:
+                    raise ValueError(
+                        f"sandbox.options type `{explicit_type}` does not match selected "
+                        f"sandbox client backend `{self.client.backend_id}`"
+                    )
+                if "type" not in options:
+                    options = {
+                        **options,
+                        "type": options_type.model_fields["type"].default,
+                    }
+                self.options = coerce_pydantic_config(
+                    options,
+                    options_type,
+                    parameter_name="sandbox.options",
+                )
+            elif self.client.backend_id == "blaxel":
+                from .extensions.sandbox.blaxel.sandbox import (
+                    BlaxelSandboxClient,
+                    BlaxelSandboxClientOptions,
+                )
+
+                if isinstance(self.client, BlaxelSandboxClient):
+                    self.options = coerce_dataclass_config(
+                        self.options,
+                        BlaxelSandboxClientOptions,
+                        parameter_name="sandbox.options",
+                    )
+        self.concurrency_limits = coerce_dataclass_config(
+            self.concurrency_limits,
+            _declared_dataclass_type(
+                type(self),
+                "concurrency_limits",
+                SandboxConcurrencyLimits,
+            ),
+            parameter_name="sandbox.concurrency_limits",
+        )
+        if self.archive_limits is not None:
+            self.archive_limits = coerce_dataclass_config(
+                self.archive_limits,
+                _declared_dataclass_type(
+                    type(self),
+                    "archive_limits",
+                    SandboxArchiveLimits,
+                ),
+                parameter_name="sandbox.archive_limits",
+            )
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxRunConfig.client" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">khách hàng</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>client: BaseSandboxClient[Any] | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Ứng dụng khách sandbox được sử dụng để tạo hoặc tiếp tục các phiên sandbox.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxRunConfig.options" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tùy chọn</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>options: Any | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Các tùy chọn dành riêng cho máy khách Sandbox được sử dụng khi tạo phiên mới.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxRunConfig.session" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">phiên</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>session: BaseSandboxSession | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Ghi đè phiên sandbox trực tiếp cho quy trình hiện tại.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxRunConfig.session_state" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">session_state</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>session_state: SandboxSessionState | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trạng thái phiên sandbox rõ ràng sẽ tiếp tục khi không sử dụng tải trọng <code>RunState</code>.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxRunConfig.manifest" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">biểu hiện</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>manifest: Manifest | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Ghi đè bảng kê khai sandbox tùy chọn để tạo phiên mới.</p>
+<p>Đầu vào từ điển không thể ủy quyền các nguồn máy chủ cục bộ hoặc cấp đường dẫn bổ sung. Định cấu hình những thứ này trên phiên bản <code>Manifest</code> đáng tin cậy sau khi xác thực đường dẫn máy chủ trong mã ứng dụng.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxRunConfig.snapshot" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">ảnh chụp nhanh</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>snapshot: SnapshotSpec | SnapshotBase | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Ảnh chụp nhanh sandbox tùy chọn được sử dụng để tạo phiên mới.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxRunConfig.concurrency_limits" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">concurrency_limits</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>concurrency_limits: SandboxConcurrencyLimits = field(
+    default_factory=SandboxConcurrencyLimits
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giới hạn đồng thời cho công việc hiện thực hóa sandbox.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxRunConfig.archive_limits" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">archive_limits</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>archive_limits: SandboxArchiveLimits | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giới hạn tài nguyên để trích xuất kho lưu trữ sandbox.</p>
+<p>Đặt thành <code>None</code> để duy trì hành vi mặc định mà không có giới hạn tài nguyên lưu trữ SDK. Sử dụng <code>SandboxArchiveLimits()</code> để bật mặc định SDK.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.SandboxRunConfig.cwd" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">cwd</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>cwd: str | PurePath | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thư mục làm việc đối diện với mô hình tùy chọn liên quan đến thư mục gốc của không gian làm việc sandbox.</p>
+<p>Các đường dẫn tương đối được sử dụng bởi các công cụ <code>exec_command</code>, <code>view_image</code> và <code>apply_patch</code> tích hợp sẽ phân giải từ thư mục này. Các khả năng mang đường dẫn tùy chỉnh phải áp dụng ràng buộc <code>SandboxWorkspaceScope</code> của chúng một cách rõ ràng. Thư mục phải tồn tại và người dùng sandbox đã định cấu hình có thể truy cập được khi runner xác thực <code>cwd</code>; đối với một phiên mới, trình chạy sẽ cụ thể hóa bảng kê khai trước lần xác thực đó. Cài đặt này chỉ thay đổi độ phân giải đường dẫn tương đối. Nó không giới hạn việc chạy đến <code>cwd</code>, ngăn chặn quyền truy cập vào các đường dẫn khác được chính sách không gian làm việc của phiên chia sẻ cho phép, thay đổi <code>Manifest.root</code> hoặc thay đổi hành vi đường dẫn <code>BaseSandboxSession</code> trực tiếp.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.Capability" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Khả năng</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>BaseModel</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/capabilities/capability.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class Capability(BaseModel):
+    model_config = ConfigDict(arbitrary_types_allowed=True)
+
+    type: str
+    session: BaseSandboxSession | None = Field(default=None, exclude=True)
+    run_as: User | None = Field(default=None, exclude=True)
+    workspace_scope: SandboxWorkspaceScope = Field(
+        default_factory=SandboxWorkspaceScope,
+        exclude=True,
+        repr=False,
+    )
+
+    def clone(self) -&gt; "Capability":
+        """Return a per-run copy of this capability."""
+        cloned = self.model_copy(deep=False)
+        for name, value in self.__dict__.items():
+            cloned.__dict__[name] = _clone_capability_value(value)
+        return cloned
+
+    def bind(self, session: BaseSandboxSession) -&gt; None:
+        """Bind a live session to this plugin (default no-op)."""
+        self.session = session
+
+    def bind_run_as(self, user: User | None) -&gt; None:
+        """Bind the sandbox user identity for model-facing operations."""
+        self.run_as = user
+
+    def bind_workspace_scope(self, scope: SandboxWorkspaceScope) -&gt; None:
+        """Bind the immutable model-facing path scope for this run."""
+        self.workspace_scope = scope
+
+    def required_capability_types(self) -&gt; set[str]:
+        """Return capability types that must be present alongside this capability."""
+        return set()
+
+    def tools(self) -&gt; list[Tool]:
+        return []
+
+    def process_manifest(self, manifest: Manifest) -&gt; Manifest:
+        return manifest
+
+    async def instructions(self, manifest: Manifest) -&gt; str | None:
+        """Return a deterministic instruction fragment appended during run preparation."""
+        _ = manifest
+        return None
+
+    def sampling_params(self, sampling_params: dict[str, Any]) -&gt; dict[str, Any]:
+        """Return additional model request parameters needed for this capability."""
+        _ = sampling_params
+        return {}
+
+    def process_context(self, context: list[TResponseInputItem]) -&gt; list[TResponseInputItem]:
+        """Transform the model input context before sampling."""
+        return context
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.Capability.clone" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">nhân bản</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>clone() -&gt; Capability
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về bản sao mỗi lần chạy của khả năng này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/capabilities/capability.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def clone(self) -&gt; "Capability":
+    """Return a per-run copy of this capability."""
+    cloned = self.model_copy(deep=False)
+    for name, value in self.__dict__.items():
+        cloned.__dict__[name] = _clone_capability_value(value)
+    return cloned
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.Capability.bind" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">ràng buộc</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>bind(session: BaseSandboxSession) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Liên kết phiên trực tiếp với plugin này (mặc định là không hoạt động).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/capabilities/capability.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def bind(self, session: BaseSandboxSession) -&gt; None:
+    """Bind a live session to this plugin (default no-op)."""
+    self.session = session
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.Capability.bind_run_as" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">bind_run_as</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>bind_run_as(user: User | None) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Liên kết danh tính người dùng sandbox cho các hoạt động hướng tới mô hình.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/capabilities/capability.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def bind_run_as(self, user: User | None) -&gt; None:
+    """Bind the sandbox user identity for model-facing operations."""
+    self.run_as = user
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.Capability.bind_workspace_scope" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">bind_workspace_scope</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>bind_workspace_scope(scope: SandboxWorkspaceScope) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Liên kết phạm vi đường dẫn hướng tới mô hình bất biến cho lần chạy này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/capabilities/capability.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def bind_workspace_scope(self, scope: SandboxWorkspaceScope) -&gt; None:
+    """Bind the immutable model-facing path scope for this run."""
+    self.workspace_scope = scope
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.Capability.required_capability_types" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">required_capability_types</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>required_capability_types() -&gt; set[str]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về các loại khả năng phải có cùng với khả năng này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/capabilities/capability.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def required_capability_types(self) -&gt; set[str]:
+    """Return capability types that must be present alongside this capability."""
+    return set()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.Capability.instructions" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">hướng dẫn</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>instructions(manifest: Manifest) -&gt; str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về một đoạn lệnh xác định được thêm vào trong quá trình chuẩn bị chạy.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/capabilities/capability.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def instructions(self, manifest: Manifest) -&gt; str | None:
+    """Return a deterministic instruction fragment appended during run preparation."""
+    _ = manifest
+    return None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.Capability.sampling_params" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">sampling_params</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>sampling_params(
+    sampling_params: dict[str, Any],
+) -&gt; dict[str, Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về các tham số yêu cầu mô hình bổ sung cần thiết cho khả năng này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/capabilities/capability.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def sampling_params(self, sampling_params: dict[str, Any]) -&gt; dict[str, Any]:
+    """Return additional model request parameters needed for this capability."""
+    _ = sampling_params
+    return {}
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.Capability.process_context" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">process_context</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>process_context(
+    context: list[TResponseInputItem],
+) -&gt; list[TResponseInputItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuyển đổi bối cảnh đầu vào của mô hình trước khi lấy mẫu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/capabilities/capability.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def process_context(self, context: list[TResponseInputItem]) -&gt; list[TResponseInputItem]:
+    """Transform the model input context before sampling."""
+    return context
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/sandbox/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/sandbox/">Bản nguồn đã dùng</a> · <a href="../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../ref/testing/"><small>← Trang trước</small>API kiểm thử</a><a href="../../ref/sandbox/sandbox_agent/"><small>Trang tiếp →</small>SandboxAgent</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

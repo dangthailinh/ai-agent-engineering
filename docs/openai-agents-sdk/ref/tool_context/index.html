@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ngữ cảnh của lần gọi công cụ · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Khi agent gọi cùng công cụ hai lần cho hai đơn khác nhau, dùng thông tin ngữ cảnh của từng lần gọi để gắn đúng bản ghi nhật ký.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../tai-lieu/">Tài liệu</a> / <a href="../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent · 67 / 135</p><h1 id="tool-context">Ngữ cảnh của lần gọi công cụ</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../muc-luc/#extensions">Extensions</a><a href="../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Khi agent gọi cùng công cụ hai lần cho hai đơn khác nhau, dùng thông tin ngữ cảnh của từng lần gọi để gắn đúng bản ghi nhật ký.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.tool_context"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.tool_context.ToolContext" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ToolContext</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="../run_context/#agents.run_context.RunContextWrapper">RunContextWrapper</a>[<span title="agents.run_context.TContext">TContext</span>]</code></p>
+
+
+
+        <p>Bối cảnh của một cuộc gọi công cụ.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/tool_context.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass(eq=False)
+class ToolContext(RunContextWrapper[TContext]):
+    """The context of a tool call."""
+
+    tool_name: str = field(default_factory=_assert_must_pass_tool_name)
+    """The name of the tool being invoked."""
+
+    tool_call_id: str = field(default_factory=_assert_must_pass_tool_call_id)
+    """The ID of the tool call."""
+
+    tool_arguments: str = field(default_factory=_assert_must_pass_tool_arguments)
+    """The raw arguments string of the tool call."""
+
+    tool_call: ResponseFunctionToolCall | None = None
+    """The tool call object associated with this invocation."""
+
+    tool_namespace: str | None = None
+    """The Responses API namespace for this tool call, when present."""
+
+    agent: AgentBase[Any] | None = None
+    """The active agent for this tool call, when available."""
+
+    run_config: RunConfig | None = None
+    """The active run config for this tool call, when available."""
+
+    def __init__(
+        self,
+        context: TContext,
+        usage: Usage | object = _MISSING,
+        tool_name: str | object = _MISSING,
+        tool_call_id: str | object = _MISSING,
+        tool_arguments: str | object = _MISSING,
+        tool_call: ResponseFunctionToolCall | None = None,
+        *,
+        tool_namespace: str | None = None,
+        agent: AgentBase[Any] | None = None,
+        run_config: RunConfig | dict[str, Any] | None = None,
+        turn_input: list[TResponseInputItem] | None = None,
+        _approvals: dict[_ApprovalKey, _ApprovalRecord] | None = None,
+        tool_input: Any | None = None,
+    ) -&gt; None:
+        """Preserve the v0.7 positional constructor while accepting new context fields."""
+        resolved_usage = Usage() if usage is _MISSING else cast(Usage, usage)
+        super().__init__(
+            context=context,
+            usage=resolved_usage,
+            turn_input=list(turn_input or []),
+            _approvals={} if _approvals is None else _approvals,
+            tool_input=tool_input,
+        )
+        self.tool_name = (
+            _assert_must_pass_tool_name() if tool_name is _MISSING else cast(str, tool_name)
+        )
+        self.tool_arguments = (
+            _assert_must_pass_tool_arguments()
+            if tool_arguments is _MISSING
+            else cast(str, tool_arguments)
+        )
+        self.tool_call_id = (
+            _assert_must_pass_tool_call_id()
+            if tool_call_id is _MISSING
+            else cast(str, tool_call_id)
+        )
+        self.tool_call = tool_call
+        self.tool_namespace = (
+            tool_namespace
+            if isinstance(tool_namespace, str)
+            else get_tool_call_namespace(tool_call)
+        )
+        self.agent = agent
+        if run_config is not None:
+            from .run_config import _coerce_run_config
+
+            self.run_config = _coerce_run_config(run_config)
+        else:
+            self.run_config = None
+        # Internal adapter hook used to attach SDK-only custom data to the emitted output item.
+        self._custom_data: dict[str, Any] | None = None
+        self._function_tool_arguments: PreparedFunctionArguments | None = None
+
+    @property
+    def qualified_tool_name(self) -&gt; str:
+        """Return the tool name qualified by namespace when available."""
+        return tool_trace_name(self.tool_name, self.tool_namespace) or self.tool_name
+
+    def _owns_pending_approval(self, approval_item: ToolApprovalItem) -&gt; bool:
+        target_identity_and_scope = tool_invocation_identity_and_scope(
+            approval_item.raw_item,
+            tool_lookup_key=approval_item.tool_lookup_key,
+            tool_name=approval_item.tool_name,
+        )
+        if target_identity_and_scope is None:
+            return False
+        invocation_type, call_id, approval_scope, fingerprint = target_identity_and_scope
+        record = self._tool_invocations.get(call_id)
+        return (
+            record is not None
+            and not record.completed
+            and record.invocation_type == invocation_type
+            and record.approval_scope == approval_scope
+            and record.fingerprint == fingerprint
+        )
+
+    def _apply_tool_context_decision(
+        self,
+        approval_item: ToolApprovalItem,
+        *,
+        approve: bool,
+        always: bool,
+        rejection_message: str | None = None,
+    ) -&gt; None:
+        from .result import RunResultBase
+
+        scope_id = get_agent_tool_state_scope(self)
+        pending = (
+            peek_agent_tool_run_result(self.tool_call, scope_id=scope_id)
+            if self.tool_call is not None
+            else None
+        )
+        state = pending.to_state() if pending is not None else None
+        target = state._find_current_approval_item(approval_item) if state is not None else None
+        if target is None or state is None:
+            self._apply_approval_decision(
+                approval_item, approve=approve, always=always, rejection_message=rejection_message
+            )
+            return
+        if self._owns_pending_approval(approval_item):
+            raise UserError(
+                "Cannot apply approval because the same tool invocation identity belongs to both "
+                "the current run and a nested agent-tool run."
+            )
+        if approve:
+            state.approve(target, always_approve=always)
+        else:
+            state.reject(target, always_reject=always, rejection_message=rejection_message)
+        # Retain the decided checkpoint because a live result's next to_state() copies again.
+        if isinstance(pending, RunResultBase) and self.tool_call is not None:
+            record_agent_tool_resume_state(
+                self.tool_call, state, scope_id=scope_id, approval_items=pending.interruptions
+            )
+
+    def approve_tool(self, approval_item: ToolApprovalItem, always_approve: bool = False) -&gt; None:
+        """Approve this context's call or route a surfaced nested approval to its owner."""
+        self._apply_tool_context_decision(approval_item, approve=True, always=always_approve)
+
+    def reject_tool(
+        self,
+        approval_item: ToolApprovalItem,
+        always_reject: bool = False,
+        rejection_message: str | None = None,
+    ) -&gt; None:
+        """Reject this context's call or route a surfaced nested rejection to its owner."""
+        self._apply_tool_context_decision(
+            approval_item, approve=False, always=always_reject, rejection_message=rejection_message
+        )
+
+    @classmethod
+    def from_agent_context(
+        cls,
+        context: RunContextWrapper[TContext],
+        tool_call_id: str,
+        tool_call: ResponseFunctionToolCall | None = None,
+        agent: AgentBase[Any] | None = None,
+        *,
+        tool_name: str | None = None,
+        tool_arguments: str | None = None,
+        tool_namespace: str | None = None,
+        run_config: RunConfig | dict[str, Any] | None = None,
+    ) -&gt; ToolContext:
+        """
+        Create a ToolContext from a RunContextWrapper.
+        """
+        # Grab the names of the RunContextWrapper's init=True fields
+        base_values: dict[str, Any] = {
+            f.name: getattr(context, f.name)
+            for f in fields(RunContextWrapper)
+            if f.init and f.name != "_approvals"
+        }
+        resolved_tool_name = (
+            tool_name
+            if tool_name is not None
+            else (tool_call.name if tool_call is not None else _assert_must_pass_tool_name())
+        )
+        resolved_tool_args = (
+            tool_arguments
+            if tool_arguments is not None
+            else (
+                tool_call.arguments if tool_call is not None else _assert_must_pass_tool_arguments()
+            )
+        )
+        tool_agent = agent
+        if tool_agent is None and isinstance(context, ToolContext):
+            tool_agent = context.agent
+        tool_run_config = run_config
+        if tool_run_config is None and isinstance(context, ToolContext):
+            tool_run_config = context.run_config
+
+        tool_context = cls(
+            tool_name=resolved_tool_name,
+            tool_call_id=tool_call_id,
+            tool_arguments=resolved_tool_args,
+            tool_call=tool_call,
+            tool_namespace=(
+                tool_namespace
+                if isinstance(tool_namespace, str)
+                else (
+                    getattr(tool_call, "namespace", None)
+                    if tool_call is not None
+                    and isinstance(getattr(tool_call, "namespace", None), str)
+                    else None
+                )
+            ),
+            agent=tool_agent,
+            run_config=tool_run_config,
+            **base_values,
+        )
+        context._share_tool_state_with(tool_context)
+        set_agent_tool_state_scope(tool_context, get_agent_tool_state_scope(context))
+        return tool_context
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_context.ToolContext.run_config" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">run_config</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>run_config: RunConfig | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Cấu hình chạy hiện hoạt cho lệnh gọi công cụ này, nếu có.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_context.ToolContext.tool_name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_name</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_name: str = (
+    _assert_must_pass_tool_name()
+    if tool_name is _MISSING
+    else cast(str, tool_name)
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tên của công cụ đang được gọi.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_context.ToolContext.tool_arguments" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_arguments</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_arguments: str = (
+    _assert_must_pass_tool_arguments()
+    if tool_arguments is _MISSING
+    else cast(str, tool_arguments)
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chuỗi đối số thô của lệnh gọi công cụ.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_context.ToolContext.tool_call_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_call_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_call_id: str = (
+    _assert_must_pass_tool_call_id()
+    if tool_call_id is _MISSING
+    else cast(str, tool_call_id)
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>ID của cuộc gọi công cụ.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_context.ToolContext.tool_call" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_call</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_call: ResponseFunctionToolCall | None = tool_call
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đối tượng lệnh gọi công cụ được liên kết với lệnh gọi này.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_context.ToolContext.tool_namespace" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_namespace</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_namespace: str | None = (
+    tool_namespace
+    if isinstance(tool_namespace, str)
+    else get_tool_call_namespace(tool_call)
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Không gian tên Responses API cho lệnh gọi công cụ này, khi có.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_context.ToolContext.agent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">agent</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>agent: AgentBase[Any] | None = agent
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Agent tích cực cho cuộc gọi công cụ này, nếu có.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_context.ToolContext.qualified_tool_name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">qualified_tool_name</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>qualified_tool_name: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả lại tên công cụ đủ điều kiện theo không gian tên khi có sẵn.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_context.ToolContext.context" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">bối cảnh</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>context: TContext
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đối tượng ngữ cảnh (hoặc Không có), được bạn chuyển tới <code>Runner.run()</code></p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_context.ToolContext.usage" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">cách sử dụng</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>usage: Usage = field(default_factory=Usage)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Việc sử dụng các agent chạy cho đến nay. Đối với các phản hồi được truyền trực tiếp, việc sử dụng sẽ không còn hiệu lực cho đến khi đoạn cuối cùng của luồng được xử lý.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.tool_context.ToolContext.tool_input" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">tool_input</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>tool_input: Any | None = None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đầu vào có cấu trúc cho lần chạy công cụ agent hiện tại, nếu có.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tool_context.ToolContext.__init__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">__init__</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>__init__(
+    context: TContext,
+    usage: Usage | object = _MISSING,
+    tool_name: str | object = _MISSING,
+    tool_call_id: str | object = _MISSING,
+    tool_arguments: str | object = _MISSING,
+    tool_call: ResponseFunctionToolCall | None = None,
+    *,
+    tool_namespace: str | None = None,
+    agent: AgentBase[Any] | None = None,
+    run_config: RunConfig | dict[str, Any] | None = None,
+    turn_input: list[TResponseInputItem] | None = None,
+    _approvals: dict[_ApprovalKey, _ApprovalRecord]
+    | None = None,
+    tool_input: Any | None = None,
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giữ nguyên hàm tạo vị trí v0.7 trong khi chấp nhận các trường ngữ cảnh mới.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tool_context.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def __init__(
+    self,
+    context: TContext,
+    usage: Usage | object = _MISSING,
+    tool_name: str | object = _MISSING,
+    tool_call_id: str | object = _MISSING,
+    tool_arguments: str | object = _MISSING,
+    tool_call: ResponseFunctionToolCall | None = None,
+    *,
+    tool_namespace: str | None = None,
+    agent: AgentBase[Any] | None = None,
+    run_config: RunConfig | dict[str, Any] | None = None,
+    turn_input: list[TResponseInputItem] | None = None,
+    _approvals: dict[_ApprovalKey, _ApprovalRecord] | None = None,
+    tool_input: Any | None = None,
+) -&gt; None:
+    """Preserve the v0.7 positional constructor while accepting new context fields."""
+    resolved_usage = Usage() if usage is _MISSING else cast(Usage, usage)
+    super().__init__(
+        context=context,
+        usage=resolved_usage,
+        turn_input=list(turn_input or []),
+        _approvals={} if _approvals is None else _approvals,
+        tool_input=tool_input,
+    )
+    self.tool_name = (
+        _assert_must_pass_tool_name() if tool_name is _MISSING else cast(str, tool_name)
+    )
+    self.tool_arguments = (
+        _assert_must_pass_tool_arguments()
+        if tool_arguments is _MISSING
+        else cast(str, tool_arguments)
+    )
+    self.tool_call_id = (
+        _assert_must_pass_tool_call_id()
+        if tool_call_id is _MISSING
+        else cast(str, tool_call_id)
+    )
+    self.tool_call = tool_call
+    self.tool_namespace = (
+        tool_namespace
+        if isinstance(tool_namespace, str)
+        else get_tool_call_namespace(tool_call)
+    )
+    self.agent = agent
+    if run_config is not None:
+        from .run_config import _coerce_run_config
+
+        self.run_config = _coerce_run_config(run_config)
+    else:
+        self.run_config = None
+    # Internal adapter hook used to attach SDK-only custom data to the emitted output item.
+    self._custom_data: dict[str, Any] | None = None
+    self._function_tool_arguments: PreparedFunctionArguments | None = None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tool_context.ToolContext.approve_tool" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">approve_tool</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>approve_tool(
+    approval_item: ToolApprovalItem,
+    always_approve: bool = False,
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Phê duyệt lệnh gọi của ngữ cảnh này hoặc định tuyến phê duyệt lồng nhau hiển thị tới chủ sở hữu của nó.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tool_context.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def approve_tool(self, approval_item: ToolApprovalItem, always_approve: bool = False) -&gt; None:
+    """Approve this context's call or route a surfaced nested approval to its owner."""
+    self._apply_tool_context_decision(approval_item, approve=True, always=always_approve)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tool_context.ToolContext.reject_tool" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">reject_tool</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>reject_tool(
+    approval_item: ToolApprovalItem,
+    always_reject: bool = False,
+    rejection_message: str | None = None,
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Từ chối lệnh gọi của ngữ cảnh này hoặc định tuyến lệnh từ chối lồng nhau được hiển thị tới chủ sở hữu của nó.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tool_context.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def reject_tool(
+    self,
+    approval_item: ToolApprovalItem,
+    always_reject: bool = False,
+    rejection_message: str | None = None,
+) -&gt; None:
+    """Reject this context's call or route a surfaced nested rejection to its owner."""
+    self._apply_tool_context_decision(
+        approval_item, approve=False, always=always_reject, rejection_message=rejection_message
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tool_context.ToolContext.from_agent_context" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">from_agent_context</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>from_agent_context(
+    context: RunContextWrapper[TContext],
+    tool_call_id: str,
+    tool_call: ResponseFunctionToolCall | None = None,
+    agent: AgentBase[Any] | None = None,
+    *,
+    tool_name: str | None = None,
+    tool_arguments: str | None = None,
+    tool_namespace: str | None = None,
+    run_config: RunConfig | dict[str, Any] | None = None,
+) -&gt; ToolContext
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo ToolContext từ RunContextWrapper.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tool_context.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def from_agent_context(
+    cls,
+    context: RunContextWrapper[TContext],
+    tool_call_id: str,
+    tool_call: ResponseFunctionToolCall | None = None,
+    agent: AgentBase[Any] | None = None,
+    *,
+    tool_name: str | None = None,
+    tool_arguments: str | None = None,
+    tool_namespace: str | None = None,
+    run_config: RunConfig | dict[str, Any] | None = None,
+) -&gt; ToolContext:
+    """
+    Create a ToolContext from a RunContextWrapper.
+    """
+    # Grab the names of the RunContextWrapper's init=True fields
+    base_values: dict[str, Any] = {
+        f.name: getattr(context, f.name)
+        for f in fields(RunContextWrapper)
+        if f.init and f.name != "_approvals"
+    }
+    resolved_tool_name = (
+        tool_name
+        if tool_name is not None
+        else (tool_call.name if tool_call is not None else _assert_must_pass_tool_name())
+    )
+    resolved_tool_args = (
+        tool_arguments
+        if tool_arguments is not None
+        else (
+            tool_call.arguments if tool_call is not None else _assert_must_pass_tool_arguments()
+        )
+    )
+    tool_agent = agent
+    if tool_agent is None and isinstance(context, ToolContext):
+        tool_agent = context.agent
+    tool_run_config = run_config
+    if tool_run_config is None and isinstance(context, ToolContext):
+        tool_run_config = context.run_config
+
+    tool_context = cls(
+        tool_name=resolved_tool_name,
+        tool_call_id=tool_call_id,
+        tool_arguments=resolved_tool_args,
+        tool_call=tool_call,
+        tool_namespace=(
+            tool_namespace
+            if isinstance(tool_namespace, str)
+            else (
+                getattr(tool_call, "namespace", None)
+                if tool_call is not None
+                and isinstance(getattr(tool_call, "namespace", None), str)
+                else None
+            )
+        ),
+        agent=tool_agent,
+        run_config=tool_run_config,
+        **base_values,
+    )
+    context._share_tool_state_with(tool_context)
+    set_agent_tool_state_scope(tool_context, get_agent_tool_state_scope(context))
+    return tool_context
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tool_context.ToolContext.is_tool_approved" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">is_tool_approved</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>is_tool_approved(
+    tool_name: str, call_id: str
+) -&gt; bool | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về Đúng/Sai/Không cho lệnh gọi công cụ đã cho.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/run_context.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def is_tool_approved(self, tool_name: str, call_id: str) -&gt; bool | None:
+    """Return True/False/None for the given tool call."""
+    hosted_query_record = self._approvals.get(("hosted_mcp_query", tool_name, call_id))
+    hosted_query_status = self._get_per_call_approval_status_for_record(
+        hosted_query_record,
+        call_id,
+    )
+    if hosted_query_status is not None:
+        return hosted_query_status
+    for record in self._approval_records_for_key(tool_name, call_id=call_id):
+        status = self._get_approval_status_for_record(record, call_id)
+        if status is not None:
+            return status
+    return None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tool_context.ToolContext.get_rejection_message" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_rejection_message</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>get_rejection_message(
+    tool_name: str,
+    call_id: str,
+    *,
+    tool_namespace: str | None = None,
+    existing_pending: ToolApprovalItem | None = None,
+    tool_lookup_key: FunctionToolLookupKey | None = None,
+) -&gt; str | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về thông báo từ chối đã lưu trữ cho lệnh gọi công cụ nếu có.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/run_context.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def get_rejection_message(
+    self,
+    tool_name: str,
+    call_id: str,
+    *,
+    tool_namespace: str | None = None,
+    existing_pending: ToolApprovalItem | None = None,
+    tool_lookup_key: FunctionToolLookupKey | None = None,
+) -&gt; str | None:
+    """Return a stored rejection message for a tool call if one exists."""
+    if existing_pending is not None:
+        hosted_request = get_hosted_mcp_approval_request_identity(existing_pending)
+        if hosted_request is not None:
+            _, rejection_message = self._resolve_hosted_mcp_approval_decision(existing_pending)
+            return rejection_message
+
+    hosted_query_record = self._approvals.get(("hosted_mcp_query", tool_name, call_id))
+    hosted_query_status = self._get_per_call_approval_status_for_record(
+        hosted_query_record,
+        call_id,
+    )
+    if hosted_query_status is not None:
+        assert hosted_query_record is not None
+        return self._get_rejection_message_for_key(hosted_query_record, call_id)
+
+    candidates: list[str] = []
+    explicit_namespace = (
+        tool_namespace if isinstance(tool_namespace, str) and tool_namespace else None
+    )
+    pending_namespace = (
+        self._resolve_tool_namespace(existing_pending) if existing_pending is not None else None
+    )
+    pending_key = (
+        self._resolve_approval_key(existing_pending) if existing_pending is not None else None
+    )
+    pending_tool_name = (
+        self._resolve_tool_name(existing_pending) if existing_pending is not None else None
+    )
+    pending_keys = (
+        list(self._resolve_approval_keys(existing_pending))
+        if existing_pending is not None
+        else []
+    )
+
+    if existing_pending is not None and pending_key is not None:
+        candidates.append(pending_key)
+    explicit_keys = (
+        list(
+            get_function_tool_approval_keys(
+                tool_name=tool_name,
+                tool_namespace=explicit_namespace,
+                tool_lookup_key=tool_lookup_key,
+                include_legacy_deferred_key=True,
+            )
+        )
+        if explicit_namespace is not None or tool_lookup_key is not None
+        else []
+    )
+    for explicit_key in explicit_keys:
+        if explicit_key not in candidates:
+            candidates.append(explicit_key)
+    if not explicit_keys and pending_namespace and pending_key is not None:
+        if pending_key not in candidates:
+            candidates.append(pending_key)
+    if (
+        explicit_namespace is None
+        and tool_lookup_key is None
+        and existing_pending is None
+        and tool_name not in candidates
+    ):
+        candidates.append(tool_name)
+    if existing_pending is not None:
+        for pending_candidate in pending_keys:
+            if pending_candidate not in candidates:
+                candidates.append(pending_candidate)
+        if (
+            pending_namespace is None
+            and pending_tool_name is not None
+            and pending_tool_name not in candidates
+        ):
+            candidates.append(pending_tool_name)
+
+    for candidate in candidates:
+        for record in self._approval_records_for_key(
+            candidate, existing_pending, call_id=call_id
+        ):
+            if self._get_approval_status_for_record(record, call_id) is not None:
+                return self._get_rejection_message_for_key(record, call_id)
+    return None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.tool_context.ToolContext.get_approval_status" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_approval_status</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>get_approval_status(
+    tool_name: str,
+    call_id: str,
+    *,
+    tool_namespace: str | None = None,
+    existing_pending: ToolApprovalItem | None = None,
+    tool_lookup_key: FunctionToolLookupKey | None = None,
+    current_invocation: ToolApprovalItem | None = None,
+) -&gt; bool | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải quyết một quyết định thực thi bằng cách sử dụng lệnh gọi hiện tại hoặc đang chờ xử lý.</p>
+<p>Các quyết định về chức năng thuộc sở hữu của agent yêu cầu một lệnh gọi mang theo agent. Sử dụng <code>is_tool_approved</code> để kiểm tra chỉ tên của một quyết định chức năng rõ ràng.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/run_context.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def get_approval_status(
+    self,
+    tool_name: str,
+    call_id: str,
+    *,
+    tool_namespace: str | None = None,
+    existing_pending: ToolApprovalItem | None = None,
+    tool_lookup_key: FunctionToolLookupKey | None = None,
+    current_invocation: ToolApprovalItem | None = None,
+) -&gt; bool | None:
+    """Resolve an execution decision using its current or pending invocation.
+
+    Agent-owned function decisions require an invocation carrying the agent. Use
+    ``is_tool_approved`` for name-only inspection of an unambiguous function decision.
+    """
+    if not isinstance(call_id, str) or not call_id:
+        raise ModelBehaviorError("Approval-gated tool calls require a non-empty call ID.")
+    if existing_pending is not None:
+        self._restore_pending_approval_binding(existing_pending)
+        pending_identity = tool_invocation_identity(
+            existing_pending.raw_item,
+            tool_lookup_key=existing_pending.tool_lookup_key,
+            tool_name=existing_pending.tool_name,
+        )
+        if pending_identity is None:
+            pending_call_id = self._resolve_call_id(existing_pending)
+            if pending_call_id is not None and (
+                current_invocation is None or pending_call_id not in self._tool_invocations
+            ):
+                self._restored_unbound_approval_call_ids.add(pending_call_id)
+            if current_invocation is None:
+                return None
+        hosted_request = get_hosted_mcp_approval_request_identity(existing_pending)
+        if hosted_request is not None:
+            hosted_status, _ = self._resolve_hosted_mcp_approval_decision(existing_pending)
+            if hosted_status is None:
+                return None
+            effective_invocation = (
+                current_invocation if current_invocation is not None else existing_pending
+            )
+            binding_status = self._approved_tool_invocation_status(
+                effective_invocation.raw_item,
+                tool_lookup_key=effective_invocation.tool_lookup_key,
+                tool_name=effective_invocation.tool_name,
+                approval_item=effective_invocation,
+            )
+            return hosted_status if binding_status is not None else None
+
+    candidates: list[str] = []
+    explicit_namespace = (
+        tool_namespace if isinstance(tool_namespace, str) and tool_namespace else None
+    )
+    pending_namespace = (
+        self._resolve_tool_namespace(existing_pending) if existing_pending is not None else None
+    )
+    pending_key = (
+        self._resolve_approval_key(existing_pending) if existing_pending is not None else None
+    )
+    pending_tool_name = (
+        self._resolve_tool_name(existing_pending) if existing_pending is not None else None
+    )
+    pending_keys = (
+        list(self._resolve_approval_keys(existing_pending))
+        if existing_pending is not None
+        else []
+    )
+
+    if existing_pending is not None and pending_key is not None:
+        candidates.append(pending_key)
+    explicit_keys = (
+        list(
+            get_function_tool_approval_keys(
+                tool_name=tool_name,
+                tool_namespace=explicit_namespace,
+                tool_lookup_key=tool_lookup_key,
+                include_legacy_deferred_key=True,
+            )
+        )
+        if explicit_namespace is not None or tool_lookup_key is not None
+        else []
+    )
+    for explicit_key in explicit_keys:
+        if explicit_key not in candidates:
+            candidates.append(explicit_key)
+    if not explicit_keys and pending_namespace and pending_key is not None:
+        if pending_key not in candidates:
+            candidates.append(pending_key)
+    if (
+        explicit_namespace is None
+        and tool_lookup_key is None
+        and existing_pending is None
+        and tool_name not in candidates
+    ):
+        candidates.append(tool_name)
+    if existing_pending is not None:
+        for pending_candidate in pending_keys:
+            if pending_candidate not in candidates:
+                candidates.append(pending_candidate)
+        if (
+            pending_namespace is None
+            and pending_tool_name is not None
+            and pending_tool_name not in candidates
+        ):
+            candidates.append(pending_tool_name)
+
+    selected_invocation = (
+        current_invocation if current_invocation is not None else existing_pending
+    )
+    if selected_invocation is not None and call_id in self._tool_invocations:
+        # Changing the approval owner must not bypass invocation reuse validation.
+        self._tool_invocation_status(
+            selected_invocation.raw_item,
+            tool_lookup_key=selected_invocation.tool_lookup_key,
+            tool_name=selected_invocation.tool_name,
+        )
+    scope_identity = (
+        tool_invocation_approval_scope(
+            selected_invocation.raw_item,
+            tool_lookup_key=selected_invocation.tool_lookup_key,
+            tool_name=selected_invocation.tool_name,
+        )
+        if selected_invocation is not None
+        else None
+    )
+    status: bool | None = None
+    matched_record: _ApprovalRecord | None = None
+    for candidate in candidates:
+        # Runtime name-only queries (such as native operation callbacks) must not
+        # borrow an agent-owned function decision from the inspection API.
+        records = (
+            self._approval_records_for_key(
+                candidate,
+                selected_invocation,
+                call_id=call_id,
+                approval_scope=scope_identity[1] if scope_identity is not None else None,
+            )
+            if selected_invocation is not None
+            else (self._get_approval_record_for_key(candidate, call_id),)
+        )
+        for record in records:
+            status = self._get_approval_status_for_record(record, call_id)
+            if status is not None:
+                matched_record = record
+                break
+        if status is not None:
+            break
+    if status is None or matched_record is None or selected_invocation is None:
+        return status
+    is_sticky = isinstance(matched_record.approved, bool) or isinstance(
+        matched_record.rejected, bool
+    )
+    if is_sticky:
+        if (
+            matched_record.sticky_scope is None
+            and self._allow_legacy_approval_binding_reconstruction
+        ):
+            scope_identity = tool_invocation_approval_scope(
+                selected_invocation.raw_item,
+                tool_lookup_key=selected_invocation.tool_lookup_key,
+                tool_name=selected_invocation.tool_name,
+            )
+            if scope_identity is not None:
+                matched_record.sticky_scope = scope_identity[1]
+        binding_status = self._approved_tool_invocation_status(
+            selected_invocation.raw_item,
+            tool_lookup_key=selected_invocation.tool_lookup_key,
+            tool_name=selected_invocation.tool_name,
+            approval_item=selected_invocation,
+        )
+        return status if binding_status is not None else None
+    if current_invocation is not None:
+        current_identity = tool_invocation_identity(
+            current_invocation.raw_item,
+            tool_lookup_key=current_invocation.tool_lookup_key,
+            tool_name=current_invocation.tool_name,
+        )
+        if current_identity is None:
+            self._approved_tool_invocation_status(
+                current_invocation.raw_item,
+                tool_lookup_key=current_invocation.tool_lookup_key,
+                tool_name=current_invocation.tool_name,
+            )
+            return None
+    binding_status = self._approved_tool_invocation_status(
+        selected_invocation.raw_item,
+        tool_lookup_key=selected_invocation.tool_lookup_key,
+        tool_name=selected_invocation.tool_name,
+        approval_item=selected_invocation,
+    )
+    if binding_status is None:
+        current_identity = tool_invocation_identity(
+            selected_invocation.raw_item,
+            tool_lookup_key=selected_invocation.tool_lookup_key,
+            tool_name=selected_invocation.tool_name,
+        )
+        if current_identity is not None:
+            return None
+        if existing_pending is not None:
+            pending_identity = tool_invocation_identity(
+                existing_pending.raw_item,
+                tool_lookup_key=existing_pending.tool_lookup_key,
+                tool_name=existing_pending.tool_name,
+            )
+            if pending_identity is None and is_mcp_approval_invocation(
+                existing_pending.raw_item
+            ):
+                return None
+        return status
+    return status
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/tool_context/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/tool_context/">Bản nguồn đã dùng</a> · <a href="../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../ref/decorators/"><small>← Trang trước</small>Decorator</a><a href="../../ref/result/"><small>Trang tiếp →</small>API kết quả</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

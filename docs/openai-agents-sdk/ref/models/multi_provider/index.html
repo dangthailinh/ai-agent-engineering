@@ -1,0 +1,1242 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chọn giữa nhiều nhà cung cấp · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Một dịch vụ cho phép đổi model theo tác vụ có thể định tuyến tới provider phù hợp. Ghi tên model và provider thực tế trong hai lần thử để đối chiếu.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../assets/aidex-robot.svg">
+<script src="../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../"><img src="../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../">Bài học</a><a href="../../../../chuong/">Chương</a><a href="../../../../ky-nang/">Kỹ năng</a><a href="../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../tai-lieu/">Tài liệu</a> / <a href="../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent · 88 / 135</p><h1 id="multi-provider">Chọn giữa nhiều nhà cung cấp</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../muc-luc/#extensions">Extensions</a><a href="../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Một dịch vụ cho phép đổi model theo tác vụ có thể định tuyến tới provider phù hợp. Ghi tên model và provider thực tế trong hai lần thử để đối chiếu.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.models.multi_provider"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.models.multi_provider.MultiProviderMap" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">MultiProviderMap</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Bản đồ tiền tố tên mẫu tới ModelProviders.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/models/multi_provider.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class MultiProviderMap:
+    """A map of model name prefixes to ModelProviders."""
+
+    def __init__(self):
+        self._mapping: dict[str, ModelProvider] = {}
+
+    def has_prefix(self, prefix: str) -&gt; bool:
+        """Returns True if the given prefix is in the mapping."""
+        return prefix in self._mapping
+
+    def get_mapping(self) -&gt; dict[str, ModelProvider]:
+        """Returns a copy of the current prefix -&gt; ModelProvider mapping."""
+        return self._mapping.copy()
+
+    def set_mapping(self, mapping: dict[str, ModelProvider]):
+        """Overwrites the current mapping with a new one."""
+        self._mapping = mapping
+
+    def get_provider(self, prefix: str) -&gt; ModelProvider | None:
+        """Returns the ModelProvider for the given prefix.
+
+        Args:
+            prefix: The prefix of the model name e.g. "openai" or "my_prefix".
+        """
+        return self._mapping.get(prefix)
+
+    def add_provider(self, prefix: str, provider: ModelProvider):
+        """Adds a new prefix -&gt; ModelProvider mapping.
+
+        Args:
+            prefix: The prefix of the model name e.g. "openai" or "my_prefix".
+            provider: The ModelProvider to use for the given prefix.
+        """
+        self._mapping[prefix] = provider
+
+    def remove_provider(self, prefix: str):
+        """Removes the mapping for the given prefix.
+
+        Args:
+            prefix: The prefix of the model name e.g. "openai" or "my_prefix".
+        """
+        del self._mapping[prefix]
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.models.multi_provider.MultiProviderMap.has_prefix" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">has_prefix</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>has_prefix(prefix: str) -&gt; bool
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về True nếu tiền tố đã cho có trong ánh xạ.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/multi_provider.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def has_prefix(self, prefix: str) -&gt; bool:
+    """Returns True if the given prefix is in the mapping."""
+    return prefix in self._mapping
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.models.multi_provider.MultiProviderMap.get_mapping" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_mapping</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>get_mapping() -&gt; dict[str, ModelProvider]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về bản sao của tiền tố hiện tại -&gt; Ánh xạ ModelProvider.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/multi_provider.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def get_mapping(self) -&gt; dict[str, ModelProvider]:
+    """Returns a copy of the current prefix -&gt; ModelProvider mapping."""
+    return self._mapping.copy()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.models.multi_provider.MultiProviderMap.set_mapping" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">set_mapping</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>set_mapping(mapping: dict[str, ModelProvider])
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Ghi đè bản đồ hiện tại bằng một bản đồ mới.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/multi_provider.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def set_mapping(self, mapping: dict[str, ModelProvider]):
+    """Overwrites the current mapping with a new one."""
+    self._mapping = mapping
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.models.multi_provider.MultiProviderMap.get_provider" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_provider</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>get_provider(prefix: str) -&gt; ModelProvider | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về ModelProvider cho tiền tố đã cho.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>prefix</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tiền tố của tên model, ví dụ: "openai" hoặc "my_prefix".</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/multi_provider.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def get_provider(self, prefix: str) -&gt; ModelProvider | None:
+    """Returns the ModelProvider for the given prefix.
+
+    Args:
+        prefix: The prefix of the model name e.g. "openai" or "my_prefix".
+    """
+    return self._mapping.get(prefix)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.models.multi_provider.MultiProviderMap.add_provider" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">add_provider</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>add_provider(prefix: str, provider: ModelProvider)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thêm tiền tố mới -&gt; Ánh xạ ModelProvider.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>prefix</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tiền tố của tên model, ví dụ: "openai" hoặc "my_prefix".</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>provider</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../interface/#agents.models.interface.ModelProvider">ModelProvider</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ModelProvider để sử dụng cho tiền tố đã cho.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/multi_provider.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def add_provider(self, prefix: str, provider: ModelProvider):
+    """Adds a new prefix -&gt; ModelProvider mapping.
+
+    Args:
+        prefix: The prefix of the model name e.g. "openai" or "my_prefix".
+        provider: The ModelProvider to use for the given prefix.
+    """
+    self._mapping[prefix] = provider
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.models.multi_provider.MultiProviderMap.remove_provider" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">remove_provider</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>remove_provider(prefix: str)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Loại bỏ ánh xạ cho tiền tố đã cho.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>prefix</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tiền tố của tên model, ví dụ: "openai" hoặc "my_prefix".</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/multi_provider.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def remove_provider(self, prefix: str):
+    """Removes the mapping for the given prefix.
+
+    Args:
+        prefix: The prefix of the model name e.g. "openai" or "my_prefix".
+    """
+    del self._mapping[prefix]
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.models.multi_provider.MultiProvider" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">MultiProvider</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="../interface/#agents.models.interface.ModelProvider">ModelProvider</a></code></p>
+
+
+
+        <p>ModelProvider này ánh xạ tới Model dựa trên tiền tố của tên model. Theo mặc định, ánh xạ là: - tiền tố "openai/" hoặc không có tiền tố -&gt; OpenAIProvider. ví dụ. Tiền tố "openai/gpt-4.1", "gpt-4.1" - "litellm/" -&gt; LitellmProvider. ví dụ. Tiền tố "litellm/openai/gpt-4.1" - "any-llm/" -&gt; AnyLLMProvider. ví dụ. "any-llm/openrouter/openai/gpt-4.1"</p>
+<p>Bạn có thể ghi đè hoặc tùy chỉnh ánh xạ này. Tiền tố <code>openai</code> không rõ ràng đối với một số chương trình phụ trợ tương thích với OpenAI vì một chuỗi như <code>openai/gpt-4.1</code> có thể có nghĩa là "định tuyến đến nhà cung cấp OpenAI và sử dụng mô hình <code>gpt-4.1</code>" hoặc "gửi ID mô hình theo nghĩa đen <code>openai/gpt-4.1</code> tới điểm cuối tương thích với OpenAI đã định cấu hình." Các tùy chọn chế độ tiền tố cho phép người gọi chọn tham gia hành vi thứ hai mà không vi phạm ngữ nghĩa bí danh lịch sử.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/models/multi_provider.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class MultiProvider(ModelProvider):
+    """This ModelProvider maps to a Model based on the prefix of the model name. By default, the
+    mapping is:
+    - "openai/" prefix or no prefix -&gt; OpenAIProvider. e.g. "openai/gpt-4.1", "gpt-4.1"
+    - "litellm/" prefix -&gt; LitellmProvider. e.g. "litellm/openai/gpt-4.1"
+    - "any-llm/" prefix -&gt; AnyLLMProvider. e.g. "any-llm/openrouter/openai/gpt-4.1"
+
+    You can override or customize this mapping. The ``openai`` prefix is ambiguous for some
+    OpenAI-compatible backends because a string like ``openai/gpt-4.1`` could mean either "route
+    to the OpenAI provider and use model ``gpt-4.1``" or "send the literal model ID
+    ``openai/gpt-4.1`` to the configured OpenAI-compatible endpoint." The prefix mode options let
+    callers opt into the second behavior without breaking the historical alias semantics.
+    """
+
+    def __init__(
+        self,
+        *,
+        provider_map: MultiProviderMap | None = None,
+        openai_api_key: str | None = None,
+        openai_base_url: str | None = None,
+        openai_client: AsyncOpenAI | None = None,
+        openai_organization: str | None = None,
+        openai_project: str | None = None,
+        openai_use_responses: bool | None = None,
+        openai_use_responses_websocket: bool | None = None,
+        openai_strict_feature_validation: bool = False,
+        openai_websocket_base_url: str | None = None,
+        openai_prefix_mode: MultiProviderOpenAIPrefixMode = "alias",
+        unknown_prefix_mode: MultiProviderUnknownPrefixMode = "error",
+        openai_agent_registration: OpenAIAgentRegistrationConfig | dict[str, Any] | None = None,
+        openai_responses_websocket_options: OpenAIResponsesWebSocketOptions | None = None,
+        openai_buffer_streamed_tool_calls: bool = False,
+    ) -&gt; None:
+        """Create a new OpenAI provider.
+
+        Args:
+            provider_map: A MultiProviderMap that maps prefixes to ModelProviders. If not provided,
+                we will use a default mapping. See the documentation for this class to see the
+                default mapping.
+            openai_api_key: The API key to use for the OpenAI provider. If not provided, we will use
+                the default API key.
+            openai_base_url: The base URL to use for the OpenAI provider. If not provided, we will
+                use the default base URL.
+            openai_client: An optional OpenAI client to use. If not provided, we will create a new
+                OpenAI client using the api_key and base_url.
+            openai_organization: The organization to use for the OpenAI provider.
+            openai_project: The project to use for the OpenAI provider.
+            openai_use_responses: Whether to use the OpenAI responses API.
+            openai_use_responses_websocket: Whether to use websocket transport for the OpenAI
+                responses API.
+            openai_strict_feature_validation: Whether OpenAI Chat Completions models should raise
+                a UserError when callers pass Responses-only features such as previous_response_id,
+                conversation_id, prompt, or non-text-only tool outputs. Defaults to False, which
+                preserves the default compatibility behavior.
+            openai_websocket_base_url: The websocket base URL to use for the OpenAI provider.
+                If not provided, the provider will use `OPENAI_WEBSOCKET_BASE_URL` when set.
+            openai_prefix_mode: Controls how ``openai/...`` model strings are interpreted.
+                ``"alias"`` preserves the historical behavior and strips the ``openai/`` prefix
+                before calling the OpenAI provider. ``"model_id"`` keeps the full string and is
+                useful for OpenAI-compatible endpoints that expect literal namespaced model IDs.
+            unknown_prefix_mode: Controls how prefixes outside the explicit provider map and
+                built-in fallbacks are handled. ``"error"`` preserves the historical fail-fast
+                behavior and raises ``UserError``. ``"model_id"`` passes the full string through to
+                the OpenAI provider so OpenAI-compatible endpoints can receive namespaced model IDs
+                such as ``openrouter/openai/gpt-4o``.
+            openai_agent_registration: Optional agent registration configuration for the OpenAI
+                provider.
+            openai_responses_websocket_options: Optional low-level websocket keepalive options for
+                the OpenAI Responses websocket transport.
+            openai_buffer_streamed_tool_calls: Whether OpenAI Chat Completions models should buffer
+                streamed function tool-call deltas and emit them to the SDK only after the provider
+                stream finishes.
+        """
+        self.provider_map = provider_map
+        self.openai_provider = OpenAIProvider(
+            api_key=openai_api_key,
+            base_url=openai_base_url,
+            websocket_base_url=openai_websocket_base_url,
+            openai_client=openai_client,
+            organization=openai_organization,
+            project=openai_project,
+            use_responses=openai_use_responses,
+            use_responses_websocket=openai_use_responses_websocket,
+            strict_feature_validation=openai_strict_feature_validation,
+            agent_registration=openai_agent_registration,
+            responses_websocket_options=openai_responses_websocket_options,
+            buffer_streamed_tool_calls=openai_buffer_streamed_tool_calls,
+        )
+        self._openai_prefix_mode = self._validate_openai_prefix_mode(openai_prefix_mode)
+        self._unknown_prefix_mode = self._validate_unknown_prefix_mode(unknown_prefix_mode)
+
+        self._fallback_providers: dict[str, ModelProvider] = {}
+
+    def _get_prefix_and_model_name(self, model_name: str | None) -&gt; tuple[str | None, str | None]:
+        if model_name is None:
+            return None, None
+        elif "/" in model_name:
+            prefix, model_name = model_name.split("/", 1)
+            return prefix, model_name
+        else:
+            return None, model_name
+
+    def _create_fallback_provider(self, prefix: str) -&gt; ModelProvider:
+        if prefix == "litellm":
+            from ..extensions.models.litellm_provider import LitellmProvider
+
+            return LitellmProvider()
+        elif prefix == "any-llm":
+            from ..extensions.models.any_llm_provider import AnyLLMProvider
+
+            return AnyLLMProvider()
+        else:
+            raise UserError(f"Unknown prefix: {prefix}")
+
+    @staticmethod
+    def _validate_openai_prefix_mode(mode: str) -&gt; MultiProviderOpenAIPrefixMode:
+        if mode not in {"alias", "model_id"}:
+            raise UserError("MultiProvider openai_prefix_mode must be one of: 'alias', 'model_id'.")
+        return cast(MultiProviderOpenAIPrefixMode, mode)
+
+    @staticmethod
+    def _validate_unknown_prefix_mode(mode: str) -&gt; MultiProviderUnknownPrefixMode:
+        if mode not in {"error", "model_id"}:
+            raise UserError(
+                "MultiProvider unknown_prefix_mode must be one of: 'error', 'model_id'."
+            )
+        return cast(MultiProviderUnknownPrefixMode, mode)
+
+    def _get_fallback_provider(self, prefix: str | None) -&gt; ModelProvider:
+        if prefix is None or prefix == "openai":
+            return self.openai_provider
+        elif prefix in self._fallback_providers:
+            return self._fallback_providers[prefix]
+        else:
+            self._fallback_providers[prefix] = self._create_fallback_provider(prefix)
+            return self._fallback_providers[prefix]
+
+    def _resolve_prefixed_model(
+        self,
+        *,
+        original_model_name: str,
+        prefix: str,
+        stripped_model_name: str | None,
+    ) -&gt; tuple[ModelProvider, str | None]:
+        # Explicit provider_map entries are the least surprising routing mechanism, so they always
+        # win over the built-in OpenAI alias and unknown-prefix fallback behavior.
+        if (
+            self.provider_map is not None
+            and (provider := self.provider_map.get_provider(prefix)) is not None
+        ):
+            return provider, stripped_model_name
+
+        if prefix in {"litellm", "any-llm"}:
+            return self._get_fallback_provider(prefix), stripped_model_name
+
+        if prefix == "openai":
+            if self._openai_prefix_mode == "alias":
+                return self.openai_provider, stripped_model_name
+            return self.openai_provider, original_model_name
+
+        if self._unknown_prefix_mode == "model_id":
+            return self.openai_provider, original_model_name
+
+        raise UserError(f"Unknown prefix: {prefix}")
+
+    def get_model(self, model_name: str | None) -&gt; Model:
+        """Returns a Model based on the model name. The model name can have a prefix, ending with
+        a "/", which will be used to look up the ModelProvider. If there is no prefix, we will use
+        the OpenAI provider.
+
+        Args:
+            model_name: The name of the model to get.
+
+        Returns:
+            A Model.
+        """
+        # Bare model names are always delegated directly to the OpenAI provider. That provider can
+        # still point at an OpenAI-compatible endpoint via ``base_url``.
+        if model_name is None:
+            return self.openai_provider.get_model(None)
+
+        prefix, stripped_model_name = self._get_prefix_and_model_name(model_name)
+        if prefix is None:
+            return self.openai_provider.get_model(stripped_model_name)
+
+        provider, resolved_model_name = self._resolve_prefixed_model(
+            original_model_name=model_name,
+            prefix=prefix,
+            stripped_model_name=stripped_model_name,
+        )
+        return provider.get_model(resolved_model_name)
+
+    async def aclose(self) -&gt; None:
+        """Close cached resources held by child providers."""
+        providers: list[ModelProvider] = [self.openai_provider]
+        if self.provider_map is not None:
+            providers.extend(self.provider_map.get_mapping().values())
+        providers.extend(self._fallback_providers.values())
+
+        seen: set[int] = set()
+        first_error: Exception | None = None
+        for provider in providers:
+            if provider is self:
+                continue
+            provider_id = id(provider)
+            if provider_id in seen:
+                continue
+            seen.add(provider_id)
+            try:
+                await provider.aclose()
+            except asyncio.CancelledError:
+                raise
+            except Exception as error:
+                if first_error is None:
+                    first_error = error
+
+        if first_error is not None:
+            raise first_error
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.models.multi_provider.MultiProvider.__init__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">__init__</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>__init__(
+    *,
+    provider_map: MultiProviderMap | None = None,
+    openai_api_key: str | None = None,
+    openai_base_url: str | None = None,
+    openai_client: AsyncOpenAI | None = None,
+    openai_organization: str | None = None,
+    openai_project: str | None = None,
+    openai_use_responses: bool | None = None,
+    openai_use_responses_websocket: bool | None = None,
+    openai_strict_feature_validation: bool = False,
+    openai_websocket_base_url: str | None = None,
+    openai_prefix_mode: MultiProviderOpenAIPrefixMode = "alias",
+    unknown_prefix_mode: MultiProviderUnknownPrefixMode = "error",
+    openai_agent_registration: OpenAIAgentRegistrationConfig
+    | dict[str, Any]
+    | None = None,
+    openai_responses_websocket_options: OpenAIResponsesWebSocketOptions
+    | None = None,
+    openai_buffer_streamed_tool_calls: bool = False,
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo nhà cung cấp OpenAI mới.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>provider_map</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="#agents.models.multi_provider.MultiProviderMap">MultiProviderMap</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>MultiProviderMap ánh xạ các tiền tố tới ModelProviders. Nếu không được cung cấp, chúng tôi sẽ sử dụng ánh xạ mặc định. Xem tài liệu về lớp này để biết ánh xạ mặc định.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>openai_api_key</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khóa API để sử dụng cho nhà cung cấp OpenAI. Nếu không được cung cấp, chúng tôi sẽ sử dụng khóa API mặc định.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>openai_base_url</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>URL cơ sở để sử dụng cho nhà cung cấp OpenAI. Nếu không được cung cấp, chúng tôi sẽ sử dụng URL cơ sở mặc định.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>openai_client</code>
+            </td>
+            <td>
+                  <code>AsyncOpenAI | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Một ứng dụng khách OpenAI tùy chọn để sử dụng. Nếu không được cung cấp, chúng tôi sẽ tạo ứng dụng khách OpenAI mới bằng cách sử dụng api_key và base_url.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>openai_organization</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tổ chức sử dụng cho nhà cung cấp OpenAI.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>openai_project</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Dự án được sử dụng cho nhà cung cấp OpenAI.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>openai_use_responses</code>
+            </td>
+            <td>
+                  <code>bool | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Có sử dụng API phản hồi OpenAI hay không.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>openai_use_responses_websocket</code>
+            </td>
+            <td>
+                  <code>bool | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Có sử dụng phương thức vận chuyển websocket cho API phản hồi OpenAI hay không.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>openai_strict_feature_validation</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Liệu các mô hình OpenAI Chat Completions có nên tăng UserError khi người gọi chuyển các tính năng chỉ dành cho Phản hồi như previous_response_id, conversation_id, đầu ra của công cụ nhắc nhở hoặc không chỉ có văn bản hay không. Mặc định là Sai, giúp duy trì hành vi tương thích mặc định.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>openai_websocket_base_url</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>URL cơ sở websocket để sử dụng cho nhà cung cấp OpenAI. Nếu không được cung cấp, nhà cung cấp sẽ sử dụng <code>OPENAI_WEBSOCKET_BASE_URL</code> khi được đặt.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>openai_prefix_mode</code>
+            </td>
+            <td>
+                  <code>MultiProviderOpenAIPrefixMode</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Kiểm soát cách diễn giải chuỗi mô hình <code>openai/...</code>. <code>"alias"</code> bảo tồn hành vi lịch sử và loại bỏ tiền tố <code>openai/</code> trước khi gọi cho nhà cung cấp OpenAI. <code>"model_id"</code> giữ chuỗi đầy đủ và hữu ích cho các điểm cuối tương thích với OpenAI yêu cầu ID mô hình được đặt tên theo nghĩa đen.</p>
+              </div>
+            </td>
+            <td>
+                  <code>'alias'</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>unknown_prefix_mode</code>
+            </td>
+            <td>
+                  <code>MultiProviderUnknownPrefixMode</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Kiểm soát cách xử lý các tiền tố bên ngoài bản đồ nhà cung cấp rõ ràng và các dự phòng tích hợp. <code>"error"</code> duy trì hành vi không nhanh trong lịch sử và tăng <code>UserError</code>. <code>"model_id"</code> chuyển toàn bộ chuỗi tới nhà cung cấp OpenAI để các điểm cuối tương thích với OpenAI có thể nhận ID mô hình được đặt tên như <code>openrouter/openai/gpt-4o</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>'error'</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>openai_agent_registration</code>
+            </td>
+            <td>
+                  <code>OpenAIAgentRegistrationConfig | dict[str, Any] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cấu hình đăng ký agent tùy chọn cho nhà cung cấp OpenAI.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>openai_responses_websocket_options</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../openai_responses/#agents.models.openai_responses.OpenAIResponsesWebSocketOptions">OpenAIResponsesWebSocketOptions</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Các tùy chọn duy trì websocket cấp thấp tùy chọn để vận chuyển websocket OpenAI Responses.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>openai_buffer_streamed_tool_calls</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Liệu các mô hình OpenAI Chat Completions có nên đệm các delta lệnh gọi công cụ chức năng được truyền trực tuyến và chỉ phát chúng tới SDK sau khi luồng nhà cung cấp kết thúc hay không.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/multi_provider.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def __init__(
+    self,
+    *,
+    provider_map: MultiProviderMap | None = None,
+    openai_api_key: str | None = None,
+    openai_base_url: str | None = None,
+    openai_client: AsyncOpenAI | None = None,
+    openai_organization: str | None = None,
+    openai_project: str | None = None,
+    openai_use_responses: bool | None = None,
+    openai_use_responses_websocket: bool | None = None,
+    openai_strict_feature_validation: bool = False,
+    openai_websocket_base_url: str | None = None,
+    openai_prefix_mode: MultiProviderOpenAIPrefixMode = "alias",
+    unknown_prefix_mode: MultiProviderUnknownPrefixMode = "error",
+    openai_agent_registration: OpenAIAgentRegistrationConfig | dict[str, Any] | None = None,
+    openai_responses_websocket_options: OpenAIResponsesWebSocketOptions | None = None,
+    openai_buffer_streamed_tool_calls: bool = False,
+) -&gt; None:
+    """Create a new OpenAI provider.
+
+    Args:
+        provider_map: A MultiProviderMap that maps prefixes to ModelProviders. If not provided,
+            we will use a default mapping. See the documentation for this class to see the
+            default mapping.
+        openai_api_key: The API key to use for the OpenAI provider. If not provided, we will use
+            the default API key.
+        openai_base_url: The base URL to use for the OpenAI provider. If not provided, we will
+            use the default base URL.
+        openai_client: An optional OpenAI client to use. If not provided, we will create a new
+            OpenAI client using the api_key and base_url.
+        openai_organization: The organization to use for the OpenAI provider.
+        openai_project: The project to use for the OpenAI provider.
+        openai_use_responses: Whether to use the OpenAI responses API.
+        openai_use_responses_websocket: Whether to use websocket transport for the OpenAI
+            responses API.
+        openai_strict_feature_validation: Whether OpenAI Chat Completions models should raise
+            a UserError when callers pass Responses-only features such as previous_response_id,
+            conversation_id, prompt, or non-text-only tool outputs. Defaults to False, which
+            preserves the default compatibility behavior.
+        openai_websocket_base_url: The websocket base URL to use for the OpenAI provider.
+            If not provided, the provider will use `OPENAI_WEBSOCKET_BASE_URL` when set.
+        openai_prefix_mode: Controls how ``openai/...`` model strings are interpreted.
+            ``"alias"`` preserves the historical behavior and strips the ``openai/`` prefix
+            before calling the OpenAI provider. ``"model_id"`` keeps the full string and is
+            useful for OpenAI-compatible endpoints that expect literal namespaced model IDs.
+        unknown_prefix_mode: Controls how prefixes outside the explicit provider map and
+            built-in fallbacks are handled. ``"error"`` preserves the historical fail-fast
+            behavior and raises ``UserError``. ``"model_id"`` passes the full string through to
+            the OpenAI provider so OpenAI-compatible endpoints can receive namespaced model IDs
+            such as ``openrouter/openai/gpt-4o``.
+        openai_agent_registration: Optional agent registration configuration for the OpenAI
+            provider.
+        openai_responses_websocket_options: Optional low-level websocket keepalive options for
+            the OpenAI Responses websocket transport.
+        openai_buffer_streamed_tool_calls: Whether OpenAI Chat Completions models should buffer
+            streamed function tool-call deltas and emit them to the SDK only after the provider
+            stream finishes.
+    """
+    self.provider_map = provider_map
+    self.openai_provider = OpenAIProvider(
+        api_key=openai_api_key,
+        base_url=openai_base_url,
+        websocket_base_url=openai_websocket_base_url,
+        openai_client=openai_client,
+        organization=openai_organization,
+        project=openai_project,
+        use_responses=openai_use_responses,
+        use_responses_websocket=openai_use_responses_websocket,
+        strict_feature_validation=openai_strict_feature_validation,
+        agent_registration=openai_agent_registration,
+        responses_websocket_options=openai_responses_websocket_options,
+        buffer_streamed_tool_calls=openai_buffer_streamed_tool_calls,
+    )
+    self._openai_prefix_mode = self._validate_openai_prefix_mode(openai_prefix_mode)
+    self._unknown_prefix_mode = self._validate_unknown_prefix_mode(unknown_prefix_mode)
+
+    self._fallback_providers: dict[str, ModelProvider] = {}
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.models.multi_provider.MultiProvider.get_model" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_model</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>get_model(model_name: str | None) -&gt; Model
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về một Model dựa trên tên model. Tên mô hình có thể có tiền tố, kết thúc bằng "/", tiền tố này sẽ được dùng để tra cứu ModelProvider. Nếu không có tiền tố, chúng tôi sẽ sử dụng nhà cung cấp OpenAI.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>model_name</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên của mô hình để có được.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../interface/#agents.models.interface.Model">Model</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Một Người Mẫu.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/multi_provider.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def get_model(self, model_name: str | None) -&gt; Model:
+    """Returns a Model based on the model name. The model name can have a prefix, ending with
+    a "/", which will be used to look up the ModelProvider. If there is no prefix, we will use
+    the OpenAI provider.
+
+    Args:
+        model_name: The name of the model to get.
+
+    Returns:
+        A Model.
+    """
+    # Bare model names are always delegated directly to the OpenAI provider. That provider can
+    # still point at an OpenAI-compatible endpoint via ``base_url``.
+    if model_name is None:
+        return self.openai_provider.get_model(None)
+
+    prefix, stripped_model_name = self._get_prefix_and_model_name(model_name)
+    if prefix is None:
+        return self.openai_provider.get_model(stripped_model_name)
+
+    provider, resolved_model_name = self._resolve_prefixed_model(
+        original_model_name=model_name,
+        prefix=prefix,
+        stripped_model_name=stripped_model_name,
+    )
+    return provider.get_model(resolved_model_name)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.models.multi_provider.MultiProvider.aclose" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">đến gần</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>aclose() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đóng các tài nguyên được lưu trong bộ nhớ đệm do các nhà cung cấp con nắm giữ.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/multi_provider.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def aclose(self) -&gt; None:
+    """Close cached resources held by child providers."""
+    providers: list[ModelProvider] = [self.openai_provider]
+    if self.provider_map is not None:
+        providers.extend(self.provider_map.get_mapping().values())
+    providers.extend(self._fallback_providers.values())
+
+    seen: set[int] = set()
+    first_error: Exception | None = None
+    for provider in providers:
+        if provider is self:
+            continue
+        provider_id = id(provider)
+        if provider_id in seen:
+            continue
+        seen.add(provider_id)
+        try:
+            await provider.aclose()
+        except asyncio.CancelledError:
+            raise
+        except Exception as error:
+            if first_error is None:
+                first_error = error
+
+    if first_error is not None:
+        raise first_error
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/models/multi_provider/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/models/multi_provider/">Bản nguồn đã dùng</a> · <a href="../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../ref/models/openai_provider/"><small>← Trang trước</small>Nhà cung cấp OpenAI</a><a href="../../../ref/mcp/server/"><small>Trang tiếp →</small>Máy chủ MCP</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

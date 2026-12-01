@@ -33,7 +33,7 @@ def shell(title, description, body, page, active, repo, site_name):
              ("search", "tim-kiem/", "Tìm kiếm", "search")]
     nav = []
     for key, route, label, symbol in links:
-        current = ' aria-current="location"' if key == active else ""
+        current = ' aria-current="location"' if key == active or (key == "library" and active == "sdk") else ""
         href = root + route or "./"
         if symbol:
             nav.append(f'<a class="icon-btn nav-{key}" href="{href}" aria-label="{label}" title="{label}"{current}>'
@@ -46,7 +46,7 @@ def shell(title, description, body, page, active, repo, site_name):
 <meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="{root}assets/icon.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="{root}assets/aidex-robot.svg">
 <script src="{root}assets/theme.js"></script><link rel="stylesheet" href="{root}assets/paper.css">
-{f'<link rel="stylesheet" href="{root}assets/feed.css">' if active == "feed" else ""}
+{f'<link rel="stylesheet" href="{root}assets/{active}.css">' if active in {"feed", "sdk"} else ""}
 </head><body><a class="skip" href="#main">Đến nội dung</a>
 <header class="wrap" id="top"><div class="bar"><a class="brand" href="{root or './'}"><img src="{root}assets/aidex-robot.svg" alt="" width="32" height="32">{brand}</a>
 <button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false">{icon("menu")}{icon("close")}</button>

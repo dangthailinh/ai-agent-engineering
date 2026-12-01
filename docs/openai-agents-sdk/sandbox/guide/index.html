@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Các khái niệm về sandbox · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Hình dung một bàn làm việc riêng cho mỗi nhiệm vụ. Bản kê khai xác định tài liệu đặt sẵn trên bàn, quyền hạn quyết định thao tác được làm, còn phiên sandbox giữ trạng thái trong khi làm việc.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../tai-lieu/">Tài liệu</a> / <a href="../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn / Agent trong sandbox · 6 / 135</p><h1 id="concepts">Các khái niệm về sandbox</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../muc-luc/#extensions">Extensions</a><a href="../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Hình dung một bàn làm việc riêng cho mỗi nhiệm vụ. Bản kê khai xác định tài liệu đặt sẵn trên bàn, quyền hạn quyết định thao tác được làm, còn phiên sandbox giữ trạng thái trong khi làm việc.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p>Các agent hiện đại hoạt động tốt nhất khi chúng có thể hoạt động trên các tệp thực trong hệ thống tệp. <strong>Agent sandbox</strong> có thể sử dụng các công cụ chuyên dụng và lệnh shell để tìm kiếm và thao tác với các bộ tài liệu lớn, chỉnh sửa tệp, tạo tạo phẩm và chạy lệnh. Sandbox cung cấp cho mô hình một không gian làm việc ổn định mà agent có thể sử dụng để thực hiện công việc thay mặt bạn. Agent sandbox trong Agents SDK giúp bạn dễ dàng chạy các agent được ghép nối với môi trường sandbox, giúp bạn dễ dàng lấy đúng tệp trên hệ thống tệp và sắp xếp các sandbox để dễ dàng bắt đầu, dừng và tiếp tục các tác vụ trên quy mô lớn.</p>
+<p>Bạn xác định không gian làm việc xung quanh dữ liệu mà agent cần. Nó có thể bắt đầu từ kho GitHub, tệp và thư mục cục bộ, tệp tác vụ tổng hợp, hệ thống tệp từ xa như S3 hoặc Azure Blob Storage cũng như các đầu vào sandbox khác mà bạn cung cấp.</p>
+<div class="sandbox-harness-image">
+<p><img alt="Khai thác agent sandbox với máy tính" src="../../assets/images/harness_with_compute.png"></p>
+</div>
+<p><code>SandboxAgent</code> vẫn là <code>Agent</code>. Nó giữ lại bề mặt agent thông thường như <code>instructions</code>, <code>prompt</code>, <code>tools</code>, <code>handoffs</code>, <code>mcp_servers</code>, <code>model_settings</code>, <code>output_type</code>, quy tắc kiểm tra và móc, đồng thời vẫn chạy qua các API <code>Runner</code> thông thường. Những thay đổi là ranh giới thực hiện:</p>
+<ul>
+<li><code>SandboxAgent</code> tự xác định agent: cấu hình agent thông thường cộng với các giá trị mặc định dành riêng cho sandbox như <code>default_manifest</code>, <code>base_instructions</code>, <code>run_as</code> và các khả năng như công cụ hệ thống tệp, quyền truy cập shell, kỹ năng, bộ nhớ hoặc nén.</li>
+<li><code>Manifest</code> khai báo nội dung và bố cục bắt đầu mong muốn cho không gian làm việc sandbox mới, bao gồm các tệp, kho lưu trữ, giá treo và môi trường.</li>
+<li>Phiên sandbox là môi trường thực thi trực tiếp nơi các lệnh chạy và tệp thay đổi. Sự cô lập được cung cấp bởi một phiên phụ thuộc vào phần phụ trợ và cấu hình của nó.</li>
+<li><a class="autorefs autorefs-internal" href="../../ref/run_config/#agents.run_config.SandboxRunConfig"><code>SandboxRunConfig</code></a> quyết định cách quá trình chạy có được phiên sandbox đó, chẳng hạn như bằng cách chèn trực tiếp một phiên, kết nối lại từ trạng thái phiên sandbox được tuần tự hóa hoặc tạo phiên sandbox mới thông qua ứng dụng khách sandbox.</li>
+<li>Trạng thái sandbox đã lưu và ảnh chụp nhanh cho phép các lần chạy sau kết nối lại với công việc trước đó hoặc tạo phiên sandbox mới từ nội dung đã lưu.</li>
+</ul>
+<p><code>Manifest</code> là hợp đồng không gian làm việc phiên mới, không phải là nguồn thông tin đầy đủ cho mọi sandbox trực tiếp. Thay vào đó, không gian làm việc hiệu quả cho một lần chạy có thể đến từ phiên sandbox được sử dụng lại, trạng thái phiên sandbox được tuần tự hóa hoặc ảnh chụp nhanh được chọn trong thời gian chạy.</p>
+<p>Xuyên suốt trang này, "phiên sandbox" có nghĩa là môi trường thực thi trực tiếp được quản lý bởi ứng dụng khách sandbox. Nó khác với giao diện đàm thoại <a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session/#agents.memory.session.Session"><code>Session</code></a> của SDK được mô tả trong <a href="../../sessions/">Phiên hội thoại</a>.</p>
+<p>Thời gian chạy bên ngoài vẫn sở hữu các phê duyệt, theo dõi, chuyển giao và theo dõi trạng thái cần thiết để tiếp tục chạy. Phiên sandbox quản lý các lệnh và thay đổi tệp thông qua phần phụ trợ của nó. Phần phụ trợ xác định biện pháp kiểm soát cách ly nào được áp dụng; một phiên bản thân nó không đảm bảo sự giam giữ ở cấp độ hệ điều hành.</p>
+<h3 id="how-the-pieces-fit-together">Làm thế nào các mảnh ghép lại với nhau</h3>
+<p>Quá trình chạy sandbox kết hợp định nghĩa agent với cấu hình sandbox cho mỗi lần chạy. Runner chuẩn bị agent, liên kết nó với phiên sandbox trực tiếp và có thể lưu trạng thái cho các lần chạy sau.</p>
+<pre><code>flowchart LR
+    agent["SandboxAgent&lt;br/&gt;&lt;small&gt;full Agent + sandbox defaults&lt;/small&gt;"]
+    config["SandboxRunConfig&lt;br/&gt;&lt;small&gt;client / session / resume inputs&lt;/small&gt;"]
+    runner["Runner&lt;br/&gt;&lt;small&gt;prepare instructions&lt;br/&gt;bind capability tools&lt;/small&gt;"]
+    sandbox["sandbox session&lt;br/&gt;&lt;small&gt;workspace where commands run&lt;br/&gt;and files change&lt;/small&gt;"]
+    saved["saved state / snapshot&lt;br/&gt;&lt;small&gt;for resume or fresh-start later&lt;/small&gt;"]
+
+    agent --&gt; runner
+    config --&gt; runner
+    runner --&gt; sandbox
+    sandbox --&gt; saved</code></pre><p>Giá trị mặc định dành riêng cho sandbox luôn ở mức <code>SandboxAgent</code>. Các lựa chọn phiên sandbox mỗi lần chạy vẫn ở mức <code>SandboxRunConfig</code>.</p>
+<p>Hãy suy nghĩ về vòng đời theo ba giai đoạn:</p>
+<ol>
+<li>Xác định agent và hợp đồng không gian làm việc mới với <code>SandboxAgent</code>, <code>Manifest</code> và các khả năng.</li>
+<li>Thực hiện lần chạy bằng cách cho <code>Runner</code> a <code>SandboxRunConfig</code> chèn, tiếp tục hoặc tạo phiên sandbox.</li>
+<li>Tiếp tục sau từ <code>RunState</code> do runner quản lý, sandbox rõ ràng <code>session_state</code> hoặc ảnh chụp nhanh không gian làm việc đã lưu.</li>
+</ol>
+<p>Nếu quyền truy cập shell chỉ là một công cụ mà bạn thỉnh thoảng sử dụng, hãy bắt đầu với shell được lưu trữ trong <a href="../../tools/">hướng dẫn công cụ</a>. Tiếp cận các agent sandbox khi cách ly không gian làm việc, lựa chọn máy khách sandbox hoặc hành vi tiếp tục phiên sandbox là một phần của thiết kế.</p>
+<h2 id="when-to-use-them">Khi nào nên sử dụng chúng</h2>
+<p>Agent sandbox rất phù hợp với quy trình làm việc tập trung vào không gian làm việc, ví dụ:</p>
+<ul>
+<li>mã hóa và gỡ lỗi, ví dụ như sắp xếp các bản sửa lỗi tự động cho các báo cáo sự cố trong kho lưu trữ GitHub và chạy các thử nghiệm được nhắm mục tiêu</li>
+<li>xử lý và chỉnh sửa tài liệu, ví dụ như trích xuất thông tin từ tài liệu tài chính của người dùng và tạo dự thảo biểu mẫu thuế hoàn chỉnh</li>
+<li>xem xét hoặc phân tích dựa trên tệp, ví dụ như kiểm tra các gói tích hợp, báo cáo được tạo hoặc gói tạo tác trước khi trả lời</li>
+<li>mô hình nhiều agent với không gian làm việc riêng biệt, ví dụ như cung cấp cho mỗi người đánh giá hoặc agent phụ mã hóa không gian làm việc riêng</li>
+<li>các tác vụ không gian làm việc gồm nhiều bước, ví dụ như sửa lỗi trong một lần chạy và thêm kiểm tra hồi quy sau đó hoặc tiếp tục từ trạng thái phiên chụp nhanh hoặc sandbox</li>
+</ul>
+<p>Nếu bạn không cần quyền truy cập vào các tệp hoặc hệ thống tệp có trạng thái, có thể thay đổi, hãy tiếp tục sử dụng <code>Agent</code>. Nếu quyền truy cập shell chỉ là một khả năng không thường xuyên, hãy thêm shell được lưu trữ; nếu bản thân ranh giới không gian làm việc là một phần của đối tượng địa lý, hãy sử dụng agent sandbox.</p>
+<h2 id="choose-a-sandbox-client">Chọn ứng dụng khách sandbox</h2>
+<p>Sử dụng <code>UnixLocalSandboxClient</code> để phát triển cục bộ đáng tin cậy trên macOS hoặc Linux hoặc trong môi trường bị cô lập bên ngoài. Trên Linux, phần phụ trợ này chạy các lệnh dưới dạng tiến trình máy chủ mà không cần thêm giới hạn ở cấp độ hệ điều hành. Trên macOS, nó áp dụng các hạn chế về hệ thống tệp thông qua <code>sandbox-exec</code> nhưng không cung cấp cách ly mạng.</p>
+<p>Theo mặc định, các phiên Unix-local mới nhận được các không gian làm việc tạm thời riêng biệt. Nếu bạn định cấu hình các phiên có cùng tùy chỉnh <code>Manifest.root</code> thì các phiên đó sẽ chia sẻ không gian làm việc. Các phiên riêng biệt không đảm bảo sự cách ly ở cấp độ hệ điều hành.</p>
+<p>Đối với các lệnh không đáng tin cậy, bao gồm các lệnh bị ảnh hưởng bởi đầu vào không đáng tin cậy, hãy chọn nhà cung cấp dịch vụ lưu trữ hoặc <code>DockerSandboxClient</code> được cấu hình thích hợp hoặc cung cấp cách ly bên ngoài. Trên Windows, hãy sử dụng Docker hoặc nhà cung cấp dịch vụ lưu trữ. Xem <a href="../clients/#decision-guide">Giới hạn thực thi cục bộ Unix</a> trước khi chọn chương trình phụ trợ cục bộ.</p>
+<p>Trong hầu hết các trường hợp, định nghĩa <code>SandboxAgent</code> vẫn giữ nguyên trong khi ứng dụng khách sandbox và các tùy chọn của nó thay đổi trong <a class="autorefs autorefs-internal" href="../../ref/run_config/#agents.run_config.SandboxRunConfig"><code>SandboxRunConfig</code></a>. Xem <a href="../clients/">Client cho sandbox</a> để biết các tùy chọn cục bộ, Docker, được lưu trữ và gắn kết từ xa.</p>
+<h2 id="core-pieces">Miếng lõi</h2>
+<div class="sandbox-nowrap-first-column-table">
+<table>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>Các phần SDK chính</th>
+<th>Nó trả lời cái gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>định nghĩa agent</td>
+<td><code>SandboxAgent</code>, <code>Manifest</code>, khả năng</td>
+<td>Agent nào sẽ điều hành và nên bắt đầu từ hợp đồng không gian làm việc phiên mới nào?</td>
+</tr>
+<tr>
+<td>Thực thi sandbox</td>
+<td><code>SandboxRunConfig</code>, ứng dụng khách sandbox và phiên sandbox trực tiếp</td>
+<td>Làm cách nào để lần chạy này có được phiên sandbox trực tiếp và công việc được thực hiện ở đâu?</td>
+</tr>
+<tr>
+<td>Trạng thái sandbox đã lưu</td>
+<td><code>RunState</code> tải trọng sandbox, <code>session_state</code> và ảnh chụp nhanh</td>
+<td>Quy trình làm việc này kết nối lại với sandbox trước đó như thế nào hoặc tạo phiên sandbox mới từ nội dung đã lưu?</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Các phần SDK chính ánh xạ lên các lớp đó như thế này:</p>
+<div class="sandbox-nowrap-first-column-table">
+<table>
+<thead>
+<tr>
+<th>mảnh</th>
+<th>Những gì nó sở hữu</th>
+<th>Đặt câu hỏi này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="autorefs autorefs-internal" href="../../ref/sandbox/sandbox_agent/#agents.sandbox.sandbox_agent.SandboxAgent"><code>SandboxAgent</code></a></td>
+<td>Định nghĩa agent</td>
+<td>Agent này nên làm gì và những mặc định nào sẽ đi kèm với nó?</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" href="../../ref/sandbox/manifest/#agents.sandbox.manifest.Manifest"><code>Manifest</code></a></td>
+<td>Các tệp và thư mục không gian làm việc của phiên làm việc mới</td>
+<td>Những tập tin và thư mục nào sẽ có trên hệ thống tập tin khi quá trình chạy bắt đầu?</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" href="../../ref/sandbox/capabilities/capability/#agents.sandbox.capabilities.capability.Capability"><code>Capability</code></a></td>
+<td>Hành vi gốc của sandbox</td>
+<td>Những công cụ, đoạn lệnh hoặc hành vi thời gian chạy nào sẽ được đính kèm với agent này?</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" href="../../ref/run_config/#agents.run_config.SandboxRunConfig"><code>SandboxRunConfig</code></a></td>
+<td>Máy khách sandbox mỗi lần chạy và nguồn phiên sandbox</td>
+<td>Quá trình này nên chèn, tiếp tục hay tạo phiên sandbox?</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" href="../../ref/run_state/#agents.run_state.RunState"><code>RunState</code></a></td>
+<td>Trạng thái sandbox đã lưu do runner quản lý</td>
+<td>Tôi có đang tiếp tục lại quy trình làm việc do runner quản lý trước đó và tự động chuyển trạng thái sandbox của nó không?</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" href="../../ref/run_config/#agents.run_config.SandboxRunConfig.session_state"><code>SandboxRunConfig.session_state</code></a></td>
+<td>Trạng thái phiên sandbox tuần tự rõ ràng</td>
+<td>Tôi có muốn tiếp tục từ trạng thái sandbox mà tôi đã xuất bản bên ngoài <code>RunState</code> không?</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" href="../../ref/run_config/#agents.run_config.SandboxRunConfig.snapshot"><code>SandboxRunConfig.snapshot</code></a></td>
+<td>Nội dung không gian làm việc đã lưu cho các phiên sandbox mới</td>
+<td>Phiên sandbox mới có nên bắt đầu từ các tệp và tạo phẩm đã lưu không?</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Trình tự thiết kế thực tế là:</p>
+<ol>
+<li>Xác định hợp đồng không gian làm việc của phiên mới với <code>Manifest</code>.</li>
+<li>Xác định agent bằng <code>SandboxAgent</code>.</li>
+<li>Thêm khả năng tích hợp hoặc tùy chỉnh.</li>
+<li>Quyết định cách mỗi lần chạy sẽ nhận được phiên sandbox trong <code>RunConfig(sandbox=SandboxRunConfig(...))</code>.</li>
+</ol>
+<h2 id="how-a-sandbox-run-is-prepared">Quá trình chạy sandbox được chuẩn bị như thế nào</h2>
+<p>Vào thời gian chạy, runner biến định nghĩa đó thành một cuộc chạy được hỗ trợ bởi sandbox cụ thể:</p>
+<ol>
+<li>Nó giải quyết phiên sandbox từ <code>SandboxRunConfig</code>. Nếu bạn vượt qua <code>session=...</code>, nó sẽ sử dụng lại phiên sandbox trực tiếp đó. Nếu không, nó sử dụng <code>client=...</code> để tạo hoặc tiếp tục một.</li>
+<li>Nó xác định đầu vào không gian làm việc hiệu quả cho quá trình chạy. Nếu quá trình chạy chèn hoặc tiếp tục phiên sandbox, thì trạng thái sandbox hiện có đó sẽ thắng. Nếu không, trình chạy bắt đầu từ ghi đè tệp kê khai một lần hoặc <code>agent.default_manifest</code>. Đây là lý do tại sao chỉ riêng <code>Manifest</code> không xác định được không gian làm việc trực tiếp cuối cùng cho mỗi lần chạy.</li>
+<li>Nó cho phép các khả năng xử lý bảng kê khai kết quả. Đây là cách các khả năng có thể thêm tệp, giá treo hoặc hành vi khác trong phạm vi không gian làm việc trước khi agent cuối cùng được chuẩn bị.</li>
+<li>Nó xây dựng các hướng dẫn cuối cùng theo thứ tự cố định: lời nhắc sandbox mặc định của SDK hoặc <code>base_instructions</code> nếu bạn ghi đè rõ ràng, thì <code>instructions</code>, sau đó là các đoạn lệnh khả năng, sau đó là bất kỳ văn bản chính sách gắn kết từ xa nào, sau đó là cây hệ thống tệp được hiển thị.</li>
+<li>Nó liên kết các công cụ khả năng với phiên sandbox trực tiếp và chạy agent đã chuẩn bị thông qua các API <code>Runner</code> thông thường.</li>
+</ol>
+<p>Sandboxing không thay đổi ý nghĩa của một lượt. Một lượt vẫn là một bước mô hình, không phải là một lệnh shell hay hành động sandbox đơn lẻ. Không có ánh xạ 1:1 cố định giữa các thao tác và lượt bên sandbox: một số công việc có thể nằm bên trong lớp thực thi sandbox, trong khi các hành động khác trả về thông tin yêu cầu một bước mô hình khác, chẳng hạn như kết quả công cụ, phê duyệt hoặc một loại trạng thái khác. Theo quy tắc thực tế, một lượt khác chỉ được sử dụng khi thời gian chạy agent cần một phản hồi mô hình khác sau khi công việc sandbox diễn ra.</p>
+<p>Các bước chuẩn bị đó là lý do tại sao <code>default_manifest</code>, <code>instructions</code>, <code>base_instructions</code>, <code>capabilities</code> và <code>run_as</code> là các tùy chọn chính dành riêng cho sandbox cần cân nhắc khi thiết kế <code>SandboxAgent</code>.</p>
+<h2 id="sandboxagent-options"><code>SandboxAgent</code> tùy chọn</h2>
+<p>Đây là các tùy chọn dành riêng cho sandbox nằm trên các trường <code>Agent</code> thông thường:</p>
+<div class="sandbox-nowrap-first-column-table">
+<table>
+<thead>
+<tr>
+<th>Tùy chọn</th>
+<th>sử dụng tốt nhất</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default_manifest</code></td>
+<td>Không gian làm việc mặc định cho các phiên sandbox mới do runner tạo.</td>
+</tr>
+<tr>
+<td><code>instructions</code></td>
+<td>Tiêu chí bổ sung về vai trò, quy trình làm việc và thành công được thêm vào sau lời nhắc sandbox SDK.</td>
+</tr>
+<tr>
+<td><code>base_instructions</code></td>
+<td>Cửa thoát hiểm nâng cao thay thế lời nhắc sandbox SDK.</td>
+</tr>
+<tr>
+<td><code>capabilities</code></td>
+<td>Các công cụ và hành vi gốc của sandbox sẽ đi kèm với agent này.</td>
+</tr>
+<tr>
+<td><code>run_as</code></td>
+<td>Danh tính người dùng đối với các công cụ sandbox đối mặt với mô hình như lệnh shell, đọc tệp và bản vá.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Lựa chọn máy khách sandbox, sử dụng lại phiên sandbox, ghi đè tệp kê khai và lựa chọn ảnh chụp nhanh thuộc về <a class="autorefs autorefs-internal" href="../../ref/run_config/#agents.run_config.SandboxRunConfig"><code>SandboxRunConfig</code></a>, không thuộc về agent.</p>
+<h3 id="default_manifest"><code>default_manifest</code></h3>
+<p><code>default_manifest</code> là <a class="autorefs autorefs-internal" href="../../ref/sandbox/manifest/#agents.sandbox.manifest.Manifest"><code>Manifest</code></a> mặc định được sử dụng khi runner tạo phiên sandbox mới cho agent này. Sử dụng nó cho các tập tin, kho lưu trữ, tài liệu trợ giúp, thư mục đầu ra và các mount mà agent thường nên bắt đầu.</p>
+<p>Đây chỉ là mặc định. Một lần chạy có thể ghi đè nó bằng <code>SandboxRunConfig(manifest=...)</code> và phiên sandbox được sử dụng lại hoặc tiếp tục sẽ giữ nguyên trạng thái không gian làm việc hiện có của nó.</p>
+<h3 id="instructions-and-base_instructions"><code>instructions</code> và <code>base_instructions</code></h3>
+<p>Sử dụng <code>instructions</code> cho các quy tắc ngắn sẽ tồn tại trong các lời nhắc khác nhau. Trong <code>SandboxAgent</code>, các hướng dẫn này được thêm vào sau lời nhắc cơ sở sandbox của SDK, vì vậy, bạn vẫn giữ nguyên hướng dẫn sandbox tích hợp sẵn và thêm vai trò, quy trình làm việc cũng như tiêu chí thành công của riêng mình.</p>
+<p>Chỉ sử dụng <code>base_instructions</code> khi bạn muốn thay thế lời nhắc cơ sở sandbox SDK. Hầu hết các agent không nên thiết lập nó.</p>
+<div class="sandbox-nowrap-first-column-table">
+<table>
+<thead>
+<tr>
+<th>Đặt nó vào...</th>
+<th>Sử dụng nó cho</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>instructions</code></td>
+<td>Vai trò ổn định, quy tắc quy trình làm việc và tiêu chí thành công cho agent.</td>
+<td>"Kiểm tra tài liệu cài đặt, sau đó chuyển giao.", "Viết tệp cuối cùng vào <code>output/</code>."</td>
+</tr>
+<tr>
+<td><code>base_instructions</code></td>
+<td>Sự thay thế hoàn toàn cho lời nhắc cơ sở sandbox SDK.</td>
+<td>Lời nhắc về trình bao bọc sandbox cấp thấp tùy chỉnh.</td>
+</tr>
+<tr>
+<td>lời nhắc của người dùng</td>
+<td>Yêu cầu một lần cho lần chạy này.</td>
+<td>"Tóm tắt không gian làm việc này."</td>
+</tr>
+<tr>
+<td>tệp không gian làm việc trong tệp kê khai</td>
+<td>Thông số nhiệm vụ dài hơn, hướng dẫn cục bộ hoặc tài liệu tham chiếu giới hạn.</td>
+<td><code>repo/task.md</code>, gói tài liệu, gói mẫu.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Những cách sử dụng tốt cho <code>instructions</code> bao gồm:</p>
+<ul>
+<li><a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/unix_local_pty.py">examples/sandbox/unix_local_pty.py</a> giữ agent trong một quy trình tương tác khi trạng thái PTY quan trọng.</li>
+<li><a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/handoffs.py">examples/sandbox/handoffs.py</a> cấm người đánh giá sandbox trả lời trực tiếp cho người dùng sau khi kiểm tra.</li>
+<li><a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/tax_prep.py">examples/sandbox/tax_prep.py</a> yêu cầu các tệp đã điền cuối cùng mới thực sự được đưa vào <code>output/</code>.</li>
+<li><a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/docs/coding_task.py">examples/sandbox/docs/coding_task.py</a> ghim lệnh xác minh chính xác và làm rõ rằng các đường dẫn bản vá có liên quan đến không gian làm việc gốc khi <code>SandboxRunConfig.cwd</code> không được đặt.</li>
+</ul>
+<p>Tránh sao chép tác vụ một lần của người dùng vào <code>instructions</code>, nhúng tài liệu tham chiếu dài có trong tệp kê khai, trình bày lại tài liệu công cụ có khả năng tích hợp sẵn đã được đưa vào hoặc trộn lẫn vào các ghi chú cài đặt cục bộ mà mô hình không cần trong thời gian chạy.</p>
+<p>Nếu bạn bỏ qua <code>instructions</code>, SDK vẫn bao gồm lời nhắc sandbox mặc định. Điều đó là đủ đối với các trình bao bọc cấp thấp, nhưng hầu hết các agent hướng tới người dùng vẫn phải cung cấp <code>instructions</code> rõ ràng.</p>
+<h3 id="capabilities"><code>capabilities</code></h3>
+<p>Các khả năng gắn hành vi gốc của sandbox vào <code>SandboxAgent</code>. Họ có thể định hình không gian làm việc trước khi bắt đầu chạy, nối thêm các hướng dẫn dành riêng cho sandbox, hiển thị các công cụ liên kết với phiên sandbox trực tiếp và điều chỉnh hành vi mô hình hoặc xử lý đầu vào cho agent đó.</p>
+<p>Các khả năng tích hợp bao gồm:</p>
+<div class="sandbox-nowrap-first-column-table">
+<table>
+<thead>
+<tr>
+<th>Khả năng</th>
+<th>Thêm nó khi</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Shell</code></td>
+<td>Agent cần quyền truy cập shell.</td>
+<td>Thêm <code>exec_command</code>, cộng với <code>write_stdin</code> khi ứng dụng khách sandbox hỗ trợ tương tác PTY.</td>
+</tr>
+<tr>
+<td><code>Filesystem</code></td>
+<td>Agent cần chỉnh sửa tệp hoặc kiểm tra hình ảnh cục bộ.</td>
+<td>Thêm <code>apply_patch</code> và <code>view_image</code>; đường dẫn tương đối sử dụng gốc của không gian làm việc theo mặc định và <code>SandboxRunConfig.cwd</code> khi được định cấu hình.</td>
+</tr>
+<tr>
+<td><code>Skills</code></td>
+<td>Bạn muốn khám phá kỹ năng và hiện thực hóa trong sandbox.</td>
+<td>Thích điều này hơn là gắn thủ công <code>.agents</code> hoặc <code>.agents/skills</code>; <code>Skills</code> lập chỉ mục và hiện thực hóa các kỹ năng vào sandbox cho bạn.</td>
+</tr>
+<tr>
+<td><code>Memory</code></td>
+<td>Các lần chạy tiếp theo sẽ đọc hoặc tạo các tạo phẩm bộ nhớ.</td>
+<td>Yêu cầu <code>Shell</code>; cập nhật các tạo phẩm bộ nhớ trong khi chạy cũng yêu cầu <code>Filesystem</code>.</td>
+</tr>
+<tr>
+<td><code>Compaction</code></td>
+<td>Các luồng chạy dài cần cắt bớt bối cảnh sau khi nén các mục.</td>
+<td>Điều chỉnh việc lấy mẫu mô hình và xử lý đầu vào.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Theo mặc định, <code>SandboxAgent.capabilities</code> sử dụng <code>Capabilities.default()</code>, bao gồm <code>Filesystem()</code>, <code>Shell()</code> và <code>Compaction()</code>. Nếu bạn vượt qua <code>capabilities=[...]</code>, danh sách đó sẽ thay thế mặc định, vì vậy hãy bao gồm mọi khả năng mặc định mà bạn vẫn muốn.</p>
+<p>Công cụ <code>view_image</code> xác định các hình ảnh raster PNG, JPEG, GIF, WebP, BMP và TIFF từ nội dung tệp của chúng chứ không phải từ phần mở rộng tên tệp. Tên tệp có phần mở rộng hình ảnh raster bị từ chối khi nội dung của nó không được hỗ trợ, trong khi nội dung raster được hỗ trợ có thể được tải ngay cả khi tên tệp không có phần mở rộng hình ảnh. Đối với các tệp <code>.svg</code> và <code>.svgz</code>, công cụ này vẫn duy trì khả năng tương thích dựa trên tên tệp ngoài việc nhận dạng đánh dấu SVG từ nội dung tệp.</p>
+<p>Đối với các kỹ năng, hãy chọn nguồn dựa trên cách bạn muốn chúng được hiện thực hóa:</p>
+<ul>
+<li><code>Skills(lazy_from=LocalDirLazySkillSource(...))</code> là một mặc định phù hợp cho các thư mục kỹ năng cục bộ lớn hơn vì mô hình có thể khám phá chỉ mục trước và chỉ tải những gì nó cần.</li>
+<li><code>LocalDirLazySkillSource(source=LocalDir(src=...))</code> đọc từ hệ thống tệp nơi quy trình SDK đang chạy. Vượt qua thư mục kỹ năng phía máy chủ ban đầu, không phải đường dẫn chỉ tồn tại bên trong hình ảnh sandbox hoặc không gian làm việc.</li>
+<li><code>Skills(from_=LocalDir(src=...))</code> sẽ tốt hơn cho một gói cục bộ nhỏ mà bạn muốn dàn dựng trước.</li>
+<li><code>Skills(from_=GitRepo(repo=..., ref=...))</code> là phù hợp khi bản thân các kỹ năng phải đến từ kho lưu trữ.</li>
+</ul>
+<p><code>LocalDir.src</code> là đường dẫn nguồn trên máy chủ SDK. <code>skills_path</code> là đường dẫn đích tương đối bên trong không gian làm việc sandbox nơi các kỹ năng được sắp xếp khi <code>load_skill</code> được gọi.</p>
+<p>Nếu các kỹ năng của bạn đã tồn tại trên đĩa dưới nội dung nào đó như <code>.agents/skills/&lt;name&gt;/SKILL.md</code>, hãy trỏ <code>LocalDir(...)</code> vào gốc nguồn đó và vẫn sử dụng <code>Skills(...)</code> để hiển thị chúng. Giữ mặc định <code>skills_path=".agents"</code> trừ khi bạn có hợp đồng không gian làm việc hiện tại phụ thuộc vào bố cục trong sandbox khác.</p>
+<p>Thích các khả năng tích hợp khi chúng phù hợp. Chỉ viết khả năng tùy chỉnh khi bạn cần một công cụ hoặc bề mặt hướng dẫn dành riêng cho sandbox mà phần mềm tích hợp không đáp ứng được.</p>
+<h2 id="concepts_1">Khái niệm</h2>
+<h3 id="manifest">Bản kê khai</h3>
+<p><a class="autorefs autorefs-internal" href="../../ref/sandbox/manifest/#agents.sandbox.manifest.Manifest"><code>Manifest</code></a> mô tả không gian làm việc cho phiên sandbox mới. Nó có thể đặt không gian làm việc <code>root</code>, khai báo tệp và thư mục, sao chép trong tệp cục bộ, sao chép kho lưu trữ Git, đính kèm các bộ lưu trữ từ xa, đặt biến môi trường, xác định người dùng hoặc nhóm và cấp quyền truy cập vào các đường dẫn tuyệt đối cụ thể bên ngoài không gian làm việc.</p>
+<p>Đường dẫn mục nhập tệp kê khai tương đối với không gian làm việc. Chúng không thể là đường dẫn tuyệt đối hoặc thoát khỏi không gian làm việc bằng <code>..</code>, điều này giúp hợp đồng không gian làm việc có thể di động trên các máy khách cục bộ, Docker và được lưu trữ.</p>
+<p>Sử dụng các mục kê khai cho tài liệu mà nhân viên cần trước khi bắt đầu công việc:</p>
+<div class="sandbox-nowrap-first-column-table">
+<table>
+<thead>
+<tr>
+<th>Mục nhập kê khai</th>
+<th>Sử dụng nó cho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>File</code>, <code>Dir</code></td>
+<td>Đầu vào tổng hợp nhỏ, tệp trợ giúp hoặc thư mục đầu ra.</td>
+</tr>
+<tr>
+<td><code>LocalFile</code>, <code>LocalDir</code></td>
+<td>Các tập tin hoặc thư mục lưu trữ cần được cụ thể hóa vào sandbox.</td>
+</tr>
+<tr>
+<td><code>GitRepo</code></td>
+<td>Một kho lưu trữ cần được tìm nạp vào không gian làm việc.</td>
+</tr>
+<tr>
+<td>các thú cưỡi như <code>S3Mount</code>, <code>GCSMount</code>, <code>R2Mount</code>, <code>AzureBlobMount</code>, <code>BoxMount</code>, <code>S3FilesMount</code></td>
+<td>Bộ nhớ ngoài sẽ xuất hiện bên trong sandbox.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>GitRepo</code> yêu cầu tệp thực thi <code>git</code> trên <code>PATH</code> bên trong sandbox nơi kho lưu trữ được hiện thực hóa. Đối với <code>UnixLocalSandboxClient</code>, hãy cài đặt Git trên máy cục bộ. Đối với Docker hoặc máy khách sandbox được lưu trữ, hãy đưa Git vào hình ảnh hoặc môi trường sandbox trước khi áp dụng tệp kê khai. Cài đặt SDK Python không cài đặt Git.</p>
+<p><code>Dir</code> tạo một thư mục bên trong không gian làm việc sandbox từ các phần tử con tổng hợp hoặc làm vị trí đầu ra; nó không đọc từ hệ thống tập tin máy chủ. Sử dụng <code>LocalDir</code> khi cần sao chép thư mục máy chủ hiện có vào không gian làm việc của sandbox.</p>
+<p><code>LocalFile.src</code> và <code>LocalDir.src</code> được giải quyết theo thư mục làm việc của quy trình SDK theo mặc định. Nguồn phải nằm trong thư mục cơ sở đó trừ khi nó được bao phủ bởi <code>extra_path_grants</code>. Điều này giữ cho việc cụ thể hóa nguồn cục bộ bên trong cùng ranh giới tin cậy đường dẫn máy chủ như phần còn lại của bảng kê khai sandbox.</p>
+<p>Các mục gắn kết mô tả dung lượng lưu trữ cần hiển thị; chiến lược gắn kết mô tả cách phần phụ trợ sandbox gắn bộ lưu trữ đó. Xem <a href="../clients/#mounts-and-remote-storage">Client cho sandbox</a> để biết các tùy chọn gắn kết và hỗ trợ của nhà cung cấp.</p>
+<p>Thiết kế bảng kê khai tốt thường có nghĩa là giữ cho hợp đồng không gian làm việc ở mức hẹp, đặt các công thức tác vụ dài vào các tệp không gian làm việc như <code>repo/task.md</code> và sử dụng đường dẫn không gian làm việc tương đối trong hướng dẫn, ví dụ: <code>repo/task.md</code> hoặc <code>output/report.md</code>. Nếu agent chỉnh sửa tệp bằng công cụ <code>apply_patch</code> của khả năng <code>Filesystem</code>, hãy nhớ rằng đường dẫn bản vá sử dụng gốc không gian làm việc của sandbox theo mặc định hoặc <code>SandboxRunConfig.cwd</code> khi được định cấu hình; họ không sử dụng vỏ <code>workdir</code>.</p>
+<p>Chỉ sử dụng <code>extra_path_grants</code> khi agent cần một đường dẫn tuyệt đối cụ thể bên ngoài không gian làm việc hoặc tệp kê khai cần sao chép một nguồn cục bộ đáng tin cậy bên ngoài thư mục làm việc của quy trình SDK. Các ví dụ bao gồm <code>/tmp</code> cho đầu ra công cụ tạm thời, <code>/opt/toolchain</code> cho thời gian chạy chỉ đọc hoặc thư mục kỹ năng được tạo sẽ được cụ thể hóa vào sandbox. Khoản trợ cấp áp dụng cho API tệp SDK và cụ thể hóa nguồn cục bộ. Nó cũng áp dụng cho việc thực thi shell khi phần phụ trợ có thể thực thi chính sách hệ thống tệp:</p>
+<div class="language-python highlight"><pre><code>from agents.sandbox import Manifest, SandboxPathGrant
+
+manifest = Manifest(
+    extra_path_grants=(
+        SandboxPathGrant(path="/tmp"),
+        SandboxPathGrant(path="/opt/toolchain", read_only=True),
+    ),
+)
+</code></pre></div>
+<p>Đặt <code>host_path</code> khi Docker nên liên kết gắn kết một đường dẫn máy chủ tuyệt đối khác ở POSIX <code>path</code> tuyệt đối bên trong vùng chứa. <code>UnixLocalSandboxClient</code> chỉ hỗ trợ các cấp phép chỉ có đường dẫn, trong đó cả hai đường dẫn đều giống nhau và từ chối <code>host_path</code>. Sử dụng <code>read_only=True</code> cho dữ liệu máy chủ mà sandbox không được sửa đổi hoặc sử dụng <code>LocalFile</code> hoặc <code>LocalDir</code> khi chỉ cần một bản sao.</p>
+<p>Cấp phép đường dẫn cục bộ Unix kiểm soát nguồn máy chủ nào có thể được sao chép vào không gian làm việc và đường dẫn nào mà API tệp SDK có thể truy cập. <code>read_only=True</code> ngăn API tệp SDK ghi vào đường dẫn đã cấp. Trên Linux, các cài đặt này không hạn chế các lệnh shell tùy ý: một lệnh có thể truy cập vào các đường dẫn máy chủ được quyền của quy trình cho phép và bất kỳ sự cách ly bên ngoài nào, ngay cả khi những đường dẫn đó không được cấp phép. Cấu hình hệ thống tệp macOS và các giá trị liên kết Docker áp dụng các hạn chế cấp phép tương ứng cho các lệnh.</p>
+<p>Coi các bảng kê khai chứa <code>extra_path_grants</code> là cấu hình đáng tin cậy. Không tải các khoản trợ cấp từ đầu ra của mô hình hoặc các tải trọng không đáng tin cậy khác trừ khi ứng dụng của bạn đã phê duyệt các đường dẫn máy chủ đó.</p>
+<p>Ảnh chụp nhanh và <code>persist_workspace()</code> vẫn chỉ bao gồm thư mục gốc của không gian làm việc. Các đường dẫn được cấp thêm là quyền truy cập trong thời gian chạy chứ không phải trạng thái không gian làm việc lâu dài.</p>
+<h3 id="permissions">Quyền</h3>
+<p><code>Permissions</code> kiểm soát các quyền của hệ thống tệp đối với các mục nhập trong bảng kê khai. Đó là về các tệp mà sandbox hiện thực hóa, không phải về quyền đối với mô hình, chính sách phê duyệt hoặc thông tin xác thực API.</p>
+<p>Theo mặc định, các mục nhập của bảng kê khai là chủ sở hữu có thể đọc/ghi/thực thi được và có thể đọc/thực thi được theo nhóm và những người khác. Ghi đè điều này khi các tệp được dàn dựng phải ở chế độ riêng tư, chỉ đọc hoặc có thể thực thi được:</p>
+<div class="language-python highlight"><pre><code>from agents.sandbox import FileMode, Permissions
+from agents.sandbox.entries import File
+
+private_notes = File(
+    content=b"internal notes",
+    permissions=Permissions(
+        owner=FileMode.READ | FileMode.WRITE,
+        group=FileMode.NONE,
+        other=FileMode.NONE,
+    ),
+)
+</code></pre></div>
+<p><code>Permissions</code> lưu trữ chủ sở hữu, nhóm và các bit khác riêng biệt, cộng với việc mục nhập có phải là một thư mục hay không. Bạn có thể xây dựng nó trực tiếp, phân tích cú pháp từ chuỗi chế độ bằng <code>Permissions.from_str(...)</code> hoặc lấy nó từ chế độ hệ điều hành với <code>Permissions.from_mode(...)</code>.</p>
+<p>Người dùng là danh tính sandbox có thể thực hiện công việc. Thêm <code>User</code> vào tệp kê khai khi bạn muốn danh tính đó tồn tại trong sandbox, sau đó đặt <code>SandboxAgent.run_as</code> khi các công cụ sandbox đối mặt với mô hình như lệnh shell, đọc tệp và bản vá sẽ chạy với tư cách người dùng đó. Nếu <code>run_as</code> trỏ vào một người dùng chưa có trong bảng kê khai, runner sẽ thêm người dùng đó vào bảng kê khai hiệu quả cho bạn.</p>
+<div class="language-python highlight"><pre><code>from agents import Runner
+from agents.run import RunConfig
+from agents.sandbox import FileMode, Manifest, Permissions, SandboxAgent, SandboxRunConfig, User
+from agents.sandbox.entries import Dir, LocalDir
+from agents.sandbox.sandboxes.unix_local import UnixLocalSandboxClient
+
+analyst = User(name="analyst")
+
+agent = SandboxAgent(
+    name="Dataroom analyst",
+    instructions="Review the files in `dataroom/` and write findings to `output/`.",
+    default_manifest=Manifest(
+        # Declare the sandbox user so manifest entries can grant access to it.
+        users=[analyst],
+        entries={
+            "dataroom": LocalDir(
+                src="./dataroom",
+                # Let the analyst traverse and read the mounted dataroom, but not edit it.
+                group=analyst,
+                permissions=Permissions(
+                    owner=FileMode.READ | FileMode.EXEC,
+                    group=FileMode.READ | FileMode.EXEC,
+                    other=FileMode.NONE,
+                ),
+            ),
+            "output": Dir(
+                # Give the analyst a writable scratch/output directory for artifacts.
+                group=analyst,
+                permissions=Permissions(
+                    owner=FileMode.ALL,
+                    group=FileMode.ALL,
+                    other=FileMode.NONE,
+                ),
+            ),
+        },
+    ),
+    # Run model-facing sandbox actions as this user, so those permissions apply.
+    run_as=analyst,
+)
+
+result = await Runner.run(
+    agent,
+    "Summarize the contracts and call out renewal dates.",
+    run_config=RunConfig(
+        sandbox=SandboxRunConfig(client=UnixLocalSandboxClient()),
+    ),
+)
+</code></pre></div>
+<p>Nếu bạn cũng cần các quy tắc chia sẻ ở cấp độ tệp, hãy kết hợp người dùng với các nhóm tệp kê khai và mục nhập siêu dữ liệu <code>group</code>. Người dùng <code>run_as</code> kiểm soát người thực hiện các hành động gốc sandbox; <code>Permissions</code> kiểm soát những tệp mà người dùng có thể đọc, ghi hoặc thực thi sau khi sandbox đã hiện thực hóa không gian làm việc.</p>
+<h3 id="snapshotspec">SnapshotSpec</h3>
+<p><code>SnapshotSpec</code> thông báo một phiên sandbox mới trong đó nội dung không gian làm việc đã lưu sẽ được khôi phục và duy trì trở lại. Đây là chính sách chụp nhanh cho không gian làm việc sandbox, trong khi <code>session_state</code> là trạng thái kết nối được tuần tự hóa để tiếp tục một chương trình phụ trợ sandbox cụ thể.</p>
+<p>Sử dụng <code>LocalSnapshotSpec</code> cho ảnh chụp nhanh cục bộ lâu dài và <code>RemoteSnapshotSpec</code> khi ứng dụng của bạn cung cấp ứng dụng khách chụp nhanh từ xa. Ảnh chụp nhanh không hoạt động được sử dụng làm phương án dự phòng khi thiết lập ảnh chụp nhanh cục bộ không khả dụng và người gọi nâng cao có thể sử dụng ảnh chụp nhanh một cách rõ ràng khi họ không muốn duy trì ảnh chụp nhanh không gian làm việc.</p>
+<div class="language-python highlight"><pre><code>from pathlib import Path
+
+from agents.run import RunConfig
+from agents.sandbox import LocalSnapshotSpec, SandboxRunConfig
+from agents.sandbox.sandboxes.unix_local import UnixLocalSandboxClient
+
+run_config = RunConfig(
+    sandbox=SandboxRunConfig(
+        client=UnixLocalSandboxClient(),
+        snapshot=LocalSnapshotSpec(base_path=Path("/tmp/my-sandbox-snapshots")),
+    )
+)
+</code></pre></div>
+<p>Khi runner tạo một phiên sandbox mới, máy khách sandbox sẽ tạo một phiên bản ảnh chụp nhanh cho phiên đó. Khi bắt đầu, nếu ảnh chụp nhanh có thể khôi phục được thì sandbox sẽ khôi phục nội dung không gian làm việc đã lưu trước khi tiếp tục chạy. Khi dọn dẹp, các phiên sandbox do runner sở hữu sẽ lưu trữ không gian làm việc và lưu giữ nó qua ảnh chụp nhanh.</p>
+<p>Nếu bạn bỏ qua <code>snapshot</code>, thời gian chạy sẽ cố gắng sử dụng vị trí ảnh chụp nhanh cục bộ mặc định khi có thể. Nếu không thể thiết lập điều đó, nó sẽ quay lại trạng thái chụp nhanh không hoạt động. Các đường dẫn được gắn kết và tạm thời không được sao chép vào ảnh chụp nhanh dưới dạng nội dung không gian làm việc lâu dài.</p>
+<h3 id="sandbox-lifecycle">Vòng đời sandbox</h3>
+<p>Có hai chế độ vòng đời: <strong>Thuộc sở hữu của SDK</strong> và <strong>thuộc sở hữu của nhà phát triển</strong>.</p>
+<div class="sandbox-lifecycle-diagram">
+<pre><code>sequenceDiagram
+    participant App
+    participant Runner
+    participant Client
+    participant Sandbox
+
+    App-&gt;&gt;Runner: Runner.run(..., SandboxRunConfig(client=...))
+    Runner-&gt;&gt;Client: create or resume sandbox
+    Client--&gt;&gt;Runner: sandbox session
+    Runner-&gt;&gt;Sandbox: start, run tools
+    Runner-&gt;&gt;Sandbox: stop and persist snapshot
+    Runner-&gt;&gt;Client: delete runner-owned resources
+
+    App-&gt;&gt;Client: create(...)
+    Client--&gt;&gt;App: sandbox session
+    App-&gt;&gt;Sandbox: async with sandbox
+    App-&gt;&gt;Runner: Runner.run(..., SandboxRunConfig(session=sandbox))
+    Runner-&gt;&gt;Sandbox: run tools
+    App-&gt;&gt;Sandbox: cleanup on context exit / aclose()</code></pre></div>
+<p>Sử dụng vòng đời do SDK sở hữu khi sandbox chỉ cần tồn tại trong một lần chạy. Vượt qua <code>client</code>, tùy chọn <code>manifest</code> và <code>snapshot</code> và bất kỳ ứng dụng khách nào <code>options</code> bạn cần; trình chạy tạo hoặc tiếp tục sandbox, khởi động nó, chạy agent, duy trì trạng thái không gian làm việc được hỗ trợ nhanh, kết thúc phiên sandbox và cho phép khách hàng dọn dẹp các tài nguyên do trình chạy sở hữu.</p>
+<div class="language-python highlight"><pre><code>result = await Runner.run(
+    agent,
+    "Inspect the workspace and summarize what changed.",
+    run_config=RunConfig(
+        sandbox=SandboxRunConfig(client=UnixLocalSandboxClient()),
+    ),
+)
+</code></pre></div>
+<p>Sử dụng vòng đời do nhà phát triển sở hữu khi bạn muốn háo hức tạo sandbox, sử dụng lại một sandbox trực tiếp trong nhiều lần chạy, kiểm tra tệp sau khi chạy, truyền phát qua sandbox do chính bạn tạo hoặc quyết định chính xác thời điểm diễn ra quá trình dọn dẹp. Việc vượt qua <code>session=...</code> yêu cầu runner sử dụng sandbox trực tiếp đó nhưng không đóng nó lại cho bạn.</p>
+<div class="language-python highlight"><pre><code>sandbox = await client.create(manifest=agent.default_manifest)
+
+async with sandbox:
+    run_config = RunConfig(sandbox=SandboxRunConfig(session=sandbox))
+    await Runner.run(agent, "Analyze the files.", run_config=run_config)
+    await Runner.run(agent, "Write the final report.", run_config=run_config)
+</code></pre></div>
+<p>Trình quản lý bối cảnh có hình dạng thông thường: nó khởi động sandbox khi nhập và chạy vòng đời dọn dẹp phiên khi thoát. Nếu ứng dụng của bạn không thể sử dụng trình quản lý bối cảnh, hãy gọi trực tiếp các phương thức vòng đời:</p>
+<div class="language-python highlight"><pre><code>sandbox = await client.create(
+    manifest=agent.default_manifest,
+    snapshot=LocalSnapshotSpec(base_path=Path("/tmp/my-sandbox-snapshots")),
+)
+try:
+    await sandbox.start()
+    await Runner.run(
+        agent,
+        "Analyze the files.",
+        run_config=RunConfig(sandbox=SandboxRunConfig(session=sandbox)),
+    )
+    # Persist a checkpoint of the live workspace before doing more work.
+    # `aclose()` also calls `stop()`, so this is only needed for an explicit mid-lifecycle save.
+    await sandbox.stop()
+finally:
+    await sandbox.aclose()
+</code></pre></div>
+<p><code>stop()</code> chỉ duy trì nội dung không gian làm việc được hỗ trợ bằng ảnh chụp nhanh; nó không phá bỏ sandbox. <code>aclose()</code> là đường dẫn dọn dẹp phiên đầy đủ: nó chạy các hook trước khi dừng, gọi <code>stop()</code>, tắt tài nguyên sandbox và đóng các phần phụ thuộc trong phạm vi phiên.</p>
+<h2 id="sandboxrunconfig-options"><code>SandboxRunConfig</code> tùy chọn</h2>
+<p><a class="autorefs autorefs-internal" href="../../ref/run_config/#agents.run_config.SandboxRunConfig"><code>SandboxRunConfig</code></a> chứa các tùy chọn mỗi lần chạy để quyết định phiên sandbox đến từ đâu và cách khởi tạo phiên mới.</p>
+<h3 id="sandbox-source">Nguồn sandbox</h3>
+<p>Các tùy chọn này quyết định xem runner nên sử dụng lại, tiếp tục hay tạo phiên sandbox:</p>
+<div class="sandbox-nowrap-first-column-table">
+<table>
+<thead>
+<tr>
+<th>Tùy chọn</th>
+<th>Sử dụng nó khi</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>client</code></td>
+<td>Bạn muốn runner tạo, tiếp tục và dọn dẹp các phiên sandbox cho bạn.</td>
+<td>Bắt buộc trừ khi bạn cung cấp sandbox trực tiếp <code>session</code>.</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>Bạn đã tự mình tạo phiên sandbox trực tiếp.</td>
+<td>Người gọi sở hữu vòng đời; runner sử dụng lại phiên sandbox trực tiếp đó.</td>
+</tr>
+<tr>
+<td><code>session_state</code></td>
+<td>Bạn có trạng thái phiên sandbox được tuần tự hóa nhưng không phải là đối tượng phiên sandbox trực tiếp.</td>
+<td>Yêu cầu <code>client</code>; runner tiếp tục từ trạng thái rõ ràng đó và sở hữu vòng đời của phiên được tiếp tục.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Trong thực tế, runner giải quyết phiên sandbox theo thứ tự sau:</p>
+<ol>
+<li>Nếu bạn chèn <code>run_config.sandbox.session</code>, phiên sandbox trực tiếp đó sẽ được sử dụng lại trực tiếp.</li>
+<li>Ngược lại, nếu quá trình chạy tiếp tục từ <code>RunState</code>, trạng thái phiên sandbox đã lưu trữ sẽ được tiếp tục.</li>
+<li>Ngược lại, nếu bạn vượt qua <code>run_config.sandbox.session_state</code>, trình chạy sẽ tiếp tục từ trạng thái phiên sandbox được tuần tự hóa rõ ràng đó.</li>
+<li>Nếu không, runner sẽ tạo một phiên sandbox mới. Đối với phiên mới đó, nó sử dụng <code>run_config.sandbox.manifest</code> khi được cung cấp hoặc <code>agent.default_manifest</code> nếu không.</li>
+</ol>
+<h3 id="fresh-session-inputs">Đầu vào phiên mới</h3>
+<p>Các tùy chọn này chỉ quan trọng khi runner đang tạo phiên sandbox mới:</p>
+<div class="sandbox-nowrap-first-column-table">
+<table>
+<thead>
+<tr>
+<th>Tùy chọn</th>
+<th>Sử dụng nó khi</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manifest</code></td>
+<td>Bạn muốn ghi đè không gian làm việc phiên mới một lần.</td>
+<td>Trở lại <code>agent.default_manifest</code> khi bị bỏ qua.</td>
+</tr>
+<tr>
+<td><code>snapshot</code></td>
+<td>Phiên sandbox mới phải được tạo từ ảnh chụp nhanh.</td>
+<td>Hữu ích cho các luồng giống như sơ yếu lý lịch hoặc ứng dụng khách chụp nhanh từ xa.</td>
+</tr>
+<tr>
+<td><code>options</code></td>
+<td>Ứng dụng khách sandbox cần có các tùy chọn về thời gian tạo.</td>
+<td>Phổ biến cho hình ảnh Docker, tên ứng dụng Modal, mẫu E2B, thời gian chờ và các cài đặt tương tự dành riêng cho khách hàng.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="model-facing-working-directory">Thư mục làm việc hướng tới mô hình</h3>
+<p>Đặt <code>cwd</code> thành thư mục tương đối với không gian làm việc POSIX khi một số lần chạy sẽ chia sẻ một phiên sandbox nhưng hoạt động trong các thư mục con riêng biệt. Thư mục phải tồn tại và người dùng sandbox đã định cấu hình có thể truy cập được khi runner xác thực <code>cwd</code>. Đối với phiên mới, trình chạy sẽ cụ thể hóa tệp kê khai trước, do đó, tệp kê khai có thể tạo thư mục trước khi xác thực này.</p>
+<div class="language-python highlight"><pre><code>from agents import Runner
+from agents.run import RunConfig
+from agents.sandbox import SandboxRunConfig
+
+result = await Runner.run(
+    agent,
+    "Work only on task A.",
+    run_config=RunConfig(
+        sandbox=SandboxRunConfig(
+            session=shared_sandbox,
+            cwd="tasks/task-a",
+        ),
+    ),
+)
+</code></pre></div>
+<p>Các đường dẫn tương đối được sử dụng bởi các công cụ <code>exec_command</code>, <code>view_image</code> và <code>apply_patch</code> tích hợp sẽ phân giải từ <code>cwd</code>. Đối với chính giá trị <code>cwd</code>, các đường dẫn tuyệt đối, các phân đoạn gốc như <code>..</code> và các giá trị trống đều bị từ chối. Giá trị chuỗi phải sử dụng dấu gạch chéo lên. Các giá trị <code>PurePath</code> tương đối được chuẩn hóa thành dạng POSIX, trong khi các giá trị <code>PurePath</code> tuyệt đối vẫn không hợp lệ. API tệp <code>BaseSandboxSession</code> trực tiếp vẫn giữ nguyên tương đối giữa không gian làm việc-gốc, vì vậy <code>cwd</code> không thay đổi <code>Manifest.root</code> hoặc ranh giới không gian làm việc cơ bản của phiên. Cài đặt này chỉ thay đổi độ phân giải của đường dẫn tương đối: nó không giới hạn việc chạy ở <code>cwd</code> hoặc ngăn quyền truy cập vào các đường dẫn khác được chính sách không gian làm việc của phiên chia sẻ cho phép.</p>
+<p>Các khả năng mang đường dẫn tùy chỉnh phải áp dụng giới hạn <a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/sandbox/workspace_paths/#agents.sandbox.workspace_paths.SandboxWorkspaceScope"><code>SandboxWorkspaceScope</code></a> của chúng khi giải quyết các đường dẫn tương đối do mô hình cung cấp. Xem <a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/shared_session_workdirs.py">examples/sandbox/shared_session_workdirs.py</a> để biết hai lần chạy đồng thời chia sẻ một phiên sandbox trong khi vẫn tách biệt các thư mục làm việc đối với mô hình của chúng.</p>
+<h3 id="materialization-controls">Kiểm soát vật chất hóa</h3>
+<p><code>concurrency_limits</code> kiểm soát lượng công việc vật chất hóa sandbox có thể chạy song song. Sử dụng <code>SandboxConcurrencyLimits(manifest_entries=..., local_dir_files=...)</code> khi các tệp kê khai lớn hoặc bản sao thư mục cục bộ cần kiểm soát tài nguyên chặt chẽ hơn. Đặt một trong hai giá trị thành <code>None</code> để tắt giới hạn cụ thể đó.</p>
+<p><code>archive_limits</code> kiểm soát việc kiểm tra tài nguyên phía SDK để trích xuất kho lưu trữ. Đặt <code>archive_limits=SandboxArchiveLimits()</code> để bật ngưỡng mặc định của SDK hoặc chuyển các giá trị rõ ràng như <code>SandboxArchiveLimits(max_input_bytes=..., max_extracted_bytes=..., max_members=...)</code> khi kho lưu trữ cần kiểm soát tài nguyên chặt chẽ hơn. Để lại <code>archive_limits=None</code> để giữ hành vi mặc định không có giới hạn tài nguyên lưu trữ SDK hoặc đặt một trường riêng lẻ thành <code>None</code> để chỉ tắt giới hạn đó.</p>
+<p>Một số ý nghĩa đáng lưu ý:</p>
+<ul>
+<li>Phiên mới: <code>manifest=</code> và <code>snapshot=</code> chỉ áp dụng khi runner đang tạo phiên sandbox mới.</li>
+<li>Tiếp tục và ảnh chụp nhanh: <code>session_state=</code> kết nối lại với trạng thái sandbox được tuần tự hóa trước đó, trong khi <code>snapshot=</code> tạo phiên sandbox mới từ nội dung không gian làm việc đã lưu.</li>
+<li>Tùy chọn dành riêng cho khách hàng: <code>options=</code> tùy thuộc vào khách hàng sandbox; Docker và nhiều máy khách được lưu trữ yêu cầu nó.</li>
+<li>Phiên trực tiếp được chèn: nếu bạn vượt qua sandbox đang chạy <code>session</code>, các bản cập nhật tệp kê khai dựa trên khả năng có thể thêm các mục nhập không gắn kết tương thích. Họ không thể thay đổi <code>manifest.root</code>, <code>manifest.environment</code>, <code>manifest.users</code> hoặc <code>manifest.groups</code>; xóa các mục hiện có; thay thế các loại mục nhập; hoặc thêm hoặc thay đổi các mục gắn kết.</li>
+<li>API Á hậu: quá trình thực thi <code>SandboxAgent</code> vẫn sử dụng các API <code>Runner.run()</code>, <code>Runner.run_sync()</code> và <code>Runner.run_streamed()</code> thông thường.</li>
+</ul>
+<h2 id="full-example-coding-task">Ví dụ đầy đủ: nhiệm vụ mã hóa</h2>
+<p>Ví dụ về kiểu mã hóa này là điểm khởi đầu mặc định tốt:</p>
+<div class="language-python highlight"><pre><code>import asyncio
+from pathlib import Path
+
+from agents import ModelSettings, Runner
+from agents.run import RunConfig
+from agents.sandbox import Manifest, SandboxAgent, SandboxRunConfig
+from agents.sandbox.capabilities import (
+    Capabilities,
+    LocalDirLazySkillSource,
+    Skills,
+)
+from agents.sandbox.entries import LocalDir
+from agents.sandbox.sandboxes.unix_local import UnixLocalSandboxClient
+
+EXAMPLE_DIR = Path(__file__).resolve().parent
+HOST_REPO_DIR = EXAMPLE_DIR / "repo"
+HOST_SKILLS_DIR = EXAMPLE_DIR / "skills"
+TARGET_TEST_CMD = "sh tests/test_credit_note.sh"
+
+
+def build_agent(model: str) -&gt; SandboxAgent[None]:
+    return SandboxAgent(
+        name="Sandbox engineer",
+        model=model,
+        instructions=(
+            "Inspect the repo, make the smallest correct change, run the most relevant checks, "
+            "and summarize the file changes and risks. "
+            "Read `repo/task.md` before editing files. Stay grounded in the repository, preserve "
+            "existing behavior, and mention the exact verification command you ran. "
+            "Use the `$credit-note-fixer` skill before editing files. "
+            "This example leaves `SandboxRunConfig.cwd` unset, so `apply_patch` paths stay "
+            "relative to the sandbox workspace root and edits still target `repo/...`."
+        ),
+        # Put repos and task files in the manifest.
+        default_manifest=Manifest(
+            entries={
+                "repo": LocalDir(src=HOST_REPO_DIR),
+            }
+        ),
+        capabilities=Capabilities.default()
+        + [
+            Skills(
+                lazy_from=LocalDirLazySkillSource(
+                    # This is a host path read by the SDK process.
+                    # Requested skills are copied into `skills_path` in the sandbox.
+                    source=LocalDir(src=HOST_SKILLS_DIR),
+                )
+            ),
+        ],
+        model_settings=ModelSettings(tool_choice="required"),
+    )
+
+
+async def main(model: str, prompt: str) -&gt; None:
+    result = await Runner.run(
+        build_agent(model),
+        prompt,
+        run_config=RunConfig(
+            sandbox=SandboxRunConfig(client=UnixLocalSandboxClient()),
+            workflow_name="Sandbox coding example",
+        ),
+    )
+    print(result.final_output)
+
+
+if __name__ == "__main__":
+    asyncio.run(
+        main(
+            model="gpt-5.6-sol",
+            prompt=(
+                "Open `repo/task.md`, use the `$credit-note-fixer` skill, fix the bug, "
+                f"run `{TARGET_TEST_CMD}`, and summarize the change."
+            ),
+        )
+    )
+</code></pre></div>
+<p>Xem <a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/docs/coding_task.py">examples/sandbox/docs/coding_task.py</a>. Nó sử dụng một repo dựa trên shell nhỏ để ví dụ có thể được xác minh một cách xác định trên các lần chạy Unix-local. Tất nhiên, kho lưu trữ tác vụ thực sự của bạn có thể là Python, JavaScript hoặc bất kỳ thứ gì khác.</p>
+<h2 id="common-patterns">Các mẫu phổ biến</h2>
+<p>Bắt đầu từ ví dụ đầy đủ ở trên. Trong nhiều trường hợp, <code>SandboxAgent</code> tương tự có thể giữ nguyên trong khi chỉ có ứng dụng khách sandbox, nguồn phiên sandbox hoặc nguồn không gian làm việc thay đổi.</p>
+<h3 id="switch-sandbox-clients">Chuyển đổi máy khách sandbox</h3>
+<p>Giữ nguyên định nghĩa agent và chỉ thay đổi cấu hình chạy. Sử dụng Docker khi bạn muốn cách ly vùng chứa hoặc tính chẵn lẻ của hình ảnh hoặc nhà cung cấp dịch vụ lưu trữ khi bạn muốn thực thi do nhà cung cấp quản lý. Xem <a href="../clients/">Client cho sandbox</a> để biết ví dụ và tùy chọn nhà cung cấp.</p>
+<h3 id="override-the-workspace">Ghi đè không gian làm việc</h3>
+<p>Giữ nguyên định nghĩa agent và chỉ hoán đổi bảng kê khai phiên mới:</p>
+<div class="language-python highlight"><pre><code>from agents.run import RunConfig
+from agents.sandbox import Manifest, SandboxRunConfig
+from agents.sandbox.entries import GitRepo
+from agents.sandbox.sandboxes.unix_local import UnixLocalSandboxClient
+
+run_config = RunConfig(
+    sandbox=SandboxRunConfig(
+        client=UnixLocalSandboxClient(),
+        manifest=Manifest(
+            entries={
+                "repo": GitRepo(repo="openai/openai-agents-python", ref="main"),
+            }
+        ),
+    ),
+)
+</code></pre></div>
+<p>Sử dụng tùy chọn này khi cùng một vai trò agent sẽ chạy trên các kho, gói hoặc gói tác vụ khác nhau mà không cần xây dựng lại agent. Ví dụ mã hóa đã được xác thực ở trên hiển thị cùng một mẫu với <code>default_manifest</code> thay vì ghi đè một lần.</p>
+<h3 id="inject-a-sandbox-session">Tiêm phiên sandbox</h3>
+<p>Đưa vào phiên sandbox trực tiếp khi bạn cần kiểm soát vòng đời rõ ràng, kiểm tra sau khi chạy hoặc sao chép đầu ra:</p>
+<div class="language-python highlight"><pre><code>from agents import Runner
+from agents.run import RunConfig
+from agents.sandbox import SandboxRunConfig
+from agents.sandbox.sandboxes.unix_local import UnixLocalSandboxClient
+
+client = UnixLocalSandboxClient()
+sandbox = await client.create(manifest=agent.default_manifest)
+
+async with sandbox:
+    result = await Runner.run(
+        agent,
+        prompt,
+        run_config=RunConfig(
+            sandbox=SandboxRunConfig(session=sandbox),
+        ),
+    )
+</code></pre></div>
+<p>Sử dụng tính năng này khi bạn muốn kiểm tra không gian làm việc sau khi chạy hoặc truyền phát qua phiên sandbox đã bắt đầu. Xem <a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/docs/coding_task.py">examples/sandbox/docs/coding_task.py</a> và <a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/docker/docker_runner.py">examples/sandbox/docker/docker_runner.py</a>.</p>
+<h3 id="resume-from-session-state">Tiếp tục từ trạng thái phiên</h3>
+<p>Nếu bạn đã tuần tự hóa trạng thái sandbox bên ngoài <code>RunState</code>, hãy để runner kết nối lại từ trạng thái đó:</p>
+<div class="language-python highlight"><pre><code>from agents.run import RunConfig
+from agents.sandbox import SandboxRunConfig
+
+serialized = load_saved_payload()
+restored_state = client.deserialize_session_state(serialized)
+
+run_config = RunConfig(
+    sandbox=SandboxRunConfig(
+        client=client,
+        session_state=restored_state,
+    ),
+)
+</code></pre></div>
+<p>Sử dụng tùy chọn này khi trạng thái sandbox tồn tại trong hệ thống công việc hoặc lưu trữ của riêng bạn và bạn muốn <code>Runner</code> tiếp tục trực tiếp từ trạng thái đó. Xem <a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/extensions/blaxel_runner.py">examples/sandbox/extensions/blaxel_runner.py</a> để biết quy trình tuần tự hóa/giải tuần tự hóa.</p>
+<p>Tuần tự hóa trạng thái phiên bỏ qua các giá trị <code>host_path</code> gốc. Để tiếp tục các khoản trợ cấp do máy chủ hỗ trợ, hãy cung cấp bảng kê khai đáng tin cậy hiện tại thông qua <code>SandboxRunConfig.manifest</code> hoặc <code>agent.default_manifest</code>; nếu không thì tiếp tục không thành công trước khi sandbox bắt đầu. Không bao giờ lấy được đường dẫn máy chủ từ đầu vào được tuần tự hóa hoặc đầu vào không đáng tin cậy khác.</p>
+<p>Trạng thái phiên và tuần tự hóa <code>RunState</code> cũng xóa thông tin xác thực gắn trên đám mây, cấu hình trình trợ giúp mang thông tin xác thực và xác nhận hiển thị thông tin xác thực trong vùng chứa. Đối với phần phụ trợ hỗ trợ tiếp tục các phiên được gắn kết, hãy cung cấp bảng kê khai đáng tin cậy hiện tại thông qua <code>SandboxRunConfig.manifest</code> hoặc <code>agent.default_manifest</code> khi trạng thái chứa quyền gắn kết đã được loại bỏ. Khi mục gắn kết có tên <code>"data"</code> cần xác nhận trong phạm vi gắn kết, hãy giữ lại bảng kê khai đã sao chép cùng với <code>trusted_manifest = trusted_manifest.with_in_container_mount_credential_exposure_acknowledged("data")</code> trước khi tiếp tục. Sử dụng <code>trusted_manifest = trusted_manifest.with_in_container_mount_broad_credential_exposure_acknowledged("data")</code> cho quyền hạn rộng rãi và gọi cả hai phương thức khi quá trình gắn kết sử dụng cả hai lớp quyền lực. Vượt qua mọi đường dẫn gắn kết chính xác cần được xác nhận. Agents SDK chỉ khôi phục thông tin xác thực khi bảng kê khai đáng tin cậy hiện tại có cấu trúc liên kết gắn kết không có thông tin xác thực giống hệt như trạng thái cố định. Cấu hình đáng tin cậy bị thiếu hoặc không khớp khiến việc tiếp tục không thành công trước khi sandbox khởi động; trạng thái được xê-ri hóa không bao giờ tự cấp quyền. <code>VercelSandboxClient</code> không thể tiếp tục phiên được gắn kết, do đó, hãy bắt đầu một sandbox mới với bảng kê khai đáng tin cậy.</p>
+<h3 id="start-from-a-snapshot">Bắt đầu từ ảnh chụp nhanh</h3>
+<p>Tạo một sandbox mới từ các tệp và tạo phẩm đã lưu:</p>
+<div class="language-python highlight"><pre><code>from pathlib import Path
+
+from agents.run import RunConfig
+from agents.sandbox import LocalSnapshotSpec, SandboxRunConfig
+from agents.sandbox.sandboxes.unix_local import UnixLocalSandboxClient
+
+run_config = RunConfig(
+    sandbox=SandboxRunConfig(
+        client=UnixLocalSandboxClient(),
+        snapshot=LocalSnapshotSpec(base_path=Path("/tmp/my-sandbox-snapshot")),
+    ),
+)
+</code></pre></div>
+<p>Sử dụng tùy chọn này khi quá trình chạy tạo phiên sandbox mới sẽ bắt đầu từ nội dung không gian làm việc đã lưu thay vì chỉ <code>agent.default_manifest</code>. Xem <a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/memory.py">examples/sandbox/memory.py</a> để biết luồng ảnh chụp nhanh cục bộ và <a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/sandbox_agent_with_remote_snapshot.py">examples/sandbox/sandbox_agent_with_remote_snapshot.py</a> để biết ứng dụng chụp ảnh nhanh từ xa.</p>
+<h3 id="load-skills-from-git">Tải kỹ năng từ Git</h3>
+<p>Hoán đổi nguồn kỹ năng cục bộ lấy nguồn được kho lưu trữ hỗ trợ:</p>
+<div class="language-python highlight"><pre><code>from agents.sandbox.capabilities import Capabilities, Skills
+from agents.sandbox.entries import GitRepo
+
+capabilities = Capabilities.default() + [
+    Skills(from_=GitRepo(repo="sdcoffey/tax-prep-skills", ref="main")),
+]
+</code></pre></div>
+<p>Sử dụng tùy chọn này khi gói kỹ năng có nhịp phát hành riêng hoặc cần được chia sẻ trên các sandbox. Xem <a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/tax_prep.py">examples/sandbox/tax_prep.py</a>.</p>
+<h3 id="expose-as-tools">Hiển thị dưới dạng công cụ</h3>
+<p>Agent công cụ có thể có ranh giới sandbox của riêng mình hoặc sử dụng lại sandbox trực tiếp từ lần chạy chính. Việc tái sử dụng rất hữu ích đối với agent thám hiểm chỉ đọc nhanh: nó có thể kiểm tra chính xác không gian làm việc mà tổ chức gốc đang sử dụng mà không phải trả tiền để tạo, hydrat hóa hoặc chụp nhanh một sandbox khác.</p>
+<div class="language-python highlight"><pre><code>from agents import Runner
+from agents.run import RunConfig
+from agents.sandbox import FileMode, Manifest, Permissions, SandboxAgent, SandboxRunConfig, User
+from agents.sandbox.entries import Dir, File
+from agents.sandbox.sandboxes.unix_local import UnixLocalSandboxClient
+
+coordinator = User(name="coordinator")
+explorer = User(name="explorer")
+
+manifest = Manifest(
+    users=[coordinator, explorer],
+    entries={
+        "pricing_packet": Dir(
+            group=coordinator,
+            permissions=Permissions(
+                owner=FileMode.ALL,
+                group=FileMode.ALL,
+                other=FileMode.READ | FileMode.EXEC,
+                directory=True,
+            ),
+            children={
+                "pricing.md": File(
+                    content=b"Pricing packet contents...",
+                    group=coordinator,
+                    permissions=Permissions(
+                        owner=FileMode.ALL,
+                        group=FileMode.ALL,
+                        other=FileMode.READ,
+                    ),
+                ),
+            },
+        ),
+        "work": Dir(
+            group=coordinator,
+            permissions=Permissions(
+                owner=FileMode.ALL,
+                group=FileMode.ALL,
+                other=FileMode.NONE,
+                directory=True,
+            ),
+        ),
+    },
+)
+
+pricing_explorer = SandboxAgent(
+    name="Pricing Explorer",
+    instructions="Read `pricing_packet/` and summarize commercial risk. Do not edit files.",
+    run_as=explorer,
+)
+
+client = UnixLocalSandboxClient()
+sandbox = await client.create(manifest=manifest)
+
+async with sandbox:
+    shared_run_config = RunConfig(
+        sandbox=SandboxRunConfig(session=sandbox),
+    )
+
+    orchestrator = SandboxAgent(
+        name="Revenue Operations Coordinator",
+        instructions="Coordinate the review and write final notes to `work/`.",
+        run_as=coordinator,
+        tools=[
+            pricing_explorer.as_tool(
+                tool_name="review_pricing_packet",
+                tool_description="Inspect the pricing packet and summarize commercial risk.",
+                run_config=shared_run_config,
+                max_turns=2,
+            ),
+        ],
+    )
+
+    result = await Runner.run(
+        orchestrator,
+        "Review the pricing packet, then write final notes to `work/summary.md`.",
+        run_config=shared_run_config,
+    )
+</code></pre></div>
+<p>Ở đây, agent gốc chạy dưới dạng <code>coordinator</code> và agent công cụ thám hiểm chạy dưới dạng <code>explorer</code> trong cùng một phiên sandbox trực tiếp. Người dùng <code>other</code> có thể đọc được các mục nhập <code>pricing_packet/</code>, vì vậy trình thám hiểm có thể kiểm tra chúng nhanh chóng nhưng nó không có bit ghi. Thư mục <code>work/</code> chỉ khả dụng cho người dùng/nhóm của điều phối viên, vì vậy cấp trên có thể viết tạo phẩm cuối cùng trong khi trình khám phá vẫn ở chế độ chỉ đọc.</p>
+<p>Khi một agent công cụ cần vùng chứa riêng, hãy cung cấp cho nó một sandbox <code>RunConfig</code> để tạo phiên Docker:</p>
+<div class="language-python highlight"><pre><code>from docker import from_env as docker_from_env
+
+from agents.run import RunConfig
+from agents.sandbox import SandboxAgent, SandboxRunConfig
+from agents.sandbox.sandboxes.docker import DockerSandboxClient, DockerSandboxClientOptions
+
+rollout_agent = SandboxAgent(
+    name="Rollout Reviewer",
+    instructions="Inspect the rollout packet and summarize implementation risk.",
+)
+
+rollout_agent.as_tool(
+    tool_name="review_rollout_risk",
+    tool_description="Inspect the rollout packet and summarize implementation risk.",
+    run_config=RunConfig(
+        sandbox=SandboxRunConfig(
+            client=DockerSandboxClient(docker_from_env()),
+            options=DockerSandboxClientOptions(image="python:3.14-slim"),
+        ),
+    ),
+)
+</code></pre></div>
+<p>Sử dụng một không gian làm việc riêng biệt khi agent công cụ cần chỉnh sửa các tệp một cách độc lập hoặc một phiên riêng biệt khi nó cần một phần phụ trợ hoặc hình ảnh khác. Đối với các lệnh không đáng tin cậy, hãy chọn phần phụ trợ và cấu hình cung cấp khả năng cách ly cần thiết; riêng một phiên Unix-local riêng biệt không cung cấp sự hạn chế cho hệ điều hành Linux. Xem <a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/sandbox_agents_as_tools.py">examples/sandbox/sandbox_agents_as_tools.py</a> để biết các không gian làm việc cục bộ riêng biệt.</p>
+<h3 id="combine-with-local-tools-and-mcp">Kết hợp với các công cụ cục bộ và MCP</h3>
+<p>Giữ không gian làm việc của sandbox trong khi vẫn sử dụng các công cụ thông thường trên cùng một agent:</p>
+<div class="language-python highlight"><pre><code>from agents.sandbox import SandboxAgent
+from agents.sandbox.capabilities import Shell
+
+agent = SandboxAgent(
+    name="Workspace reviewer",
+    instructions="Inspect the workspace and call host tools when needed.",
+    tools=[get_discount_approval_path],
+    mcp_servers=[server],
+    capabilities=[Shell()],
+)
+</code></pre></div>
+<p>Hãy sử dụng tính năng này khi việc kiểm tra không gian làm việc chỉ là một phần công việc của agent. Xem <a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/sandbox_agent_with_tools.py">examples/sandbox/sandbox_agent_with_tools.py</a>.</p>
+<h2 id="memory">Bộ nhớ</h2>
+<p>Sử dụng khả năng <code>Memory</code> khi các lần chạy agent sandbox trong tương lai sẽ học hỏi từ các lần chạy trước. Bộ nhớ tách biệt với bộ nhớ đàm thoại <code>Session</code> của SDK: nó chắt lọc các bài học thành các tệp bên trong không gian làm việc của sandbox, sau đó các lần chạy sau này có thể đọc các tệp đó.</p>
+<p>Xem <a href="../memory/">Bộ nhớ agent</a> để biết cách thiết lập, hành vi đọc/tạo, cuộc trò chuyện nhiều lượt và cách ly bố cục.</p>
+<h2 id="composition-patterns">Mẫu bố cục</h2>
+<p>Khi mẫu agent đơn đã rõ ràng, câu hỏi thiết kế tiếp theo là ranh giới sandbox thuộc về đâu trong một hệ thống lớn hơn.</p>
+<p>Agent sandbox vẫn soạn thảo với phần còn lại của SDK:</p>
+<ul>
+<li><a href="../../handoffs/">Chuyển giao</a>: công việc nặng về tài liệu thủ công từ nhân viên tiếp nhận không có sandbox thành người đánh giá sandbox.</li>
+<li><a href="../../tools/#agents-as-tools">Agent là công cụ</a>: hiển thị nhiều agent sandbox làm công cụ, thường bằng cách chuyển <code>run_config=RunConfig(sandbox=SandboxRunConfig(...))</code> trên mỗi lệnh gọi <code>Agent.as_tool(...)</code> để mỗi công cụ có phiên riêng. Phần phụ trợ và cấu hình xác định sự cô lập được cung cấp bởi mỗi phiên.</li>
+<li><a href="../../mcp/">MCP</a> và các công cụ chức năng thông thường: khả năng sandbox có thể cùng tồn tại với <code>mcp_servers</code> và các công cụ Python thông thường.</li>
+<li><a href="../../running_agents/">Chạy agent</a>: các lần chạy sandbox vẫn sử dụng API <code>Runner</code> thông thường.</li>
+</ul>
+<p>Hai mẫu đặc biệt phổ biến:</p>
+<ul>
+<li>một agent không phải sandbox chỉ chuyển sang một agent sandbox cho một phần của quy trình công việc cần cách ly không gian làm việc</li>
+<li>một người điều phối sử dụng nhiều agent sandbox làm công cụ, thường có một sandbox riêng biệt <code>RunConfig</code> mỗi <code>Agent.as_tool(...)</code> gọi để mỗi công cụ có không gian làm việc riêng</li>
+</ul>
+<h3 id="turns-and-sandbox-runs">Rẽ và chạy sandbox</h3>
+<p>Nó giúp giải thích riêng biệt các cuộc gọi chuyển giao và các cuộc gọi agent như một công cụ.</p>
+<p>Với chuyển giao, vẫn còn một vòng chạy cấp cao nhất và một vòng quay cấp cao nhất. Agent hiện hoạt thay đổi, nhưng quá trình chạy không bị lồng vào nhau. Nếu một agent tiếp nhận không phải sandbox giao cho người đánh giá sandbox, lệnh gọi mô hình tiếp theo trong cùng lần chạy đó sẽ được chuẩn bị cho agent sandbox và agent sandbox đó sẽ trở thành agent thực hiện lượt tiếp theo. Nói cách khác, chuyển giao thay đổi agent nào sở hữu lượt tiếp theo của cùng một lần chạy. Xem <a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/handoffs.py">examples/sandbox/handoffs.py</a>.</p>
+<p>Với <code>Agent.as_tool(...)</code>, mối quan hệ sẽ khác. Bộ điều phối bên ngoài sử dụng một lượt bên ngoài để quyết định gọi công cụ và lệnh gọi công cụ đó sẽ bắt đầu một lần chạy lồng nhau cho agent sandbox. Quá trình chạy lồng nhau có vòng lặp riêng, <code>max_turns</code>, phê duyệt và thường là sandbox riêng <code>RunConfig</code>. Nó có thể kết thúc trong một lượt lồng nhau hoặc mất nhiều lượt. Theo quan điểm của người điều phối bên ngoài, tất cả công việc đó vẫn nằm sau một lệnh gọi công cụ, do đó các vòng quay lồng nhau không làm tăng bộ đếm lượt chạy của lần chạy bên ngoài. Xem <a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/sandbox_agents_as_tools.py">examples/sandbox/sandbox_agents_as_tools.py</a>.</p>
+<p>Hành vi phê duyệt tuân theo cùng một cách phân chia:</p>
+<ul>
+<li>với chuyển giao, phê duyệt vẫn giữ nguyên ở lần chạy cấp cao nhất vì agent sandbox hiện là agent tích cực trong lần chạy đó</li>
+<li>với <code>Agent.as_tool(...)</code>, các phê duyệt được đưa ra bên trong agent công cụ sandbox vẫn hiển thị ở lần chạy bên ngoài, nhưng chúng đến từ trạng thái chạy lồng nhau được lưu trữ và tiếp tục chạy sandbox lồng nhau khi lần chạy bên ngoài tiếp tục</li>
+</ul>
+<h2 id="further-reading">Đọc thêm</h2>
+<ul>
+<li><a href="../../sandbox_agents/">Bắt đầu nhanh</a>: chạy một agent sandbox.</li>
+<li><a href="../clients/">Client cho sandbox</a>: chọn các tùy chọn cục bộ, Docker, được lưu trữ và gắn kết.</li>
+<li><a href="../memory/">Bộ nhớ agent</a>: lưu giữ và sử dụng lại các bài học từ các lần chạy sandbox trước đó.</li>
+<li><a href="https://github.com/openai/openai-agents-python/tree/main/examples/sandbox">ví dụ/sandbox/</a>: các mẫu cục bộ, mã hóa, bộ nhớ, chuyển giao và thành phần agent có thể chạy được.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/sandbox/guide/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/sandbox/guide/">Bản nguồn đã dùng</a> · <a href="../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../sandbox_agents/"><small>← Trang trước</small>Bắt đầu với agent trong sandbox</a><a href="../../sandbox/clients/"><small>Trang tiếp →</small>Chọn client cho sandbox</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nhận kết quả theo luồng · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Khi agent viết một đoạn văn dài, giao diện có thể nối từng phần văn bản mới vào cùng một tin nhắn. Khi có sự kiện công cụ, hiển thị hoạt động riêng để người dùng biết vì sao văn bản tạm dừng.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/aidex-robot.svg">
+<script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/paper.css">
+<link rel="stylesheet" href="../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../"><img src="../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../">Bài học</a><a href="../../chuong/">Chương</a><a href="../../ky-nang/">Kỹ năng</a><a href="../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../tai-lieu/">Tài liệu</a> / <a href="../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn · 20 / 135</p><h1 id="streaming">Nhận kết quả theo luồng</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../muc-luc/#extensions">Extensions</a><a href="../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Khi agent viết một đoạn văn dài, giao diện có thể nối từng phần văn bản mới vào cùng một tin nhắn. Khi có sự kiện công cụ, hiển thị hoạt động riêng để người dùng biết vì sao văn bản tạm dừng.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p>Tính năng phát trực tuyến cho phép bạn đăng ký nhận các bản cập nhật của hoạt động agent khi nó tiếp tục. Điều này có thể hữu ích khi hiển thị các cập nhật tiến trình của người dùng cuối và phản hồi một phần.</p>
+<p>Để phát trực tuyến, bạn có thể gọi <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.Runner.run_streamed"><code>Runner.run_streamed()</code></a>, thao tác này sẽ cung cấp cho bạn <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming"><code>RunResultStreaming</code></a>. Việc gọi <code>result.stream_events()</code> sẽ cung cấp cho bạn luồng không đồng bộ của các đối tượng <a class="autorefs autorefs-internal" href="../ref/stream_events/#agents.stream_events.StreamEvent"><code>StreamEvent</code></a>, được mô tả bên dưới.</p>
+<p>Tiếp tục tiêu thụ <code>result.stream_events()</code> cho đến khi trình vòng lặp không đồng bộ kết thúc. Quá trình phát trực tuyến chưa hoàn tất cho đến khi vòng lặp kết thúc và quá trình xử lý hậu kỳ như duy trì phiên, ghi sổ phê duyệt hoặc nén lịch sử có thể kết thúc sau khi mã thông báo hiển thị cuối cùng đến. Khi vòng lặp thoát, <code>result.is_complete</code> phản ánh trạng thái chạy cuối cùng.</p>
+<h2 id="raw-response-events">Sự kiện phản hồi thô</h2>
+<p><a class="autorefs autorefs-internal" href="../ref/stream_events/#agents.stream_events.RawResponsesStreamEvent"><code>RawResponsesStreamEvent</code></a> đối tượng bao bọc các sự kiện thô được truyền trực tiếp từ LLM. Trường <code>data</code> của mỗi đối tượng chứa một sự kiện OpenAI Responses API với loại như <code>response.created</code> hoặc <code>response.output_text.delta</code>. Những sự kiện này rất hữu ích nếu bạn muốn truyền phát thông báo phản hồi tới người dùng ngay khi chúng được tạo.</p>
+<p>Các sự kiện thô của công cụ máy tính giữ nguyên sự khác biệt giữa bản xem trước và GA như kết quả được lưu trữ. Xem trước các luồng xem trước <code>computer_call</code> mục với một <code>action</code>, trong khi <code>gpt-5.5</code> có ​​thể truyền phát <code>computer_call</code> mục với <code>actions[]</code> theo đợt. Bề mặt <a class="autorefs autorefs-internal" href="../ref/stream_events/#agents.stream_events.RunItemStreamEvent"><code>RunItemStreamEvent</code></a> cấp cao hơn không thêm tên sự kiện đặc biệt chỉ dành cho máy tính cho điều này: cả hai hình vẫn hiển thị dưới dạng <code>tool_called</code> và kết quả ảnh chụp màn hình trả về dưới dạng <code>tool_output</code> gói một mục <code>computer_call_output</code>.</p>
+<p>Ví dụ: điều này sẽ xuất ra văn bản được tạo bởi mã thông báo LLM theo từng mã thông báo.</p>
+<div class="language-python highlight"><pre><code>import asyncio
+from openai.types.responses import ResponseTextDeltaEvent
+from agents import Agent, Runner
+
+
+async def main():
+    agent = Agent(
+        name="Joker",
+        instructions="You are a helpful assistant.",
+    )
+
+    result = Runner.run_streamed(agent, input="Please tell me 5 jokes.")
+    async for event in result.stream_events():
+        if event.type == "raw_response_event" and isinstance(event.data, ResponseTextDeltaEvent):
+            print(event.data.delta, end="", flush=True)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+</code></pre></div>
+<h2 id="streaming-and-approvals">Truyền trực tuyến và phê duyệt</h2>
+<p>Truyền phát tương thích với các lần chạy tạm dừng để phê duyệt công cụ. Nếu một công cụ yêu cầu phê duyệt, <code>result.stream_events()</code> kết thúc và phê duyệt đang chờ xử lý sẽ hiển thị trong <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming.interruptions"><code>RunResultStreaming.interruptions</code></a>. Chuyển đổi kết quả thành <a class="autorefs autorefs-internal" href="../ref/run_state/#agents.run_state.RunState"><code>RunState</code></a> với <code>result.to_state()</code>, phê duyệt hoặc từ chối gián đoạn, sau đó tiếp tục với <code>Runner.run_streamed(...)</code>.</p>
+<div class="language-python highlight"><pre><code>result = Runner.run_streamed(agent, "Delete temporary files if they are no longer needed.")
+async for _event in result.stream_events():
+    pass
+
+if result.interruptions:
+    state = result.to_state()
+    for interruption in result.interruptions:
+        state.approve(interruption)
+    result = Runner.run_streamed(agent, state)
+    async for _event in result.stream_events():
+        pass
+</code></pre></div>
+<p>Để biết hướng dẫn tạm dừng/tiếp tục đầy đủ, hãy xem <a href="../human_in_the_loop/">hướng dẫn về con người trong vòng lặp</a>.</p>
+<h2 id="cancel-streaming-after-the-current-turn">Hủy phát trực tuyến sau lượt hiện tại</h2>
+<p>Nếu bạn cần dừng quá trình phát trực tuyến giữa chừng, hãy gọi <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming.cancel"><code>result.cancel()</code></a>. Theo mặc định, điều này sẽ dừng hoạt động ngay lập tức. Để lượt hiện tại kết thúc rõ ràng trước khi dừng, thay vào đó hãy gọi <code>result.cancel(mode="after_turn")</code>.</p>
+<p>Quá trình chạy trực tuyến sẽ không hoàn tất cho đến khi <code>result.stream_events()</code> kết thúc. SDK có thể vẫn đang lưu giữ các mục trong phiên, đang hoàn tất trạng thái phê duyệt hoặc nén lịch sử sau mã thông báo hiển thị cuối cùng.</p>
+<p>Nếu bạn đang tiếp tục theo cách thủ công từ <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase.to_input_list"><code>result.to_input_list(mode="normalized")</code></a> và <code>cancel(mode="after_turn")</code> dừng sau một lượt công cụ, hãy chạy lại <code>result.last_agent</code> với đầu vào được chuẩn hóa đó để tiếp tục lượt người dùng hiện tại chưa hoàn thành thay vì thêm lượt người dùng mới ngay lập tức.</p>
+<ul>
+<li>Nếu đầu vào của người dùng mới đến trước khi quá trình chạy chưa hoàn thành đó tiếp tục, hãy chuyển đổi kết quả đã rút gọn bằng <code>result.to_state()</code>, gọi <a class="autorefs autorefs-internal" href="../ref/run_state/#agents.run_state.RunState.add_input"><code>state.add_input(...)</code></a> và tiếp tục từ trạng thái. Runner thừa nhận đầu vào theo giai đoạn ngay trước lệnh gọi mô hình tiếp theo; xem <a href="../results/#add-input-before-resuming">Thêm đầu vào trước khi tiếp tục</a>.</li>
+<li>Nếu quá trình chạy trực tiếp bị dừng để phê duyệt công cụ, đừng coi đó là một lượt mới. Thay vào đó, hãy hoàn tất việc thoát luồng, kiểm tra <code>result.interruptions</code> và tiếp tục từ <code>result.to_state()</code>.</li>
+<li>Sử dụng <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.RunConfig.session_input_callback"><code>RunConfig.session_input_callback</code></a> để tùy chỉnh cách hợp nhất lịch sử phiên đã truy xuất và thông tin đầu vào của người dùng mới trước lệnh gọi mô hình tiếp theo. Nếu bạn viết lại các mục ở lượt mới ở đó, phiên bản viết lại sẽ được duy trì cho lượt đó.</li>
+</ul>
+<h3 id="stop-when-your-event-consumer-exits-early">Dừng lại khi người tiêu dùng sự kiện của bạn thoát ra sớm</h3>
+<p>Quá trình chạy trong nền và sự kiện tiêu thụ có thời gian tồn tại riêng biệt. Nếu ứng dụng của bạn thoát ra khỏi vòng lặp <code>async for</code> đối với các sự kiện, đưa ra một ngoại lệ trong khi xử lý một sự kiện hoặc hủy ứng dụng tiêu thụ trong khi nó đang xử lý một sự kiện, quá trình chạy có thể tiếp tục thực hiện các lệnh gọi mô hình và công cụ. Đóng trình vòng lặp sự kiện chỉ bằng <code>aclose()</code> để chờ quá trình chạy kết thúc; nó không yêu cầu hủy bỏ. Việc hủy trong khi người tiêu dùng đang chờ sự kiện tiếp theo sẽ yêu cầu hủy hoạt động chạy, vì vậy, đừng dựa vào vị trí xảy ra việc hủy để dừng công việc không mong muốn.</p>
+<p>Khi một người tiêu dùng sở hữu lượt chạy, hãy hủy bỏ rõ ràng khi thoát sớm và chờ dọn dẹp. Trong ví dụ này, <code>agent</code> là agent của bạn và <code>forward(event)</code> là trình xử lý sự kiện không đồng bộ của ứng dụng của bạn:</p>
+<div class="language-python highlight"><pre><code>from agents import Runner
+
+result = Runner.run_streamed(agent, input="Please tell me 5 jokes.")
+events = result.stream_events()
+exhausted = False
+try:
+    async for event in events:
+        await forward(event)
+    else:
+        exhausted = True
+finally:
+    if not exhausted:
+        result.cancel()
+        await events.aclose()
+        # Use a fresh iterator in case cancellation already closed the original.
+        async for _event in result.stream_events():
+            pass
+</code></pre></div>
+<p>Sự kiệt sức bình thường khiến kết quả không thay đổi. Một <code>break</code> sớm, một ngoại lệ xử lý hoặc sự hủy bỏ của người tiêu dùng sẽ lọt vào khối dọn dẹp. <code>cancel()</code> yêu cầu hủy bỏ; sử dụng luồng dọn dẹp sẽ chạy đường dẫn dọn dẹp luồng của SDK. Cả <code>result.is_complete</code> lẫn việc hoàn thành luồng dọn dẹp đều không đảm bảo rằng mọi trình hoàn thiện không đồng bộ bên trong một công cụ đều đã hoàn thành. Các ứng dụng phụ thuộc vào các công cụ hoàn thiện đó phải theo dõi và chờ dọn dẹp công cụ riêng biệt.</p>
+<p>Ví dụ này giả định một công cụ không đồng bộ dành cho người tiêu dùng và hợp tác. Việc hủy thêm trong quá trình dọn dẹp có thể làm gián đoạn khối dọn dẹp và lỗi dọn dẹp có thể thay thế ngoại lệ ban đầu. Các ứng dụng phải xử lý những trường hợp đó cần có tác vụ dọn dẹp được giám sát và chính sách xử lý lỗi rõ ràng. Việc hủy không thể hoàn tác các hiệu ứng công cụ đã xảy ra.</p>
+<h2 id="run-item-events-and-agent-events">Chạy các sự kiện vật phẩm và sự kiện agent</h2>
+<p><a class="autorefs autorefs-internal" href="../ref/stream_events/#agents.stream_events.RunItemStreamEvent"><code>RunItemStreamEvent</code></a>s là các sự kiện cấp cao hơn. Họ thông báo cho bạn khi một mục đã được tạo đầy đủ. Điều này cho phép bạn đẩy các cập nhật tiến trình ở cấp độ "thông báo được tạo", "công cụ đã chạy", v.v., thay vì từng mã thông báo. Tương tự, <a class="autorefs autorefs-internal" href="../ref/stream_events/#agents.stream_events.AgentUpdatedStreamEvent"><code>AgentUpdatedStreamEvent</code></a> cung cấp cho bạn thông tin cập nhật khi agent hiện tại thay đổi (ví dụ: do chuyển giao).</p>
+<h3 id="run-item-event-names">Chạy tên sự kiện mục</h3>
+<p><code>RunItemStreamEvent.name</code> sử dụng một tập hợp tên sự kiện ngữ nghĩa cố định:</p>
+<ul>
+<li><code>message_output_created</code></li>
+<li><code>handoff_requested</code></li>
+<li><code>handoff_occured</code></li>
+<li><code>tool_called</code></li>
+<li><code>tool_search_called</code></li>
+<li><code>tool_search_output_created</code></li>
+<li><code>tool_output</code></li>
+<li><code>reasoning_item_created</code></li>
+<li><code>mcp_approval_requested</code></li>
+<li><code>mcp_approval_response</code></li>
+<li><code>mcp_list_tools</code></li>
+</ul>
+<p><code>handoff_occured</code> bị cố ý viết sai chính tả để tương thích ngược.</p>
+<p>Cuộc gọi chuyển giao chỉ được phát ra dưới dạng <code>handoff_requested</code>; nó cũng không được phát ra dưới dạng <code>tool_called</code>. Các lệnh gọi công cụ chức năng thông thường trong cùng một lượt vẫn phát ra <code>tool_called</code>.</p>
+<p>Khi bạn sử dụng tìm kiếm công cụ được lưu trữ, <code>tool_search_called</code> được phát ra khi mô hình đưa ra yêu cầu tìm kiếm công cụ và <code>tool_search_output_created</code> được phát ra khi Responses API trả về tập hợp con đã tải.</p>
+<p>Với Lệnh gọi công cụ có lập trình, <code>tool_called</code> được phát ra cho <code>program</code> được tạo và cho các lệnh gọi công cụ con thông thường do chương trình sở hữu. <code>tool_output</code> được phát ra cho các đầu ra của công cụ con và cho <code>program_output</code> khớp với <code>program</code> được tạo. Các mục MCP <code>mcp_approval_request</code> và <code>mcp_list_tools</code> do chương trình sở hữu là ngoại lệ: chúng được phát ra dưới dạng <code>mcp_approval_requested</code> và <code>mcp_list_tools</code>, bao bọc lần lượt <a class="autorefs autorefs-internal" href="../ref/items/#agents.items.MCPApprovalRequestItem"><code>MCPApprovalRequestItem</code></a> và <a class="autorefs autorefs-internal" href="../ref/items/#agents.items.MCPListToolsItem"><code>MCPListToolsItem</code></a>. Kiểm tra <code>type</code> của vật phẩm thô để phân biệt các vật phẩm còn lại; Các cuộc gọi con do chương trình sở hữu cũng mang theo <code>caller</code> có ​​loại là <code>program</code> và ID người gọi của nó xác định chương trình gốc.</p>
+<p>Ví dụ: điều này sẽ bỏ qua các sự kiện thô và truyền phát các bản cập nhật tới người dùng.</p>
+<div class="language-python highlight"><pre><code>import asyncio
+import random
+from agents import Agent, ItemHelpers, Runner
+from agents.decorators import tool
+
+
+@tool
+def how_many_jokes() -&gt; int:
+    return random.randint(1, 10)
+
+
+async def main():
+    agent = Agent(
+        name="Joker",
+        instructions="First call the `how_many_jokes` tool, then tell that many jokes.",
+        tools=[how_many_jokes],
+    )
+
+    result = Runner.run_streamed(
+        agent,
+        input="Hello",
+    )
+    print("=== Run starting ===")
+
+    async for event in result.stream_events():
+        # We'll ignore the raw responses event deltas
+        if event.type == "raw_response_event":
+            continue
+        # When the agent updates, print that
+        elif event.type == "agent_updated_stream_event":
+            print(f"Agent updated: {event.new_agent.name}")
+            continue
+        # When items are generated, print them
+        elif event.type == "run_item_stream_event":
+            if event.item.type == "tool_call_item":
+                print("-- Tool was called")
+            elif event.item.type == "tool_call_output_item":
+                print(f"-- Tool output: {event.item.output}")
+            elif event.item.type == "message_output_item":
+                print(f"-- Message output:\n {ItemHelpers.text_message_output(event.item)}")
+            else:
+                pass  # Ignore other event types
+
+    print("=== Run complete ===")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/streaming/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/streaming/">Bản nguồn đã dùng</a> · <a href="../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../running_agents/"><small>← Trang trước</small>Chạy agent</a><a href="../multi_agent/"><small>Trang tiếp →</small>Điều phối nhiều agent</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

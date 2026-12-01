@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tạo nhà cung cấp sandbox · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Nếu công ty có dịch vụ cấp vùng làm việc riêng, adapter cần chuyển yêu cầu khởi tạo phiên, truy cập tệp và dọn phiên sang API của dịch vụ đó. Dùng tệp văn bản mẫu để thử vòng đời hoàn chỉnh.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../tai-lieu/">Tài liệu</a> / <a href="../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn / Agent trong sandbox · 8 / 135</p><h1 id="build-a-sandbox-provider">Tạo nhà cung cấp sandbox</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../muc-luc/#extensions">Extensions</a><a href="../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Nếu công ty có dịch vụ cấp vùng làm việc riêng, adapter cần chuyển yêu cầu khởi tạo phiên, truy cập tệp và dọn phiên sang API của dịch vụ đó. Dùng tệp văn bản mẫu để thử vòng đời hoàn chỉnh.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p>Bạn có thể phân phối ứng dụng khách sandbox trong gói Python của riêng bạn. Các ứng dụng nhập ứng dụng khách của bạn và chuyển một phiên bản tới <code>SandboxRunConfig(client=...)</code>. SDK không cần nhập gói của bạn, thêm gói đó vào <code>agents.extensions.sandbox</code> hoặc khám phá gói đó thông qua các điểm nhập Python.</p>
+<p>Hướng dẫn này mô tả các nhà cung cấp thực thi sandbox, không phải nhà cung cấp mô hình. <code>Runner</code> bên ngoài vẫn sở hữu các lượt mô hình, phê duyệt, chuyển giao và lịch sử chạy. Máy khách và phiên của bạn triển khai môi trường thực thi.</p>
+<h2 id="start-with-a-working-external-package">Bắt đầu với một gói bên ngoài đang hoạt động</h2>
+<p><a href="https://github.com/openai/openai-agents-python/tree/main/examples/sandbox/external_provider">ví dụ về nhà cung cấp bên ngoài</a> là bản phân phối có thể cài đặt riêng biệt với <code>pyproject.toml</code>, gói nhập và bản demo có thể chạy được của riêng nó. Nó triển khai <code>ExampleDockerClient</code> bằng cách soạn thảo <code>DockerSandboxClient</code> của SDK. Ví dụ này minh họa ranh giới đóng gói và máy khách bằng cách sử dụng thực thi Docker thực; nó không phải là một công cụ container mới hoặc dịch vụ của bên thứ ba được xuất bản.</p>
+<p>Sau khi cài đặt gói ví dụ, hãy xây dựng ứng dụng khách bằng mã ứng dụng:</p>
+<div class="language-python highlight"><pre><code>import docker
+from example_docker_provider import ExampleDockerClient, ExampleDockerOptions
+
+from agents import RunConfig
+from agents.sandbox import SandboxRunConfig
+from agents.sandbox.sandboxes.docker import DockerSandboxClient
+
+connection = docker.from_env()
+client = ExampleDockerClient(DockerSandboxClient(connection))
+run_config = RunConfig(
+    sandbox=SandboxRunConfig(
+        client=client,
+        options=ExampleDockerOptions(image="python:3.14-slim"),
+    ),
+)
+# Pass run_config to Runner.run(...).
+# Close connection after all runs using this client have finished.
+</code></pre></div>
+<p><a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/external_provider/src/example_docker_provider/demo.py">bản trình diễn</a> hiển thị vòng đời kết nối <code>try</code>/<code>finally</code> hoàn chỉnh. Nó sử dụng một vùng chứa thực với <code>ScriptedModel</code>, vì vậy bản demo không cần khóa API mô hình hoặc yêu cầu mô hình. Runner tạo và dọn dẹp phiên sandbox. Ứng dụng sẽ đóng kết nối Docker mà ứng dụng đã tạo.</p>
+<p>Ví dụ này yêu cầu một phiên bản <code>ExampleDockerOptions</code> được nhập. Các tùy chọn từ điển được chuyển tới <code>SandboxRunConfig</code> được phân tích cú pháp theo ID phụ trợ của khách hàng, ID này vẫn giữ nguyên <code>docker</code> ở đây; bộ điều hợp từ chối các tùy chọn Docker kết quả trước khi tạo phiên. Nó cũng từ chối các trường không xác định trên mô hình tùy chọn của chính nó. Bộ điều hợp phải duy trì các cài đặt được chấp nhận hoặc từ chối các đầu vào không được hỗ trợ trước khi ủy quyền, đặc biệt là các cài đặt kiểm soát sự cô lập. Sử dụng trực tiếp <code>DockerSandboxClient</code> cho mạng Docker và các tùy chọn nâng cao khác.</p>
+<p>Sử dụng tính năng kết hợp khi chương trình phụ trợ hiện có đã triển khai thời gian chạy của bạn. Trả lại <code>SandboxSession</code> của đại biểu không thay đổi, đồng thời ủy quyền tuần tự hóa và tiếp tục cho cùng một chương trình phụ trợ. Ví dụ này giữ lại <code>backend_id = "docker"</code> và loại trạng thái của Docker vì phiên cơ bản vẫn là phiên Docker. Nó không giới thiệu một định dạng trạng thái bền vững độc lập hoặc yêu cầu cách ly bổ sung.</p>
+<h2 id="implement-a-new-execution-runtime">Triển khai thời gian chạy thực thi mới</h2>
+<p>Phần phụ trợ cho một thời gian chạy khác, chẳng hạn như dịch vụ micro-VM, cần triển khai phiên và ứng dụng khách riêng. Các giao diện liên quan được xuất từ ​​<code>agents.sandbox.session</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Giao diện</th>
+<th>Trách nhiệm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BaseSandboxClient</code></td>
+<td>Tạo, tiếp tục và xóa phiên; tuần tự hóa và giải tuần tự hóa trạng thái phụ trợ.</td>
+</tr>
+<tr>
+<td><code>BaseSandboxClientOptions</code></td>
+<td>Xác thực các tùy chọn tạo dành riêng cho nhà cung cấp và hỗ trợ phân tích cú pháp JSON đã nhập.</td>
+</tr>
+<tr>
+<td><code>BaseSandboxSession</code></td>
+<td>Thực thi các lệnh, truy cập tệp, quản lý vòng đời thời gian chạy và duy trì hoặc cung cấp nội dung không gian làm việc.</td>
+</tr>
+<tr>
+<td><code>SandboxSessionState</code></td>
+<td>Thể hiện danh tính nhà cung cấp và trạng thái không gian làm việc cần thiết cho sơ yếu lý lịch.</td>
+</tr>
+<tr>
+<td><code>SandboxSession</code></td>
+<td>Kết thúc phiên phụ trợ bằng vòng đời phụ thuộc và thiết bị đo lường của SDK.</td>
+</tr>
+</tbody>
+</table>
+<p>Triển khai <code>create</code>, <code>resume</code>, <code>delete</code> và <code>deserialize_session_state</code> trên máy khách của bạn. Cung cấp cho thời gian chạy thực sự mới một <code>backend_id</code> khác biệt, ổn định; Á hậu kiểm tra danh tính này khi khôi phục trạng thái sandbox đã lưu của nó. Giữ thông tin xác thực, kết nối SDK và lựa chọn thực thi đáng tin cậy trên máy khách trực tiếp thay vì ở các tùy chọn hiển thị trên mô hình hoặc trạng thái được tuần tự hóa.</p>
+<p><code>create</code> nhận <code>manifest</code>, <code>snapshot</code> và đối tượng <code>options</code> của bạn. Giữ nguyên ý nghĩa của chúng thay vì âm thầm bỏ qua đầu vào. Xác thực các tùy chọn không được hỗ trợ trước khi phân bổ tài nguyên nếu có thể và dọn sạch tài nguyên nếu quá trình tạo không thành công. Trả về một <code>SandboxSession</code> được trang bị công cụ chứ không phải một phiên phụ trợ đơn thuần. Các khách hàng hiện tại sử dụng móc <code>_wrap_session</code> của khách hàng cơ sở để duy trì nhân bản phụ thuộc và thiết bị đo đạc; một bộ điều hợp ủy quyền cho một máy khách hiện có nên sử dụng lại trình bao bọc được trả về thay vì gói lại.</p>
+<p><code>BaseSandboxSession</code> mới phải triển khai lệnh trừu tượng, tệp, trạng thái và phương thức lưu trữ: <code>_exec_internal</code>, <code>read</code>, <code>write</code>, <code>running</code>, <code>persist_workspace</code> và <code>hydrate_workspace</code>. Chỉ tính hoàn chỉnh của phương thức trừu tượng không tạo nên một chương trình phụ trợ hoạt động. Phiên này cũng phải triển khai các móc khởi động và tắt thích hợp cho thời gian chạy của nó, đáp ứng các lệnh được sử dụng bởi các khả năng được kích hoạt và các trình trợ giúp kế thừa, đồng thời thực thi các ranh giới quy trình và hệ thống tệp của nó. Hãy tham khảo <a href="https://github.com/openai/openai-agents-python/blob/main/src/agents/sandbox/session/base_sandbox_session.py">thực hiện phiên</a> và phần phụ trợ tương đương trước khi chọn thao tác nào sẽ kế thừa.</p>
+<p>Các móc nối lớp cơ sở được gạch dưới là sự kết hợp triển khai: ghim và kiểm tra các phiên bản SDK mà gói của bạn hỗ trợ. Không sao chép các trình trợ giúp riêng tư từ một chương trình phụ trợ khác hoặc cho rằng chỉ thay đổi trình thực thi lệnh của nó sẽ mang lại cho thời gian chạy của bạn cùng một hệ thống tệp, tính bền vững hoặc ngữ nghĩa cách ly. Cụ thể, quyền truy cập hệ thống tệp máy chủ được kế thừa từ chương trình phụ trợ cục bộ cần có đánh giá ranh giới tin cậy riêng cho chương trình phụ trợ VM.</p>
+<p>Nêu rõ các khả năng mà chương trình phụ trợ của bạn hỗ trợ. Từ chối các phiên PTY, người dùng, cổng hiển thị, khung gắn kết hoặc mục kê khai không được hỗ trợ một cách rõ ràng thay vì thực thi chúng trên máy chủ dưới dạng dự phòng. Chuyển các lỗi của nhà cung cấp thành các loại lỗi sandbox của SDK trong khi vẫn giữ nguyên các mã lỗi hữu ích và khả năng thử lại mà không làm lộ thông tin xác thực hoặc phản hồi nhạy cảm thô.</p>
+<h2 id="registration-happens-when-types-are-imported">Việc đăng ký diễn ra khi các loại được nhập</h2>
+<p>Lựa chọn khách hàng và đăng ký loại tuần tự là các hoạt động riêng biệt:</p>
+<ul>
+<li>Ứng dụng chọn ứng dụng khách bằng cách chuyển một phiên bản tới <code>SandboxRunConfig</code>. Không có nhà máy khách hàng toàn cầu hoặc bước khám phá điểm đầu vào.</li>
+<li><code>BaseSandboxClientOptions</code> các lớp con đăng ký tự động từ một mặc định <code>type</code> không trống khi Python xác định lớp.</li>
+<li>Các lớp con <code>SandboxSessionState</code> tự động đăng ký khi trường <code>type</code> của chúng có chú thích <code>Literal</code> và mặc định là chuỗi không trống.</li>
+</ul>
+<p>Đối với thời gian chạy mới, hãy xác định số nhận dạng loại ổn định do gói của bạn sở hữu. Các khai báo sau minh họa cơ chế đăng ký kiểu; họ không triển khai chương trình phụ trợ có thể chạy được:</p>
+<div class="language-python highlight"><pre><code>from typing import Literal
+
+from agents.sandbox.session import BaseSandboxClientOptions, SandboxSessionState
+
+
+class AcmeOptions(BaseSandboxClientOptions):
+    type: Literal["acme_microvm"] = "acme_microvm"
+    image: str
+
+
+class AcmeState(SandboxSessionState):
+    type: Literal["acme_microvm"] = "acme_microvm"
+    provider_session_id: str
+</code></pre></div>
+<p>Nhập các lớp này trong mọi quy trình phân tích các giá trị được tuần tự hóa của chúng, bao gồm cả các trình chạy sơ yếu lý lịch. Ví dụ: việc nhập gói ví dụ bên ngoài sẽ khiến <code>BaseSandboxClientOptions.parse({"type": "example_docker", "image": "python:3.14-slim"})</code> trả về <code>ExampleDockerOptions</code>. Chỉ cài đặt một bản phân phối sẽ không thực hiện được các thao tác nhập đó. Không sửa đổi sổ đăng ký trực tiếp. Chọn số nhận dạng không xung đột với SDK hoặc các loại gói khác; không dựa vào việc xử lý xung đột để xác thực danh tính gói của bạn.</p>
+<p>Ví dụ Docker bên ngoài chỉ cần một loại tùy chọn mới. Trạng thái phiên của nó vẫn là <code>DockerSandboxSessionState</code>, trạng thái này được đại biểu nhập và hiểu. Tên phân phối, tên nhập, loại tùy chọn và ID phụ trợ thực thi của gói phục vụ các mục đích khác nhau và không cần khớp.</p>
+<h2 id="preserve-lifecycle-and-resume-semantics">Duy trì vòng đời và tiếp tục ngữ nghĩa</h2>
+<p>Khi một ứng dụng cung cấp <code>client=</code>, runner sẽ sở hữu phiên mà nó tạo hoặc tiếp tục. Trình chạy bắt đầu phiên, sử dụng các khả năng của nó, duy trì nội dung không gian làm việc được hỗ trợ bằng ảnh chụp nhanh trong quá trình dọn dẹp và gọi các đường dẫn dọn dẹp phụ trợ. Máy khách của bạn phải giải phóng tài nguyên mà nó sở hữu mà không xóa tài nguyên do người gọi sở hữu. Việc dọn dẹp phải chấp nhận việc khởi động một phần và các cuộc gọi lặp lại.</p>
+<p>Khi một ứng dụng cung cấp <code>session=</code> trực tiếp, ứng dụng đó sẽ sở hữu phiên đó. Runner có thể sử dụng phiên nhưng không chiếm toàn bộ thời gian tồn tại của phiên đó. Ghi lại cách người gọi đóng phiên và cách người gọi đóng kết nối nhà cung cấp trực tiếp. Xem <a href="../guide/#sandbox-lifecycle">vòng đời phiên</a> để biết cả hai cách sử dụng.</p>
+<p>Ảnh chụp nhanh trạng thái phiên của nhà cung cấp và không gian làm việc là khác nhau. Trạng thái xác định hoặc mô tả môi trường thực thi có thể được tiếp tục. Ảnh chụp nhanh chứa dữ liệu không gian làm việc có thể tạo ra một môi trường mới. Tiếp tục phải kết nối lại với môi trường hiện có khi có thể hoặc xây dựng lại môi trường đó từ ảnh chụp nhanh đã lưu nếu chương trình phụ trợ của bạn hỗ trợ hành vi đó. Không ghi đè lên không gian làm việc được chèn hoặc tiếp tục lại bằng dữ liệu đầu vào được tạo mới.</p>
+<p>Sử dụng đường dẫn tuần tự hóa/giải tuần tự hóa của máy khách khi khôi phục phiên phụ trợ. Chung <code>SandboxSessionState.parse</code> chọn loại đã đăng ký; nó không xác thực phiên từ xa hoặc ủy quyền đường dẫn máy chủ, thông tin xác thực, quyền truy cập gắn kết hoặc chính sách mạng. Duy trì khả năng xử lý của SDK đối với các khoản trợ cấp liên tục và quyền gắn kết, đồng thời yêu cầu cấu hình ứng dụng đáng tin cậy để xác lập lại quyền khi cần thiết. Ghi lại các trường được tuần tự hóa tồn tại qua các bản nâng cấp gói và kiểm tra xem các trạng thái đã lưu được hỗ trợ có còn sử dụng được hay không.</p>
+<p>Đối với máy ảo theo lệnh, hãy chỉ định tệp nào còn tồn tại trong lệnh tiếp theo, liệu các gói do khách cài đặt có còn tồn tại hay không và liệu các quy trình nền có thể tồn tại hay không. Hình ảnh máy ảo ấm và ảnh chụp nhanh không gian làm việc SDK không thể thay thế cho nhau.</p>
+<h2 id="package-and-test-the-integration">Đóng gói và kiểm tra sự tích hợp</h2>
+<p>Giữ mã nhà cung cấp trong không gian tên nhập của riêng bạn và khai báo <code>openai-agents</code> cộng với bất kỳ thư viện máy khách thời gian chạy nào làm phần phụ thuộc gói. Ví dụ khai báo <code>openai-agents[docker]&gt;=0.24.0,&lt;0.25.0</code>. Hãy coi đó là phạm vi tương thích của ví dụ chứ không phải đảm bảo rằng mọi nhà cung cấp đều hoạt động trong phạm vi đó mà không cần thử nghiệm. Không xuất bản vào không gian tên <code>agents</code> hoặc yêu cầu phân nhánh SDK chỉ để hiển thị ứng dụng khách của bạn.</p>
+<p>Trước khi phân phối nhà cung cấp của bạn:</p>
+<ol>
+<li>Xây dựng và cài đặt bản phân phối vào một môi trường sạch sẽ. Nhập nó bên ngoài thư mục nguồn của bạn và chạy ứng dụng bằng <code>SandboxRunConfig(client=...)</code>.</li>
+<li>Kiểm tra phân tích cú pháp tùy chọn và tuần tự hóa trạng thái trong trình thông dịch mới sau khi nhập gói. Kiểm tra các đầu vào không được hỗ trợ và không đúng định dạng cũng như một chuyến đi khứ hồi hợp lệ.</li>
+<li>Thực hiện đường dẫn <code>Runner</code> công khai với <code>ScriptedModel</code>: phiên mới do khách hàng sở hữu, phiên trực tiếp do ứng dụng sở hữu và sơ yếu lý lịch Á hậu liên tục. Xác minh việc dọn dẹp tài nguyên sau khi thành công, lỗi công cụ, hết thời gian chờ, hủy và khởi động một phần.</li>
+<li>Kiểm tra việc khôi phục ảnh chụp nhanh không gian làm việc và các thao tác tệp được hỗ trợ. Sử dụng mô hình khung hoặc công cụ trợ giúp kiểm tra theo kịch bản của SDK để kiểm tra việc điều phối xác định, trong khi vẫn giữ lại các kiểm tra thời gian chạy thực tế về hành vi của nhà cung cấp.</li>
+<li>Chạy các thử nghiệm cách ly, hệ thống tệp, mạng và quy trình thực sự trên từng kết hợp thời gian chạy/nền tảng được hỗ trợ. Các thử nghiệm giả không thể thiết lập các thuộc tính đó. Đối với bộ điều hợp ủy quyền, hãy sử dụng lại hợp đồng thời gian chạy cơ bản và kiểm tra xem bộ điều hợp có duy trì hợp đồng đó hay không.</li>
+</ol>
+<p>Ví dụ README chứa các lệnh cài đặt và demo. Ví dụ này cố tình để lại lời hứa triển khai VM mới, chính sách bảo mật và khả năng tương thích theo thời gian chạy cụ thể cho tác giả nhà cung cấp.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/sandbox/custom-providers/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/sandbox/custom-providers/">Bản nguồn đã dùng</a> · <a href="../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../sandbox/clients/"><small>← Trang trước</small>Chọn client cho sandbox</a><a href="../../sandbox/memory/"><small>Trang tiếp →</small>Bộ nhớ của agent trong sandbox</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

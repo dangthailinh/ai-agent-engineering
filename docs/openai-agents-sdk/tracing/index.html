@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theo dõi một lần chạy · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Khi trả lời sai trạng thái đơn, mở trace và xem theo thứ tự: đầu vào, công cụ được chọn, mã đơn truyền vào và dữ liệu công cụ trả về. Bước đầu tiên lệch kỳ vọng giúp khoanh vùng lỗi.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/aidex-robot.svg">
+<script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/paper.css">
+<link rel="stylesheet" href="../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../"><img src="../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../">Bài học</a><a href="../../chuong/">Chương</a><a href="../../ky-nang/">Kỹ năng</a><a href="../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../tai-lieu/">Tài liệu</a> / <a href="../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn · 32 / 135</p><h1 id="tracing">Theo dõi một lần chạy</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../muc-luc/#extensions">Extensions</a><a href="../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Khi trả lời sai trạng thái đơn, mở trace và xem theo thứ tự: đầu vào, công cụ được chọn, mã đơn truyền vào và dữ liệu công cụ trả về. Bước đầu tiên lệch kỳ vọng giúp khoanh vùng lỗi.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p>Agents SDK bao gồm tính năng theo dõi tích hợp, thu thập bản ghi toàn diện về các sự kiện trong quá trình chạy agent: tạo LLM, lệnh gọi công cụ, chuyển giao, quy tắc kiểm tra và thậm chí cả các sự kiện tùy chỉnh xảy ra. Bằng cách sử dụng <a href="https://platform.openai.com/traces">Trang tổng quan về dấu vết</a>, bạn có thể gỡ lỗi, trực quan hóa và giám sát quy trình công việc của mình trong quá trình phát triển và sản xuất.</p>
+<div class="admonition note">
+<p class="admonition-title">Lưu ý</p>
+<p>Theo dõi được bật theo mặc định. Bạn có thể vô hiệu hóa nó theo ba cách phổ biến:</p>
+<ol>
+<li>Bạn có thể tắt tính năng theo dõi trên toàn cầu bằng cách đặt env var <code>OPENAI_AGENTS_DISABLE_TRACING=1</code></li>
+<li>Bạn có thể tắt tính năng theo dõi mã trên toàn cầu bằng <a class="autorefs autorefs-internal" href="../ref/#agents.set_tracing_disabled"><code>set_tracing_disabled(True)</code></a></li>
+<li>Bạn có thể tắt tính năng theo dõi cho một lần chạy bằng cách đặt <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.RunConfig.tracing_disabled"><code>agents.run.RunConfig.tracing_disabled</code></a> thành <code>True</code></li>
+</ol>
+</div>
+<p><strong><em>Việc theo dõi không khả dụng đối với các tổ chức sử dụng API của OpenAI theo chính sách Không lưu giữ dữ liệu (ZDR).</em></strong></p>
+<h2 id="traces-and-spans">Dấu vết và nhịp</h2>
+<ul>
+<li><strong>Dấu vết</strong> thể hiện một hoạt động từ đầu đến cuối của một "quy trình làm việc". Chúng bao gồm các nhịp. Dấu vết có các thuộc tính sau:<ul>
+<li><code>workflow_name</code>: Đây là tên của quy trình làm việc hoặc ứng dụng hợp lý. Ví dụ: "Tạo mã" hoặc "Dịch vụ khách hàng".</li>
+<li><code>trace_id</code>: ID duy nhất cho dấu vết. Tự động được tạo nếu bạn không vượt qua. Phải có định dạng <code>trace_&lt;32_alphanumeric&gt;</code>.</li>
+<li><code>group_id</code>: ID nhóm tùy chọn, để liên kết nhiều dấu vết từ cùng một cuộc trò chuyện. Ví dụ: bạn có thể sử dụng ID chuỗi trò chuyện.</li>
+<li><code>disabled</code>: Nếu Đúng, dấu vết sẽ không được ghi lại.</li>
+<li><code>metadata</code>: Siêu dữ liệu tùy chọn cho dấu vết.</li>
+</ul></li>
+<li><strong>nhịp</strong> đại diện cho các hoạt động có thời gian bắt đầu và kết thúc. Các nhịp có:<ul>
+<li>dấu thời gian <code>started_at</code> và <code>ended_at</code>.</li>
+<li><code>trace_id</code>, để thể hiện dấu vết mà chúng thuộc về</li>
+<li><code>parent_id</code>, trỏ đến Khoảng chính của Khoảng này (nếu có)</li>
+<li><code>span_data</code>, là thông tin về Span. Ví dụ: <code>AgentSpanData</code> chứa thông tin về Agent, <code>GenerationSpanData</code> chứa thông tin về việc tạo LLM, v.v.</li>
+</ul></li>
+</ul>
+<h2 id="default-tracing">Truy tìm mặc định</h2>
+<p>Theo mặc định, SDK theo dõi như sau:</p>
+<ul>
+<li>Toàn bộ <code>Runner.{run, run_sync, run_streamed}()</code> được gói trong <code>trace()</code>.</li>
+<li>Mỗi lời gọi của runner được gói trong <code>task_span()</code>.</li>
+<li>Mỗi lượt mô hình được gói trong <code>turn_span()</code>.</li>
+<li>Mỗi khi một agent chạy, nó được gói trong <code>agent_span()</code></li>
+<li>Các thế hệ LLM được gói gọn trong <code>generation_span()</code></li>
+<li>Mỗi lệnh gọi công cụ chức năng được gói gọn trong <code>function_span()</code></li>
+<li>Quy tắc kiểm tra được bọc trong <code>guardrail_span()</code></li>
+<li>Sự chuyển giao được bao bọc trong <code>handoff_span()</code></li>
+<li>Đầu vào âm thanh (chuyển giọng nói thành văn bản) được gói trong <code>transcription_span()</code></li>
+<li>Đầu ra âm thanh (chuyển văn bản thành giọng nói) được gói trong <code>speech_span()</code></li>
+<li>SDK có thể mở rộng phạm vi âm thanh liên quan đến cấp độ gốc trong <code>speech_group_span()</code></li>
+</ul>
+<p>Theo mặc định, tên theo dõi là chuỗi ký tự <code>Agent workflow</code>. Bạn có thể đặt tên này nếu bạn sử dụng <code>trace</code> hoặc bạn có thể định cấu hình tên và các thuộc tính khác bằng <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.RunConfig"><code>RunConfig</code></a>.</p>
+<p>Nếu bạn muốn có hệ thống phân cấp nhỏ gọn hơn, hãy tắt tác vụ tự động và chuyển nhịp cho một lần chạy. Agent, thế hệ, chức năng, quy tắc kiểm tra, chuyển giao và các nhịp tùy chỉnh vẫn được ghi lại.</p>
+<div class="language-python highlight"><pre><code>from agents import RunConfig, Runner
+
+result = await Runner.run(
+    agent,
+    "Hello",
+    run_config=RunConfig(tracing={"include_task_and_turn_spans": False}),
+)
+</code></pre></div>
+<p>Ngoài ra, bạn có thể thiết lập <a href="#custom-tracing-processors">bộ xử lý theo dõi tùy chỉnh</a> để đẩy dấu vết đến các đích đến khác (dưới dạng đích thay thế hoặc đích phụ).</p>
+<h2 id="long-running-workers-and-immediate-exports">Công nhân làm việc lâu dài và xuất khẩu ngay lập tức</h2>
+<p><a class="autorefs autorefs-internal" href="../ref/tracing/processors/#agents.tracing.processors.BatchTraceProcessor"><code>BatchTraceProcessor</code></a> mặc định xuất dấu vết ở chế độ nền cứ sau vài giây hoặc sớm hơn khi hàng đợi trong bộ nhớ đạt đến kích thước kích hoạt của nó và cũng thực hiện lần xóa cuối cùng khi quá trình thoát. Trong các tác vụ chạy trong thời gian dài như các tác vụ nền Celery, RQ, Dramatiq hoặc FastAPI, điều này có nghĩa là dấu vết thường được xuất tự động mà không cần bất kỳ mã bổ sung nào, nhưng chúng có thể không xuất hiện trong bảng thông tin Dấu vết ngay sau khi mỗi công việc kết thúc.</p>
+<p>Nếu bạn cần đảm bảo giao hàng ngay khi kết thúc một đơn vị công việc, hãy gọi <a class="autorefs autorefs-internal" href="../ref/tracing/#agents.tracing.flush_traces"><code>flush_traces()</code></a> sau khi ngữ cảnh theo dõi thoát ra.</p>
+<div class="language-python highlight"><pre><code>from agents import Runner, flush_traces, trace
+
+
+@celery_app.task
+def run_agent_task(prompt: str):
+    try:
+        with trace("celery_task"):
+            result = Runner.run_sync(agent, prompt)
+        return result.final_output
+    finally:
+        flush_traces()
+</code></pre></div>
+<div class="language-python highlight"><pre><code>from fastapi import BackgroundTasks, FastAPI
+from agents import Runner, flush_traces, trace
+
+app = FastAPI()
+
+
+def process_in_background(prompt: str) -&gt; None:
+    try:
+        with trace("background_job"):
+            Runner.run_sync(agent, prompt)
+    finally:
+        flush_traces()
+
+
+@app.post("/run")
+async def run(prompt: str, background_tasks: BackgroundTasks):
+    background_tasks.add_task(process_in_background, prompt)
+    return {"status": "queued"}
+</code></pre></div>
+<p><a class="autorefs autorefs-internal" href="../ref/tracing/#agents.tracing.flush_traces"><code>flush_traces()</code></a> chặn cho đến khi xuất các dấu vết và nhịp hiện đang được lưu vào bộ đệm, vì vậy hãy gọi nó sau khi <code>trace()</code> đóng để tránh xóa dấu vết được xây dựng một phần. Bạn có thể bỏ qua cuộc gọi này khi độ trễ xuất mặc định có thể chấp nhận được.</p>
+<p>Việc tắt tính năng theo dõi sẽ ngăn nhà cung cấp mặc định tạo dấu vết và khoảng thời gian mới nhưng không loại bỏ dữ liệu mà bộ xử lý của nó đã lưu vào bộ đệm. <a class="autorefs autorefs-internal" href="../ref/tracing/#agents.tracing.flush_traces"><code>flush_traces()</code></a> tiếp tục xóa dữ liệu được lưu vào bộ đệm đó sau khi tính năng theo dõi bị tắt thông qua <code>set_tracing_disabled(True)</code> hoặc <code>OPENAI_AGENTS_DISABLE_TRACING=1</code>.</p>
+<h2 id="higher-level-traces">Dấu vết cấp cao hơn</h2>
+<p>Đôi khi, bạn có thể muốn nhiều lệnh gọi tới <code>run()</code> trở thành một phần của một dấu vết. Bạn có thể thực hiện việc này bằng cách gói toàn bộ mã trong <code>trace()</code>.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, Runner, trace
+
+
+async def main():
+    agent = Agent(name="Joke generator", instructions="Tell funny jokes.")
+
+    with trace("Joke workflow"):  # (1)!
+        first_result = await Runner.run(agent, "Tell me a joke")
+        second_result = await Runner.run(agent, f"Rate this joke: {first_result.final_output}")
+        print(f"Joke: {first_result.final_output}")
+        print(f"Rating: {second_result.final_output}")
+</code></pre></div>
+<ol>
+<li>Vì hai lệnh gọi tới <code>Runner.run</code> được gói trong <code>with trace()</code> nên cả hai lệnh gọi đều trở thành một phần của một dấu vết tổng thể thay vì mỗi lệnh gọi tạo ra một dấu vết riêng biệt.</li>
+</ol>
+<h2 id="creating-traces">Tạo dấu vết</h2>
+<p>Bạn có thể sử dụng chức năng <a class="autorefs autorefs-internal" href="../ref/tracing/#agents.tracing.trace"><code>trace()</code></a> để tạo dấu vết. Dấu vết cần phải được bắt đầu và kết thúc. Bạn có hai lựa chọn để làm như vậy:</p>
+<ol>
+<li><strong>Được đề xuất</strong>: sử dụng dấu vết làm trình quản lý bối cảnh, tức là <code>with trace(...) as my_trace</code>. Điều này sẽ tự động bắt đầu và kết thúc quá trình theo dõi vào đúng thời điểm.</li>
+<li>Bạn cũng có thể gọi thủ công <a class="autorefs autorefs-internal" href="../ref/tracing/#agents.tracing.Trace.start"><code>trace.start()</code></a> và <a class="autorefs autorefs-internal" href="../ref/tracing/#agents.tracing.Trace.finish"><code>trace.finish()</code></a>.</li>
+</ol>
+<p>Dấu vết hiện tại được theo dõi thông qua Python <a href="https://docs.python.org/3/library/contextvars.html"><code>contextvar</code></a>. Điều này có nghĩa là nó hoạt động đồng thời một cách tự động. Nếu bạn bắt đầu và kết thúc một dấu vết theo cách thủ công, hãy chuyển <code>mark_as_current</code> đến <code>start()</code> và <code>reset_current</code> đến <code>finish()</code> để cập nhật dấu vết hiện tại.</p>
+<h2 id="creating-spans">Tạo nhịp</h2>
+<p>Bạn có thể sử dụng các phương pháp <a class="autorefs autorefs-internal" href="../ref/tracing/create/#agents.tracing.create"><code>*_span()</code></a> khác nhau để tạo một khoảng. Nói chung, bạn không cần phải tạo nhịp theo cách thủ công. Chức năng <a class="autorefs autorefs-internal" href="../ref/tracing/#agents.tracing.custom_span"><code>custom_span()</code></a> có sẵn để theo dõi thông tin nhịp tùy chỉnh.</p>
+<p>Các khoảng thời gian tự động là một phần của dấu vết hiện tại và được lồng trong khoảng hiện tại gần nhất, được theo dõi thông qua Python <a href="https://docs.python.org/3/library/contextvars.html"><code>contextvar</code></a>.</p>
+<h2 id="sensitive-data">Dữ liệu nhạy cảm</h2>
+<p>Một số nhịp nhất định có thể thu thập được dữ liệu nhạy cảm.</p>
+<p><code>generation_span()</code> lưu trữ đầu vào/đầu ra của quá trình tạo LLM và <code>function_span()</code> lưu trữ đầu vào/đầu ra của lệnh gọi hàm. Chúng có thể chứa dữ liệu nhạy cảm, vì vậy bạn có thể tắt tính năng thu thập dữ liệu đó thông qua <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.RunConfig.trace_include_sensitive_data"><code>RunConfig.trace_include_sensitive_data</code></a>.</p>
+<p>Đối với công cụ chức năng kiểm soát phê duyệt, khoảng tạm dừng để phê duyệt sẽ không lưu trữ trình bao bọc kết quả nội bộ của SDK dưới dạng đầu ra của công cụ. Nếu ứng dụng từ chối cuộc gọi bằng thông báo từ chối tùy chỉnh, phạm vi chức năng sẽ lưu trữ thông báo đó dưới dạng văn bản đầu ra và lỗi chỉ khi <code>trace_include_sensitive_data</code> là <code>True</code>. Khi cài đặt là <code>False</code>, khoảng sẽ bỏ qua đầu ra và sử dụng văn bản lỗi chung <code>Tool execution rejected</code>.</p>
+<p>Tương tự, các khoảng Âm thanh bao gồm dữ liệu PCM được mã hóa base64 cho âm thanh đầu vào và đầu ra theo mặc định. Bạn có thể tắt tính năng ghi dữ liệu âm thanh này bằng cách định cấu hình <a class="autorefs autorefs-internal" href="../ref/voice/pipeline_config/#agents.voice.pipeline_config.VoicePipelineConfig.trace_include_sensitive_audio_data"><code>VoicePipelineConfig.trace_include_sensitive_audio_data</code></a>.</p>
+<p>Theo mặc định, <code>trace_include_sensitive_data</code> là <code>True</code>. Bạn có thể đặt mặc định mà không cần mã bằng cách xuất biến môi trường <code>OPENAI_AGENTS_TRACE_INCLUDE_SENSITIVE_DATA</code> thành <code>true/1</code> hoặc <code>false/0</code> trước khi chạy ứng dụng của mình.</p>
+<p>Khi <code>trace_include_sensitive_data</code> là <code>False</code>, mô hình Phản hồi sẽ bỏ qua đầu vào yêu cầu và đầu ra phản hồi. Đối với các cuộc gọi đến điểm cuối OpenAI chính thức, các khoảng vẫn bao gồm Responses API <code>response_id</code> làm siêu dữ liệu tương quan. SDK bỏ qua mã nhận dạng đó khỏi các khoảng được xử lý lại cho các điểm cuối tùy chỉnh.</p>
+<h2 id="custom-tracing-processors">Bộ xử lý theo dõi tùy chỉnh</h2>
+<p>Kiến trúc cấp cao để theo dõi là:</p>
+<ul>
+<li>Khi khởi tạo, chúng tôi tạo <a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/tracing/provider/#agents.tracing.provider.TraceProvider"><code>TraceProvider</code></a> toàn cục, chịu trách nhiệm tạo dấu vết.</li>
+<li>Chúng tôi định cấu hình <code>TraceProvider</code> bằng <a class="autorefs autorefs-internal" href="../ref/tracing/processors/#agents.tracing.processors.BatchTraceProcessor"><code>BatchTraceProcessor</code></a> gửi dấu vết/nhịp theo đợt tới <a class="autorefs autorefs-internal" href="../ref/tracing/processors/#agents.tracing.processors.BackendSpanExporter"><code>BackendSpanExporter</code></a>, xuất các nhịp và dấu vết sang phần phụ trợ OpenAI theo đợt.</li>
+</ul>
+<p>Để tùy chỉnh thiết lập mặc định này, để gửi dấu vết đến các chương trình phụ trợ thay thế hoặc bổ sung hoặc sửa đổi hành vi của nhà xuất khẩu, bạn có hai tùy chọn:</p>
+<ol>
+<li><a class="autorefs autorefs-internal" href="../ref/tracing/#agents.tracing.add_trace_processor"><code>add_trace_processor()</code></a> cho phép bạn thêm bộ xử lý theo dõi <strong>bổ sung</strong> sẽ nhận dấu vết và nhịp khi chúng sẵn sàng. Điều này cho phép bạn tự xử lý ngoài việc gửi dấu vết tới phần phụ trợ của OpenAI.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/tracing/#agents.tracing.set_trace_processors"><code>set_trace_processors()</code></a> cho phép bạn <strong>thay thế</strong> bộ xử lý mặc định với bộ xử lý theo dõi của riêng bạn. Điều này có nghĩa là dấu vết sẽ không được gửi đến phần phụ trợ OpenAI trừ khi bạn bao gồm <code>TracingProcessor</code> làm như vậy.</li>
+</ol>
+<h3 id="redaction-before-export">Biên tập trước khi xuất</h3>
+<p>Bộ xử lý dấu vết là những người quan sát độc lập. Nhà cung cấp mặc định nắm bắt các ngoại lệ gọi lại của bộ xử lý và tiếp tục gọi các bộ xử lý đã đăng ký khác. Do đó, bộ xử lý biên tập được đăng ký trước nhà xuất khẩu không ngăn nhà xuất khẩu đó nhận dữ liệu nếu việc biên tập không thành công. Việc thêm bộ xử lý có <code>add_trace_processor()</code> cũng sẽ đăng ký trình xuất OpenAI mặc định.</p>
+<p>Khi việc xuất phụ thuộc vào việc biên tập thành công, hãy tiếp tục biên tập và phân phối bên trong cùng một nhà xuất khẩu thuộc sở hữu của ứng dụng. Sử dụng <code>set_trace_processors()</code> để thay thế bộ xử lý mặc định bằng <code>BatchTraceProcessor</code> được định cấu hình với nhà xuất khẩu đó. Nhà xuất khẩu phải sao chép các tải trọng được xê-ri hóa, biên tập lại các bản sao và chỉ chuyển các kết quả được biên tập lại đến đích. Nếu việc tuần tự hóa, sao chép hoặc biên tập không thành công, hãy loại bỏ lô trước khi gọi đích. Ghi lại thông báo lỗi đã khắc phục mà không có tải trọng, văn bản ngoại lệ hoặc truy nguyên.</p>
+<p><a href="https://github.com/openai/openai-agents-python/blob/main/examples/basic/trace_redaction.py">ví dụ về chỉnh sửa dấu vết</a> thể hiện thành phần này bằng cách sử dụng các API theo dõi hiện có. Ví dụ này chỉ in các danh mục sự kiện và ID liên kết theo dõi/nhịp tới bảng điều khiển cục bộ; nó không thực hiện lệnh gọi API. Danh sách cho phép của nó bỏ qua tên, siêu dữ liệu, lỗi và dữ liệu phạm vi. ID do người gọi cung cấp không được chứa thông tin nhạy cảm hoặc ứng dụng phải ánh xạ các ID đó tới các giá trị an toàn. Đầu ra chẩn đoán này không phải là lược đồ nhập liệu theo dõi OpenAI; một ứng dụng gửi dữ liệu đến phần phụ trợ phải cung cấp chính sách biên tập và đích đến tương thích với phần phụ trợ đó.</p>
+<p>Trình chỉnh sửa và đích là mã ứng dụng đáng tin cậy. Họ không được đăng nhập hoặc gửi dữ liệu gốc một cách độc lập. Bộ xử lý hàng loạt có thể gọi trình xuất trong quá trình xuất nền, xóa rõ ràng hoặc tắt máy, do đó, lệnh gọi lại phải an toàn để sử dụng trong các bối cảnh thực thi đó. Một lô không thành công sẽ bị loại bỏ; các lô tiếp theo vẫn có thể được xuất khẩu. Việc thay thế ảnh hưởng đến các lệnh gọi lại bộ xử lý trong tương lai và không xóa dữ liệu đã được bộ xử lý đã đăng ký trước đó lưu vào bộ đệm. Định cấu hình thay thế trước khi tạo dấu vết hoặc agent đang chạy.</p>
+<h2 id="tracing-with-non-openai-models">Truy tìm bằng các mô hình không phải OpenAI</h2>
+<p>Khi sử dụng các mô hình không phải OpenAI, bạn có thể cung cấp khóa API OpenAI cho nhà xuất dữ liệu theo dõi để cho phép theo dõi miễn phí trong bảng điều khiển OpenAI Traces mà không tắt tính năng theo dõi. Xem phần <a href="../models/#third-party-adapters">Bộ điều hợp của bên thứ ba</a> trong hướng dẫn Mô hình để biết các lưu ý khi thiết lập và lựa chọn bộ chuyển đổi.</p>
+<div class="language-python highlight"><pre><code>import os
+from agents import set_tracing_export_api_key, Agent
+from agents.extensions.models.any_llm_model import AnyLLMModel
+
+tracing_api_key = os.environ["OPENAI_API_KEY"]
+set_tracing_export_api_key(tracing_api_key)
+
+model = AnyLLMModel(
+    model="your-provider/your-model-name",
+    api_key="your-api-key",
+)
+
+agent = Agent(
+    name="Assistant",
+    model=model,
+)
+</code></pre></div>
+<p>Nếu bạn chỉ cần một khóa theo dõi khác cho một lần chạy, hãy chuyển nó qua <code>RunConfig</code> thay vì thay đổi nhà xuất khẩu toàn cầu.</p>
+<div class="language-python highlight"><pre><code>from agents import Runner, RunConfig
+
+await Runner.run(
+    agent,
+    input="Hello",
+    run_config=RunConfig(tracing={"api_key": "sk-tracing-123"}),
+)
+</code></pre></div>
+<h2 id="additional-notes">Ghi chú bổ sung</h2>
+<ul>
+<li>Xem dấu vết miễn phí tại bảng điều khiển OpenAI Traces.</li>
+</ul>
+<h2 id="ecosystem-integrations">Tích hợp hệ sinh thái</h2>
+<p>Các tích hợp cộng đồng và nhà cung cấp sau đây hỗ trợ bề mặt API theo dõi của OpenAI Agents SDK.</p>
+<p>Các nhà duy trì tích hợp cung cấp hỗ trợ cho sự tích hợp của họ. Việc đưa vào danh sách này không cấu thành sự chứng thực hoặc chứng nhận bảo mật của OpenAI. Để yêu cầu danh sách mới, hãy làm theo <a href="https://github.com/openai/openai-agents-python/blob/main/CONTRIBUTING.md#tracing-integration-listings">tiêu chí niêm yết tích hợp</a>.</p>
+<h3 id="external-tracing-processors-list">Danh sách bộ xử lý theo dõi bên ngoài</h3>
+<ul>
+<li><a href="https://docs.wandb.ai/weave/guides/integrations/agents/openai-agents-sdk">Trọng lượng &amp; Độ lệch</a></li>
+<li><a href="https://arize.com/docs/phoenix/integrations/llm-providers/openai/openai-agents-sdk-tracing">Phượng Hoàng Arize</a></li>
+<li><a href="https://docs.futureagi.com/docs/tracing/auto/openai_agents/">AGI tương lai</a></li>
+<li><a href="https://mlflow.org/docs/latest/tracing/integrations/openai-agent">MLflow (tự lưu trữ/OSS)</a></li>
+<li><a href="https://docs.databricks.com/aws/en/mlflow3/genai/tracing/integrations/openai-agent">MLflow (Databricks được lưu trữ)</a></li>
+<li><a href="https://www.braintrust.dev/docs/integrations/agent-frameworks/openai-agents-sdk">Braintrust</a></li>
+<li><a href="https://pydantic.dev/docs/logfire/integrations/llms/openai/#openai-agents">Pydantic Logfire</a></li>
+<li><a href="https://docs.agentops.ai/v1/integrations/agentssdk">AgentOps</a></li>
+<li><a href="https://docs.scorecard.io/features/tracing#agent-frameworks">Thẻ điểm</a></li>
+<li><a href="https://www.respan.ai/docs/integrations/openai-agents-sdk">Trả lời</a></li>
+<li><a href="https://docs.langchain.com/langsmith/trace-openai">LangSmith</a></li>
+<li><a href="https://www.getmaxim.ai/docs/sdk/python/integrations/openai/agents-sdk">Tối đa AI</a></li>
+<li><a href="https://www.comet.com/docs/opik/integrations/openai_agents">Sao chổi Opik</a></li>
+<li><a href="https://langfuse.com/integrations/frameworks/openai-agents">Langfuse</a></li>
+<li><a href="https://docs.langtrace.ai/supported-integrations/llm-frameworks/openai-agents-sdk">Langtrace</a></li>
+<li><a href="https://github.com/monocle2ai/monocle">Okahu-Monocle</a></li>
+<li><a href="https://docs.galileo.ai/how-to-guides/third-party-integrations/openai-agent-integration">Galileo</a></li>
+<li><a href="https://portkey.ai/docs/integrations/agents/openai-agents">AI khóa cổng</a></li>
+<li><a href="https://docs.langdb.ai/getting-started/working-with-agent-frameworks/working-with-openai-agents-sdk/">LangDB AI</a></li>
+<li><a href="https://agenta.ai/docs/observability/integrations/openai-agents">đặc vụ</a></li>
+<li><a href="https://posthog.com/docs/ai-observability/installation/openai-agents">PostHog</a></li>
+<li><a href="https://traccia.ai/docs/integrations/openai-agents/">Traccia</a></li>
+<li><a href="https://docs.promptlayer.com/features/observability/traces/integrations#openai-agents-sdk">PromptLayer</a></li>
+<li><a href="https://docs.honeyhive.ai/v2/integrations/openai-agents">HoneyHive</a></li>
+<li><a href="https://www.asqav.com/docs/integrations#openai-agents">Asqav</a></li>
+<li><a href="https://docs.datadoghq.com/llm_observability/instrumentation/auto_instrumentation/?tab=python#openai-agents">Cơ quan dữ liệu</a></li>
+<li><a href="https://docs.latitude.so/telemetry/frameworks/openai-agents">Vĩ độ</a></li>
+<li><a href="https://dprovenance.dev/openai-agents/">DProvenanceKit</a></li>
+<li><a href="https://github.com/cerebrixos-org/tuning-engines-cli/tree/main/packages/tuning-agents#openai-agents-sdk">Động cơ điều chỉnh</a></li>
+<li><a href="https://laminar.sh/docs/tracing/integrations/openai-agents-sdk">gỗ ép</a></li>
+<li><a href="https://github.com/Noveum/noveum-trace/blob/main/docs/OPENAI_AGENTS_INTEGRATION.md">Noveum</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/tracing/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/tracing/">Bản nguồn đã dùng</a> · <a href="../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../mcp/"><small>← Trang trước</small>Giao thức MCP</a><a href="../testing/"><small>Trang tiếp →</small>Kiểm thử agent</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

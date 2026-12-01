@@ -1,0 +1,3076 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sandbox Docker · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Tạo vùng làm việc thử trong container và cho agent tạo một tệp kết quả. Kiểm tra tệp nào còn được truy cập sau khi đóng container.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../../assets/aidex-robot.svg">
+<script src="../../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../../"><img src="../../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../../">Bài học</a><a href="../../../../../chuong/">Chương</a><a href="../../../../../ky-nang/">Kỹ năng</a><a href="../../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../../tai-lieu/">Tài liệu</a> / <a href="../../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent / Sandbox · 60 / 135</p><h1 id="docker-sandbox">Sandbox Docker</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../../muc-luc/#extensions">Extensions</a><a href="../../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Tạo vùng làm việc thử trong container và cho agent tạo một tệp kết quả. Kiểm tra tệp nào còn được truy cập sau khi đóng container.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.sandbox.sandboxes.docker"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.sandboxes.docker.DockerSandboxClient" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">DockerSandboxClient</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="../../session/sandbox_client/#agents.sandbox.session.sandbox_client.BaseSandboxClient">BaseSandboxClient</a>[<a class="autorefs autorefs-internal" href="#agents.sandbox.sandboxes.docker.DockerSandboxClientOptions">DockerSandboxClientOptions</a>]</code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/sandboxes/docker.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class DockerSandboxClient(BaseSandboxClient[DockerSandboxClientOptions]):
+    backend_id = "docker"
+    docker_client: DockerSDKClient
+    _instrumentation: Instrumentation
+
+    def __init__(
+        self,
+        docker_client: DockerSDKClient,
+        *,
+        instrumentation: Instrumentation | None = None,
+        dependencies: Dependencies | None = None,
+        removal_service: DockerRemovalService | None = None,
+    ) -&gt; None:
+        super().__init__()
+        self.docker_client = docker_client
+        self._instrumentation = (
+            instrumentation if instrumentation is not None else Instrumentation()
+        )
+        self._dependencies = dependencies
+        if removal_service is not None and removal_service.docker_client is not docker_client:
+            raise ValueError("Use the Docker client's live removal service connection")
+        self._removal_service = removal_service
+
+    @redact_mount_error_data
+    async def create(
+        self,
+        *,
+        snapshot: SnapshotSpec | SnapshotBase | None = None,
+        manifest: Manifest | None = None,
+        options: DockerSandboxClientOptions,
+    ) -&gt; SandboxSession:
+        image = options.image
+        session_id = uuid.uuid4()
+        manifest = manifest if manifest is not None else Manifest()
+        self._validate_manifest_for_create(manifest)
+        _validate_docker_manifest(manifest)
+        volume_names = _docker_volume_names_for_manifest(manifest, session_id=session_id)
+        container: Container | None = None
+        try:
+            container = await self._create_container(
+                image,
+                manifest=manifest,
+                exposed_ports=options.exposed_ports,
+                network_mode=options.network_mode,
+                session_id=session_id,
+                labels=options.labels,
+            )
+            container.start()
+            container_id = container.id
+            assert container_id is not None
+            service = self._removal_service
+            if service is not None:
+                await run_blocking_workspace_io(
+                    lambda: service._bind_new(container, manifest, bootstrap_workspace=True)
+                )
+            snapshot_id = str(session_id)
+            snapshot_instance = resolve_snapshot(snapshot, snapshot_id)
+            state = DockerSandboxSessionState(
+                session_id=session_id,
+                manifest=manifest,
+                image=image,
+                snapshot=snapshot_instance,
+                container_id=container_id,
+                exposed_ports=options.exposed_ports,
+                network_mode=options.network_mode,
+                labels=options.labels,
+            )
+            inner = DockerSandboxSession(
+                docker_client=self.docker_client,
+                container=container,
+                state=state,
+                removal_service=self._removal_service,
+            )
+            return self._wrap_session(inner, instrumentation=self._instrumentation)
+        except BaseException:
+            self._cleanup_failed_create_resources(
+                container=container,
+                volume_names=volume_names,
+            )
+            cleanup_service = self._removal_service
+            if cleanup_service is not None and container is not None:
+                with suppress(Exception, asyncio.CancelledError):
+                    await run_blocking_workspace_io(lambda: cleanup_service.release(container.id))
+            raise
+
+    def _cleanup_failed_create_resources(
+        self,
+        *,
+        container: Container | None,
+        volume_names: Iterable[str],
+    ) -&gt; None:
+        """Best-effort cleanup when Docker resource acquisition does not return a session."""
+
+        if container is not None:
+            try:
+                container.remove(force=True)
+            except Exception:
+                pass
+        for volume_name in volume_names:
+            try:
+                self.docker_client.volumes.get(volume_name).remove()
+            except Exception:
+                pass
+
+    @redact_mount_error_data
+    async def delete(self, session: SandboxSession) -&gt; SandboxSession:
+        inner = session._inner
+        if not isinstance(inner, DockerSandboxSession):
+            raise TypeError("DockerSandboxClient.delete expects a DockerSandboxSession")
+        volume_names = _docker_volume_names_for_manifest(
+            inner.state.manifest,
+            session_id=inner.state.session_id,
+        )
+        cleanup_error: BaseException | None = None
+        try:
+            await inner.shutdown()
+        except (Exception, asyncio.CancelledError) as exc:
+            cleanup_error = exc
+
+        container_removed = False
+        try:
+            container = self.docker_client.containers.get(inner.state.container_id)
+        except docker.errors.NotFound:
+            container = None
+            container_removed = True
+        except (Exception, asyncio.CancelledError) as exc:
+            container = None
+            if cleanup_error is None:
+                cleanup_error = exc
+        else:
+            try:
+                container.remove()
+            except docker.errors.NotFound:
+                container_removed = True
+            except (Exception, asyncio.CancelledError) as exc:
+                if cleanup_error is None:
+                    cleanup_error = exc
+            else:
+                container_removed = True
+
+        service = self._removal_service
+        if container_removed and service is not None:
+            try:
+                await run_blocking_workspace_io(lambda: service.release(inner.state.container_id))
+            except (Exception, asyncio.CancelledError) as exc:
+                if cleanup_error is None:
+                    cleanup_error = exc
+
+        for volume_name in volume_names:
+            try:
+                volume = self.docker_client.volumes.get(volume_name)
+            except docker.errors.NotFound:
+                continue
+            except (Exception, asyncio.CancelledError) as exc:
+                if cleanup_error is None:
+                    cleanup_error = exc
+                continue
+            try:
+                volume.remove()
+            except docker.errors.NotFound:
+                continue
+            except (Exception, asyncio.CancelledError) as exc:
+                if cleanup_error is None:
+                    cleanup_error = exc
+        if cleanup_error is not None:
+            raise cleanup_error from None
+        return session
+
+    @redact_mount_error_data
+    async def resume(
+        self,
+        state: SandboxSessionState,
+    ) -&gt; SandboxSession:
+        if not isinstance(state, DockerSandboxSessionState):
+            raise TypeError("DockerSandboxClient.resume expects a DockerSandboxSessionState")
+        state.assert_path_grants_rebound()
+        _validate_docker_manifest(state.manifest)
+        configured_authority = _manifest_has_configured_mount_authority(state.manifest)
+        requires_fresh_resource = state.mount_authority_rebound or configured_authority
+        container = None if requires_fresh_resource else self.get_container(state.container_id)
+        reused_existing_container = container is not None
+        if container is not None:
+            host_config = container.attrs.get("HostConfig")
+            if (
+                not isinstance(host_config, dict)
+                or host_config.get("Privileged")
+                or host_config.get("CapAdd")
+            ):
+                raise ValueError(
+                    "Existing Docker sandbox must have an inspectable host configuration "
+                    "without privileged mode or added capabilities; create a fresh sandbox session"
+                )
+            existing_service = self._removal_service
+            if existing_service is not None:
+                await run_blocking_workspace_io(
+                    lambda: existing_service.assert_bound(container, state.manifest)
+                )
+            _assert_existing_container_path_grants_match(container, state.manifest)
+            _assert_existing_container_network_configuration_matches(
+                container,
+                state.network_mode,
+            )
+            _assert_existing_container_labels_match(container, state.labels)
+        owns_replacement = container is None
+        replacement_session_id = (
+            uuid.uuid4()
+            if owns_replacement and (requires_fresh_resource or configured_authority)
+            else state.session_id
+        )
+        replacement_volume_names = (
+            _docker_volume_names_for_manifest(
+                state.manifest,
+                session_id=replacement_session_id,
+            )
+            if owns_replacement
+            else ()
+        )
+        replacement_volumes_prepared = False
+        original_container_id = state.container_id
+        original_session_id = state.session_id
+        original_workspace_root_ready = state.workspace_root_ready
+        try:
+            if container is None:
+                replacement_volumes_prepared = True
+                state.session_id = replacement_session_id
+                container = await self._create_container(
+                    state.image,
+                    manifest=state.manifest,
+                    exposed_ports=state.exposed_ports,
+                    network_mode=state.network_mode,
+                    session_id=replacement_session_id,
+                    labels=state.labels,
+                )
+                container_id = container.id
+                assert container_id is not None
+                state.container_id = container_id
+                state.workspace_root_ready = False
+                service = self._removal_service
+                if service is not None:
+                    container.start()
+                    await run_blocking_workspace_io(
+                        lambda: service._bind_new(
+                            container, state.manifest, bootstrap_workspace=True
+                        )
+                    )
+
+            inner = DockerSandboxSession(
+                container=container,
+                docker_client=self.docker_client,
+                state=state,
+                removal_service=self._removal_service,
+            )
+            inner._resume_workspace_probe_pending = True
+            inner._set_start_state_preserved(reused_existing_container)
+            return self._wrap_session(inner, instrumentation=self._instrumentation)
+        except BaseException:
+            if owns_replacement:
+                state.container_id = original_container_id
+                state.session_id = original_session_id
+                state.workspace_root_ready = original_workspace_root_ready
+                self._cleanup_failed_create_resources(
+                    container=container,
+                    volume_names=(replacement_volume_names if replacement_volumes_prepared else ()),
+                )
+                cleanup_service = self._removal_service
+                if cleanup_service is not None and container is not None:
+                    with suppress(Exception, asyncio.CancelledError):
+                        await run_blocking_workspace_io(
+                            lambda: cleanup_service.release(container.id)
+                        )
+            raise
+
+    def deserialize_session_state(self, payload: dict[str, object]) -&gt; SandboxSessionState:
+        return self._deserialize_session_state_payload(payload, DockerSandboxSessionState)
+
+    async def _create_container(
+        self,
+        image: str,
+        *,
+        manifest: Manifest | None = None,
+        exposed_ports: tuple[int, ...] = (),
+        network_mode: Literal["none"] | None = None,
+        session_id: uuid.UUID | None = None,
+        labels: dict[str, str] | None = None,
+    ) -&gt; Container:
+        if manifest is not None:
+            _validate_docker_manifest(manifest)
+        # create image if it does not exist
+        if not self.image_exists(image):
+            repo, tag = parse_repository_tag(image)
+            self.docker_client.images.pull(repo, tag=tag or None, all_tags=False)
+
+        assert self.image_exists(image)
+        environment: dict[str, str] | None = None
+        if manifest is not None:
+            environment = await manifest.environment.resolve()
+        create_kwargs: dict[str, object] = {
+            "entrypoint": ["tail"],
+            "image": image,
+            "detach": True,
+            "command": ["-f", "/dev/null"],
+            "environment": environment,
+        }
+        if network_mode is not None:
+            create_kwargs["network_mode"] = network_mode
+        if labels:
+            create_kwargs["labels"] = labels
+        if manifest is not None:
+            docker_mounts = _build_docker_volume_mounts(manifest, session_id=session_id)
+            if docker_mounts:
+                create_kwargs["mounts"] = docker_mounts
+        if exposed_ports:
+            create_kwargs["ports"] = {
+                _docker_port_key(port): ("127.0.0.1", None) for port in exposed_ports
+            }
+        return self.docker_client.containers.create(**create_kwargs)
+
+    def image_exists(self, image: str) -&gt; bool:
+        try:
+            self.docker_client.images.get(image)
+            return True
+        except docker.errors.ImageNotFound:
+            return False
+
+    def get_container(self, container_id: str) -&gt; Container | None:
+        try:
+            return self.docker_client.containers.get(container_id)
+        except docker.errors.NotFound:
+            return None
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxClient.serialize_session_state" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">serialize_session_state</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>serialize_session_state(
+    state: SandboxSessionState,
+) -&gt; dict[str, object]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tuần tự hóa trạng thái sandbox dành riêng cho phần phụ trợ thành tải trọng tương thích với JSON.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/sandbox_client.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@redact_mount_error_data_sync
+def serialize_session_state(self, state: SandboxSessionState) -&gt; dict[str, object]:
+    """Serialize backend-specific sandbox state into a JSON-compatible payload."""
+    from ...exceptions import _raise_data_redacted_error
+    from .._mount_security import (
+        _manifest_has_configured_mount_authority,
+        _manifest_mount_provenance_error,
+        _mark_mount_validation_error,
+        _redact_mount_serialization_error,
+    )
+
+    provenance_error = _manifest_mount_provenance_error(state.manifest)
+    if provenance_error is not None:
+        _mark_mount_validation_error(provenance_error)
+        state = cast(Any, None)
+        _raise_data_redacted_error(provenance_error)
+
+    try:
+        return self._serialize_session_state(state)
+    except MountConfigError:
+        raise
+    except Exception as error:
+        if not _manifest_has_configured_mount_authority(state.manifest):
+            raise
+        raise _redact_mount_serialization_error(error) from None
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.sandboxes.docker.DockerSandboxClientOptions" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">DockerSandboxClientOptions</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="../../session/sandbox_client/#agents.sandbox.session.sandbox_client.BaseSandboxClientOptions">BaseSandboxClientOptions</a></code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/sandboxes/docker.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class DockerSandboxClientOptions(BaseSandboxClientOptions):
+    type: Literal["docker"] = "docker"
+    image: str
+    exposed_ports: tuple[int, ...] = ()
+    network_mode: Literal["none"] | None = None
+    labels: dict[str, str] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _validate_network_configuration(self) -&gt; Self:
+        _validate_docker_network_configuration(
+            network_mode=self.network_mode,
+            exposed_ports=self.exposed_ports,
+        )
+        return self
+
+    def __init__(
+        self,
+        image: str,
+        exposed_ports: tuple[int, ...] = (),
+        *,
+        type: Literal["docker"] = "docker",
+        network_mode: Literal["none"] | None = None,
+        labels: dict[str, str] | None = None,
+    ) -&gt; None:
+        super().__init__(
+            type=type,
+            image=image,
+            exposed_ports=exposed_ports,
+            network_mode=network_mode,
+            labels={} if labels is None else labels,
+        )
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.sandboxes.docker.DockerSandboxSession" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">DockerSandboxSession</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/sandbox/session/base_sandbox_session/#agents.sandbox.session.base_sandbox_session.BaseSandboxSession">BaseSandboxSession</a></code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/sandboxes/docker.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class DockerSandboxSession(BaseSandboxSession):
+    _docker_client: DockerSDKClient
+    _container: Container
+    _workspace_root_ready: bool
+    _resume_workspace_probe_pending: bool
+    _pty_lock: asyncio.Lock
+    _pty_processes: dict[int, _DockerPtyProcessEntry]
+    _reserved_pty_process_ids: set[int]
+    _cleanup_tasks: set[asyncio.Task[None]]
+
+    state: DockerSandboxSessionState
+    _ARCHIVE_STAGING_DIR: Path = posix_path_as_path(
+        coerce_posix_path("/tmp/sandbox-docker-archive")
+    )
+
+    def __init__(
+        self,
+        *,
+        docker_client: DockerSDKClient,
+        container: Container,
+        state: DockerSandboxSessionState,
+        removal_service: DockerRemovalService | None = None,
+    ) -&gt; None:
+        self._docker_client = docker_client
+        self._container = container
+        self.state = state
+        self._workspace_root_ready = state.workspace_root_ready
+        self._resume_workspace_probe_pending = False
+        self._pty_lock = asyncio.Lock()
+        self._pty_processes = {}
+        self._reserved_pty_process_ids = set()
+        self._cleanup_tasks = set()
+        self._removal_service = removal_service
+        self._removal_lock = asyncio.Lock()
+
+    @classmethod
+    def from_state(
+        cls,
+        state: DockerSandboxSessionState,
+        *,
+        container: Container,
+        docker_client: DockerSDKClient,
+        removal_service: DockerRemovalService | None = None,
+    ) -&gt; "DockerSandboxSession":
+        return cls(
+            docker_client=docker_client,
+            container=container,
+            state=state,
+            removal_service=removal_service,
+        )
+
+    async def rm(
+        self, path: Path | str, *, recursive: bool = False, user: str | User | None = None
+    ) -&gt; None:
+        """Use live host-side authority for recursive removal when configured."""
+        service = self._removal_service
+        if not recursive or service is None:
+            await super().rm(path, recursive=recursive, user=user)
+            return
+        async with self._removal_lock:
+            await run_blocking_workspace_io(
+                lambda: service.remove(
+                    self._container, self.state.manifest, path, self._coerce_exec_user(user)
+                )
+            )
+
+    async def stop(self) -&gt; None:
+        async with self._removal_lock:
+            await super().stop()
+
+    async def shutdown(self) -&gt; None:
+        async with self._removal_lock:
+            await super().shutdown()
+
+    def supports_docker_volume_mounts(self) -&gt; bool:
+        """Docker attaches volume-driver mounts when creating the container."""
+
+        return True
+
+    def supports_pty(self) -&gt; bool:
+        return True
+
+    @property
+    def container_id(self) -&gt; str:
+        return self.state.container_id
+
+    async def _resolve_exposed_port(self, port: int) -&gt; ExposedPortEndpoint:
+        try:
+            self._container.reload()
+        except docker.errors.APIError as e:
+            raise ExposedPortUnavailableError(
+                port=port,
+                exposed_ports=self.state.exposed_ports,
+                reason="backend_unavailable",
+                context={"backend": "docker", "detail": "container_reload_failed"},
+                cause=e,
+            ) from e
+
+        attrs = getattr(self._container, "attrs", {}) or {}
+        ports = attrs.get("NetworkSettings", {}).get("Ports", {})
+        port_key = _docker_port_key(port)
+        bindings = ports.get(port_key)
+        if not isinstance(bindings, list) or not bindings:
+            raise ExposedPortUnavailableError(
+                port=port,
+                exposed_ports=self.state.exposed_ports,
+                reason="backend_unavailable",
+                context={"backend": "docker", "detail": "port_not_published", "port_key": port_key},
+            )
+
+        binding = bindings[0]
+        if not isinstance(binding, dict):
+            raise ExposedPortUnavailableError(
+                port=port,
+                exposed_ports=self.state.exposed_ports,
+                reason="backend_unavailable",
+                context={
+                    "backend": "docker",
+                    "detail": "invalid_port_binding",
+                    "port_key": port_key,
+                },
+            )
+
+        host_ip = binding.get("HostIp")
+        host_port = binding.get("HostPort")
+        if not isinstance(host_ip, str) or not host_ip:
+            host_ip = "127.0.0.1"
+        if not isinstance(host_port, str) or not host_port.isdigit():
+            raise ExposedPortUnavailableError(
+                port=port,
+                exposed_ports=self.state.exposed_ports,
+                reason="backend_unavailable",
+                context={"backend": "docker", "detail": "invalid_host_port", "port_key": port_key},
+            )
+
+        return ExposedPortEndpoint(host=host_ip, port=int(host_port), tls=False)
+
+    def _archive_stage_path(self, *, name_hint: str) -&gt; Path:
+        # Unique name avoids clashes across concurrent reads/writes.
+        return self._ARCHIVE_STAGING_DIR / f"{uuid.uuid4().hex}_{name_hint}"
+
+    def _runtime_helpers(self) -&gt; tuple[RuntimeHelperScript, ...]:
+        return (RESOLVE_WORKSPACE_PATH_HELPER,)
+
+    def _current_runtime_helper_cache_key(self) -&gt; object | None:
+        return self.state.container_id
+
+    async def _validate_path_access(self, path: Path | str, *, for_write: bool = False) -&gt; Path:
+        return await self._validate_remote_path_access(path, for_write=for_write)
+
+    @staticmethod
+    def _path_has_nested_skip(path: Path, *, skip_rel_paths: set[Path]) -&gt; bool:
+        return any(path in skip_path.parents for skip_path in skip_rel_paths)
+
+    async def _copy_workspace_tree_pruned(
+        self,
+        *,
+        src_dir: Path,
+        dst_dir: Path,
+        rel_dir: Path,
+        skip_rel_paths: set[Path],
+    ) -&gt; None:
+        for entry in await self.ls(src_dir):
+            src_child = Path(entry.path)
+            rel_child = rel_dir / src_child.name
+            if rel_child in skip_rel_paths:
+                continue
+
+            dst_child = dst_dir / src_child.name
+            if entry.is_dir() and self._path_has_nested_skip(
+                rel_child,
+                skip_rel_paths=skip_rel_paths,
+            ):
+                await self._exec_checked(
+                    "mkdir",
+                    "-p",
+                    sandbox_path_str(dst_child),
+                    error_cls=WorkspaceArchiveReadError,
+                    error_path=src_child,
+                )
+                await self._copy_workspace_tree_pruned(
+                    src_dir=src_child,
+                    dst_dir=dst_child,
+                    rel_dir=rel_child,
+                    skip_rel_paths=skip_rel_paths,
+                )
+                continue
+
+            await self._exec_checked(
+                "cp",
+                "-R",
+                "--",
+                sandbox_path_str(src_child),
+                sandbox_path_str(dst_child),
+                error_cls=WorkspaceArchiveReadError,
+                error_path=src_child,
+            )
+
+    async def _stage_workspace_copy(
+        self,
+        *,
+        skip_rel_paths: set[Path],
+    ) -&gt; tuple[Path, Path]:
+        root = self._workspace_root_path()
+        root_name = root.name or "workspace"
+        staging_parent = self._archive_stage_path(name_hint="workspace")
+        staging_workspace = staging_parent / root_name
+        skip_workspace_root = any(
+            mount_path == root
+            for _mount, mount_path in self.state.manifest.ephemeral_mount_targets()
+        )
+
+        await self._exec_checked(
+            "mkdir",
+            "-p",
+            sandbox_path_str(staging_parent),
+            error_cls=WorkspaceArchiveReadError,
+            error_path=root,
+        )
+        if skip_workspace_root:
+            # A mount on `/workspace` has no non-empty relative path to put in the prune set, so
+            # skip the copy entirely and preserve only an empty workspace root in the archive.
+            await self._exec_checked(
+                "mkdir",
+                "-p",
+                sandbox_path_str(staging_workspace),
+                error_cls=WorkspaceArchiveReadError,
+                error_path=root,
+            )
+        elif skip_rel_paths:
+            await self._exec_checked(
+                "mkdir",
+                "-p",
+                sandbox_path_str(staging_workspace),
+                error_cls=WorkspaceArchiveReadError,
+                error_path=root,
+            )
+            await self._copy_workspace_tree_pruned(
+                src_dir=root,
+                dst_dir=staging_workspace,
+                rel_dir=Path(),
+                skip_rel_paths=skip_rel_paths,
+            )
+        else:
+            await self._exec_checked(
+                "cp",
+                "-R",
+                "--",
+                root.as_posix(),
+                sandbox_path_str(staging_workspace),
+                error_cls=WorkspaceArchiveReadError,
+                error_path=root,
+            )
+        return staging_parent, staging_workspace
+
+    async def _rm_best_effort(self, path: Path) -&gt; None:
+        try:
+            await self.exec("rm", "-rf", "--", sandbox_path_str(path), shell=False)
+        except Exception:
+            pass
+
+    async def _exec_checked(
+        self,
+        *cmd: str | Path,
+        error_cls: type[WorkspaceArchiveReadError] | type[WorkspaceArchiveWriteError],
+        error_path: Path,
+    ) -&gt; ExecResult:
+        res = await self.exec(*cmd, shell=False)
+        if not res.ok():
+            raise error_cls(
+                path=error_path,
+                context={
+                    "command": [str(c) for c in cmd],
+                    "stdout": res.stdout.decode("utf-8", errors="replace"),
+                    "stderr": res.stderr.decode("utf-8", errors="replace"),
+                },
+            )
+        return res
+
+    async def _validate_manifest_application(
+        self,
+        *,
+        only_ephemeral: bool = False,
+        manifest: Manifest | None = None,
+        session_running: bool | None = None,
+    ) -&gt; None:
+        await super()._validate_manifest_application(
+            only_ephemeral=only_ephemeral, manifest=manifest, session_running=session_running
+        )
+        service = self._removal_service
+        if service is not None:
+            selected_manifest = manifest if manifest is not None else self.state.manifest
+            await run_blocking_workspace_io(
+                lambda: service.assert_bound(self._container, selected_manifest)
+            )
+
+    async def _ensure_backend_started(self) -&gt; None:
+        service = self._removal_service
+        if service is not None:
+            await run_blocking_workspace_io(
+                lambda: service.assert_bound(self._container, self.state.manifest)
+            )
+        self._container.reload()
+        if not await self.running():
+            self._container.start()
+
+    async def _after_start(self) -&gt; None:
+        self._workspace_root_ready = True
+        self._resume_workspace_probe_pending = False
+
+    async def _after_stop(self) -&gt; None:
+        await self._wait_for_cleanup_tasks()
+
+    async def _before_shutdown(self) -&gt; None:
+        await super()._before_shutdown()
+        await self._wait_for_cleanup_tasks()
+
+    def _mark_workspace_root_ready_from_probe(self) -&gt; None:
+        super()._mark_workspace_root_ready_from_probe()
+        self._workspace_root_ready = True
+
+    async def _exec_run(
+        self,
+        *,
+        cmd: list[str],
+        workdir: str | None,
+        user: str | None,
+        timeout: float | None,
+        command_for_errors: tuple[str | Path, ...],
+        kill_on_timeout: bool,
+    ) -&gt; ExecResult:
+        loop = asyncio.get_running_loop()
+        future = loop.run_in_executor(
+            _DOCKER_EXECUTOR,
+            lambda: self._container.exec_run(
+                cmd=cmd,
+                demux=True,
+                workdir=workdir,
+                user=user or "",
+            ),
+        )
+        try:
+            exec_result = await asyncio.wait_for(future, timeout=timeout)
+        except asyncio.TimeoutError as e:
+            if kill_on_timeout:
+                # Best-effort: kill processes matching the command line.
+                # If this fails, the caller still gets a timeout error.
+                try:
+                    pattern = " ".join(str(c) for c in command_for_errors).replace("'", "'\\''")
+                    self._container.exec_run(
+                        cmd=[
+                            "sh",
+                            "-lc",
+                            f"pkill -f -- '{pattern}' &gt;/dev/null 2&gt;&amp;1 || true",
+                        ],
+                        demux=True,
+                        user=user or "",
+                    )
+                except Exception:
+                    pass
+            raise ExecTimeoutError(command=command_for_errors, timeout_s=timeout, cause=e) from e
+        except Exception as e:
+            raise ExecTransportError(command=command_for_errors, cause=e) from e
+
+        stdout, stderr = exec_result.output
+        stdout_bytes = stdout or b""
+        stderr_bytes = stderr or b""
+        exit_code = exec_result.exit_code
+        if exit_code is None:
+            raise ExecTransportError(
+                command=command_for_errors,
+                context={
+                    "reason": "missing_exit_code",
+                    "stdout": stdout_bytes.decode("utf-8", errors="replace"),
+                    "stderr": stderr_bytes.decode("utf-8", errors="replace"),
+                    "workdir": workdir,
+                    "retry_safe": True,
+                },
+            )
+        return ExecResult(
+            stdout=stdout_bytes,
+            stderr=stderr_bytes,
+            exit_code=exit_code,
+        )
+
+    async def _recover_workspace_root_ready(self, *, timeout: float | None) -&gt; None:
+        if self._workspace_root_ready or not self._resume_workspace_probe_pending:
+            return
+
+        root = self.state.manifest.root
+        probe_command = ("test", "-d", root)
+        try:
+            result = await self._exec_run(
+                cmd=[str(c) for c in probe_command],
+                workdir=None,
+                user=None,
+                timeout=timeout,
+                command_for_errors=probe_command,
+                kill_on_timeout=False,
+            )
+        except (ExecTimeoutError, ExecTransportError):
+            return
+        finally:
+            self._resume_workspace_probe_pending = False
+
+        if result.ok():
+            self._mark_workspace_root_ready_from_probe()
+
+    @staticmethod
+    def _coerce_exec_user(user: str | User | None) -&gt; str | None:
+        if isinstance(user, User):
+            return user.name
+        return user
+
+    async def exec(
+        self,
+        *command: str | Path,
+        timeout: float | None = None,
+        shell: bool | list[str] = True,
+        user: str | User | None = None,
+    ) -&gt; ExecResult:
+        if user is None:
+            return await super().exec(*command, timeout=timeout, shell=shell, user=None)
+
+        sanitized_command = self._prepare_exec_command(*command, shell=shell, user=None)
+        return await self._exec_internal_for_user(
+            *sanitized_command,
+            timeout=timeout,
+            user=self._coerce_exec_user(user),
+        )
+
+    async def _exec_internal(
+        self, *command: str | Path, timeout: float | None = None
+    ) -&gt; ExecResult:
+        return await self._exec_internal_for_user(*command, timeout=timeout, user=None)
+
+    async def _exec_internal_for_user(
+        self,
+        *command: str | Path,
+        timeout: float | None = None,
+        user: str | None = None,
+    ) -&gt; ExecResult:
+        # `docker-py` is synchronous and can block indefinitely (e.g. hung
+        # process, daemon issues). Run in a worker thread so we can enforce a
+        # timeout without requiring `timeout(1)` in the container image.
+        # Use a shared bounded executor so repeated timeouts do not leak one
+        # new thread per command.
+        cmd: list[str] = [str(c) for c in command]
+        await self._recover_workspace_root_ready(timeout=timeout)
+        # The workspace root is created during `apply_manifest()`, so the first
+        # bootstrap commands must not force Docker to chdir there yet.
+        workdir = self.state.manifest.root if self._workspace_root_ready else None
+        return await self._exec_run(
+            cmd=cmd,
+            workdir=workdir,
+            user=user,
+            timeout=timeout,
+            command_for_errors=command,
+            kill_on_timeout=True,
+        )
+
+    async def _stream_into_exec(
+        self,
+        *,
+        cmd: list[str],
+        stream: io.IOBase,
+        error_path: Path,
+        user: str | User | None = None,
+    ) -&gt; None:
+        # Frame the payload by length so the in-container reader terminates on a
+        # byte count rather than a stdin half-close. Docker's exec-attach stream
+        # does not carry a reliable stdin EOF over a TLS DOCKER_HOST: the
+        # ``shutdown(SHUT_WR)`` below is silently swallowed, so ``tar -x`` / ``cat``
+        # would block forever waiting for input that never ends (observed against
+        # Docker-in-Docker sidecars and remote daemons reached over TLS). Piping
+        # the real command through ``head -c &lt;n&gt;`` makes it stop after exactly
+        # ``&lt;n&gt;`` bytes, independent of transport, and keeps the deliberate
+        # avoidance of ``put_archive()`` (see ``write``) intact.
+        def _write() -&gt; int | None:
+            container_client = self._container.client
+            assert container_client is not None
+            api = container_client.api
+
+            # Measure/spool on this executor thread (never the event loop). A
+            # non-seekable stream is spooled to a SpooledTemporaryFile (bounded
+            # memory, then disk) rather than read whole into RAM.
+            payload_length, read_stream, spool = _measure_stream(stream)
+            try:
+                framed_cmd = [
+                    "sh",
+                    "-c",
+                    _LENGTH_FRAMED_STDIN_SCRIPT,
+                    "sh",
+                    str(payload_length),
+                    *cmd,
+                ]
+                resp = api.exec_create(
+                    self._container.id,
+                    framed_cmd,
+                    stdin=True,
+                    stdout=True,
+                    stderr=True,
+                    workdir=None,
+                    user=self._coerce_exec_user(user) or "",
+                )
+                exec_socket = self._start_exec_socket(api=api, exec_id=cast(str, resp["Id"]))
+                sock = exec_socket.sock
+                raw_sock = exec_socket.raw_sock
+                try:
+                    # Send exactly ``payload_length`` bytes — the count the exec
+                    # was framed with (``head -c "$n"``). Reading to EOF instead
+                    # would desync if the stream changed after _measure_stream:
+                    # extra bytes would pile up behind a ``head`` that already
+                    # stopped, and a short read would leave ``head`` blocked on a
+                    # TLS stdin that never EOFs (the original hang). If the stream
+                    # ends early we fail loudly rather than truncate silently.
+                    remaining = payload_length
+                    while remaining &gt; 0:
+                        chunk = read_stream.read(min(1024 * 1024, remaining))
+                        if not chunk:
+                            raise WorkspaceArchiveWriteError(
+                                path=error_path,
+                                context={
+                                    "reason": "stream_shorter_than_measured",
+                                    "expected": str(payload_length),
+                                    "sent": str(payload_length - remaining),
+                                },
+                            )
+                        if isinstance(chunk, str):
+                            chunk = chunk.encode("utf-8")
+                        elif not isinstance(chunk, bytes):
+                            chunk = bytes(chunk)
+                        if len(chunk) &gt; remaining:
+                            # Only reachable for multibyte text streams (never the
+                            # byte streams these writes use); cap to the framed count.
+                            chunk = chunk[:remaining]
+                        if hasattr(raw_sock, "sendall"):
+                            raw_sock.sendall(chunk)
+                        else:
+                            cast(Any, sock).write(chunk)
+                        remaining -= len(chunk)
+
+                    try:
+                        if hasattr(raw_sock, "shutdown"):
+                            raw_sock.shutdown(socket.SHUT_WR)
+                        else:
+                            cast(Any, sock).flush()
+                    except Exception:
+                        pass
+
+                    try:
+                        if hasattr(raw_sock, "recv"):
+                            while raw_sock.recv(1024 * 1024):
+                                pass
+                        else:
+                            while cast(Any, sock).read(1024 * 1024):
+                                pass
+                    except Exception:
+                        pass
+                finally:
+                    exec_socket.close()
+
+                return cast(int | None, api.exec_inspect(resp["Id"]).get("ExitCode"))
+            finally:
+                if spool is not None:
+                    spool.close()
+
+        loop = asyncio.get_running_loop()
+        try:
+            exit_code = await loop.run_in_executor(_DOCKER_EXECUTOR, _write)
+        except Exception as e:
+            raise WorkspaceArchiveWriteError(path=error_path, cause=e) from e
+
+        if exit_code not in (0, None):
+            raise WorkspaceArchiveWriteError(
+                path=error_path,
+                context={
+                    "command": cmd,
+                    "exit_code": str(exit_code),
+                },
+            )
+
+    async def _write_stream_via_exec(
+        self,
+        *,
+        staging_path: Path,
+        stream: io.IOBase,
+        user: str | User | None = None,
+    ) -&gt; None:
+        await self._stream_into_exec(
+            cmd=["sh", "-lc", 'cat &gt; "$1"', "sh", sandbox_path_str(staging_path)],
+            stream=stream,
+            error_path=staging_path,
+            user=user,
+        )
+
+    async def _prepare_user_pty_pid_path(self, *, path: Path, user: str | None) -&gt; None:
+        if user is None:
+            return
+        await self._exec_checked(
+            "sh",
+            "-lc",
+            _PREPARE_USER_PTY_PID_SCRIPT,
+            "sh",
+            sandbox_path_str(path),
+            user,
+            error_cls=WorkspaceArchiveWriteError,
+            error_path=path,
+        )
+
+    async def _read_bounded(self, path: Path, *, max_bytes: int) -&gt; bytes:
+        workspace_path = await self._validate_path_access(path)
+        # Docker writes already require POSIX sh and head -c. Restrict this
+        # internal read to image-owned utilities, independent of manifest PATH.
+        result = await self.exec(
+            "/bin/sh",
+            "-c",
+            "PATH=/usr/bin:/bin; export PATH; "
+            '[ -e "$1" ] || exit 44; [ -f "$1" ] || exit 45; head -c "$2" &lt; "$1"',
+            "sh",
+            sandbox_path_str(workspace_path),
+            str(max_bytes),
+            shell=False,
+            timeout=30.0,
+        )
+        if result.exit_code == 44:
+            raise WorkspaceReadNotFoundError(path=path)
+        if not result.ok():
+            raise WorkspaceArchiveReadError(path=path)
+        return result.stdout
+
+    async def read(self, path: Path, *, user: str | User | None = None) -&gt; io.IOBase:
+        workspace_path = await self._validate_path_access(path)
+
+        # Read from inside the container instead of `get_archive()`: with Docker
+        # volume-driver-backed mounts attached, daemon archive operations can re-run volume mount
+        # setup and some plugins reject the duplicate `Mount` call for the same container id.
+        workspace_path_arg = sandbox_path_str(workspace_path)
+        res = await self.exec("cat", "--", workspace_path_arg, shell=False, user=user)
+        if not res.ok():
+            await self._raise_read_error_from_exec(
+                path=path,
+                workspace_path=workspace_path,
+                command=("cat", "--", workspace_path_arg),
+                result=res,
+                user=user,
+            )
+        return io.BytesIO(res.stdout)
+
+    async def write(
+        self,
+        path: Path,
+        data: io.IOBase,
+        *,
+        user: str | User | None = None,
+    ) -&gt; None:
+        payload = coerce_write_payload(path=path, data=data)
+
+        path = await self._validate_path_access(path, for_write=True)
+
+        if user is not None:
+            await self._stream_into_exec(
+                cmd=[
+                    "sh",
+                    "-lc",
+                    'mkdir -p "$(dirname "$1")" &amp;&amp; cat &gt; "$1"',
+                    "sh",
+                    sandbox_path_str(path),
+                ],
+                stream=payload.stream,
+                error_path=path,
+                user=user,
+            )
+            return
+
+        parent = path.parent
+        await self.mkdir(parent, parents=True)
+
+        # Stream into a temporary file from inside the container, then copy into place.
+        # Avoid `put_archive()`: with Docker volume-driver-backed mounts attached, the daemon can
+        # re-run volume mount setup during archive operations and some plugins reject the
+        # duplicate `Mount` call for the same container id.
+        staging_path = self._archive_stage_path(name_hint=path.name)
+
+        await self._exec_checked(
+            "mkdir",
+            "-p",
+            sandbox_path_str(self._ARCHIVE_STAGING_DIR),
+            error_cls=WorkspaceArchiveWriteError,
+            error_path=self._ARCHIVE_STAGING_DIR,
+        )
+
+        await self._write_stream_via_exec(
+            staging_path=staging_path,
+            stream=payload.stream,
+        )
+
+        # Copy into place using a process inside the container, which can see mounts.
+        staging_path_arg = sandbox_path_str(staging_path)
+        path_arg = sandbox_path_str(path)
+        cp_res = await self.exec("cp", "--", staging_path_arg, path_arg, shell=False)
+        if not cp_res.ok():
+            raise WorkspaceArchiveWriteError(
+                path=parent,
+                context={
+                    "command": ["cp", "--", staging_path_arg, path_arg],
+                    "stdout": cp_res.stdout.decode("utf-8", errors="replace"),
+                    "stderr": cp_res.stderr.decode("utf-8", errors="replace"),
+                },
+            )
+
+        # Best-effort cleanup. Ignore failures (e.g. concurrent cleanup).
+        await self._rm_best_effort(staging_path)
+
+    async def running(self) -&gt; bool:
+        # docker-py caches container attributes; refresh to avoid stale status,
+        # especially right after start/stop.
+        try:
+            self._container.reload()
+        except docker.errors.APIError:
+            # Best-effort: if we can't reload, fall back to last known status.
+            pass
+        return cast(str, self._container.status) == "running"
+
+    async def _shutdown_backend(self) -&gt; None:
+        # Best-effort: stop the container if it exists.
+        try:
+            self._container.reload()
+        except Exception:
+            pass
+        try:
+            if await self.running():
+                self._container.stop()
+        except Exception:
+            # If the container is already gone/stopped, ignore.
+            pass
+
+    @staticmethod
+    def _start_exec_socket(*, api: Any, exec_id: str, tty: bool = False) -&gt; _DockerExecSocket:
+        if not all(
+            callable(getattr(api, attr, None))
+            for attr in ("_post_json", "_url", "_get_raw_response_socket")
+        ):
+            sock = api.exec_start(exec_id, socket=True, tty=tty)
+            return _DockerExecSocket(sock=sock, raw_sock=getattr(sock, "_sock", sock))
+
+        response = api._post_json(
+            api._url("/exec/{0}/start", exec_id),
+            headers={"Connection": "Upgrade", "Upgrade": "tcp"},
+            data={"Tty": tty, "Detach": False},
+            stream=True,
+        )
+        sock = api._get_raw_response_socket(response)
+        raw_sock = getattr(sock, "_sock", sock)
+        return _DockerExecSocket(sock=sock, raw_sock=raw_sock, response=response)
+
+    async def pty_exec_start(
+        self,
+        *command: str | Path,
+        timeout: float | None = None,
+        shell: bool | list[str] = True,
+        user: str | User | None = None,
+        tty: bool = False,
+        yield_time_s: float | None = None,
+        max_output_tokens: int | None = None,
+    ) -&gt; PtyExecUpdate:
+        docker_user = self._coerce_exec_user(user)
+        sanitized_command = self._prepare_exec_command(*command, shell=shell, user=None)
+        cmd = [str(c) for c in sanitized_command]
+        await self._recover_workspace_root_ready(timeout=timeout)
+        workdir = self.state.manifest.root if self._workspace_root_ready else None
+
+        loop = asyncio.get_running_loop()
+        container_client = self._container.client
+        assert container_client is not None
+        api = container_client.api
+
+        entry: _DockerPtyProcessEntry | None = None
+        pty_pid_path: Path | None = None
+        registered = False
+        pruned_entry: _DockerPtyProcessEntry | None = None
+        process_id = 0
+        process_count = 0
+
+        try:
+            pty_pid_path = self._archive_stage_path(name_hint="pty.pid")
+            await self._prepare_user_pty_pid_path(path=pty_pid_path, user=docker_user)
+            wrapped_cmd = [
+                "sh",
+                "-lc",
+                'mkdir -p "$1" &amp;&amp; printf "%s" "$$" &gt; "$2" &amp;&amp; shift 2 &amp;&amp; exec "$@"',
+                "sh",
+                sandbox_path_str(pty_pid_path.parent),
+                sandbox_path_str(pty_pid_path),
+                *cmd,
+            ]
+            resp = await asyncio.wait_for(
+                loop.run_in_executor(
+                    _DOCKER_EXECUTOR,
+                    lambda: api.exec_create(
+                        self._container.id,
+                        wrapped_cmd,
+                        stdin=True,
+                        stdout=True,
+                        stderr=True,
+                        tty=tty,
+                        workdir=workdir,
+                        user=docker_user or "",
+                    ),
+                ),
+                timeout=timeout,
+            )
+            exec_id = cast(str, resp["Id"])
+            exec_socket = await asyncio.wait_for(
+                loop.run_in_executor(
+                    _DOCKER_EXECUTOR,
+                    lambda: self._start_exec_socket(api=api, exec_id=exec_id, tty=tty),
+                ),
+                timeout=timeout,
+            )
+            raw_sock = exec_socket.raw_sock
+            if not tty:
+                try:
+                    cast(Any, raw_sock).shutdown(socket.SHUT_WR)
+                except Exception:
+                    pass
+            entry = _DockerPtyProcessEntry(
+                exec_id=exec_id,
+                sock=exec_socket,
+                raw_sock=raw_sock,
+                pid_path=pty_pid_path,
+                tty=tty,
+            )
+            entry.reader_thread = threading.Thread(
+                target=self._pump_pty_socket,
+                args=(entry, loop),
+                daemon=True,
+                name=f"agents-docker-pty-{exec_id[:12]}",
+            )
+            entry.reader_thread.start()
+            entry.wait_task = asyncio.create_task(self._watch_pty_exit(entry))
+
+            async with self._pty_lock:
+                process_id = allocate_pty_process_id(self._reserved_pty_process_ids)
+                self._reserved_pty_process_ids.add(process_id)
+                pruned_entry = self._prune_pty_processes_if_needed()
+                self._pty_processes[process_id] = entry
+                process_count = len(self._pty_processes)
+                registered = True
+        except asyncio.TimeoutError as e:
+            if entry is not None and not registered:
+                await self._terminate_pty_entry(entry)
+            elif pty_pid_path is not None:
+                await self._kill_pty_pid_path(pty_pid_path)
+            raise ExecTimeoutError(command=command, timeout_s=timeout, cause=e) from e
+        except Exception as e:
+            if entry is not None and not registered:
+                await self._terminate_pty_entry(entry)
+            raise ExecTransportError(
+                command=command,
+                context={"retry_safe": True},
+                cause=e,
+            ) from e
+        except BaseException:
+            if entry is not None and not registered:
+                await self._terminate_pty_entry(entry)
+            raise
+
+        if pruned_entry is not None:
+            await self._terminate_pty_entry(pruned_entry)
+
+        if process_count &gt;= PTY_PROCESSES_WARNING:
+            logger.warning(
+                "PTY process count reached warning threshold: %s active sessions",
+                process_count,
+            )
+
+        yield_time_ms = 10_000 if yield_time_s is None else int(yield_time_s * 1000)
+        output, original_token_count, output_closed = await self._collect_pty_output(
+            entry=entry,
+            yield_time_ms=clamp_pty_yield_time_ms(yield_time_ms),
+            max_output_tokens=max_output_tokens,
+        )
+        return await self._finalize_pty_update(
+            process_id=process_id,
+            entry=entry,
+            output=output,
+            original_token_count=original_token_count,
+            output_closed=output_closed,
+        )
+
+    async def pty_write_stdin(
+        self,
+        *,
+        session_id: int,
+        chars: str,
+        yield_time_s: float | None = None,
+        max_output_tokens: int | None = None,
+    ) -&gt; PtyExecUpdate:
+        async with self._pty_lock:
+            entry = self._resolve_pty_session_entry(
+                pty_processes=self._pty_processes,
+                session_id=session_id,
+            )
+
+        if chars:
+            if not entry.tty:
+                raise RuntimeError("stdin is not available for this process")
+            loop = asyncio.get_running_loop()
+            payload = chars.encode("utf-8")
+            try:
+                await loop.run_in_executor(
+                    _DOCKER_EXECUTOR,
+                    lambda: cast(Any, entry.raw_sock).sendall(payload),
+                )
+            except (BrokenPipeError, OSError) as e:
+                if not isinstance(e, BrokenPipeError) and e.errno not in {
+                    errno.EPIPE,
+                    errno.EBADF,
+                    errno.ECONNRESET,
+                }:
+                    raise
+            await asyncio.sleep(0.1)
+
+        yield_time_ms = 250 if yield_time_s is None else int(yield_time_s * 1000)
+        output, original_token_count, output_closed = await self._collect_pty_output(
+            entry=entry,
+            yield_time_ms=resolve_pty_write_yield_time_ms(
+                yield_time_ms=yield_time_ms, input_empty=chars == ""
+            ),
+            max_output_tokens=max_output_tokens,
+        )
+        entry.last_used = time.monotonic()
+        return await self._finalize_pty_update(
+            process_id=session_id,
+            entry=entry,
+            output=output,
+            original_token_count=original_token_count,
+            output_closed=output_closed,
+        )
+
+    async def pty_terminate_all(self) -&gt; None:
+        async with self._pty_lock:
+            entries = list(self._pty_processes.values())
+            self._pty_processes.clear()
+            self._reserved_pty_process_ids.clear()
+
+        for entry in entries:
+            await self._terminate_pty_entry(entry)
+
+    def _pump_pty_socket(
+        self, entry: _DockerPtyProcessEntry, loop: asyncio.AbstractEventLoop
+    ) -&gt; None:
+        try:
+            for stream_id, chunk in docker_socket.frames_iter(entry.raw_sock, tty=entry.tty):
+                _ = stream_id
+                future = asyncio.run_coroutine_threadsafe(
+                    self._append_pty_output_chunks(entry, [bytes(chunk)]),
+                    loop,
+                )
+                future.result()
+        except Exception:
+            pass
+        finally:
+            future = asyncio.run_coroutine_threadsafe(
+                self._mark_pty_output_closed(entry),
+                loop,
+            )
+            try:
+                future.result()
+            except Exception:
+                pass
+
+    async def _append_pty_output_chunks(
+        self, entry: _DockerPtyProcessEntry, chunks: list[bytes]
+    ) -&gt; None:
+        async with entry.output_lock:
+            entry.output_chunks.extend(chunks)
+        entry.output_notify.set()
+
+    async def _mark_pty_output_closed(self, entry: _DockerPtyProcessEntry) -&gt; None:
+        entry.output_closed.set()
+        entry.output_notify.set()
+
+    async def _watch_pty_exit(self, entry: _DockerPtyProcessEntry) -&gt; None:
+        loop = asyncio.get_running_loop()
+        container_client = self._container.client
+        if container_client is None:
+            entry.output_notify.set()
+            return
+        api = container_client.api
+
+        while True:
+            try:
+                inspect_result = await loop.run_in_executor(
+                    _DOCKER_EXECUTOR,
+                    lambda: api.exec_inspect(entry.exec_id),
+                )
+            except Exception:
+                break
+
+            if not inspect_result.get("Running", False):
+                exit_code = inspect_result.get("ExitCode")
+                if exit_code is not None:
+                    entry.exit_code = int(exit_code)
+                break
+
+            await asyncio.sleep(0.05)
+
+        entry.output_notify.set()
+
+    async def _refresh_pty_exit_code(self, entry: _DockerPtyProcessEntry) -&gt; None:
+        if entry.exit_code is not None:
+            return
+
+        loop = asyncio.get_running_loop()
+        container_client = self._container.client
+        if container_client is None:
+            return
+        api = container_client.api
+
+        try:
+            inspect_result = await loop.run_in_executor(
+                _DOCKER_EXECUTOR,
+                lambda: api.exec_inspect(entry.exec_id),
+            )
+        except Exception:
+            return
+
+        if inspect_result.get("Running", False):
+            return
+
+        exit_code = inspect_result.get("ExitCode")
+        if exit_code is not None:
+            entry.exit_code = int(exit_code)
+
+    async def _collect_pty_output(
+        self,
+        *,
+        entry: _DockerPtyProcessEntry,
+        yield_time_ms: int,
+        max_output_tokens: int | None,
+    ) -&gt; tuple[bytes, int | None, bool]:
+        return await collect_pty_output(
+            output_chunks=entry.output_chunks,
+            output_lock=entry.output_lock,
+            output_notify=entry.output_notify,
+            is_done=entry.output_closed.is_set,
+            yield_time_ms=yield_time_ms,
+            max_output_tokens=max_output_tokens,
+        )
+
+    async def _finalize_pty_update(
+        self,
+        *,
+        process_id: int,
+        entry: _DockerPtyProcessEntry,
+        output: bytes,
+        original_token_count: int | None,
+        output_closed: bool,
+    ) -&gt; PtyExecUpdate:
+        if output_closed and entry.exit_code is None:
+            await self._refresh_pty_exit_code(entry)
+
+        exit_code = entry.exit_code if output_closed else None
+        live_process_id: int | None = process_id
+
+        if exit_code is not None:
+            async with self._pty_lock:
+                removed = self._pty_processes.pop(process_id, None)
+                self._reserved_pty_process_ids.discard(process_id)
+            if removed is not None:
+                await self._terminate_pty_entry(removed)
+            live_process_id = None
+
+        return PtyExecUpdate(
+            process_id=live_process_id,
+            output=output,
+            exit_code=exit_code,
+            original_token_count=original_token_count,
+        )
+
+    def _prune_pty_processes_if_needed(self) -&gt; _DockerPtyProcessEntry | None:
+        if len(self._pty_processes) &lt; PTY_PROCESSES_MAX:
+            return None
+
+        meta = [
+            (process_id, entry.last_used, entry.output_closed.is_set())
+            for process_id, entry in self._pty_processes.items()
+        ]
+        process_id = process_id_to_prune_from_meta(meta)
+        if process_id is None:
+            return None
+
+        self._reserved_pty_process_ids.discard(process_id)
+        return self._pty_processes.pop(process_id, None)
+
+    async def _terminate_pty_entry(self, entry: _DockerPtyProcessEntry) -&gt; None:
+        if entry.wait_task is not None:
+            entry.wait_task.cancel()
+
+        await self._refresh_pty_exit_code(entry)
+
+        if entry.exit_code is None:
+            await self._kill_pty_pid_path(entry.pid_path)
+        else:
+            await self._rm_best_effort(entry.pid_path)
+
+        try:
+            cast(Any, entry.sock).close()
+        except Exception:
+            pass
+
+        if entry.reader_thread is not None:
+            await asyncio.to_thread(entry.reader_thread.join, 1.0)
+
+        await asyncio.gather(
+            *(task for task in (entry.wait_task,) if task is not None),
+            return_exceptions=True,
+        )
+
+    async def _kill_pty_pid_path(self, pid_path: Path) -&gt; None:
+        loop = asyncio.get_running_loop()
+        try:
+            await loop.run_in_executor(
+                _DOCKER_EXECUTOR,
+                lambda: self._container.exec_run(
+                    cmd=[
+                        "sh",
+                        "-lc",
+                        (
+                            'if [ -f "$1" ]; then '
+                            'pid="$(cat "$1" 2&gt;/dev/null || true)"; '
+                            'if [ -n "$pid" ]; then '
+                            'kill -KILL "$pid" &gt;/dev/null 2&gt;&amp;1 || true; '
+                            "fi; "
+                            "fi"
+                        ),
+                        "sh",
+                        sandbox_path_str(pid_path),
+                    ],
+                    demux=True,
+                ),
+            )
+        except Exception:
+            pass
+
+        await self._rm_best_effort(pid_path)
+
+    async def exists(self) -&gt; bool:
+        try:
+            self._docker_client.containers.get(self.state.container_id)
+            return True
+        except docker.errors.NotFound:
+            return False
+
+    @redact_mount_error_data
+    @retry_async(
+        retry_if=lambda exc, self: exception_chain_has_status_code(exc, TRANSIENT_HTTP_STATUS_CODES)
+    )
+    async def persist_workspace(self) -&gt; io.IOBase:
+        skip = self._persist_workspace_skip_relpaths()
+        root = self._workspace_root_path()
+        error_root = posix_path_for_error(root)
+        try:
+            staging_parent, staging_workspace = await self._stage_workspace_copy(
+                skip_rel_paths=skip
+            )
+            root_prefixed_archive = self._workspace_archive_stream(
+                staging_workspace,
+                cleanup_path=staging_parent,
+            )
+            return strip_tar_member_prefix(
+                root_prefixed_archive,
+                prefix=staging_workspace.name,
+                relativize_symlinks_under=root,
+            )
+        except docker.errors.NotFound as e:
+            raise WorkspaceArchiveReadError(path=error_root, cause=e, retryable=False) from e
+        except docker.errors.APIError as e:
+            status_code = getattr(e, "status_code", None)
+            retryable = (
+                True
+                if isinstance(status_code, int) and status_code in TRANSIENT_HTTP_STATUS_CODES
+                else None
+            )
+            raise WorkspaceArchiveReadError(
+                path=error_root,
+                cause=e,
+                retryable=retryable,
+            ) from e
+
+    @redact_mount_error_data
+    async def hydrate_workspace(self, data: io.IOBase) -&gt; None:
+        root = self._workspace_root_path()
+        error_root = posix_path_for_error(root)
+        with tempfile.TemporaryFile() as archive:
+            while True:
+                chunk = data.read(io.DEFAULT_BUFFER_SIZE)
+                if chunk in ("", b""):
+                    break
+                if isinstance(chunk, str):
+                    chunk = chunk.encode("utf-8")
+                if not isinstance(chunk, bytes | bytearray):
+                    raise WorkspaceArchiveWriteError(
+                        path=error_root,
+                        context={"reason": "non_bytes_tar_payload"},
+                    )
+                archive.write(chunk)
+
+            try:
+                archive.seek(0)
+                with tarfile.open(fileobj=archive, mode="r:*") as tar:
+                    validate_tarfile(
+                        tar,
+                        allow_external_symlink_targets=False,
+                    )
+            except UnsafeTarMemberError as e:
+                raise WorkspaceArchiveWriteError(
+                    path=error_root,
+                    context={"reason": e.reason, "member": e.member},
+                    cause=e,
+                ) from e
+            except (tarfile.TarError, OSError) as e:
+                raise WorkspaceArchiveWriteError(path=error_root, cause=e) from e
+
+            await self._exec_checked(
+                "mkdir",
+                "-p",
+                root.as_posix(),
+                error_cls=WorkspaceArchiveWriteError,
+                error_path=error_root,
+            )
+            archive.seek(0)
+            await self._stream_into_exec(
+                cmd=["tar", "-x", "-C", root.as_posix()],
+                stream=cast(io.IOBase, archive),
+                error_path=error_root,
+            )
+
+    def _schedule_rm_best_effort(self, path: Path) -&gt; None:
+        loop = asyncio.get_running_loop()
+        task = loop.create_task(self._rm_best_effort(path))
+        self._cleanup_tasks.add(task)
+        task.add_done_callback(self._cleanup_tasks.discard)
+
+    async def _wait_for_cleanup_tasks(self) -&gt; None:
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + _DEFERRED_CLEANUP_TIMEOUT_S
+        while cleanup_tasks := tuple(self._cleanup_tasks):
+            remaining_s = deadline - loop.time()
+            if remaining_s &lt;= 0:
+                break
+            done, pending = await asyncio.wait(cleanup_tasks, timeout=remaining_s)
+            self._cleanup_tasks.difference_update(done)
+            if pending:
+                break
+
+        for task in tuple(self._cleanup_tasks):
+            task.cancel()
+
+    def _workspace_archive_stream(
+        self,
+        path: Path,
+        *,
+        cleanup_path: Path | None = None,
+    ) -&gt; io.IOBase:
+        on_close = (
+            (lambda: self._schedule_rm_best_effort(cleanup_path))
+            if cleanup_path is not None
+            else None
+        )
+        container_client = getattr(self._container, "client", None)
+        api = getattr(container_client, "api", None)
+        if api is None:
+            bits, _ = self._container.get_archive(sandbox_path_str(path))
+            return IteratorIO(it=cast(Iterator[bytes], bits), on_close=on_close)
+
+        url = api._url("/containers/{0}/archive", self._container.id)
+        response = api._get(
+            url,
+            params={"path": sandbox_path_str(path)},
+            stream=True,
+            headers={"Accept-Encoding": "identity"},
+        )
+        api._raise_for_status(response)
+        return IteratorIO(it=self._iter_archive_chunks(api, response), on_close=on_close)
+
+    @staticmethod
+    def _iter_archive_chunks(api: Any, response: Any) -&gt; Iterator[bytes]:
+        try:
+            yield from api._stream_raw_result(
+                response,
+                chunk_size=DEFAULT_DATA_CHUNK_SIZE,
+                decode=False,
+            )
+        finally:
+            try:
+                response.close()
+            except Exception:
+                pass
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxSession.rm" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">rm</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>rm(
+    path: Path | str,
+    *,
+    recursive: bool = False,
+    user: str | User | None = None,
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sử dụng quyền của phía máy chủ trực tiếp để loại bỏ đệ quy khi được định cấu hình.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/sandboxes/docker.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def rm(
+    self, path: Path | str, *, recursive: bool = False, user: str | User | None = None
+) -&gt; None:
+    """Use live host-side authority for recursive removal when configured."""
+    service = self._removal_service
+    if not recursive or service is None:
+        await super().rm(path, recursive=recursive, user=user)
+        return
+    async with self._removal_lock:
+        await run_blocking_workspace_io(
+            lambda: service.remove(
+                self._container, self.state.manifest, path, self._coerce_exec_user(user)
+            )
+        )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxSession.supports_docker_volume_mounts" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">supports_docker_volume_mounts</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>supports_docker_volume_mounts() -&gt; bool
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Docker gắn các giá treo trình điều khiển âm lượng khi tạo vùng chứa.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/sandboxes/docker.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def supports_docker_volume_mounts(self) -&gt; bool:
+    """Docker attaches volume-driver mounts when creating the container."""
+
+    return True
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxSession.aclose" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">đến gần</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>aclose() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chạy vòng đời dọn dẹp phiên bên ngoài <code>async with</code>.</p>
+<p>Thao tác này thực hiện quá trình dọn dẹp thuộc sở hữu phiên tương tự như <code>__aexit__()</code>: duy trì/chụp nhanh không gian làm việc thông qua <code>stop()</code>, chia nhỏ tài nguyên phiên thông qua <code>shutdown()</code> và đóng các phần phụ thuộc trong phạm vi phiên. Nếu phiên đến từ máy khách sandbox, hãy gọi riêng <code>delete()</code> của máy khách để xóa dành riêng cho phần phụ trợ, chẳng hạn như xóa bộ chứa Docker hoặc xóa không gian làm việc máy chủ tạm thời.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@redact_mount_error_data
+async def aclose(self) -&gt; None:
+    """Run the session cleanup lifecycle outside of ``async with``.
+
+    This performs the same session-owned cleanup as ``__aexit__()``: persist/snapshot the
+    workspace via ``stop()``, tear down session resources via ``shutdown()``, and close
+    session-scoped dependencies. If the session came from a sandbox client, call the client's
+    ``delete()`` separately for backend-specific deletion such as removing a Docker container
+    or deleting a temporary host workspace.
+    """
+
+    lock = self._aclose_lock
+    if lock is None:
+        lock = asyncio.Lock()
+        self._aclose_lock = lock
+    async with lock:
+        await self._aclose_impl()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxSession.register_pre_stop_hook" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">register_pre_stop_hook</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>register_pre_stop_hook(
+    hook: Callable[[], Awaitable[None]],
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đăng ký một hook không đồng bộ để chạy một lần trước khi không gian làm việc của phiên được duy trì.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def register_pre_stop_hook(self, hook: Callable[[], Awaitable[None]]) -&gt; None:
+    """Register an async hook to run once before the session workspace is persisted."""
+
+    hooks = self._pre_stop_hooks
+    if hooks is None:
+        hooks = []
+        self._pre_stop_hooks = hooks
+    hooks.append(hook)
+    self._pre_stop_hooks_ran = False
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxSession.run_pre_stop_hooks" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">run_pre_stop_hooks</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>run_pre_stop_hooks() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chạy các hook pre-stop đã đăng ký một lần trước khi duy trì không gian làm việc.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@redact_mount_error_data
+async def run_pre_stop_hooks(self) -&gt; None:
+    """Run registered pre-stop hooks once before workspace persistence."""
+
+    lock = self._pre_stop_hooks_lock
+    if lock is None:
+        lock = asyncio.Lock()
+        self._pre_stop_hooks_lock = lock
+    async with lock:
+        hooks = self._pre_stop_hooks
+        if hooks is None or self._pre_stop_hooks_ran:
+            return
+        self._pre_stop_hooks_ran = True
+        cleanup_error: BaseException | None = None
+        for hook in hooks:
+            try:
+                await hook()
+            except BaseException as exc:
+                if cleanup_error is None:
+                    cleanup_error = exc
+        if cleanup_error is not None:
+            self._pre_stop_hooks_failed = True
+            raise cleanup_error
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxSession.register_persist_workspace_skip_path" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">register_persist_workspace_skip_path</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>register_persist_workspace_skip_path(
+    path: Path | str,
+) -&gt; Path
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Loại trừ đường dẫn không gian làm việc được tạo trong thời gian chạy khỏi ảnh chụp nhanh không gian làm việc trong tương lai.</p>
+<p>Sử dụng tùy chọn này cho các tác dụng phụ của phiên không nằm trong trạng thái không gian làm việc lâu bền, chẳng hạn như cấu hình gắn kết được tạo hoặc đầu ra chìm tạm thời.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def register_persist_workspace_skip_path(self, path: Path | str) -&gt; Path:
+    """Exclude a runtime-created workspace path from future workspace snapshots.
+
+    Use this for session side effects that are not part of durable workspace state, such as
+    generated mount config or ephemeral sink output.
+    """
+
+    rel_path = Manifest._coerce_rel_path(path)
+    Manifest._validate_rel_path(rel_path)
+    if rel_path in (Path(""), Path(".")):
+        raise ValueError("Persist workspace skip paths must target a concrete relative path.")
+    overlapping_mounts = self._overlapping_mount_relpaths(rel_path)
+    if overlapping_mounts:
+        overlapping_mount = min(overlapping_mounts, key=lambda p: (len(p.parts), p.as_posix()))
+        raise MountConfigError(
+            message="persist workspace skip path must not overlap mount path",
+            context={
+                "skip_path": rel_path.as_posix(),
+                "mount_path": overlapping_mount.as_posix(),
+            },
+        )
+
+    if self._runtime_persist_workspace_skip_relpaths is None:
+        self._runtime_persist_workspace_skip_relpaths = set()
+    self._runtime_persist_workspace_skip_relpaths.add(rel_path)
+    return rel_path
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxSession.read_bounded" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_bounded</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>read_bounded(path: Path, *, max_bytes: int) -&gt; bytes
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đọc tiền tố tối đa <code>max_bytes</code> byte.</p>
+<p>Sử dụng danh tính phiên và phạm vi đường dẫn giống như <code>read(path)</code>. Kết quả chính xác <code>max_bytes</code> byte không biểu thị EOF. Phần phụ trợ được cung cấp bởi SDK ràng buộc việc mua lại từ nguồn. Để tương thích, phần phụ trợ tùy chỉnh kế thừa một bản dự phòng sử dụng và đóng luồng được trả về bởi <code>read()</code>. Dự phòng đó không thể ràng buộc bất kỳ dữ liệu nào thu được bên trong <code>read()</code> trước khi dữ liệu đó trả về. Ghi đè <code>_read_bounded</code> để cung cấp sự đảm bảo đó. Các phương tiện truyền tải được mã hóa có thể từ chối các phản hồi vượt quá ngân sách đóng khung giới hạn của chúng. Lỗi sử dụng chẩn đoán <code>WorkspaceArchiveReadError</code> không tải trọng.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def read_bounded(self, path: Path, *, max_bytes: int) -&gt; bytes:
+    """Read a prefix of at most ``max_bytes`` bytes.
+
+    Uses the session identity and the same path scope as ``read(path)``.
+    A result of exactly ``max_bytes`` bytes does not indicate EOF. Backends
+    provided by the SDK bound acquisition from the source. For compatibility,
+    custom backends inherit a fallback that consumes and closes the stream
+    returned by ``read()``. That fallback cannot bound any data acquired inside
+    ``read()`` before it returns. Override ``_read_bounded`` to provide that
+    guarantee. Encoded transports may reject responses exceeding their bounded
+    framing budget. Failures use payload-free ``WorkspaceArchiveReadError``
+    diagnostics.
+    """
+    if max_bytes &lt;= 0:
+        raise ValueError("max_bytes must be positive")
+    # Raise outside the handler: provider exceptions may retain response bodies.
+    reason = "bounded_read_failed"
+    retryable: bool | None = None
+    missing = False
+    try:
+        return await self._read_bounded(path, max_bytes=max_bytes)
+    except (FileNotFoundError, WorkspaceReadNotFoundError):
+        missing = True
+    except SandboxError as error:
+        retryable = error.retryable
+        if error.context.get("reason") == "bounded_read_wire_limit":
+            reason = "bounded_read_wire_limit"
+    except Exception:
+        # Discard payload-bearing provider diagnostics at this boundary.
+        reason = "bounded_read_failed"
+    if missing:
+        raise WorkspaceReadNotFoundError(path=path)
+    raise WorkspaceArchiveReadError(path=path, context={"reason": reason}, retryable=retryable)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxSession.ls" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">ls</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>ls(
+    path: Path | str, *, user: str | User | None = None
+) -&gt; list[FileEntry]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Liệt kê nội dung thư mục.</p>
+<p>:param path: Đường dẫn đến danh sách. :param user: Người dùng sandbox tùy chọn để liệt kê dưới dạng. :returns: Danh sách các đối tượng <code>FileEntry</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def ls(
+    self,
+    path: Path | str,
+    *,
+    user: str | User | None = None,
+) -&gt; list[FileEntry]:
+    """List directory contents.
+
+    :param path: Path to list.
+    :param user: Optional sandbox user to list as.
+    :returns: A list of `FileEntry` objects.
+    """
+    path = await self._validate_path_access(path)
+
+    path_arg = sandbox_path_str(path)
+    cmd = ("ls", "-la", "--", path_arg)
+    result = await self.exec(*cmd, shell=False, user=user)
+    if not result.ok():
+        raise ExecNonZeroError(result, command=cmd)
+
+    return parse_ls_la(result.stdout.decode("utf-8", errors="replace"), base=path_arg)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxSession.mv" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">mv</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>mv(
+    source: Path | str,
+    destination: Path | str,
+    *,
+    user: str | User | None = None,
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đổi tên một tệp thông thường hoặc liên kết tượng trưng, ​​​​thay thế mục đích nếu nó tồn tại.</p>
+<p>Các nguồn thư mục và tệp đặc biệt không được hỗ trợ và bị từ chối trước khi di chuyển. Giống như các API tệp không gian làm việc khác, người gọi phải tuần tự hóa các đột biến xung đột.</p>
+<p>Dự phòng thực thi yêu cầu <code>mv -T</code> (GNU hoặc tương thích). Một công cụ không có tùy chọn đó sẽ không thành công nếu không di chuyển nguồn. Không thay thế nó bằng kiểm tra trước đích: một thư mục được tạo đồng thời có thể nhận nguồn khi còn nhỏ.</p>
+<p>Đây là dự phòng shell cho các chương trình phụ trợ chỉ cung cấp <code>exec</code>. Một phần phụ trợ có quyền truy cập trực tiếp vào hệ thống tệp, chẳng hạn như UnixLocal, sẽ ghi đè nó bằng mô tả tương đối <code>os.rename</code>, vì vậy đường dẫn mà nó xác thực là mục nhập mà nó đổi tên.</p>
+<p>:param source: Tệp thông thường hoặc liên kết tượng trưng để di chuyển. :param đích: Đường dẫn để di chuyển nó tới. :param user: Người dùng sandbox tùy chọn để di chuyển. :raises ExecNonZeroError: Nếu đích đến là một thư mục hiện có hoặc việc di chuyển không thành công.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def mv(
+    self,
+    source: Path | str,
+    destination: Path | str,
+    *,
+    user: str | User | None = None,
+) -&gt; None:
+    """Rename a regular file or symlink, replacing the destination entry if it exists.
+
+    Directory and special-file sources are unsupported and rejected before the move.
+    As with other workspace file APIs, callers must serialize conflicting mutations.
+
+    The exec fallback requires ``mv -T`` (GNU or compatible). A tool without that option
+    fails without moving the source. Do not replace it with a destination precheck: a
+    concurrently created directory could otherwise receive the source as a child.
+
+    This is the shell fallback for backends that only offer `exec`. A backend with
+    direct filesystem access, such as UnixLocal, overrides it with a descriptor-relative
+    `os.rename`, so the path it validated is the entry it renames.
+
+    :param source: Regular file or symlink to move.
+    :param destination: Path to move it to.
+    :param user: Optional sandbox user to move as.
+    :raises ExecNonZeroError: If the destination is an existing directory, or the move
+            fails.
+    """
+    source = await self._validate_path_access(source, for_write=True)
+    destination = await self._validate_path_access(destination, for_write=True)
+    source_arg = sandbox_path_str(source)
+    destination_arg = sandbox_path_str(destination)
+    script = (
+        'if [ ! -L "$1" ] &amp;&amp; [ ! -f "$1" ]; then '
+        'printf "%s\\n" "Move source must be a regular file or symlink" &gt;&amp;2; exit 1; fi; '
+        'exec mv -fT -- "$1" "$2"'
+    )
+    cmd = ("sh", "-c", script, "sh", source_arg, destination_arg)
+    result = await self.exec(*cmd, shell=False, user=user)
+    if not result.ok():
+        raise ExecNonZeroError(
+            result, command=("sh", "-c", "&lt;mv&gt;", source_arg, destination_arg)
+        )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxSession.same_file" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">same_file</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>same_file(
+    left: Path | str,
+    right: Path | str,
+    *,
+    follow_symlinks: bool = True,
+    user: str | User | None = None,
+) -&gt; bool
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về xem hai đường dẫn có đặt tên cùng một tệp trên hệ thống tệp sandbox hay không.</p>
+<p>Điều này sẽ yêu cầu hệ thống tập tin, thông qua <code>test -ef</code>, so sánh thiết bị và inode. Hai đường dẫn khác nhau dưới dạng chuỗi có thể là một tệp: một hệ thống tệp gấp các cửa hàng viết chữ hoa <code>notes.txt</code> và <code>Notes.txt</code> dưới dạng một mục nhập duy nhất và APFS cũng gấp chuẩn hóa Unicode, do đó cách viết NFC và NFD của một tên có dấu cũng là một mục nhập duy nhất. Không có so sánh chuỗi nào có thể trả lời câu hỏi này và máy chủ đang điều khiển phiên cũng không thể trả lời, đây có thể không phải là loại hệ thống mà sandbox đang chạy.</p>
+<p><code>test -ef</code> giải quyết các liên kết tượng trưng. Với <code>follow_symlinks=False</code>, trả về false nếu một trong hai lá là liên kết tượng trưng, ​​​​bao gồm hai đường dẫn đặt tên cho cùng một liên kết tượng trưng. Chế độ này chỉ so sánh các mục không liên kết tượng trưng và được sử dụng trước khi xóa nguồn bản vá áp dụng.</p>
+<p>Đây là dự phòng shell cho các chương trình phụ trợ chỉ cung cấp <code>exec</code>. UnixLocal ghi đè nó bằng mô tả tương đối <code>stat</code> trên cả hai mục.</p>
+<p>:param left: Đường dẫn đầu tiên để so sánh. :param right: Đường dẫn thứ hai để so sánh. :param follow_symlinks: Nếu sai, trả về sai khi một trong hai lá là liên kết tượng trưng. :param user: Người dùng sandbox tùy chọn để so sánh. :returns: Đúng khi cả hai đường dẫn đều phân giải đến cùng một tệp.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def same_file(
+    self,
+    left: Path | str,
+    right: Path | str,
+    *,
+    follow_symlinks: bool = True,
+    user: str | User | None = None,
+) -&gt; bool:
+    """Return whether two paths name the same file on the sandbox filesystem.
+
+    This asks the filesystem, through `test -ef`, which compares device and inode. Two
+    paths that differ as strings can be one file: a filesystem that folds case stores
+    `notes.txt` and `Notes.txt` as a single entry, and APFS folds Unicode normalization
+    as well, so the NFC and NFD spellings of one accented name are also a single entry.
+    No string comparison can answer this, and neither can the host that is driving the
+    session, which may not be the kind of system the sandbox is running on.
+
+    `test -ef` resolves symlinks. With ``follow_symlinks=False``, return false if either
+    leaf is a symlink, including two paths naming the same symlink. This mode compares
+    only non-symlink entries and is used before removing an apply-patch source.
+
+    This is the shell fallback for backends that only offer `exec`. UnixLocal overrides
+    it with a descriptor-relative `stat` on both entries.
+
+    :param left: First path to compare.
+    :param right: Second path to compare.
+    :param follow_symlinks: If false, return false when either leaf is a symlink.
+    :param user: Optional sandbox user to compare as.
+    :returns: True when both paths resolve to the same file.
+    """
+    left = await self._validate_path_access(left)
+    right = await self._validate_path_access(right)
+
+    left_arg = sandbox_path_str(left)
+    right_arg = sandbox_path_str(right)
+    test = '[ "$1" -ef "$2" ]'
+    if not follow_symlinks:
+        test = '[ ! -L "$1" ] &amp;&amp; [ ! -L "$2" ] &amp;&amp; ' + test
+    cmd = ("sh", "-c", test, "sh", left_arg, right_arg)
+    result = await self.exec(*cmd, shell=False, user=user)
+    if result.exit_code == 0:
+        return True
+    # `[` answers "different file" with 1 and reports its own failures with 2, and a
+    # missing shell exits 127. Only 1 is an answer; anything else is the session
+    # failing to tell us, and a caller about to delete a file on the strength of this
+    # must not read that as "different".
+    if result.exit_code == 1:
+        return False
+    raise ExecNonZeroError(
+        result, command=("sh", "-c", "&lt;same_file_check&gt;", left_arg, right_arg)
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxSession.mkdir" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">mkdir</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>mkdir(
+    path: Path | str,
+    *,
+    parents: bool = False,
+    user: str | User | None = None,
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một thư mục.</p>
+<p>:param path: Thư mục cần tạo trên remote. :param parent: Nếu đúng, tạo thiếu cha mẹ. :param user: Người dùng sandbox tùy chọn để tạo thư mục.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def mkdir(
+    self,
+    path: Path | str,
+    *,
+    parents: bool = False,
+    user: str | User | None = None,
+) -&gt; None:
+    """Create a directory.
+
+    :param path: Directory to create on the remote.
+    :param parents: If true, create missing parents.
+    :param user: Optional sandbox user to create the directory as.
+    """
+    path = await self._validate_path_access(path, for_write=True)
+
+    cmd: list[str] = ["mkdir"]
+    if parents:
+        cmd.append("-p")
+    cmd.append(sandbox_path_str(path))
+
+    result = await self.exec(*cmd, shell=False, user=user)
+    if not result.ok():
+        raise ExecNonZeroError(result, command=cmd)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxSession.extract" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">chiết xuất</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>extract(
+    path: Path | str,
+    data: IOBase,
+    *,
+    compression_scheme: Literal["tar", "zip"] | None = None,
+    archive_limits: SandboxArchiveLimits | None = None,
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Viết một kho lưu trữ nén vào đích trên điều khiển từ xa. Tùy chọn giải nén kho lưu trữ sau khi viết.</p>
+<p>:param path: Đường dẫn trên máy chủ để trích xuất tới :param data: luồng io giống như tệp. :param compression_scheme: "tar" hoặc "zip". Nếu không được cung cấp, nó sẽ cố gắng suy luận từ đường dẫn. :param archive_limits: giới hạn tài nguyên lưu trữ cho mỗi cuộc gọi tùy chọn. Nếu bị bỏ qua, mặc định phiên sẽ được sử dụng.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def extract(
+    self,
+    path: Path | str,
+    data: io.IOBase,
+    *,
+    compression_scheme: Literal["tar", "zip"] | None = None,
+    archive_limits: SandboxArchiveLimits | None = None,
+) -&gt; None:
+    """
+    Write a compressed archive to a destination on the remote.
+    Optionally extract the archive once written.
+
+    :param path: Path on the host machine to extract to
+    :param data: a file-like io stream.
+    :param compression_scheme: either "tar" or "zip". If not provided,
+        it will try to infer from the path.
+    :param archive_limits: optional per-call archive resource limits. If omitted,
+        the session default is used.
+    """
+    if archive_limits is not None:
+        archive_limits.validate()
+    effective_archive_limits = (
+        archive_limits if archive_limits is not None else self._archive_limits
+    )
+
+    await archive_ops.extract_archive(
+        self,
+        path,
+        data,
+        compression_scheme=compression_scheme,
+        archive_limits=effective_archive_limits,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxSession.should_provision_manifest_accounts_on_resume" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">should_provision_manifest_accounts_on_resume</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>should_provision_manifest_accounts_on_resume() -&gt; bool
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về xem sơ yếu lý lịch có nên cấp lại người dùng và nhóm được quản lý bằng bảng kê khai hay không.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/base_sandbox_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def should_provision_manifest_accounts_on_resume(self) -&gt; bool:
+    """Return whether resume should reprovision manifest-managed users and groups."""
+
+    return not self._system_state_preserved_on_start()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.sandbox.sandboxes.docker.DockerSandboxSessionState" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">DockerSandboxSessionState</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="../../session/sandbox_session_state/#agents.sandbox.session.sandbox_session_state.SandboxSessionState">SandboxSessionState</a></code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/sandbox/sandboxes/docker.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class DockerSandboxSessionState(SandboxSessionState):
+    type: Literal["docker"] = "docker"
+    image: str
+    container_id: str
+    network_mode: Literal["none"] | None = None
+    labels: dict[str, str] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _validate_network_configuration(self) -&gt; Self:
+        _validate_docker_network_configuration(
+            network_mode=self.network_mode,
+            exposed_ports=self.exposed_ports,
+        )
+        return self
+
+    def _sanitize_persisted_provider_identity(
+        self,
+        data: dict[str, Any],
+        *,
+        mount_authority_redacted: bool,
+    ) -&gt; None:
+        if mount_authority_redacted:
+            data["container_id"] = ""
+            data["session_id"] = uuid.uuid5(
+                uuid.NAMESPACE_URL,
+                f"openai-agents:mount-authority-redacted:{self.session_id}",
+            )
+            data["workspace_root_ready"] = False
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxSessionState.mount_authority_rebound" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">mount_authority_rebound</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>mount_authority_rebound: bool
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Liệu cấu trúc liên kết gắn kết bền bỉ có được phục hồi từ cấu hình đáng tin cậy hiện tại hay không.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxSessionState.__pydantic_init_subclass__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">__pydantic_init_subclass__</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>__pydantic_init_subclass__(**kwargs: Any) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tự động đăng ký mọi lớp con theo mặc định của trường <code>type</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/sandbox_session_state.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def __pydantic_init_subclass__(cls, **kwargs: Any) -&gt; None:
+    """Auto-register every subclass by its ``type`` field default."""
+    super().__pydantic_init_subclass__(**kwargs)
+
+    type_field = cls.model_fields.get("type")
+    if type_field is None:
+        return
+
+    annotation = type_field.annotation
+    if get_origin(annotation) is not Literal:
+        return
+
+    args = get_args(annotation)
+    if not args:
+        return
+
+    type_default = type_field.default
+    if not isinstance(type_default, str) or type_default == "":
+        return
+
+    SandboxSessionState._subclass_registry[type_default] = cls
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxSessionState.parse" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">phân tích cú pháp</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>parse(payload: object) -&gt; SandboxSessionState
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Giải tuần tự hóa <em>tải trọng</em> vào đúng lớp con đã đăng ký.</p>
+<p>Chấp nhận phiên bản <code>SandboxSessionState</code> (được trả về nguyên trạng nếu đã là lớp con hoặc được nâng cấp qua <code>model_dump</code> -&gt; tra cứu sổ đăng ký nếu đó là phiên bản cơ sở trống) hoặc <code>dict</code> đơn giản.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/sandbox_session_state.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def parse(cls, payload: object) -&gt; SandboxSessionState:
+    """Deserialize *payload* into the correct registered subclass.
+
+    Accepts a ``SandboxSessionState`` instance (returned as-is if already a
+    subclass, or upgraded via ``model_dump`` -&gt; registry lookup if it is a
+    bare base instance) or a plain ``dict``.
+    """
+    if isinstance(payload, SandboxSessionState):
+        if type(payload) is not SandboxSessionState:
+            return payload
+        payload = payload.model_dump()
+
+    if isinstance(payload, dict):
+        from ...exceptions import (
+            _raise_data_redacted_error,
+            _replace_data_redacted_process_control_error,
+        )
+        from .._mount_security import (
+            _redact_mount_state_validation_error,
+            sanitize_raw_session_state_mount_authority,
+        )
+
+        safe_error: BaseException | None = None
+        sanitized: object = None
+        state_type: object = None
+        subclass: SessionStateClass | None = None
+        try:
+            sanitized, _redacted = sanitize_raw_session_state_mount_authority(payload)
+            if not isinstance(sanitized, dict):
+                raise ValueError("sandbox session state payload has an invalid shape")
+            payload = sanitized
+            state_type = payload.get("type")
+            if not isinstance(state_type, str):
+                raise ValueError("sandbox session state payload must include a string `type`")
+
+            subclass = SandboxSessionState._subclass_registry.get(state_type)
+            if subclass is None:
+                raise ValueError("unknown sandbox session state type")
+
+            return cls._mark_persisted_path_grants(
+                subclass.model_validate(payload),
+                payload=payload,
+            )
+        except BaseException as error:
+            payload.clear()
+            if isinstance(sanitized, dict):
+                sanitized.clear()
+            safe_error = _replace_data_redacted_process_control_error(error)
+            if safe_error is None:
+                safe_error = _redact_mount_state_validation_error(
+                    error,
+                    message="sandbox session state payload is invalid",
+                )
+
+        payload = cast(Any, None)
+        sanitized = None
+        state_type = None
+        subclass = None
+        assert safe_error is not None
+        _raise_data_redacted_error(safe_error)
+
+    payload = cast(Any, None)
+    raise TypeError("session state payload must be a SandboxSessionState or dict")
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxSessionState.model_validate_json" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">model_validate_json</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>model_validate_json(
+    json_data: str | bytes | bytearray,
+    *,
+    strict: bool | None = None,
+    extra: Literal["allow", "ignore", "forbid"]
+    | None = None,
+    context: Any | None = None,
+    by_alias: bool | None = None,
+    by_name: bool | None = None,
+) -&gt; Self
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xác thực JSON mà không giữ lại dữ liệu đầu vào không đúng định dạng do lỗi công khai.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/sandbox_session_state.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@classmethod
+def model_validate_json(
+    cls,
+    json_data: str | bytes | bytearray,
+    *,
+    strict: bool | None = None,
+    extra: Literal["allow", "ignore", "forbid"] | None = None,
+    context: Any | None = None,
+    by_alias: bool | None = None,
+    by_name: bool | None = None,
+) -&gt; Self:
+    """Validate JSON without retaining malformed input in a public error."""
+
+    from ...exceptions import (
+        _raise_data_redacted_error,
+        _replace_data_redacted_process_control_error,
+    )
+    from .._mount_security import _redact_mount_state_validation_error
+
+    decoded: object = None
+    safe_error: BaseException | None = None
+    try:
+        decoded = json.loads(json_data)
+    except BaseException as error:
+        safe_error = _replace_data_redacted_process_control_error(error)
+        if safe_error is None:
+            safe_error = _redact_mount_state_validation_error(
+                error,
+                message="sandbox session state JSON is invalid",
+            )
+
+    if safe_error is not None:
+        if isinstance(decoded, dict | list):
+            decoded.clear()
+        decoded = None
+        json_data = cast(Any, None)
+        _raise_data_redacted_error(safe_error)
+
+    decoded = None
+    try:
+        return super().model_validate_json(
+            json_data,
+            strict=strict,
+            extra=extra,
+            context=context,
+            by_alias=by_alias,
+            by_name=by_name,
+        )
+    except BaseException as error:
+        safe_error = _replace_data_redacted_process_control_error(error)
+        json_data = cast(Any, None)
+        if safe_error is not None:
+            _raise_data_redacted_error(safe_error)
+        if isinstance(error, Exception):
+            raise
+        safe_error = _redact_mount_state_validation_error(
+            error,
+            message="sandbox session state JSON is invalid",
+        )
+        _raise_data_redacted_error(safe_error)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxSessionState.rebind_persisted_path_grants" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">rebind_persisted_path_grants</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>rebind_persisted_path_grants(
+    trusted_manifest: Manifest | None,
+) -&gt; SandboxSessionState
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thay thế các cấp phép đường dẫn liên tục bằng các cấp phép từ cấu hình đáng tin cậy hiện tại.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/sandbox_session_state.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def rebind_persisted_path_grants(
+    self,
+    trusted_manifest: Manifest | None,
+) -&gt; SandboxSessionState:
+    """Replace persisted path grants with grants from current trusted configuration."""
+
+    if not self.path_grants_require_rebind:
+        return self
+    if trusted_manifest is None:
+        raise ValueError(
+            "Sandbox session state contains path grants that require a current trusted "
+            "manifest before resume"
+        )
+
+    trusted_host_path_grant_paths = {
+        grant.path
+        for grant in trusted_manifest.extra_path_grants
+        if grant.host_path is not None
+    }
+    missing_host_paths = [
+        path
+        for path in self.path_grants_require_rebind
+        if path not in trusted_host_path_grant_paths
+    ]
+    if missing_host_paths:
+        raise ValueError(
+            "Sandbox session state requires current trusted host_path values for these "
+            f"path grants: {', '.join(missing_host_paths)}"
+        )
+
+    rebound_manifest = self.manifest.model_copy(
+        update={
+            "extra_path_grants": tuple(
+                grant.model_copy() for grant in trusted_manifest.extra_path_grants
+            )
+        },
+    )
+    rebound = self.model_copy(update={"manifest": rebound_manifest})
+    rebound._path_grants_require_rebind = ()
+    return rebound
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.sandbox.sandboxes.docker.DockerSandboxSessionState.rebind_persisted_mount_authority" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">rebind_persisted_mount_authority</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>rebind_persisted_mount_authority(
+    trusted_manifest: Manifest | None,
+    *,
+    provider_backend_id: str,
+) -&gt; SandboxSessionState
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Khôi phục quyền gắn kết đã được xử lý lại từ một bảng kê khai đáng tin cậy hiện tại.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/sandbox/session/sandbox_session_state.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@redact_mount_error_data_sync
+def rebind_persisted_mount_authority(
+    self,
+    trusted_manifest: Manifest | None,
+    *,
+    provider_backend_id: str,
+) -&gt; SandboxSessionState:
+    """Restore redacted mount authority from an exact current trusted manifest."""
+
+    if not self.mount_authority_redacted:
+        return self
+    if trusted_manifest is None:
+        raise ValueError(
+            "Sandbox session state contains redacted cloud mount credentials and requires "
+            "a current trusted manifest before resume"
+        )
+
+    from .._mount_security import rebind_manifest_mount_authority
+
+    rebound_manifest = rebind_manifest_mount_authority(
+        self.manifest,
+        trusted_manifest,
+        provider_backend_id=provider_backend_id,
+    )
+    rebound = self.model_copy(update={"manifest": rebound_manifest})
+    rebound._mount_authority_redacted = False
+    rebound._mount_authority_rebound = True
+    return rebound
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/sandbox/sandboxes/docker/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/sandbox/sandboxes/docker/">Bản nguồn đã dùng</a> · <a href="../../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../../ref/sandbox/sandboxes/unix_local/"><small>← Trang trước</small>Sandbox Unix cục bộ</a><a href="../../../../ref/responses_websocket_session/"><small>Trang tiếp →</small>Phiên WebSocket cho Responses</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

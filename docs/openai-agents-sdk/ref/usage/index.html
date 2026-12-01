@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API mức sử dụng · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Hai lần chạy xử lý cùng câu hỏi nhưng một lần đọc nhiều ngữ cảnh hơn. So số lần gọi và token đầu vào trong kết quả đo để biết chi phí tăng ở đâu.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../tai-lieu/">Tài liệu</a> / <a href="../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent · 74 / 135</p><h1 id="usage">API mức sử dụng</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../muc-luc/#extensions">Extensions</a><a href="../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Hai lần chạy xử lý cùng câu hỏi nhưng một lần đọc nhiều ngữ cảnh hơn. So số lần gọi và token đầu vào trong kết quả đo để biết chi phí tăng ở đâu.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.usage"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.usage.RequestUsage" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RequestUsage</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Chi tiết sử dụng cho một yêu cầu API.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/usage.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class RequestUsage:
+    """Usage details for a single API request."""
+
+    input_tokens: int
+    """Input tokens for this individual request."""
+
+    output_tokens: int
+    """Output tokens for this individual request."""
+
+    total_tokens: int
+    """Total tokens (input + output) for this individual request."""
+
+    input_tokens_details: InputTokensDetails
+    """Details about the input tokens for this individual request."""
+
+    output_tokens_details: OutputTokensDetails
+    """Details about the output tokens for this individual request."""
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.usage.RequestUsage.input_tokens" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">input_tokens</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>input_tokens: int
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Nhập mã thông báo cho yêu cầu riêng lẻ này.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.usage.RequestUsage.output_tokens" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">output_tokens</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>output_tokens: int
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xuất mã thông báo cho yêu cầu riêng lẻ này.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.usage.RequestUsage.total_tokens" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">total_tokens</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>total_tokens: int
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tổng số mã thông báo (đầu vào + đầu ra) cho yêu cầu riêng lẻ này.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.usage.RequestUsage.input_tokens_details" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">input_tokens_details</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>input_tokens_details: InputTokensDetails
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông tin chi tiết về mã thông báo đầu vào cho yêu cầu riêng lẻ này.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.usage.RequestUsage.output_tokens_details" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">output_tokens_details</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>output_tokens_details: OutputTokensDetails
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông tin chi tiết về mã thông báo đầu ra cho yêu cầu riêng lẻ này.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.usage.Usage" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Mức sử dụng</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/usage.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class Usage:
+    requests: int = 0
+    """Total requests made to the LLM API."""
+
+    input_tokens: int = 0
+    """Total input tokens sent, across all requests."""
+
+    input_tokens_details: Annotated[
+        InputTokensDetails, BeforeValidator(_normalize_input_tokens_details)
+    ] = field(default_factory=_make_input_tokens_details)
+    """Details about the input tokens, matching responses API usage details."""
+    output_tokens: int = 0
+    """Total output tokens received, across all requests."""
+
+    output_tokens_details: Annotated[
+        OutputTokensDetails, BeforeValidator(_normalize_output_tokens_details)
+    ] = field(default_factory=lambda: OutputTokensDetails(reasoning_tokens=0))
+    """Details about the output tokens, matching responses API usage details."""
+
+    total_tokens: int = 0
+    """Total tokens sent and received, across all requests."""
+
+    request_usage_entries: list[RequestUsage] = field(default_factory=list)
+    """List of RequestUsage entries for accurate per-request cost calculation.
+
+    Each call to `add()` automatically creates an entry in this list if the added usage
+    represents a new request (i.e., has non-zero tokens).
+
+    Example:
+        For a run that makes 3 API calls with 100K, 150K, and 80K input tokens each,
+        the aggregated `input_tokens` would be 330K, but `request_usage_entries` would
+        preserve the [100K, 150K, 80K] breakdown, which could be helpful for detailed
+        cost calculation or context window management.
+    """
+
+    def __post_init__(self) -&gt; None:
+        # Some providers don't populate optional token detail fields
+        # (cached_tokens, cache_write_tokens, reasoning_tokens), and the OpenAI SDK's generated
+        # code can bypass Pydantic validation (e.g., via model_construct),
+        # allowing None values. We normalize these to 0 to prevent TypeErrors.
+        input_details_none = self.input_tokens_details is None
+        input_cached_none = (
+            not input_details_none and self.input_tokens_details.cached_tokens is None
+        )
+        input_cache_write_none = (
+            not input_details_none
+            and getattr(self.input_tokens_details, "cache_write_tokens", 0) is None
+        )
+        if input_details_none or input_cached_none or input_cache_write_none:
+            self.input_tokens_details = _make_input_tokens_details(
+                cached_tokens=_cached_tokens(self.input_tokens_details),
+                cache_write_tokens=_cache_write_tokens(self.input_tokens_details),
+            )
+
+        output_details_none = self.output_tokens_details is None
+        output_reasoning_none = (
+            not output_details_none and self.output_tokens_details.reasoning_tokens is None
+        )
+        if output_details_none or output_reasoning_none:
+            self.output_tokens_details = OutputTokensDetails(reasoning_tokens=0)
+
+    def add(self, other: Usage) -&gt; None:
+        """Add another Usage object to this one, aggregating all fields.
+
+        This method automatically preserves request_usage_entries.
+
+        Args:
+            other: The Usage object to add to this one.
+        """
+        self.requests += other.requests if other.requests else 0
+        self.input_tokens += other.input_tokens if other.input_tokens else 0
+        self.output_tokens += other.output_tokens if other.output_tokens else 0
+        self.total_tokens += other.total_tokens if other.total_tokens else 0
+
+        # Null guards for nested token details (other may bypass validation via model_construct)
+        other_cached = _cached_tokens(other.input_tokens_details)
+        other_cache_write = _cache_write_tokens(other.input_tokens_details)
+        other_reasoning = (
+            other.output_tokens_details.reasoning_tokens
+            if other.output_tokens_details and other.output_tokens_details.reasoning_tokens
+            else 0
+        )
+        self_cached = _cached_tokens(self.input_tokens_details)
+        self_cache_write = _cache_write_tokens(self.input_tokens_details)
+        self_reasoning = (
+            self.output_tokens_details.reasoning_tokens
+            if self.output_tokens_details and self.output_tokens_details.reasoning_tokens
+            else 0
+        )
+
+        self.input_tokens_details = _make_input_tokens_details(
+            cached_tokens=self_cached + other_cached,
+            cache_write_tokens=self_cache_write + other_cache_write,
+        )
+
+        self.output_tokens_details = OutputTokensDetails(
+            reasoning_tokens=self_reasoning + other_reasoning
+        )
+
+        # Automatically preserve request_usage_entries.
+        # If the other Usage already has individual request breakdowns, merge them
+        # (this preserves nested token details that would otherwise be discarded
+        # when synthesizing an entry from only the top-level fields).
+        if other.request_usage_entries:
+            self.request_usage_entries.extend(copy.deepcopy(other.request_usage_entries))
+        elif other.requests == 1 and (
+            other.input_tokens &gt; 0 or other.output_tokens &gt; 0 or other.total_tokens &gt; 0
+        ):
+            # Otherwise, if the other Usage represents a single request with tokens, record it.
+            input_details = other.input_tokens_details or _make_input_tokens_details()
+            output_details = other.output_tokens_details or OutputTokensDetails(reasoning_tokens=0)
+            request_usage = RequestUsage(
+                input_tokens=other.input_tokens,
+                output_tokens=other.output_tokens,
+                total_tokens=other.total_tokens,
+                input_tokens_details=copy.deepcopy(input_details),
+                output_tokens_details=copy.deepcopy(output_details),
+            )
+            self.request_usage_entries.append(request_usage)
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.usage.Usage.requests" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">yêu cầu</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>requests: int = 0
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tổng số yêu cầu được gửi tới API LLM.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.usage.Usage.input_tokens" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">input_tokens</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>input_tokens: int = 0
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tổng số mã thông báo đầu vào đã gửi, trên tất cả các yêu cầu.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.usage.Usage.input_tokens_details" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">input_tokens_details</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>input_tokens_details: Annotated[
+    InputTokensDetails,
+    BeforeValidator(_normalize_input_tokens_details),
+] = field(default_factory=_make_input_tokens_details)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông tin chi tiết về mã thông báo đầu vào, chi tiết sử dụng API phản hồi phù hợp.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.usage.Usage.output_tokens" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">output_tokens</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>output_tokens: int = 0
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tổng số mã thông báo đầu ra đã nhận được, trên tất cả các yêu cầu.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.usage.Usage.output_tokens_details" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">output_tokens_details</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>output_tokens_details: Annotated[
+    OutputTokensDetails,
+    BeforeValidator(_normalize_output_tokens_details),
+] = field(
+    default_factory=lambda: OutputTokensDetails(
+        reasoning_tokens=0
+    )
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thông tin chi tiết về mã thông báo đầu ra, thông tin chi tiết về cách sử dụng API phản hồi phù hợp.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.usage.Usage.total_tokens" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">total_tokens</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>total_tokens: int = 0
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tổng số mã thông báo đã gửi và nhận, trên tất cả các yêu cầu.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.usage.Usage.request_usage_entries" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">request_usage_entries</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>request_usage_entries: list[RequestUsage] = field(
+    default_factory=list
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Danh sách các mục RequestUsage để tính toán chi phí theo yêu cầu chính xác.</p>
+<p>Mỗi lệnh gọi đến <code>add()</code> sẽ tự động tạo một mục nhập trong danh sách này nếu mức sử dụng được thêm vào thể hiện một yêu cầu mới (tức là có mã thông báo khác 0).</p>
+
+
+<details class="example" open>
+  <summary>Ví dụ</summary>
+  <p>Đối với một lần chạy thực hiện 3 lệnh gọi API với mỗi mã thông báo đầu vào 100K, 150K và 80K, <code>input_tokens</code> tổng hợp sẽ là 330K, nhưng <code>request_usage_entries</code> sẽ duy trì bảng phân tích [100K, 150K, 80K], điều này có thể hữu ích cho việc tính toán chi phí chi tiết hoặc quản lý cửa sổ ngữ cảnh.</p>
+</details>
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.usage.Usage.add" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">thêm</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>add(other: Usage) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thêm một đối tượng Sử dụng khác vào đối tượng này, tổng hợp tất cả các trường.</p>
+<p>Phương pháp này tự động bảo tồn request_usage_entries.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>other</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="#agents.usage.Usage">Usage</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đối tượng Sử dụng để thêm vào đối tượng này.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/usage.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def add(self, other: Usage) -&gt; None:
+    """Add another Usage object to this one, aggregating all fields.
+
+    This method automatically preserves request_usage_entries.
+
+    Args:
+        other: The Usage object to add to this one.
+    """
+    self.requests += other.requests if other.requests else 0
+    self.input_tokens += other.input_tokens if other.input_tokens else 0
+    self.output_tokens += other.output_tokens if other.output_tokens else 0
+    self.total_tokens += other.total_tokens if other.total_tokens else 0
+
+    # Null guards for nested token details (other may bypass validation via model_construct)
+    other_cached = _cached_tokens(other.input_tokens_details)
+    other_cache_write = _cache_write_tokens(other.input_tokens_details)
+    other_reasoning = (
+        other.output_tokens_details.reasoning_tokens
+        if other.output_tokens_details and other.output_tokens_details.reasoning_tokens
+        else 0
+    )
+    self_cached = _cached_tokens(self.input_tokens_details)
+    self_cache_write = _cache_write_tokens(self.input_tokens_details)
+    self_reasoning = (
+        self.output_tokens_details.reasoning_tokens
+        if self.output_tokens_details and self.output_tokens_details.reasoning_tokens
+        else 0
+    )
+
+    self.input_tokens_details = _make_input_tokens_details(
+        cached_tokens=self_cached + other_cached,
+        cache_write_tokens=self_cache_write + other_cache_write,
+    )
+
+    self.output_tokens_details = OutputTokensDetails(
+        reasoning_tokens=self_reasoning + other_reasoning
+    )
+
+    # Automatically preserve request_usage_entries.
+    # If the other Usage already has individual request breakdowns, merge them
+    # (this preserves nested token details that would otherwise be discarded
+    # when synthesizing an entry from only the top-level fields).
+    if other.request_usage_entries:
+        self.request_usage_entries.extend(copy.deepcopy(other.request_usage_entries))
+    elif other.requests == 1 and (
+        other.input_tokens &gt; 0 or other.output_tokens &gt; 0 or other.total_tokens &gt; 0
+    ):
+        # Otherwise, if the other Usage represents a single request with tokens, record it.
+        input_details = other.input_tokens_details or _make_input_tokens_details()
+        output_details = other.output_tokens_details or OutputTokensDetails(reasoning_tokens=0)
+        request_usage = RequestUsage(
+            input_tokens=other.input_tokens,
+            output_tokens=other.output_tokens,
+            total_tokens=other.total_tokens,
+            input_tokens_details=copy.deepcopy(input_details),
+            output_tokens_details=copy.deepcopy(output_details),
+        )
+        self.request_usage_entries.append(request_usage)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.usage.deserialize_usage" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">deserialize_usage</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>deserialize_usage(usage_data: Mapping[str, Any]) -&gt; Usage
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xây dựng lại đối tượng Sử dụng từ dữ liệu JSON được tuần tự hóa.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/usage.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def deserialize_usage(usage_data: Mapping[str, Any]) -&gt; Usage:
+    """Rebuild a Usage object from serialized JSON data."""
+    input_tokens_details_raw = usage_data.get("input_tokens_details")
+    output_tokens_details_raw = usage_data.get("output_tokens_details")
+    input_details = _coerce_input_token_details(input_tokens_details_raw)
+    output_details = _coerce_token_details(
+        TypeAdapter(OutputTokensDetails),
+        output_tokens_details_raw or {"reasoning_tokens": 0},
+        OutputTokensDetails(reasoning_tokens=0),
+    )
+
+    request_entries: list[RequestUsage] = []
+    request_entries_raw = usage_data.get("request_usage_entries") or []
+    for entry in request_entries_raw:
+        request_entries.append(
+            RequestUsage(
+                input_tokens=entry.get("input_tokens", 0),
+                output_tokens=entry.get("output_tokens", 0),
+                total_tokens=entry.get("total_tokens", 0),
+                input_tokens_details=_coerce_input_token_details(entry.get("input_tokens_details")),
+                output_tokens_details=_coerce_token_details(
+                    TypeAdapter(OutputTokensDetails),
+                    entry.get("output_tokens_details") or {"reasoning_tokens": 0},
+                    OutputTokensDetails(reasoning_tokens=0),
+                ),
+            )
+        )
+
+    return Usage(
+        requests=usage_data.get("requests", 0),
+        input_tokens=usage_data.get("input_tokens", 0),
+        output_tokens=usage_data.get("output_tokens", 0),
+        total_tokens=usage_data.get("total_tokens", 0),
+        input_tokens_details=input_details,
+        output_tokens_details=output_details,
+        request_usage_entries=request_entries,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.usage.serialize_usage" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">serialize_usage</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>serialize_usage(usage: Usage) -&gt; dict[str, Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tuần tự hóa một đối tượng Sử dụng thành một từ điển thân thiện với JSON.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/usage.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def serialize_usage(usage: Usage) -&gt; dict[str, Any]:
+    """Serialize a Usage object into a JSON-friendly dictionary."""
+    input_details = _serialize_input_tokens_details(usage.input_tokens_details)
+    output_details = _serialize_usage_details(usage.output_tokens_details, {"reasoning_tokens": 0})
+
+    def _serialize_request_entry(entry: RequestUsage) -&gt; dict[str, Any]:
+        return {
+            "input_tokens": entry.input_tokens,
+            "output_tokens": entry.output_tokens,
+            "total_tokens": entry.total_tokens,
+            "input_tokens_details": _serialize_input_tokens_details(entry.input_tokens_details),
+            "output_tokens_details": _serialize_usage_details(
+                entry.output_tokens_details, {"reasoning_tokens": 0}
+            ),
+        }
+
+    return {
+        "requests": usage.requests,
+        "input_tokens": usage.input_tokens,
+        "input_tokens_details": [input_details],
+        "output_tokens": usage.output_tokens,
+        "output_tokens_details": [output_details],
+        "total_tokens": usage.total_tokens,
+        "request_usage_entries": [
+            _serialize_request_entry(entry) for entry in usage.request_usage_entries
+        ],
+    }
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.usage.model_usage_to_span_usage" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">model_usage_to_span_usage</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>model_usage_to_span_usage(usage: Usage) -&gt; dict[str, Any]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tuần tự hóa mức sử dụng đầy đủ cho mỗi cuộc gọi mô hình để theo dõi dữ liệu nhịp.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/usage.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def model_usage_to_span_usage(usage: Usage) -&gt; dict[str, Any]:
+    """Serialize full per-model-call usage for tracing span data."""
+    return {
+        "requests": usage.requests,
+        "input_tokens": usage.input_tokens,
+        "output_tokens": usage.output_tokens,
+        "total_tokens": usage.total_tokens,
+        "input_tokens_details": _serialize_input_tokens_details(usage.input_tokens_details),
+        "output_tokens_details": _serialize_usage_details(
+            usage.output_tokens_details,
+            {"reasoning_tokens": 0},
+        ),
+    }
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.usage.total_usage_to_span_metadata" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">total_usage_to_span_metadata</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>total_usage_to_span_metadata(
+    usage: Usage,
+) -&gt; dict[str, int]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tuần tự hóa việc sử dụng tác vụ/chạy tổng hợp để theo dõi siêu dữ liệu nhịp.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/usage.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def total_usage_to_span_metadata(usage: Usage) -&gt; dict[str, int]:
+    """Serialize aggregate task/run usage for tracing span metadata."""
+    return {
+        "requests": usage.requests,
+        "input_tokens": usage.input_tokens,
+        "output_tokens": usage.output_tokens,
+        "total_tokens": usage.total_tokens,
+        "cached_input_tokens": _cached_input_tokens(usage),
+        "cache_write_input_tokens": _cache_write_input_tokens(usage),
+    }
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.usage.turn_usage_to_span_data" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">turn_usage_to_span_data</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>turn_usage_to_span_data(usage: Usage) -&gt; dict[str, int]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sắp xếp theo thứ tự mức sử dụng tổng hợp mỗi lượt cho dữ liệu nhịp lượt tùy chỉnh.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/usage.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def turn_usage_to_span_data(usage: Usage) -&gt; dict[str, int]:
+    """Serialize aggregate per-turn usage for custom turn span data."""
+    return {
+        "input_tokens": usage.input_tokens,
+        "output_tokens": usage.output_tokens,
+        "cached_input_tokens": _cached_input_tokens(usage),
+        "cache_write_input_tokens": _cache_write_input_tokens(usage),
+    }
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.usage.task_usage_to_span_data" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">task_usage_to_span_data</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>task_usage_to_span_data(usage: Usage) -&gt; dict[str, int]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Sắp xếp theo thứ tự mức sử dụng tổng hợp trên mỗi tác vụ cho dữ liệu khoảng thời gian tác vụ tùy chỉnh.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/usage.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def task_usage_to_span_data(usage: Usage) -&gt; dict[str, int]:
+    """Serialize aggregate per-task usage for custom task span data."""
+    return {
+        **turn_usage_to_span_data(usage),
+        "requests": usage.requests,
+        "total_tokens": usage.total_tokens,
+    }
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/usage/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/usage/">Bản nguồn đã dùng</a> · <a href="../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../ref/run_context/"><small>← Trang trước</small>Ngữ cảnh chạy</a><a href="../../ref/exceptions/"><small>Trang tiếp →</small>Ngoại lệ</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô-đun agents · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Khi thấy ví dụ nhập Agent và Runner từ agents, hãy mở trang này để kiểm tra giao diện được xuất công khai trước khi chọn đường import.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/aidex-robot.svg">
+<script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/paper.css">
+<link rel="stylesheet" href="../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../"><img src="../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../">Bài học</a><a href="../../chuong/">Chương</a><a href="../../ky-nang/">Kỹ năng</a><a href="../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../tai-lieu/">Tài liệu</a> / <a href="../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent · 37 / 135</p><h1 id="agents-module">Mô-đun agents</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../muc-luc/#extensions">Extensions</a><a href="../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Khi thấy ví dụ nhập Agent và Runner từ agents, hãy mở trang này để kiểm tra giao diện được xuất công khai trước khi chọn đường import.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.ResponsesWebSocketSession" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ResponsesWebSocketSession</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Trình trợ giúp ghim đến nhà cung cấp có khả năng hỗ trợ websocket OpenAI được chia sẻ.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/responses_websocket_session.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass(frozen=True)
+class ResponsesWebSocketSession:
+    """Helper that pins runs to a shared OpenAI websocket-capable provider."""
+
+    provider: OpenAIProvider
+    run_config: RunConfig
+
+    if TYPE_CHECKING:
+
+        def __init__(
+            self,
+            provider: OpenAIProvider,
+            run_config: RunConfig | dict[str, Any],
+        ) -&gt; None: ...
+
+    def __post_init__(self) -&gt; None:
+        object.__setattr__(self, "run_config", _coerce_run_config(self.run_config))
+        self._validate_provider_alignment()
+
+    def _validate_provider_alignment(self) -&gt; MultiProvider:
+        model_provider = self.run_config.model_provider
+        if not isinstance(model_provider, MultiProvider):
+            raise TypeError(
+                "ResponsesWebSocketSession.run_config.model_provider must be a MultiProvider."
+            )
+        if model_provider.openai_provider is not self.provider:
+            raise ValueError(
+                "ResponsesWebSocketSession provider and run_config.model_provider are not aligned."
+            )
+        return model_provider
+
+    async def aclose(self) -&gt; None:
+        """Close cached provider model resources (including websocket connections)."""
+        await self._validate_provider_alignment().aclose()
+
+    def _prepare_runner_kwargs(self, method_name: str, kwargs: Mapping[str, Any]) -&gt; dict[str, Any]:
+        self._validate_provider_alignment()
+        if "run_config" in kwargs:
+            raise ValueError(
+                f"Do not pass `run_config` to ResponsesWebSocketSession.{method_name}()."
+            )
+        runner_kwargs = dict(kwargs)
+        runner_kwargs["run_config"] = self.run_config
+        return runner_kwargs
+
+    async def run(
+        self,
+        starting_agent: Agent[Any],
+        input: str | list[TResponseInputItem] | RunState[Any],
+        **kwargs: Any,
+    ) -&gt; RunResult:
+        """Call ``Runner.run`` with the session's shared ``RunConfig``."""
+        runner_kwargs = self._prepare_runner_kwargs("run", kwargs)
+        return await Runner.run(starting_agent, input, **runner_kwargs)
+
+    def run_streamed(
+        self,
+        starting_agent: Agent[Any],
+        input: str | list[TResponseInputItem] | RunState[Any],
+        **kwargs: Any,
+    ) -&gt; RunResultStreaming:
+        """Call ``Runner.run_streamed`` with the session's shared ``RunConfig``."""
+        runner_kwargs = self._prepare_runner_kwargs("run_streamed", kwargs)
+        return Runner.run_streamed(starting_agent, input, **runner_kwargs)
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.ResponsesWebSocketSession.aclose" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">đến gần</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>aclose() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đóng tài nguyên mô hình nhà cung cấp được lưu trong bộ nhớ đệm (bao gồm cả kết nối websocket).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/responses_websocket_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def aclose(self) -&gt; None:
+    """Close cached provider model resources (including websocket connections)."""
+    await self._validate_provider_alignment().aclose()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.ResponsesWebSocketSession.run" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">chạy</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>run(
+    starting_agent: Agent[Any],
+    input: str | list[TResponseInputItem] | RunState[Any],
+    **kwargs: Any,
+) -&gt; RunResult
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Gọi <code>Runner.run</code> với phiên được chia sẻ <code>RunConfig</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/responses_websocket_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def run(
+    self,
+    starting_agent: Agent[Any],
+    input: str | list[TResponseInputItem] | RunState[Any],
+    **kwargs: Any,
+) -&gt; RunResult:
+    """Call ``Runner.run`` with the session's shared ``RunConfig``."""
+    runner_kwargs = self._prepare_runner_kwargs("run", kwargs)
+    return await Runner.run(starting_agent, input, **runner_kwargs)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.ResponsesWebSocketSession.run_streamed" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">run_streamed</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>run_streamed(
+    starting_agent: Agent[Any],
+    input: str | list[TResponseInputItem] | RunState[Any],
+    **kwargs: Any,
+) -&gt; RunResultStreaming
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Gọi <code>Runner.run_streamed</code> với phiên được chia sẻ <code>RunConfig</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/responses_websocket_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def run_streamed(
+    self,
+    starting_agent: Agent[Any],
+    input: str | list[TResponseInputItem] | RunState[Any],
+    **kwargs: Any,
+) -&gt; RunResultStreaming:
+    """Call ``Runner.run_streamed`` with the session's shared ``RunConfig``."""
+    runner_kwargs = self._prepare_runner_kwargs("run_streamed", kwargs)
+    return Runner.run_streamed(starting_agent, input, **runner_kwargs)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.set_default_openai_key" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">set_default_openai_key</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>set_default_openai_key(
+    key: str, use_for_tracing: bool = True
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đặt khóa API OpenAI mặc định để sử dụng cho các yêu cầu LLM (và tùy chọn theo dõi()). Điều này chỉ cần thiết nếu biến môi trường OPENAI_API_KEY chưa được đặt.</p>
+<p>Nếu được cung cấp, khóa này sẽ được sử dụng thay cho biến môi trường OPENAI_API_KEY.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>key</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khóa OpenAI để sử dụng.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>use_for_tracing</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Có nên sử dụng khóa này để gửi dấu vết tới OpenAI hay không. Giá trị mặc định là Đúng Nếu sai, bạn sẽ cần đặt biến môi trường OPENAI_API_KEY hoặc gọi set_tracing_export_api_key() bằng khóa API bạn muốn sử dụng để theo dõi.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/__init__.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def set_default_openai_key(key: str, use_for_tracing: bool = True) -&gt; None:
+    """Set the default OpenAI API key to use for LLM requests (and optionally tracing()). This is
+    only necessary if the OPENAI_API_KEY environment variable is not already set.
+
+    If provided, this key will be used instead of the OPENAI_API_KEY environment variable.
+
+    Args:
+        key: The OpenAI key to use.
+        use_for_tracing: Whether to also use this key to send traces to OpenAI. Defaults to True
+            If False, you'll either need to set the OPENAI_API_KEY environment variable or call
+            set_tracing_export_api_key() with the API key you want to use for tracing.
+    """
+    _config.set_default_openai_key(key, use_for_tracing)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.set_default_openai_client" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">set_default_openai_client</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>set_default_openai_client(
+    client: AsyncOpenAI, use_for_tracing: bool = True
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đặt ứng dụng khách OpenAI mặc định để sử dụng cho các yêu cầu và/hoặc theo dõi LLM. Nếu được cung cấp, ứng dụng khách này sẽ được sử dụng thay vì ứng dụng khách OpenAI mặc định.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>client</code>
+            </td>
+            <td>
+                  <code>AsyncOpenAI</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Ứng dụng khách OpenAI để sử dụng.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>use_for_tracing</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Có sử dụng khóa API từ ứng dụng khách này để tải lên dấu vết hay không. Nếu Sai, bạn sẽ cần đặt biến môi trường OPENAI_API_KEY hoặc gọi set_tracing_export_api_key() bằng khóa API mà bạn muốn sử dụng để theo dõi.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/__init__.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def set_default_openai_client(client: AsyncOpenAI, use_for_tracing: bool = True) -&gt; None:
+    """Set the default OpenAI client to use for LLM requests and/or tracing. If provided, this
+    client will be used instead of the default OpenAI client.
+
+    Args:
+        client: The OpenAI client to use.
+        use_for_tracing: Whether to use the API key from this client for uploading traces. If False,
+            you'll either need to set the OPENAI_API_KEY environment variable or call
+            set_tracing_export_api_key() with the API key you want to use for tracing.
+    """
+    _config.set_default_openai_client(client, use_for_tracing)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.set_default_openai_api" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">set_default_openai_api</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>set_default_openai_api(
+    api: Literal["chat_completions", "responses"],
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đặt API mặc định để sử dụng cho các yêu cầu OpenAI LLM. Theo mặc định, chúng tôi sẽ sử dụng API phản hồi nhưng thay vào đó, bạn có thể đặt tùy chọn này để sử dụng API hoàn thành cuộc trò chuyện.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/__init__.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def set_default_openai_api(api: Literal["chat_completions", "responses"]) -&gt; None:
+    """Set the default API to use for OpenAI LLM requests. By default, we will use the responses API
+    but you can set this to use the chat completions API instead.
+    """
+    _config.set_default_openai_api(api)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.set_default_openai_responses_transport" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">set_default_openai_responses_transport</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>set_default_openai_responses_transport(
+    transport: Literal["http", "websocket"],
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đặt phương thức vận chuyển mặc định cho các yêu cầu OpenAI Responses API.</p>
+<p>Theo mặc định, Responses API sử dụng phương thức truyền tải HTTP. Đặt giá trị này thành <code>"websocket"</code> để sử dụng truyền tải websocket khi nhà cung cấp OpenAI giải quyết mô hình Phản hồi.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/__init__.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def set_default_openai_responses_transport(transport: Literal["http", "websocket"]) -&gt; None:
+    """Set the default transport for OpenAI Responses API requests.
+
+    By default, the Responses API uses the HTTP transport. Set this to ``"websocket"`` to use
+    websocket transport when the OpenAI provider resolves a Responses model.
+    """
+    _config.set_default_openai_responses_transport(transport)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.set_tracing_export_api_key" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">set_tracing_export_api_key</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>set_tracing_export_api_key(api_key: str) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đặt khóa API OpenAI cho nhà xuất khẩu phụ trợ.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/__init__.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def set_tracing_export_api_key(api_key: str) -&gt; None:
+    """
+    Set the OpenAI API key for the backend exporter.
+    """
+    default_exporter().set_api_key(api_key)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.set_tracing_disabled" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">set_tracing_disabled</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>set_tracing_disabled(disabled: bool) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đặt xem tính năng theo dõi có bị vô hiệu hóa trên toàn cầu hay không.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/__init__.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def set_tracing_disabled(disabled: bool) -&gt; None:
+    """
+    Set whether tracing is globally disabled.
+    """
+    get_trace_provider().set_disabled(disabled)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.set_trace_processors" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">set_trace_processors</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>set_trace_processors(
+    processors: list[TracingProcessor],
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đặt danh sách bộ xử lý theo dõi. Điều này sẽ thay thế danh sách bộ xử lý hiện tại.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/__init__.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def set_trace_processors(processors: list[TracingProcessor]) -&gt; None:
+    """
+    Set the list of trace processors. This will replace the current list of processors.
+    """
+    get_trace_provider().set_processors(processors)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.enable_verbose_stdout_logging" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">enable_verbose_stdout_logging</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>enable_verbose_stdout_logging() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Cho phép ghi nhật ký chi tiết vào thiết bị xuất chuẩn. Điều này rất hữu ích cho việc gỡ lỗi.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/__init__.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def enable_verbose_stdout_logging() -&gt; None:
+    """Enables verbose logging to stdout. This is useful for debugging."""
+    global _verbose_stdout_handler
+
+    logger = logging.getLogger("openai.agents")
+    with _verbose_stdout_handler_lock:
+        logger.setLevel(logging.DEBUG)
+        stream = sys.stdout if sys.stdout is not None else sys.stderr
+
+        if _verbose_stdout_handler is None:
+            _verbose_stdout_handler = logging.StreamHandler(stream)
+        else:
+            _verbose_stdout_handler.acquire()
+            try:
+                _verbose_stdout_handler.stream = stream
+            finally:
+                _verbose_stdout_handler.release()
+
+        logger.addHandler(_verbose_stdout_handler)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/">Bản nguồn đã dùng</a> · <a href="../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../release/"><small>← Trang trước</small>Quy trình phát hành và thay đổi</a><a href="../ref/agent/"><small>Trang tiếp →</small>Lớp Agent</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

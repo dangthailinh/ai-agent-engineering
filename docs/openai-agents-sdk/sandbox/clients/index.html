@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chọn client cho sandbox · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Một tác vụ chỉnh báo cáo cần hệ thống tệp. Chọn client phù hợp với nơi ứng dụng chạy, rồi thử cùng một tác vụ đọc và ghi tệp để biết kết quả được lưu ở đâu.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../tai-lieu/">Tài liệu</a> / <a href="../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn / Agent trong sandbox · 7 / 135</p><h1 id="sandbox-clients">Chọn client cho sandbox</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../muc-luc/#extensions">Extensions</a><a href="../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Một tác vụ chỉnh báo cáo cần hệ thống tệp. Chọn client phù hợp với nơi ứng dụng chạy, rồi thử cùng một tác vụ đọc và ghi tệp để biết kết quả được lưu ở đâu.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p>Sử dụng trang này để chọn nơi chạy công việc sandbox. Trong hầu hết các trường hợp, định nghĩa <code>SandboxAgent</code> vẫn giữ nguyên trong khi ứng dụng khách sandbox và các tùy chọn dành riêng cho ứng dụng khách thay đổi trong <a class="autorefs autorefs-internal" href="../../ref/run_config/#agents.run_config.SandboxRunConfig"><code>SandboxRunConfig</code></a>.</p>
+<h2 id="decision-guide">Hướng dẫn quyết định</h2>
+<div class="sandbox-nowrap-first-column-table">
+<table>
+<thead>
+<tr>
+<th>Mục tiêu</th>
+<th>Bắt đầu với</th>
+<th>tại sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phát triển cục bộ đáng tin cậy trên macOS hoặc Linux</td>
+<td><code>UnixLocalSandboxClient</code></td>
+<td>Không cần cài đặt thêm; các lệnh chạy như các tiến trình máy chủ cục bộ.</td>
+</tr>
+<tr>
+<td>Cách ly container cơ bản</td>
+<td><code>DockerSandboxClient</code></td>
+<td>Chạy công việc bên trong Docker với một hình ảnh cụ thể.</td>
+</tr>
+<tr>
+<td>Thực thi trên máy chủ hoặc cách ly theo kiểu sản xuất</td>
+<td>Máy khách sandbox được lưu trữ</td>
+<td>Di chuyển ranh giới không gian làm việc sang môi trường do nhà cung cấp quản lý.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Giới hạn thực thi cục bộ Unix</p>
+<p><code>UnixLocalSandboxClient</code> chạy các lệnh dưới dạng tiến trình máy chủ cục bộ. Trên Linux, chương trình phụ trợ này không bổ sung giới hạn ở cấp độ hệ điều hành: các lệnh có thể truy cập các tệp và tài nguyên mạng được quy trình máy chủ cho phép và mọi cách ly bên ngoài. Thư mục không gian làm việc, <code>HOME</code> hoặc <code>cwd</code> không hạn chế quyền truy cập đó.</p>
+<p>Trên macOS, phần phụ trợ này sử dụng <code>sandbox-exec</code> để áp dụng các hạn chế về hệ thống tệp. Những hạn chế đó không cung cấp sự cách ly mạng hoặc ranh giới giống như một vùng chứa.</p>
+<p>Sử dụng Unix-local để phát triển cục bộ đáng tin cậy hoặc trong môi trường bị cô lập bên ngoài. Đối với các lệnh không đáng tin cậy, bao gồm các lệnh bị ảnh hưởng bởi đầu vào không đáng tin cậy, hãy chọn Docker hoặc sandbox được lưu trữ được cấu hình phù hợp hoặc cung cấp cách ly bên ngoài. Xem lại các quyền, cách gắn kết, thông tin đăng nhập và quyền truy cập mạng của môi trường đã chọn cho khối lượng công việc của bạn.</p>
+</div>
+<h2 id="local-clients">Khách hàng địa phương</h2>
+<p>Đối với hầu hết người dùng, hãy bắt đầu với một trong hai ứng dụng khách sandbox sau:</p>
+<div class="sandbox-nowrap-first-column-table">
+<table>
+<thead>
+<tr>
+<th>khách hàng</th>
+<th>cài đặt</th>
+<th>Chọn nó khi</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UnixLocalSandboxClient</code></td>
+<td>không có</td>
+<td>Phát triển cục bộ đáng tin cậy trên macOS hoặc Linux hoặc thực thi trong phạm vi cách ly bên ngoài.</td>
+<td><a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/unix_local_runner.py">Khởi động cục bộ Unix</a></td>
+</tr>
+<tr>
+<td><code>DockerSandboxClient</code></td>
+<td><code>openai-agents[docker]</code></td>
+<td>Bạn muốn cách ly vùng chứa hoặc một hình ảnh cụ thể để tái tạo cục bộ môi trường đích.</td>
+<td><a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/docker/docker_runner.py">Docker khởi động</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Unix-local cung cấp một không gian làm việc cục bộ mà không yêu cầu vùng chứa. Chọn Docker hoặc nhà cung cấp dịch vụ lưu trữ khi bạn cần ranh giới cách ly do chương trình phụ trợ đó cung cấp hoặc hình ảnh phù hợp với môi trường khác.</p>
+<p><code>SandboxPathGrant.host_path</code> chỉ dành cho Docker và ánh xạ đường dẫn máy chủ tới một đường dẫn POSIX khác bên trong vùng chứa. Unix-local chỉ hỗ trợ các khoản trợ cấp cùng một đường dẫn. Xem <a href="../guide/#manifest">Cấp đường dẫn kê khai</a> để biết chi tiết.</p>
+<h3 id="limit-host-environment-inheritance-for-unix-local-sessions">Giới hạn kế thừa môi trường máy chủ cho các phiên Unix-local</h3>
+<p>Theo mặc định, <code>UnixLocalSandboxClient</code> khởi động mọi môi trường lệnh từ môi trường quy trình máy chủ hoàn chỉnh. Thay vào đó, hãy đặt <code>inherit_host_environment=False</code> để chỉ chuyển danh sách cho phép thận trọng của các biến máy chủ:</p>
+<div class="language-python highlight"><pre><code>from agents.sandbox.sandboxes.unix_local import UnixLocalSandboxClient
+
+client = UnixLocalSandboxClient(
+    inherit_host_environment=False,
+    host_environment_allowlist={"PATH", "LANG", "SSL_CERT_FILE"},
+)
+</code></pre></div>
+<p>Khi <code>inherit_host_environment=False</code> và <code>host_environment_allowlist</code> bị bỏ qua, SDK cho phép <code>PATH</code>, <code>LANG</code>, <code>LC_ALL</code>, <code>LC_COLLATE</code>, <code>LC_CTYPE</code>, <code>LC_MESSAGES</code>, <code>LC_MONETARY</code>, <code>LC_NUMERIC</code>, <code>LC_TIME</code>, <code>TZ</code>, <code>TERM</code>, <code>TMPDIR</code>, <code>SSL_CERT_FILE</code>, <code>SSL_CERT_DIR</code>, <code>REQUESTS_CA_BUNDLE</code>, <code>NODE_EXTRA_CA_CERTS</code>, <code>UV_PYTHON</code>, <code>NO_COLOR</code>, <code>FORCE_COLOR</code> và <code>CI</code>. Chuyển một bộ sưu tập tùy chỉnh để thay thế danh sách cho phép mặc định đó. Danh sách cho phép tùy chỉnh yêu cầu <code>inherit_host_environment=False</code>.</p>
+<p>Các giá trị từ <code>Manifest.environment</code> được áp dụng sau khi lọc máy chủ và ghi đè các giá trị kế thừa. Các lệnh Unix-local luôn nhận được gốc của không gian làm việc là <code>HOME</code>. Chính sách kế thừa thuộc về ứng dụng khách hiện tại chứ không phải trạng thái phiên được tuần tự hóa, vì vậy <code>create(...)</code> và <code>resume(...)</code> áp dụng chính sách của ứng dụng khách thực hiện thao tác đó.</p>
+<p>Tùy chọn này chỉ lọc các biến môi trường kế thừa; nó không thêm giới hạn cấp độ hệ điều hành. Các giới hạn thực thi cục bộ Unix ở trên vẫn được áp dụng.</p>
+<p>Để chuyển từ Unix-local sang Docker, hãy giữ nguyên định nghĩa agent và chỉ thay đổi cấu hình chạy:</p>
+<div class="language-python highlight"><pre><code>from docker import from_env as docker_from_env
+
+from agents.run import RunConfig
+from agents.sandbox import SandboxRunConfig
+from agents.sandbox.sandboxes.docker import DockerSandboxClient, DockerSandboxClientOptions
+
+run_config = RunConfig(
+    sandbox=SandboxRunConfig(
+        client=DockerSandboxClient(docker_from_env()),
+        options=DockerSandboxClientOptions(image="python:3.14-slim"),
+    ),
+)
+</code></pre></div>
+<p>Sử dụng tùy chọn này khi bạn muốn cách ly vùng chứa hoặc muốn hình ảnh sandbox khớp với hình ảnh được sử dụng trong môi trường khác. Xem <a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/docker/docker_runner.py">examples/sandbox/docker/docker_runner.py</a>.</p>
+<h3 id="disable-docker-networking">Vô hiệu hóa mạng Docker</h3>
+<p>Đặt <code>network_mode="none"</code> khi sandbox Docker không được có quyền truy cập mạng:</p>
+<div class="language-python highlight"><pre><code>options = DockerSandboxClientOptions(
+    image="python:3.14-slim",
+    network_mode="none",
+)
+</code></pre></div>
+<p>Chế độ mạng rõ ràng được hỗ trợ duy nhất là <code>"none"</code>; bỏ qua <code>network_mode</code> để duy trì hành vi mặc định của Docker. Sandbox bị vô hiệu hóa mạng không thể hiển thị các cổng, do đó, việc kết hợp <code>network_mode="none"</code> với một bộ dữ liệu <code>exposed_ports</code> không trống sẽ không thành công trong quá trình xác thực tùy chọn. Cài đặt này được lưu trữ ở trạng thái phiên sandbox và được áp dụng lại nếu SDK phải tạo vùng chứa thay thế trong khi tiếp tục trạng thái đó.</p>
+<h3 id="label-docker-containers">Dán nhãn vùng chứa Docker</h3>
+<p>Đặt <code>labels</code> khi ứng dụng cần xác định hoặc quản lý các vùng chứa Docker được tạo cho các phiên sandbox:</p>
+<div class="language-python highlight"><pre><code>options = DockerSandboxClientOptions(
+    image="python:3.14-slim",
+    labels={
+        "com.example.owner": "agents-sdk",
+        "com.example.environment": "development",
+    },
+)
+</code></pre></div>
+<p>SDK chuyển các cặp khóa-giá trị này cho Docker khi tạo vùng chứa và lưu trữ chúng trong <a class="autorefs autorefs-internal" href="../../ref/sandbox/sandboxes/docker/#agents.sandbox.sandboxes.docker.DockerSandboxSessionState"><code>DockerSandboxSessionState</code></a>. Khi phiên được tiếp tục kết nối lại với vùng chứa hiện có, SDK sẽ xác minh rằng mọi nhãn được duy trì vẫn có giá trị mong đợi và tăng <code>ValueError</code> nếu các nhãn không khớp. Khi SDK tạo vùng chứa thay thế từ trạng thái đã lưu, SDK sẽ áp dụng lại các nhãn cố định.</p>
+<h2 id="mounts-and-remote-storage">Gắn kết và lưu trữ từ xa</h2>
+<p>Các mục gắn kết mô tả dung lượng lưu trữ cần hiển thị; chiến lược gắn kết mô tả cách phần phụ trợ sandbox gắn bộ lưu trữ đó. Nhập các mục gắn kết tích hợp và chiến lược chung từ <code>agents.sandbox.entries</code>. Chiến lược nhà cung cấp dịch vụ lưu trữ có sẵn từ <code>agents.extensions.sandbox</code> hoặc gói mở rộng dành riêng cho nhà cung cấp.</p>
+<p>Các tùy chọn gắn kết phổ biến:</p>
+<ul>
+<li><code>mount_path</code>: nơi lưu trữ xuất hiện trong sandbox. Đường dẫn tương đối được giải quyết dưới gốc biểu hiện; đường dẫn tuyệt đối được sử dụng nguyên trạng.</li>
+<li><code>read_only</code>: mặc định là <code>True</code>. Chỉ đặt <code>False</code> khi sandbox ghi lại vào bộ lưu trữ được gắn.</li>
+<li><code>mount_strategy</code>: bắt buộc. Sử dụng chiến lược phù hợp với cả mục nhập gắn kết và phần phụ trợ sandbox.</li>
+</ul>
+<p>Các giá trị gắn kết được coi là các mục không gian làm việc tạm thời. Các luồng ảnh chụp nhanh và lưu giữ sẽ tách hoặc bỏ qua các đường dẫn được gắn thay vì sao chép bộ nhớ từ xa đã gắn vào không gian làm việc đã lưu.</p>
+<div class="sandbox-nowrap-first-column-table">
+<table>
+<thead>
+<tr>
+<th>Chiến lược hoặc mô hình</th>
+<th>Sử dụng nó khi</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InContainerMountStrategy(pattern=RcloneMountPattern(...))</code></td>
+<td>Sandbox không phải Docker tương thích có thể chạy <code>rclone</code>.</td>
+<td>Hỗ trợ S3, GCS, R2, Azure Blob và Box. <code>RcloneMountPattern</code> có thể chạy ở chế độ <code>fuse</code> hoặc chế độ <code>nfs</code>.</td>
+</tr>
+<tr>
+<td><code>InContainerMountStrategy(pattern=MountpointMountPattern(...))</code></td>
+<td>Sandbox không phải Docker tương thích có <code>mount-s3</code> và cần quyền truy cập tương thích với S3 hoặc S3 kiểu Mountpoint.</td>
+<td>Hỗ trợ <code>S3Mount</code> và <code>GCSMount</code>.</td>
+</tr>
+<tr>
+<td><code>InContainerMountStrategy(pattern=FuseMountPattern(...))</code></td>
+<td>Sandbox không phải Docker tương thích có hỗ trợ <code>blobfuse2</code> và FUSE.</td>
+<td>Hỗ trợ <code>AzureBlobMount</code>.</td>
+</tr>
+<tr>
+<td><code>InContainerMountStrategy(pattern=S3FilesMountPattern(...))</code></td>
+<td>Sandbox không phải Docker tương thích có <code>mount.s3files</code> và có thể tiếp cận mục tiêu gắn Tệp S3 hiện có.</td>
+<td>Hỗ trợ <code>S3FilesMount</code>.</td>
+</tr>
+<tr>
+<td><code>DockerVolumeMountStrategy(driver=...)</code></td>
+<td><code>DockerSandboxClient</code> nên gắn giá đỡ hỗ trợ trình điều khiển âm lượng trước khi vùng chứa bắt đầu.</td>
+<td>Docker là chương trình phụ trợ sandbox tích hợp duy nhất hỗ trợ chiến lược này. Trình điều khiển <code>rclone</code> hỗ trợ <code>S3Mount</code>, <code>GCSMount</code>, <code>R2Mount</code>, <code>AzureBlobMount</code> và <code>BoxMount</code>. Trình điều khiển <code>mountpoint</code> hỗ trợ <code>S3Mount</code> và <code>GCSMount</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="upgrade-docker-storage-mounts">Nâng cấp giá treo lưu trữ Docker</h3>
+<p>Nếu bạn đã sử dụng <code>InContainerMountStrategy</code> với Docker trong v0.25.0, hãy cập nhật cấu hình mount của ứng dụng trước khi tạo phiên tiếp theo. <code>DockerSandboxClient</code> từ chối chiến lược này trong cả quá trình tạo và tiếp tục, bao gồm cả đối với các lần gắn kết chỉ đọc. Khi SDK tiếp tục một phiên, nó sẽ sử dụng các mục gắn kết từ trạng thái sandbox đã lưu. Để thay đổi chiến lược gắn kết, hãy tạo một phiên mới với bảng kê khai được cập nhật.</p>
+<ol>
+<li>Cập nhật bảng kê khai thuộc sở hữu của ứng dụng được <code>SandboxRunConfig.manifest</code> hoặc <code>SandboxAgent.default_manifest</code> sử dụng. Chọn tùy chọn phù hợp với cách Docker sẽ truy cập vào bộ lưu trữ.<ul>
+<li><strong>Trình điều khiển âm lượng Docker.</strong> Thay thế <code>mount_strategy</code> của mục nhập bằng <code>DockerVolumeMountStrategy</code> và định cấu hình trình điều khiển âm lượng tương thích cũng như quyền truy cập bộ lưu trữ của nó cho trình nền Docker. Giữ nguyên cài đặt <code>mount_path</code> và <code>read_only</code> của mục nhập. Chuyển cài đặt lưu trữ từ mẫu trợ giúp cũ sang các trường mục nhập gắn kết tương ứng hoặc <code>DockerVolumeMountStrategy.driver_options</code>. Ví dụ: nếu bạn đặt tiền tố nhóm trong <code>MountpointMountPattern.options</code>, hãy chuyển tiền tố đó sang sandbox tiếp tục nhìn thấy phần tương tự của nhóm.</li>
+<li><strong>Gắn kết máy chủ.</strong> Đối với Tệp S3 hoặc bộ lưu trữ do ứng dụng quản lý khác, hãy sử dụng quyền cấp đường dẫn máy chủ đáng tin cậy. Yêu cầu ứng dụng của bạn hoặc quản trị viên gắn bộ lưu trữ vào máy chạy trình nền Docker trước khi khởi động sandbox. Xóa mục gắn kết cũ và thêm <code>SandboxPathGrant</code> vào <code>Manifest.extra_path_grants</code> khỏi cấu hình ứng dụng đáng tin cậy. Đặt <code>host_path</code> thành đường dẫn tuyệt đối của mount trên máy chủ Docker. Đặt <code>path</code> thành đường dẫn POSIX tuyệt đối bên trong vùng chứa. Mục tiêu phải nằm ngoài thư mục gốc của không gian làm việc và khác biệt với từng đường dẫn tổ tiên của thư mục gốc. Ví dụ: sử dụng <code>/mnt/data</code> cho không gian làm việc bắt nguồn từ <code>/workspace</code>. Đặt <code>read_only=True</code> khi sandbox chỉ cần quyền truy cập đọc. Cập nhật hướng dẫn của agent và mọi đường dẫn ứng dụng tham chiếu đến mục tiêu gắn kết trước đó. Xem <a href="../guide/#manifest">Cấp đường dẫn kê khai</a> để biết chi tiết.</li>
+</ul></li>
+<li>Tạo một phiên mới với bảng kê khai được cập nhật. Để sử dụng trực tiếp cho khách hàng, hãy chuyển bảng kê khai tới <code>DockerSandboxClient.create()</code>. Khi sử dụng trình chạy, hãy bắt đầu một lần chạy mới với ứng dụng khách Docker và loại bỏ <code>session</code>, <code>session_state</code> và bất kỳ <code>RunState</code> nào trước đó có chứa trạng thái phiên sandbox trước đó. Để khôi phục các tệp không gian làm việc đã lưu vào vùng chứa mới, hãy sử dụng <a href="../guide/#start-from-a-snapshot">ảnh chụp nhanh không gian làm việc</a>. Tệp kê khai được cập nhật cung cấp các thú cưỡi và trợ cấp cho phiên mới.</li>
+</ol>
+<h2 id="supported-hosted-platforms">Nền tảng lưu trữ được hỗ trợ</h2>
+<p>Khi bạn cần một môi trường được lưu trữ, định nghĩa <code>SandboxAgent</code> tương tự thường được áp dụng và chỉ ứng dụng khách sandbox thay đổi trong <a class="autorefs autorefs-internal" href="../../ref/run_config/#agents.run_config.SandboxRunConfig"><code>SandboxRunConfig</code></a>.</p>
+<p>Nếu bạn đang sử dụng SDK đã xuất bản thay vì kiểm tra kho lưu trữ này, hãy cài đặt các phần phụ thuộc sandbox-client thông qua gói bổ sung phù hợp.</p>
+<p>Để biết các ghi chú và liên kết thiết lập dành riêng cho nhà cung cấp dành cho các ví dụ về tiện ích mở rộng đã đăng ký, hãy xem <a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/extensions/README.md">examples/sandbox/extensions/README.md</a>.</p>
+<div class="sandbox-nowrap-first-column-table">
+<table>
+<thead>
+<tr>
+<th>khách hàng</th>
+<th>cài đặt</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BlaxelSandboxClient</code></td>
+<td><code>openai-agents[blaxel]</code></td>
+<td><a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/extensions/blaxel_runner.py">Á hậu Blaxel</a></td>
+</tr>
+<tr>
+<td><code>CloudflareSandboxClient</code></td>
+<td><code>openai-agents[cloudflare]</code></td>
+<td><a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/extensions/cloudflare_runner.py">Á hậu đám mây</a></td>
+</tr>
+<tr>
+<td><code>DatabricksSandboxClient</code></td>
+<td><code>databricks-openai[sandbox]</code></td>
+<td><a href="https://github.com/databricks/databricks-ai-bridge/blob/main/integrations/openai/examples/sandbox_runner.py">Á hậu Databricks</a></td>
+</tr>
+<tr>
+<td><code>DaytonaSandboxClient</code></td>
+<td><code>openai-agents[daytona]</code></td>
+<td><a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/extensions/daytona/daytona_runner.py">Á hậu Daytona</a></td>
+</tr>
+<tr>
+<td><code>E2BSandboxClient</code></td>
+<td><code>openai-agents[e2b]</code></td>
+<td><a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/extensions/e2b_runner.py">Á hậu E2B</a></td>
+</tr>
+<tr>
+<td><code>ModalSandboxClient</code></td>
+<td><code>openai-agents[modal]</code></td>
+<td><a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/extensions/modal_runner.py">Á hậu phương thức</a></td>
+</tr>
+<tr>
+<td><code>VercelSandboxClient</code></td>
+<td><code>openai-agents[vercel]</code></td>
+<td><a href="https://github.com/openai/openai-agents-python/blob/main/examples/sandbox/extensions/vercel_runner.py">Á hậu Vercel</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="size-modal-sandboxes">Kích thước sandbox Modal</h3>
+<p>Sử dụng <code>ModalSandboxClientOptions.cpu</code> và <code>ModalSandboxClientOptions.memory</code> để yêu cầu tài nguyên cho sandbox Phương thức mới. Một giá trị duy nhất yêu cầu số tiền đó. Bộ dữ liệu gồm hai mục <code>(request, limit)</code> sử dụng mục đầu tiên làm yêu cầu và mục thứ hai làm giới hạn. Giá trị bộ nhớ được tính bằng MiB.</p>
+<div class="language-python highlight"><pre><code>from agents.extensions.sandbox import ModalSandboxClientOptions
+
+options = ModalSandboxClientOptions(
+    app_name="agents-sandbox",
+    cpu=(1.0, 4.0),
+    memory=(2048, 8192),
+)
+</code></pre></div>
+<p>Để lại <code>cpu</code>, <code>memory</code> hoặc cả hai làm <code>None</code> để sử dụng mặc định của Modal cho từng tài nguyên bị bỏ qua. Các giá trị đã chọn được giữ nguyên ở trạng thái phiên sandbox để các sandbox thay thế sử dụng cùng cấu hình tài nguyên.</p>
+<p>Các máy khách sandbox được lưu trữ sẽ hiển thị các chiến lược gắn kết dành riêng cho nhà cung cấp. Chọn chiến lược phụ trợ và gắn kết phù hợp nhất với nhà cung cấp bộ nhớ của bạn:</p>
+<div class="sandbox-nowrap-first-column-table">
+<table>
+<thead>
+<tr>
+<th>Phần phụ trợ</th>
+<th>Gắn ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docker</td>
+<td>Sử dụng <code>DockerVolumeMountStrategy</code> cho các mục lưu trữ được hỗ trợ. Đối với bộ lưu trữ được gắn trên máy chủ Docker, hãy sử dụng <a href="#upgrade-docker-storage-mounts">cấp đường dẫn máy chủ đáng tin cậy</a>.</td>
+</tr>
+<tr>
+<td><code>ModalSandboxClient</code></td>
+<td>Hỗ trợ gắn kết nhóm đám mây bằng cách sử dụng <code>ModalCloudBucketMountStrategy</code> với <code>S3Mount</code>, <code>R2Mount</code> và <code>GCSMount</code> được HMAC xác thực. Bạn có thể sử dụng thông tin xác thực nội tuyến hoặc Bí mật phương thức có tên.</td>
+</tr>
+<tr>
+<td><code>CloudflareSandboxClient</code></td>
+<td>Hỗ trợ gắn thùng bằng cách sử dụng <code>CloudflareBucketMountStrategy</code> với <code>S3Mount</code>, <code>R2Mount</code> và <code>GCSMount</code> được HMAC xác thực.</td>
+</tr>
+<tr>
+<td><code>BlaxelSandboxClient</code></td>
+<td>Hỗ trợ gắn kết nhóm đám mây bằng cách ghép nối <code>BlaxelCloudBucketMountStrategy</code> với mục nhập <code>S3Mount</code>, <code>R2Mount</code> hoặc <code>GCSMount</code>. Đồng thời hỗ trợ Ổ đĩa Blaxel liên tục với <code>BlaxelDriveMount</code> và <code>BlaxelDriveMountStrategy</code>, cả hai đều có sẵn từ <code>agents.extensions.sandbox.blaxel</code>.</td>
+</tr>
+<tr>
+<td><code>DaytonaSandboxClient</code></td>
+<td>Hỗ trợ gắn bộ nhớ đám mây thông qua <code>rclone</code> bằng cách sử dụng <code>DaytonaCloudBucketMountStrategy</code>; sử dụng nó với <code>S3Mount</code>, <code>GCSMount</code>, <code>R2Mount</code>, <code>AzureBlobMount</code> và <code>BoxMount</code>.</td>
+</tr>
+<tr>
+<td><code>E2BSandboxClient</code></td>
+<td>Hỗ trợ gắn bộ nhớ đám mây thông qua <code>rclone</code> bằng cách sử dụng <code>E2BCloudBucketMountStrategy</code>; sử dụng nó với <code>S3Mount</code>, <code>GCSMount</code>, <code>R2Mount</code>, <code>AzureBlobMount</code> và <code>BoxMount</code>.</td>
+</tr>
+<tr>
+<td><code>VercelSandboxClient</code></td>
+<td>Hỗ trợ các giá treo nhóm tương thích với S3 và S3 chỉ có thời gian tạo bằng cách ghép nối <code>VercelCloudBucketMountStrategy</code> với mục nhập <code>S3Mount</code>; không thể tiếp tục các phiên đã gắn kết và thông tin xác thực nội tuyến yêu cầu <code>allow_s3_credential_exposure=True</code>.</td>
+</tr>
+<tr>
+<td><code>DatabricksSandboxClient</code></td>
+<td>Việc gắn bộ nhớ trên đám mây được hỗ trợ thông qua các Tập danh mục Unity: <a href="https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/">AWS</a>, <a href="https://learn.microsoft.com/en-us/azure/databricks/connect/unity-catalog/cloud-storage/">Azure</a>, <a href="https://docs.databricks.com/gcp/en/connect/unity-catalog/cloud-storage/">GCP</a> hoặc <a href="https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/external-locations-r2">Đám mây R2</a> và không yêu cầu chiến lược gắn SDK rõ ràng.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Các bảng gắn kết mô tả loại lưu trữ mà mỗi chương trình phụ trợ có thể thực thi. Dấu kiểm không vượt qua ranh giới thông tin xác thực đối với trình trợ giúp gắn kết chạy bên trong sandbox do mô hình kiểm soát và điều đó không có nghĩa là mọi chiến lược đều có thể hoạt động mà không cần thông tin xác thực. Agents SDK chỉ chấp nhận giá treo trong vùng chứa mà không có xác nhận khi người trợ giúp được chọn có thể hoạt động mà không có quyền được bảo vệ. Nó từ chối một quá trình gắn kết yêu cầu quyền được bảo vệ trước khi khởi động sandbox hoặc trình trợ giúp gắn kết trừ khi mã ứng dụng đáng tin cậy xác nhận rõ ràng việc lộ đường dẫn gắn kết chính xác.</p>
+<p>Đối với các chương trình phụ trợ hỗ trợ gắn kết trong vùng chứa, các gắn kết <code>rclone</code> không có thông tin xác thực được giới hạn ở S3, GCS, R2 và Azure Blob. Giá đỡ Hộp trong vùng chứa yêu cầu nguồn xác thực không tương tác và xác nhận phù hợp với nguồn đó. <code>FuseMountPattern</code> yêu cầu xác nhận rộng rãi vì <code>blobfuse2</code> phát hiện ra quyền hạn Azure xung quanh, ngay cả khi không có thông tin xác thực nội tuyến nào được định cấu hình. <code>S3FilesMountPattern</code> cũng yêu cầu sự thừa nhận rộng rãi vì <code>mount.s3files</code> sử dụng quyền IAM xung quanh.</p>
+<p>Đối với mục nhập gắn kết có tên <code>"data"</code>, hãy giữ lại <code>Manifest</code> đã sao chép được trả về bởi xác nhận phù hợp với quyền được định cấu hình:</p>
+<div class="language-python highlight"><pre><code># Mount-scoped values such as inline access keys.
+manifest = manifest.with_in_container_mount_credential_exposure_acknowledged("data")
+
+# Broader authority such as managed or workload identity and external credential files.
+manifest = manifest.with_in_container_mount_broad_credential_exposure_acknowledged("data")
+</code></pre></div>
+<p>Vượt qua mọi đường dẫn gắn kết chính xác cần được xác nhận. Một mount sử dụng cả hai lớp quyền hạn yêu cầu cả hai xác nhận. Các xác nhận chỉ có trong thời gian chạy, không được tuần tự hóa và cho phép người trợ giúp nhận thông tin xác thực mà không hạn chế việc sử dụng thông tin xác thực đối với đường dẫn được gắn kết. Ưu tiên chiến lược bên ngoài hoặc chiến lược gốc của nhà cung cấp khi có sẵn, nếu không thì sử dụng thông tin xác thực trong phạm vi sandbox, tồn tại trong thời gian ngắn, ít đặc quyền nhất.</p>
+<p><code>VercelSandboxClientOptions(allow_s3_credential_exposure=True)</code> vẫn là một tùy chọn tương thích cho các giá treo Vercel S3 tại thời điểm tạo với thông tin xác thực trong phạm vi gắn kết nội tuyến. Nó không ủy quyền cho cơ quan cấp chứng chỉ rộng rãi.</p>
+<p>Bảng bên dưới tóm tắt những mục lưu trữ từ xa mà mỗi chương trình phụ trợ có thể gắn trực tiếp.</p>
+<div class="sandbox-nowrap-first-column-table">
+<table>
+<thead>
+<tr>
+<th>Phần phụ trợ</th>
+<th>AWS S3</th>
+<th>Đám mây R2</th>
+<th>GCS</th>
+<th>Bộ nhớ Azure Blob</th>
+<th>hộp</th>
+<th>Tệp S3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docker</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>ModalSandboxClient</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>CloudflareSandboxClient</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>BlaxelSandboxClient</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>DaytonaSandboxClient</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>E2BSandboxClient</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>VercelSandboxClient</code></td>
+<td>✓</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>DatabricksSandboxClient</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Sandbox Databricks tiếp cận bộ lưu trữ Azure thông qua Unity Catalog trên <a href="https://learn.microsoft.com/en-us/azure/databricks/connect/unity-catalog/cloud-storage/external-locations-adls">ADLS thế hệ 2</a>.</p>
+<p>Để biết thêm các ví dụ có thể chạy được, hãy duyệt qua <a href="https://github.com/openai/openai-agents-python/tree/main/examples/sandbox">ví dụ/sandbox/</a> để biết các mẫu cục bộ, mã hóa, bộ nhớ, chuyển giao và thành phần agent và <a href="https://github.com/openai/openai-agents-python/tree/main/examples/sandbox/extensions">ví dụ/sandbox/tiện ích mở rộng/</a> cho các máy khách sandbox được lưu trữ.</p>
+<h2 id="external-providers">Nhà cung cấp bên ngoài</h2>
+<p>Các ứng dụng có thể cung cấp ứng dụng khách sandbox từ gói được cài đặt riêng thông qua <code>SandboxRunConfig(client=...)</code>. Xem <a href="../custom-providers/">Xây dựng nhà cung cấp sandbox</a> để biết hợp đồng tác giả và ví dụ về gói bên ngoài có thể chạy được.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/sandbox/clients/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/sandbox/clients/">Bản nguồn đã dùng</a> · <a href="../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../sandbox/guide/"><small>← Trang trước</small>Các khái niệm về sandbox</a><a href="../../sandbox/custom-providers/"><small>Trang tiếp →</small>Tạo nhà cung cấp sandbox</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chuyển giao giữa các agent · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Trợ lý đón tiếp nhận câu “Tôi cần hóa đơn tháng 3” và chuyển lượt xử lý sang trợ lý kế toán. Kiểm tra trợ lý kế toán nhận đúng tháng và yêu cầu ban đầu.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/aidex-robot.svg">
+<script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/paper.css">
+<link rel="stylesheet" href="../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../"><img src="../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../">Bài học</a><a href="../../chuong/">Chương</a><a href="../../ky-nang/">Kỹ năng</a><a href="../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../tai-lieu/">Tài liệu</a> / <a href="../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn · 22 / 135</p><h1 id="handoffs">Chuyển giao giữa các agent</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../muc-luc/#extensions">Extensions</a><a href="../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Trợ lý đón tiếp nhận câu “Tôi cần hóa đơn tháng 3” và chuyển lượt xử lý sang trợ lý kế toán. Kiểm tra trợ lý kế toán nhận đúng tháng và yêu cầu ban đầu.</p><pre tabindex="0"><code>from agents import Agent
+
+ke_toan = Agent(name=&quot;Kế toán&quot;, instructions=&quot;Trả lời câu hỏi về hóa đơn.&quot;)
+tiep_nhan = Agent(name=&quot;Tiếp nhận&quot;, handoffs=[ke_toan])
+print([a.name for a in tiep_nhan.handoffs])</code></pre><p><strong>Quan sát.</strong> Kết quả là [&#x27;Kế toán&#x27;]. Đây là danh sách nơi có thể chuyển giao. Trong một lần chạy thật, agent còn phải chọn thực hiện chuyển giao.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p>Chuyển giao cho phép một agent ủy thác nhiệm vụ cho một agent khác. Điều này đặc biệt hữu ích trong các tình huống mà các agent khác nhau chuyên về các lĩnh vực riêng biệt. Ví dụ: một ứng dụng hỗ trợ khách hàng có thể có các nhân viên xử lý cụ thể các nhiệm vụ như trạng thái đơn hàng, hoàn tiền, Câu hỏi thường gặp, v.v.</p>
+<p>Chuyển giao được thể hiện dưới dạng công cụ cho LLM. Vì vậy, nếu có sự chuyển giao cho một agent có tên <code>Refund Agent</code>, công cụ sẽ được đặt tên là <code>transfer_to_refund_agent</code>.</p>
+<h2 id="creating-a-handoff">Tạo sự chuyển giao</h2>
+<p>Tất cả các agent đều có thông số <a class="autorefs autorefs-internal" href="../ref/agent/#agents.agent.Agent.handoffs"><code>handoffs</code></a>, thông số này có thể nhận trực tiếp <code>Agent</code> hoặc đối tượng <code>Handoff</code> tùy chỉnh Chuyển giao.</p>
+<p>Nếu bạn chuyển các phiên bản <code>Agent</code> đơn giản, <a class="autorefs autorefs-internal" href="../ref/agent/#agents.agent.Agent.handoff_description"><code>handoff_description</code></a> (khi được đặt) của chúng sẽ được thêm vào mô tả công cụ mặc định. Sử dụng nó để gợi ý khi nào mô hình nên chọn chuyển giao đó mà không cần viết đối tượng <code>handoff()</code> đầy đủ.</p>
+<p>Bạn có thể tạo chuyển giao bằng cách sử dụng chức năng <a class="autorefs autorefs-internal" href="../ref/handoffs/#agents.handoffs.handoff"><code>handoff()</code></a> do Agents SDK cung cấp. Chức năng này cho phép bạn chỉ định agent sẽ chuyển giao, cùng với các phần ghi đè và bộ lọc đầu vào tùy chọn.</p>
+<h3 id="basic-usage">Cách sử dụng cơ bản</h3>
+<p>Đây là cách bạn có thể tạo một bản chuyển giao đơn giản:</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, handoff
+
+billing_agent = Agent(name="Billing agent")
+refund_agent = Agent(name="Refund agent")
+
+# (1)!
+triage_agent = Agent(name="Triage agent", handoffs=[billing_agent, handoff(refund_agent)])
+</code></pre></div>
+<ol>
+<li>Bạn có thể sử dụng agent trực tiếp (như trong <code>billing_agent</code>) hoặc bạn có thể sử dụng hàm <code>handoff()</code>.</li>
+</ol>
+<h3 id="customizing-handoffs-via-the-handoff-function">Tùy chỉnh chuyển giao thông qua chức năng <code>handoff()</code></h3>
+<p>Chức năng <a class="autorefs autorefs-internal" href="../ref/handoffs/#agents.handoffs.handoff"><code>handoff()</code></a> cho phép bạn tùy chỉnh mọi thứ.</p>
+<ul>
+<li><code>agent</code>: Đây là agent mà mọi thứ sẽ được giao cho.</li>
+<li><code>tool_name_override</code>: Theo mặc định, hàm <code>Handoff.default_tool_name()</code> được sử dụng và có kết quả là <code>transfer_to_&lt;agent_name&gt;</code>. Bạn có thể ghi đè lên điều này.</li>
+<li><code>tool_description_override</code>: Ghi đè mô tả công cụ mặc định từ <code>Handoff.default_tool_description()</code></li>
+<li><code>on_handoff</code>: Hàm gọi lại được thực thi khi yêu cầu chuyển giao. Điều này hữu ích cho những việc như bắt đầu tìm nạp dữ liệu ngay khi bạn biết quá trình chuyển giao đang được thực hiện. Hàm này nhận bối cảnh agent và cũng có thể tùy ý nhận đầu vào do LLM tạo. Dữ liệu đầu vào được kiểm soát bởi thông số <code>input_type</code>.</li>
+<li><code>input_type</code>: Lược đồ cho các đối số lệnh gọi công cụ chuyển giao. Khi được đặt, tải trọng được phân tích cú pháp sẽ được chuyển tới <code>on_handoff</code>.</li>
+<li><code>input_filter</code>: Điều này cho phép bạn lọc đầu vào mà agent tiếp theo nhận được. Xem bên dưới để biết thêm.</li>
+<li><code>is_enabled</code>: Tính năng chuyển giao có được bật hay không. Đây có thể là một boolean hoặc một hàm trả về một boolean, cho phép bạn tự động bật hoặc tắt tính năng chuyển giao trong thời gian chạy.</li>
+<li><code>nest_handoff_history</code>: Ghi đè mỗi lần chuyển giao tùy chọn cho cài đặt cấp RunConfig <code>nest_handoff_history</code>. Nếu <code>None</code>, thay vào đó, giá trị được xác định trong cấu hình chạy đang hoạt động sẽ được sử dụng.</li>
+</ul>
+<p>Trình trợ giúp <a class="autorefs autorefs-internal" href="../ref/handoffs/#agents.handoffs.handoff"><code>handoff()</code></a> luôn chuyển quyền kiểm soát đến <code>agent</code> cụ thể mà bạn đã chuyển vào. Nếu bạn có nhiều đích có thể, hãy đăng ký một lần chuyển giao cho mỗi đích và để mô hình chọn trong số đó. Chỉ sử dụng <a class="autorefs autorefs-internal" href="../ref/handoffs/#agents.handoffs.Handoff"><code>Handoff</code></a> tùy chỉnh khi mã chuyển giao của chính bạn phải quyết định agent nào sẽ quay lại tại thời điểm gọi.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, handoff, RunContextWrapper
+
+
+def on_handoff(ctx: RunContextWrapper[None]):
+    print("Handoff called")
+
+
+agent = Agent(name="My agent")
+
+handoff_obj = handoff(
+    agent=agent,
+    on_handoff=on_handoff,
+    tool_name_override="custom_handoff_tool",
+    tool_description_override="Custom description",
+)
+</code></pre></div>
+<h2 id="handoff-inputs">Đầu vào chuyển giao</h2>
+<p>Trong một số trường hợp nhất định, bạn muốn LLM cung cấp một số dữ liệu khi nó yêu cầu chuyển giao. Ví dụ: hãy tưởng tượng việc chuyển giao cho "Agent nâng cấp". Bạn có thể muốn mô hình cung cấp lý do để bạn có thể ghi lại lý do đó.</p>
+<div class="language-python highlight"><pre><code>from pydantic import BaseModel
+
+from agents import Agent, handoff, RunContextWrapper
+
+
+class EscalationData(BaseModel):
+    reason: str
+
+
+async def on_handoff(ctx: RunContextWrapper[None], input_data: EscalationData):
+    print(f"Escalation agent called with reason: {input_data.reason}")
+
+
+agent = Agent(name="Escalation agent")
+
+handoff_obj = handoff(
+    agent=agent,
+    on_handoff=on_handoff,
+    input_type=EscalationData,
+)
+</code></pre></div>
+<p><code>input_type</code> mô tả các đối số cho chính lệnh gọi công cụ chuyển giao. SDK hiển thị lược đồ đó cho mô hình dưới dạng <code>parameters</code> của công cụ chuyển giao, xác thực JSON được trả về cục bộ và chuyển giá trị được phân tích cú pháp tới <code>on_handoff</code>.</p>
+<p><code>is_enabled</code> được đánh giá trong khi SDK chuẩn bị các lượt chuyển giao có sẵn, trước khi mô hình trả về các đối số chuyển giao, do đó, mô hình không thể ủy quyền các giá trị bên trong lượt chuyển giao mang đối số. Khi ủy quyền phụ thuộc vào các trường được phân tích cú pháp, hãy thực hiện kiểm tra ở đầu <code>on_handoff</code>, trước khi có bất kỳ tác dụng phụ nào của ứng dụng. Nếu ủy quyền không thành công, hãy tăng thay vì quay lại; SDK tiếp tục quá trình truyền sau khi <code>on_handoff</code> trả về thành công. Các rào cản đầu vào công cụ áp dụng cho các công cụ chức năng, không áp dụng cho các công cụ chuyển giao.</p>
+<p>Nó không thay thế đầu vào chính của agent tiếp theo và nó không chọn đích khác. Trình trợ giúp <a class="autorefs autorefs-internal" href="../ref/handoffs/#agents.handoffs.handoff"><code>handoff()</code></a> vẫn chuyển đến agent cụ thể mà bạn đã gói và agent nhận vẫn nhìn thấy lịch sử cuộc trò chuyện trừ khi bạn thay đổi lịch sử đó bằng cài đặt lịch sử chuyển giao lồng nhau hoặc <a class="autorefs autorefs-internal" href="../ref/handoffs/#agents.handoffs.Handoff.input_filter"><code>input_filter</code></a>.</p>
+<p><code>input_type</code> cũng tách biệt với <a class="autorefs autorefs-internal" href="../ref/run_context/#agents.run_context.RunContextWrapper.context"><code>RunContextWrapper.context</code></a>. Sử dụng <code>input_type</code> cho siêu dữ liệu mà mô hình quyết định tại thời điểm chuyển giao, không phải cho trạng thái ứng dụng hoặc các phần phụ thuộc mà bạn đã có cục bộ.</p>
+<h3 id="when-to-use-input_type">Khi nào nên sử dụng <code>input_type</code></h3>
+<p>Sử dụng <code>input_type</code> khi quá trình chuyển giao cần một phần nhỏ siêu dữ liệu do mô hình tạo, chẳng hạn như <code>reason</code>, <code>language</code>, <code>priority</code> hoặc <code>summary</code>. Ví dụ: agent phân loại có thể chuyển giao cho agent hoàn tiền với <code>{ "reason": "duplicate_charge", "priority": "high" }</code> và <code>on_handoff</code> có thể ghi nhật ký hoặc duy trì siêu dữ liệu đó trước khi agent hoàn tiền tiếp quản.</p>
+<p>Chọn một cơ chế khác khi mục tiêu khác:</p>
+<ul>
+<li>Đặt trạng thái ứng dụng hiện có và các phần phụ thuộc vào <a class="autorefs autorefs-internal" href="../ref/run_context/#agents.run_context.RunContextWrapper.context"><code>RunContextWrapper.context</code></a>. Xem <a href="../context/">hướng dẫn ngữ cảnh</a>.</li>
+<li>Sử dụng <a class="autorefs autorefs-internal" href="../ref/handoffs/#agents.handoffs.Handoff.input_filter"><code>input_filter</code></a>, <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.RunConfig.nest_handoff_history"><code>RunConfig.nest_handoff_history</code></a> hoặc <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.RunConfig.handoff_history_mapper"><code>RunConfig.handoff_history_mapper</code></a> nếu bạn muốn thay đổi lịch sử mà agent nhận nhìn thấy.</li>
+<li>Đăng ký một lần chuyển giao cho mỗi đích nếu có nhiều chuyên gia có thể. <code>input_type</code> có thể thêm siêu dữ liệu vào lần chuyển giao đã chọn nhưng không gửi đi giữa các đích.</li>
+<li>Nếu bạn muốn đầu vào có cấu trúc cho một chuyên gia lồng nhau mà không chuyển cuộc trò chuyện, hãy chọn <a class="autorefs autorefs-internal" href="../ref/agent/#agents.agent.Agent.as_tool"><code>Agent.as_tool(parameters=...)</code></a>. Xem <a href="../tools/#structured-input-for-tool-agents">công cụ</a>.</li>
+</ul>
+<h2 id="input-filters">Bộ lọc đầu vào</h2>
+<p>Khi quá trình chuyển giao diễn ra, có vẻ như agent mới sẽ tiếp quản cuộc trò chuyện và xem toàn bộ lịch sử cuộc trò chuyện trước đó. Nếu bạn muốn thay đổi điều này, bạn có thể đặt <a class="autorefs autorefs-internal" href="../ref/handoffs/#agents.handoffs.Handoff.input_filter"><code>input_filter</code></a>. Bộ lọc đầu vào là một hàm nhận đầu vào hiện có thông qua <a class="autorefs autorefs-internal" href="../ref/handoffs/#agents.handoffs.HandoffInputData"><code>HandoffInputData</code></a> và phải trả về một <code>HandoffInputData</code> mới.</p>
+<p><a class="autorefs autorefs-internal" href="../ref/handoffs/#agents.handoffs.HandoffInputData"><code>HandoffInputData</code></a> bao gồm:</p>
+<ul>
+<li><code>input_history</code>: lịch sử nhập trước khi <code>Runner.run(...)</code> bắt đầu.</li>
+<li><code>pre_handoff_items</code>: các mục được tạo trước khi đến lượt agent nơi yêu cầu chuyển giao được thực hiện.</li>
+<li><code>new_items</code>: các mục được tạo trong lượt hiện tại, bao gồm các mục đầu ra chuyển giao và lệnh gọi chuyển giao.</li>
+<li><code>input_items</code>: các mục tùy chọn để chuyển tiếp tới agent tiếp theo thay vì <code>new_items</code>, cho phép bạn lọc đầu vào mô hình trong khi vẫn giữ nguyên <code>new_items</code> cho lịch sử phiên.</li>
+<li><code>run_context</code>: hoạt động <a class="autorefs autorefs-internal" href="../ref/run_context/#agents.run_context.RunContextWrapper"><code>RunContextWrapper</code></a> tại thời điểm chuyển giao được thực hiện.</li>
+</ul>
+<p>Lịch sử chuyển giao lồng nhau có sẵn dưới dạng phiên bản beta chọn tham gia và bị tắt theo mặc định trong khi chúng tôi ổn định nó. Khi bạn bật <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.RunConfig.nest_handoff_history"><code>RunConfig.nest_handoff_history</code></a>, trình chạy sẽ thu gọn lịch sử có thể tóm tắt thành các phân đoạn tóm tắt trợ lý theo thứ tự trong khi vẫn giữ nguyên các mục tin nhắn không mất dữ liệu ở vị trí ban đầu. Mỗi phân đoạn tóm tắt được tạo sử dụng trình bao bọc <code>&lt;CONVERSATION HISTORY&gt;</code> và các lần chuyển tiếp sau đó sẽ làm phẳng các phân đoạn được tạo trước đó trước khi xây dựng lại bản ghi theo thứ tự. Các phiên, <code>RunState</code> và <code>RunResult.to_input_list()</code> theo dõi chính xác số lần xuất hiện thông báo đã được chuyển vào lịch sử mặc định SDK này để những lần xuất hiện đó không được thêm hai lần; các tin nhắn giống hệt nhau riêng biệt vẫn được giữ nguyên. Bạn có thể cung cấp chức năng ánh xạ của riêng mình thông qua <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.RunConfig.handoff_history_mapper"><code>RunConfig.handoff_history_mapper</code></a> để trả về danh sách chính xác các mục đầu vào cho agent tiếp theo thay vì sử dụng phân đoạn tích hợp sẵn. Việc chọn tham gia chỉ áp dụng khi cả <code>input_filter</code> của chuyển giao cũng như <code>RunConfig.handoff_input_filter</code> của lần chạy đang hoạt động đều không được đặt, do đó, mã hiện có đã tùy chỉnh tải trọng (bao gồm các ví dụ trong kho lưu trữ này) sẽ giữ nguyên hành vi hiện tại mà không thay đổi. Bạn có thể ghi đè hành vi lồng nhau cho một lần chuyển giao bằng cách chuyển <code>nest_handoff_history=True</code> hoặc <code>False</code> sang <a class="autorefs autorefs-internal" href="../ref/handoffs/#agents.handoffs.handoff"><code>handoff(...)</code></a>, đặt <a class="autorefs autorefs-internal" href="../ref/handoffs/#agents.handoffs.Handoff.nest_handoff_history"><code>Handoff.nest_handoff_history</code></a>. Nếu bạn chỉ cần thay đổi văn bản trình bao bọc cho các phân đoạn tóm tắt đã tạo, hãy gọi <a class="autorefs autorefs-internal" href="../ref/handoffs/#agents.handoffs.set_conversation_history_wrappers"><code>set_conversation_history_wrappers</code></a> trước khi chạy agent của bạn. Gọi <a class="autorefs autorefs-internal" href="../ref/handoffs/#agents.handoffs.reset_conversation_history_wrappers"><code>reset_conversation_history_wrappers</code></a> trước lần chạy sau khi bạn cần khôi phục các trình bao bọc mặc định.</p>
+<p>Lịch sử chuyển giao lồng nhau thay đổi cách trình bày bản ghi; nó không xử lý lại dữ liệu nhạy cảm. Đối số lệnh gọi công cụ và đầu ra công cụ có thể vẫn còn trong bản tóm tắt trợ lý được tạo ngay cả khi các mục công cụ có cấu trúc tương ứng không còn được chuyển tiếp riêng biệt. Hãy coi agent nhận và nhà cung cấp mô hình của nó là người nhận lịch sử được chuyển tiếp.</p>
+<p>Đối với lịch sử do khách hàng quản lý, hãy sử dụng <a class="autorefs autorefs-internal" href="../ref/handoffs/#agents.handoffs.Handoff.input_filter"><code>input_filter</code></a> hoặc <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.RunConfig.handoff_input_filter"><code>RunConfig.handoff_input_filter</code></a> rõ ràng để chọn hoặc biên tập lại nội dung mà agent nhận có thể nhìn thấy. Nếu bộ lọc tùy chỉnh cũng gọi <code>nest_handoff_history</code>, hãy vệ sinh <code>input_history</code>, <code>pre_handoff_items</code> và <code>new_items</code> trước lệnh gọi đó. Trình trợ giúp xây dựng lịch sử lồng nhau từ ba trường đó và bỏ qua mọi ghi đè <code>input_items</code> hiện có. Do đó, chỉ lọc <code>input_items</code> mới có thể loại bỏ nội dung công cụ trong bản tóm tắt được tạo.</p>
+<p>Nếu bộ lọc phải giữ nguyên <code>new_items</code> ban đầu cho lịch sử phiên, thay vào đó, bộ lọc có thể gọi <code>nest_handoff_history</code> và loại bỏ <code>input_history</code> được trả về trước khi trả về kết quả lồng nhau. Chỉ xóa hoặc thay thế <code>input_items</code> sau khi lồng sẽ không xóa nội dung đã có trong <code>input_history</code>.</p>
+<p>Các cuộc hội thoại do máy chủ quản lý (<code>conversation_id</code>, <code>previous_response_id</code> hoặc <code>auto_previous_response_id</code>) không hỗ trợ các bộ lọc đầu vào chuyển giao; sử dụng một lần chạy riêng với đầu vào được chọn rõ ràng khi agent nhận không được kế thừa lịch sử do máy chủ quản lý đó. Không sử dụng lại <code>conversation_id</code> hoặc <code>previous_response_id</code> gốc trong lần chạy riêng biệt đó.</p>
+<p>Nếu cả chuyển giao và <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.RunConfig.handoff_input_filter"><code>RunConfig.handoff_input_filter</code></a> hoạt động đều xác định một bộ lọc thì mỗi lần chuyển giao <a class="autorefs autorefs-internal" href="../ref/handoffs/#agents.handoffs.Handoff.input_filter"><code>input_filter</code></a> sẽ được ưu tiên cho chuyển giao cụ thể đó.</p>
+<div class="admonition note">
+<p class="admonition-title">Lưu ý</p>
+<p>Sự chuyển giao vẫn diễn ra trong một lần chạy. Các quy tắc kiểm tra đầu vào vẫn chỉ áp dụng cho agent đầu tiên trong chuỗi và các quy tắc kiểm tra đầu ra chỉ áp dụng cho agent tạo ra đầu ra cuối cùng. Sử dụng các thanh chắn công cụ khi bạn cần kiểm tra từng lệnh gọi công cụ-chức năng tùy chỉnh bên trong quy trình làm việc.</p>
+</div>
+<p>Có một số mẫu phổ biến (ví dụ: xóa tất cả lệnh gọi công cụ khỏi lịch sử) được triển khai cho bạn trong <a class="autorefs autorefs-internal" href="../ref/extensions/handoff_filters/#agents.extensions.handoff_filters"><code>agents.extensions.handoff_filters</code></a></p>
+<div class="language-python highlight"><pre><code>from agents import Agent, handoff
+from agents.extensions import handoff_filters
+
+agent = Agent(name="FAQ agent")
+
+handoff_obj = handoff(
+    agent=agent,
+    input_filter=handoff_filters.remove_all_tools,  # (1)!
+)
+</code></pre></div>
+<ol>
+<li>Thao tác này sẽ tự động xóa tất cả các mục liên quan đến công cụ khỏi lịch sử khi <code>FAQ agent</code> được gọi.</li>
+</ol>
+<p><code>remove_all_tools</code> xóa các mục công cụ có cấu trúc. Nó không sắp xếp lại các đối số hoặc kết quả của công cụ đã được sao chép vào các thông báo thông thường hoặc các bản tóm tắt lịch sử lồng nhau. Sử dụng bộ lọc đầu vào tùy chỉnh để xóa hoặc sắp xếp lại những nội dung tin nhắn đó khi cần.</p>
+<h2 id="recommended-prompts">Lời nhắc được đề xuất</h2>
+<p>Để đảm bảo rằng LLM hiểu đúng về chuyển giao, chúng tôi khuyên bạn nên đưa thông tin về chuyển giao vào agent của mình. Chúng tôi có tiền tố được đề xuất là <a class="autorefs autorefs-internal" href="../ref/extensions/handoff_prompt/#agents.extensions.handoff_prompt.RECOMMENDED_PROMPT_PREFIX"><code>agents.extensions.handoff_prompt.RECOMMENDED_PROMPT_PREFIX</code></a> hoặc bạn có thể gọi <a class="autorefs autorefs-internal" href="../ref/extensions/handoff_prompt/#agents.extensions.handoff_prompt.prompt_with_handoff_instructions"><code>agents.extensions.handoff_prompt.prompt_with_handoff_instructions</code></a> để tự động thêm dữ liệu được đề xuất vào lời nhắc của mình.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent
+from agents.extensions.handoff_prompt import RECOMMENDED_PROMPT_PREFIX
+
+billing_agent = Agent(
+    name="Billing agent",
+    instructions=f"""{RECOMMENDED_PROMPT_PREFIX}
+    &lt;Fill in the rest of your prompt here&gt;.""",
+)
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/handoffs/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/handoffs/">Bản nguồn đã dùng</a> · <a href="../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../multi_agent/"><small>← Trang trước</small>Điều phối nhiều agent</a><a href="../results/"><small>Trang tiếp →</small>Đọc kết quả lần chạy</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

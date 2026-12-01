@@ -1,0 +1,2486 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tạo trace và span · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Một yêu cầu hỗ trợ là một trace. Bước tìm thông tin và bước soạn phản hồi là hai công việc con có thể ghi thành hai span riêng.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../assets/aidex-robot.svg">
+<script src="../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../"><img src="../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../">Bài học</a><a href="../../../../chuong/">Chương</a><a href="../../../../ky-nang/">Kỹ năng</a><a href="../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../tai-lieu/">Tài liệu</a> / <a href="../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Theo dõi lần chạy · 93 / 135</p><h1 id="creating-tracesspans">Tạo trace và span</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../muc-luc/#extensions">Extensions</a><a href="../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Một yêu cầu hỗ trợ là một trace. Bước tìm thông tin và bước soạn phản hồi là hai công việc con có thể ghi thành hai span riêng.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.tracing.create"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.tracing.create.trace" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">dấu vết</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>trace(
+    workflow_name: str,
+    trace_id: str | None = None,
+    group_id: str | None = None,
+    metadata: dict[str, Any] | None = None,
+    tracing: TracingConfig | None = None,
+    disabled: bool = False,
+) -&gt; Trace
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một dấu vết mới. Quá trình theo dõi sẽ không được bắt đầu tự động; bạn nên sử dụng nó làm trình quản lý bối cảnh (<code>with trace(...):</code>) hoặc gọi <code>trace.start()</code> + <code>trace.finish()</code> theo cách thủ công.</p>
+<p>Ngoài tên quy trình công việc và mã định danh nhóm tùy chọn, bạn có thể cung cấp từ điển siêu dữ liệu tùy ý để đính kèm thông tin bổ sung do người dùng xác định vào dấu vết.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>workflow_name</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên của ứng dụng logic hoặc quy trình làm việc. Ví dụ: bạn có thể cung cấp "code_bot" cho nhân viên mã hóa hoặc "customer_support_agent" cho nhân viên hỗ trợ khách hàng.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>trace_id</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID của dấu vết. Không bắt buộc. Nếu không được cung cấp, chúng tôi sẽ tạo ID. Chúng tôi khuyên bạn nên sử dụng <code>util.gen_trace_id()</code> để tạo ID theo dõi nhằm đảm bảo rằng ID được định dạng chính xác.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>group_id</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mã định danh nhóm tùy chọn để liên kết nhiều dấu vết từ cùng một cuộc trò chuyện hoặc quy trình. Ví dụ: bạn có thể sử dụng ID chuỗi trò chuyện.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>metadata</code>
+            </td>
+            <td>
+                  <code>dict[str, Any] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Từ điển tùy chọn của siêu dữ liệu bổ sung để đính kèm vào dấu vết.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>tracing</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/tracing/config/#agents.tracing.config.TracingConfig">TracingConfig</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cấu hình theo dõi tùy chọn để xuất dấu vết này.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>disabled</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu Đúng, chúng tôi sẽ trả về Dấu vết nhưng Dấu vết sẽ không được ghi lại.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../traces/#agents.tracing.traces.Trace">Trace</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đối tượng theo dõi mới được tạo.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/create.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def trace(
+    workflow_name: str,
+    trace_id: str | None = None,
+    group_id: str | None = None,
+    metadata: dict[str, Any] | None = None,
+    tracing: TracingConfig | None = None,
+    disabled: bool = False,
+) -&gt; Trace:
+    """
+    Create a new trace. The trace will not be started automatically; you should either use
+    it as a context manager (`with trace(...):`) or call `trace.start()` + `trace.finish()`
+    manually.
+
+    In addition to the workflow name and optional grouping identifier, you can provide
+    an arbitrary metadata dictionary to attach additional user-defined information to
+    the trace.
+
+    Args:
+        workflow_name: The name of the logical app or workflow. For example, you might provide
+            "code_bot" for a coding agent, or "customer_support_agent" for a customer support agent.
+        trace_id: The ID of the trace. Optional. If not provided, we will generate an ID. We
+            recommend using `util.gen_trace_id()` to generate a trace ID, to guarantee that IDs are
+            correctly formatted.
+        group_id: Optional grouping identifier to link multiple traces from the same conversation
+            or process. For instance, you might use a chat thread ID.
+        metadata: Optional dictionary of additional metadata to attach to the trace.
+        tracing: Optional tracing configuration for exporting this trace.
+        disabled: If True, we will return a Trace but the Trace will not be recorded.
+
+    Returns:
+        The newly created trace object.
+    """
+    current_trace = get_trace_provider().get_current_trace()
+    if current_trace is not None:
+        logger.warning(
+            "Trace already exists. Creating a new trace, but this is probably a mistake."
+        )
+
+    return get_trace_provider().create_trace(
+        name=workflow_name,
+        trace_id=trace_id,
+        group_id=group_id,
+        metadata=metadata,
+        tracing=tracing,
+        disabled=disabled,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.tracing.create.get_current_trace" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_current_trace</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>get_current_trace() -&gt; Trace | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về dấu vết hiện đang hoạt động, nếu có.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/create.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def get_current_trace() -&gt; Trace | None:
+    """Returns the currently active trace, if present."""
+    return get_trace_provider().get_current_trace()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.tracing.create.get_current_span" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_current_span</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>get_current_span() -&gt; Span[Any] | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về khoảng hiện đang hoạt động, nếu có.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/create.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def get_current_span() -&gt; Span[Any] | None:
+    """Returns the currently active span, if present."""
+    return get_trace_provider().get_current_span()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.tracing.create.agent_span" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">agent_span</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>agent_span(
+    name: str,
+    handoffs: list[str] | None = None,
+    tools: list[str] | None = None,
+    output_type: str | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[AgentSpanData]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một khoảng agent mới. Khoảng thời gian sẽ không được bắt đầu tự động, bạn nên thực hiện <code>with agent_span() ...</code> hoặc gọi <code>span.start()</code> + <code>span.finish()</code> theo cách thủ công.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>name</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên của agent.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>handoffs</code>
+            </td>
+            <td>
+                  <code>list[str] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Danh sách tùy chọn tên agent mà agent này có thể chuyển giao quyền kiểm soát.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>tools</code>
+            </td>
+            <td>
+                  <code>list[str] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Danh sách tùy chọn tên công cụ có sẵn cho agent này.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output_type</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên tùy chọn của loại đầu ra do agent tạo ra.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>span_id</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID của nhịp. Không bắt buộc. Nếu không được cung cấp, chúng tôi sẽ tạo ID. Chúng tôi khuyên bạn nên sử dụng <code>util.gen_span_id()</code> để tạo ID span nhằm đảm bảo rằng ID được định dạng chính xác.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>parent</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../traces/#agents.tracing.traces.Trace">Trace</a> | <a class="autorefs autorefs-internal" href="../spans/#agents.tracing.spans.Span">Span</a>[<span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khoảng hoặc dấu vết gốc. Nếu không được cung cấp, chúng tôi sẽ tự động sử dụng dấu vết/nhịp hiện tại làm gốc.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>disabled</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu Đúng thì chúng ta sẽ trả về một Span nhưng Span đó sẽ không được ghi lại.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../spans/#agents.tracing.spans.Span">Span</a>[<a class="autorefs autorefs-internal" href="../span_data/#agents.tracing.span_data.AgentSpanData">AgentSpanData</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khoảng agent mới được tạo.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/create.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def agent_span(
+    name: str,
+    handoffs: list[str] | None = None,
+    tools: list[str] | None = None,
+    output_type: str | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[AgentSpanData]:
+    """Create a new agent span. The span will not be started automatically, you should either do
+    `with agent_span() ...` or call `span.start()` + `span.finish()` manually.
+
+    Args:
+        name: The name of the agent.
+        handoffs: Optional list of agent names to which this agent could hand off control.
+        tools: Optional list of tool names available to this agent.
+        output_type: Optional name of the output type produced by the agent.
+        span_id: The ID of the span. Optional. If not provided, we will generate an ID. We
+            recommend using `util.gen_span_id()` to generate a span ID, to guarantee that IDs are
+            correctly formatted.
+        parent: The parent span or trace. If not provided, we will automatically use the current
+            trace/span as the parent.
+        disabled: If True, we will return a Span but the Span will not be recorded.
+
+    Returns:
+        The newly created agent span.
+    """
+    return get_trace_provider().create_span(
+        span_data=AgentSpanData(name=name, handoffs=handoffs, tools=tools, output_type=output_type),
+        span_id=span_id,
+        parent=parent,
+        disabled=disabled,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.tracing.create.task_span" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">task_span</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>task_span(
+    name: str,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[TaskSpanData]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một khoảng nhiệm vụ mới. Điều này thể hiện một lệnh gọi Runner cấp cao nhất.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/create.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def task_span(
+    name: str,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[TaskSpanData]:
+    """Create a new task span. This represents one top-level Runner invocation."""
+    return get_trace_provider().create_span(
+        span_data=TaskSpanData(name=name),
+        span_id=span_id,
+        parent=parent,
+        disabled=disabled,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.tracing.create.turn_span" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">turn_span</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>turn_span(
+    turn: int,
+    agent_name: str,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[TurnSpanData]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một khoảng rẽ mới. Điều này thể hiện một lượt vòng lặp agent.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/create.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def turn_span(
+    turn: int,
+    agent_name: str,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[TurnSpanData]:
+    """Create a new turn span. This represents one agent loop turn."""
+    return get_trace_provider().create_span(
+        span_data=TurnSpanData(turn=turn, agent_name=agent_name),
+        span_id=span_id,
+        parent=parent,
+        disabled=disabled,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.tracing.create.function_span" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">function_span</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>function_span(
+    name: str,
+    input: str | None = None,
+    output: str | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[FunctionSpanData]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một khoảng chức năng mới. Khoảng thời gian sẽ không được bắt đầu tự động, bạn nên thực hiện <code>with function_span() ...</code> hoặc gọi <code>span.start()</code> + <code>span.finish()</code> theo cách thủ công.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>name</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên của chức năng.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>input</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đầu vào của hàm.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đầu ra của hàm.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>span_id</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID của nhịp. Không bắt buộc. Nếu không được cung cấp, chúng tôi sẽ tạo ID. Chúng tôi khuyên bạn nên sử dụng <code>util.gen_span_id()</code> để tạo ID span nhằm đảm bảo rằng ID được định dạng chính xác.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>parent</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../traces/#agents.tracing.traces.Trace">Trace</a> | <a class="autorefs autorefs-internal" href="../spans/#agents.tracing.spans.Span">Span</a>[<span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khoảng hoặc dấu vết gốc. Nếu không được cung cấp, chúng tôi sẽ tự động sử dụng dấu vết/nhịp hiện tại làm gốc.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>disabled</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu Đúng thì chúng ta sẽ trả về một Span nhưng Span đó sẽ không được ghi lại.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../spans/#agents.tracing.spans.Span">Span</a>[<a class="autorefs autorefs-internal" href="../span_data/#agents.tracing.span_data.FunctionSpanData">FunctionSpanData</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khoảng chức năng mới được tạo.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/create.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def function_span(
+    name: str,
+    input: str | None = None,
+    output: str | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[FunctionSpanData]:
+    """Create a new function span. The span will not be started automatically, you should either do
+    `with function_span() ...` or call `span.start()` + `span.finish()` manually.
+
+    Args:
+        name: The name of the function.
+        input: The input to the function.
+        output: The output of the function.
+        span_id: The ID of the span. Optional. If not provided, we will generate an ID. We
+            recommend using `util.gen_span_id()` to generate a span ID, to guarantee that IDs are
+            correctly formatted.
+        parent: The parent span or trace. If not provided, we will automatically use the current
+            trace/span as the parent.
+        disabled: If True, we will return a Span but the Span will not be recorded.
+
+    Returns:
+        The newly created function span.
+    """
+    return get_trace_provider().create_span(
+        span_data=FunctionSpanData(name=name, input=input, output=output),
+        span_id=span_id,
+        parent=parent,
+        disabled=disabled,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.tracing.create.generation_span" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">generation_span</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>generation_span(
+    input: Sequence[Mapping[str, Any]] | None = None,
+    output: Sequence[Mapping[str, Any]] | None = None,
+    model: str | None = None,
+    model_config: Mapping[str, Any] | None = None,
+    usage: dict[str, Any] | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+    tools: Sequence[Mapping[str, Any]] | None = None,
+) -&gt; Span[GenerationSpanData]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một khoảng thế hệ mới. Khoảng thời gian sẽ không được bắt đầu tự động, bạn nên thực hiện <code>with generation_span() ...</code> hoặc gọi <code>span.start()</code> + <code>span.finish()</code> theo cách thủ công.</p>
+<p>Khoảng này ghi lại các chi tiết của việc tạo mô hình, bao gồm chuỗi thông báo đầu vào, mọi đầu ra được tạo, tên và cấu hình của mô hình cũng như dữ liệu sử dụng. Nếu bạn chỉ cần lấy mã định danh phản hồi mô hình, thay vào đó hãy sử dụng <code>response_span()</code>.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>input</code>
+            </td>
+            <td>
+                  <code>Sequence[Mapping[str, Any]] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Trình tự các thông điệp đầu vào được gửi đến mô hình.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output</code>
+            </td>
+            <td>
+                  <code>Sequence[Mapping[str, Any]] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Trình tự các thông báo đầu ra nhận được từ mô hình.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>model</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mã định danh mô hình được sử dụng cho thế hệ.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>model_config</code>
+            </td>
+            <td>
+                  <code>Mapping[str, Any] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cấu hình mô hình (siêu tham số) được sử dụng.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>tools</code>
+            </td>
+            <td>
+                  <code>Sequence[Mapping[str, Any]] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Các định nghĩa công cụ được chuyển đổi SDK được cung cấp cho thế hệ này, bao gồm cả chuyển giao.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>usage</code>
+            </td>
+            <td>
+                  <code>dict[str, Any] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Từ điển thông tin sử dụng (mã thông báo đầu vào, mã thông báo đầu ra, v.v.).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>span_id</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID của nhịp. Không bắt buộc. Nếu không được cung cấp, chúng tôi sẽ tạo ID. Chúng tôi khuyên bạn nên sử dụng <code>util.gen_span_id()</code> để tạo ID span nhằm đảm bảo rằng ID được định dạng chính xác.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>parent</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../traces/#agents.tracing.traces.Trace">Trace</a> | <a class="autorefs autorefs-internal" href="../spans/#agents.tracing.spans.Span">Span</a>[<span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khoảng hoặc dấu vết gốc. Nếu không được cung cấp, chúng tôi sẽ tự động sử dụng dấu vết/nhịp hiện tại làm gốc.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>disabled</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu Đúng thì chúng ta sẽ trả về một Span nhưng Span đó sẽ không được ghi lại.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../spans/#agents.tracing.spans.Span">Span</a>[<a class="autorefs autorefs-internal" href="../span_data/#agents.tracing.span_data.GenerationSpanData">GenerationSpanData</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khoảng thế hệ mới được tạo ra.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/create.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def generation_span(
+    input: Sequence[Mapping[str, Any]] | None = None,
+    output: Sequence[Mapping[str, Any]] | None = None,
+    model: str | None = None,
+    model_config: Mapping[str, Any] | None = None,
+    usage: dict[str, Any] | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+    tools: Sequence[Mapping[str, Any]] | None = None,
+) -&gt; Span[GenerationSpanData]:
+    """Create a new generation span. The span will not be started automatically, you should either
+    do `with generation_span() ...` or call `span.start()` + `span.finish()` manually.
+
+    This span captures the details of a model generation, including the
+    input message sequence, any generated outputs, the model name and
+    configuration, and usage data. If you only need to capture a model
+    response identifier, use `response_span()` instead.
+
+    Args:
+        input: The sequence of input messages sent to the model.
+        output: The sequence of output messages received from the model.
+        model: The model identifier used for the generation.
+        model_config: The model configuration (hyperparameters) used.
+        tools: The SDK-converted tool definitions offered for this generation, including handoffs.
+        usage: A dictionary of usage information (input tokens, output tokens, etc.).
+        span_id: The ID of the span. Optional. If not provided, we will generate an ID. We
+            recommend using `util.gen_span_id()` to generate a span ID, to guarantee that IDs are
+            correctly formatted.
+        parent: The parent span or trace. If not provided, we will automatically use the current
+            trace/span as the parent.
+        disabled: If True, we will return a Span but the Span will not be recorded.
+
+    Returns:
+        The newly created generation span.
+    """
+    return get_trace_provider().create_span(
+        span_data=GenerationSpanData(
+            input=input,
+            output=output,
+            model=model,
+            model_config=model_config,
+            usage=usage,
+            tools=tools,
+        ),
+        span_id=span_id,
+        parent=parent,
+        disabled=disabled,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.tracing.create.response_span" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">response_span</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>response_span(
+    response: Response | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[ResponseSpanData]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một khoảng phản hồi mới. Khoảng thời gian sẽ không được bắt đầu tự động, bạn nên thực hiện <code>with response_span() ...</code> hoặc gọi <code>span.start()</code> + <code>span.finish()</code> theo cách thủ công.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>response</code>
+            </td>
+            <td>
+                  <code>Response | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đối tượng Phản hồi OpenAI.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>span_id</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID của nhịp. Không bắt buộc. Nếu không được cung cấp, chúng tôi sẽ tạo ID. Chúng tôi khuyên bạn nên sử dụng <code>util.gen_span_id()</code> để tạo ID span nhằm đảm bảo rằng ID được định dạng chính xác.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>parent</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../traces/#agents.tracing.traces.Trace">Trace</a> | <a class="autorefs autorefs-internal" href="../spans/#agents.tracing.spans.Span">Span</a>[<span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khoảng hoặc dấu vết gốc. Nếu không được cung cấp, chúng tôi sẽ tự động sử dụng dấu vết/nhịp hiện tại làm gốc.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>disabled</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu Đúng thì chúng ta sẽ trả về một Span nhưng Span đó sẽ không được ghi lại.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/create.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def response_span(
+    response: Response | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[ResponseSpanData]:
+    """Create a new response span. The span will not be started automatically, you should either do
+    `with response_span() ...` or call `span.start()` + `span.finish()` manually.
+
+    Args:
+        response: The OpenAI Response object.
+        span_id: The ID of the span. Optional. If not provided, we will generate an ID. We
+            recommend using `util.gen_span_id()` to generate a span ID, to guarantee that IDs are
+            correctly formatted.
+        parent: The parent span or trace. If not provided, we will automatically use the current
+            trace/span as the parent.
+        disabled: If True, we will return a Span but the Span will not be recorded.
+    """
+    return get_trace_provider().create_span(
+        span_data=ResponseSpanData(response=response),
+        span_id=span_id,
+        parent=parent,
+        disabled=disabled,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.tracing.create.handoff_span" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">handoff_span</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>handoff_span(
+    from_agent: str | None = None,
+    to_agent: str | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[HandoffSpanData]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một khoảng thời gian chuyển giao mới. Khoảng thời gian sẽ không được bắt đầu tự động, bạn nên thực hiện <code>with handoff_span() ...</code> hoặc gọi <code>span.start()</code> + <code>span.finish()</code> theo cách thủ công.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>from_agent</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên của agent đang chuyển giao.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>to_agent</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên của agent đang nhận chuyển giao.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>span_id</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID của nhịp. Không bắt buộc. Nếu không được cung cấp, chúng tôi sẽ tạo ID. Chúng tôi khuyên bạn nên sử dụng <code>util.gen_span_id()</code> để tạo ID span nhằm đảm bảo rằng ID được định dạng chính xác.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>parent</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../traces/#agents.tracing.traces.Trace">Trace</a> | <a class="autorefs autorefs-internal" href="../spans/#agents.tracing.spans.Span">Span</a>[<span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khoảng hoặc dấu vết gốc. Nếu không được cung cấp, chúng tôi sẽ tự động sử dụng dấu vết/nhịp hiện tại làm gốc.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>disabled</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu Đúng thì chúng ta sẽ trả về một Span nhưng Span đó sẽ không được ghi lại.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../spans/#agents.tracing.spans.Span">Span</a>[<a class="autorefs autorefs-internal" href="../span_data/#agents.tracing.span_data.HandoffSpanData">HandoffSpanData</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khoảng chuyển giao mới được tạo.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/create.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def handoff_span(
+    from_agent: str | None = None,
+    to_agent: str | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[HandoffSpanData]:
+    """Create a new handoff span. The span will not be started automatically, you should either do
+    `with handoff_span() ...` or call `span.start()` + `span.finish()` manually.
+
+    Args:
+        from_agent: The name of the agent that is handing off.
+        to_agent: The name of the agent that is receiving the handoff.
+        span_id: The ID of the span. Optional. If not provided, we will generate an ID. We
+            recommend using `util.gen_span_id()` to generate a span ID, to guarantee that IDs are
+            correctly formatted.
+        parent: The parent span or trace. If not provided, we will automatically use the current
+            trace/span as the parent.
+        disabled: If True, we will return a Span but the Span will not be recorded.
+
+    Returns:
+        The newly created handoff span.
+    """
+    return get_trace_provider().create_span(
+        span_data=HandoffSpanData(from_agent=from_agent, to_agent=to_agent),
+        span_id=span_id,
+        parent=parent,
+        disabled=disabled,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.tracing.create.custom_span" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">custom_span</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>custom_span(
+    name: str,
+    data: dict[str, Any] | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[CustomSpanData]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một khoảng tùy chỉnh mới mà bạn có thể thêm siêu dữ liệu của riêng mình vào đó. Khoảng thời gian sẽ không được bắt đầu tự động, bạn nên thực hiện <code>with custom_span() ...</code> hoặc gọi <code>span.start()</code> + <code>span.finish()</code> theo cách thủ công.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>name</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên của khoảng tùy chỉnh.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>data</code>
+            </td>
+            <td>
+                  <code>dict[str, Any] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Dữ liệu có cấu trúc tùy ý để liên kết với nhịp.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>span_id</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID của nhịp. Không bắt buộc. Nếu không được cung cấp, chúng tôi sẽ tạo ID. Chúng tôi khuyên bạn nên sử dụng <code>util.gen_span_id()</code> để tạo ID span nhằm đảm bảo rằng ID được định dạng chính xác.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>parent</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../traces/#agents.tracing.traces.Trace">Trace</a> | <a class="autorefs autorefs-internal" href="../spans/#agents.tracing.spans.Span">Span</a>[<span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khoảng hoặc dấu vết gốc. Nếu không được cung cấp, chúng tôi sẽ tự động sử dụng dấu vết/nhịp hiện tại làm gốc.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>disabled</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu Đúng thì chúng ta sẽ trả về một Span nhưng Span đó sẽ không được ghi lại.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../spans/#agents.tracing.spans.Span">Span</a>[<a class="autorefs autorefs-internal" href="../span_data/#agents.tracing.span_data.CustomSpanData">CustomSpanData</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khoảng tùy chỉnh mới được tạo.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/create.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def custom_span(
+    name: str,
+    data: dict[str, Any] | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[CustomSpanData]:
+    """Create a new custom span, to which you can add your own metadata. The span will not be
+    started automatically, you should either do `with custom_span() ...` or call
+    `span.start()` + `span.finish()` manually.
+
+    Args:
+        name: The name of the custom span.
+        data: Arbitrary structured data to associate with the span.
+        span_id: The ID of the span. Optional. If not provided, we will generate an ID. We
+            recommend using `util.gen_span_id()` to generate a span ID, to guarantee that IDs are
+            correctly formatted.
+        parent: The parent span or trace. If not provided, we will automatically use the current
+            trace/span as the parent.
+        disabled: If True, we will return a Span but the Span will not be recorded.
+
+    Returns:
+        The newly created custom span.
+    """
+    return get_trace_provider().create_span(
+        span_data=CustomSpanData(name=name, data=data or {}),
+        span_id=span_id,
+        parent=parent,
+        disabled=disabled,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.tracing.create.guardrail_span" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">guardrail_span</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>guardrail_span(
+    name: str,
+    triggered: bool = False,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[GuardrailSpanData]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một nhịp quy tắc kiểm tra mới. Khoảng thời gian sẽ không được bắt đầu tự động, bạn nên thực hiện <code>with guardrail_span() ...</code> hoặc gọi <code>span.start()</code> + <code>span.finish()</code> theo cách thủ công.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>name</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên của quy tắc kiểm tra.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>triggered</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Liệu quy tắc kiểm tra có được kích hoạt hay không.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>span_id</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID của nhịp. Không bắt buộc. Nếu không được cung cấp, chúng tôi sẽ tạo ID. Chúng tôi khuyên bạn nên sử dụng <code>util.gen_span_id()</code> để tạo ID span nhằm đảm bảo rằng ID được định dạng chính xác.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>parent</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../traces/#agents.tracing.traces.Trace">Trace</a> | <a class="autorefs autorefs-internal" href="../spans/#agents.tracing.spans.Span">Span</a>[<span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khoảng hoặc dấu vết gốc. Nếu không được cung cấp, chúng tôi sẽ tự động sử dụng dấu vết/nhịp hiện tại làm gốc.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>disabled</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu Đúng thì chúng ta sẽ trả về một Span nhưng Span đó sẽ không được ghi lại.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/create.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def guardrail_span(
+    name: str,
+    triggered: bool = False,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[GuardrailSpanData]:
+    """Create a new guardrail span. The span will not be started automatically, you should either
+    do `with guardrail_span() ...` or call `span.start()` + `span.finish()` manually.
+
+    Args:
+        name: The name of the guardrail.
+        triggered: Whether the guardrail was triggered.
+        span_id: The ID of the span. Optional. If not provided, we will generate an ID. We
+            recommend using `util.gen_span_id()` to generate a span ID, to guarantee that IDs are
+            correctly formatted.
+        parent: The parent span or trace. If not provided, we will automatically use the current
+            trace/span as the parent.
+        disabled: If True, we will return a Span but the Span will not be recorded.
+    """
+    return get_trace_provider().create_span(
+        span_data=GuardrailSpanData(name=name, triggered=triggered),
+        span_id=span_id,
+        parent=parent,
+        disabled=disabled,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.tracing.create.transcription_span" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">transcription_span</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>transcription_span(
+    model: str | None = None,
+    input: str | None = None,
+    input_format: str | None = "pcm",
+    output: str | None = None,
+    model_config: Mapping[str, Any] | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[TranscriptionSpanData]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một khoảng phiên mã mới. Khoảng thời gian sẽ không được bắt đầu tự động, bạn nên thực hiện <code>with transcription_span() ...</code> hoặc gọi <code>span.start()</code> + <code>span.finish()</code> theo cách thủ công.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>model</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên của mô hình được sử dụng để chuyển giọng nói thành văn bản.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>input</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đầu vào âm thanh của quá trình chuyển lời nói thành văn bản, dưới dạng chuỗi byte âm thanh được mã hóa base64.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>input_format</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Định dạng đầu vào âm thanh (mặc định là "pcm").</p>
+              </div>
+            </td>
+            <td>
+                  <code>'pcm'</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đầu ra của phiên âm giọng nói thành văn bản.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>model_config</code>
+            </td>
+            <td>
+                  <code>Mapping[str, Any] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cấu hình mô hình (siêu tham số) được sử dụng.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>span_id</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID của nhịp. Không bắt buộc. Nếu không được cung cấp, chúng tôi sẽ tạo ID. Chúng tôi khuyên bạn nên sử dụng <code>util.gen_span_id()</code> để tạo ID span nhằm đảm bảo rằng ID được định dạng chính xác.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>parent</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../traces/#agents.tracing.traces.Trace">Trace</a> | <a class="autorefs autorefs-internal" href="../spans/#agents.tracing.spans.Span">Span</a>[<span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khoảng hoặc dấu vết gốc. Nếu không được cung cấp, chúng tôi sẽ tự động sử dụng dấu vết/nhịp hiện tại làm gốc.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>disabled</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu Đúng thì chúng ta sẽ trả về một Span nhưng Span đó sẽ không được ghi lại.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../spans/#agents.tracing.spans.Span">Span</a>[<a class="autorefs autorefs-internal" href="../span_data/#agents.tracing.span_data.TranscriptionSpanData">TranscriptionSpanData</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khoảng thời gian chuyển lời nói thành văn bản mới được tạo.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/create.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def transcription_span(
+    model: str | None = None,
+    input: str | None = None,
+    input_format: str | None = "pcm",
+    output: str | None = None,
+    model_config: Mapping[str, Any] | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[TranscriptionSpanData]:
+    """Create a new transcription span. The span will not be started automatically, you should
+    either do `with transcription_span() ...` or call `span.start()` + `span.finish()` manually.
+
+    Args:
+        model: The name of the model used for the speech-to-text.
+        input: The audio input of the speech-to-text transcription, as a base64 encoded string of
+            audio bytes.
+        input_format: The format of the audio input (defaults to "pcm").
+        output: The output of the speech-to-text transcription.
+        model_config: The model configuration (hyperparameters) used.
+        span_id: The ID of the span. Optional. If not provided, we will generate an ID. We
+            recommend using `util.gen_span_id()` to generate a span ID, to guarantee that IDs are
+            correctly formatted.
+        parent: The parent span or trace. If not provided, we will automatically use the current
+            trace/span as the parent.
+        disabled: If True, we will return a Span but the Span will not be recorded.
+
+    Returns:
+        The newly created speech-to-text span.
+    """
+    return get_trace_provider().create_span(
+        span_data=TranscriptionSpanData(
+            input=input,
+            input_format=input_format,
+            output=output,
+            model=model,
+            model_config=model_config,
+        ),
+        span_id=span_id,
+        parent=parent,
+        disabled=disabled,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.tracing.create.speech_span" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">speech_span</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>speech_span(
+    model: str | None = None,
+    input: str | None = None,
+    output: str | None = None,
+    output_format: str | None = "pcm",
+    model_config: Mapping[str, Any] | None = None,
+    first_content_at: str | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[SpeechSpanData]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một khoảng thời gian nói mới. Khoảng thời gian sẽ không được bắt đầu tự động, bạn nên thực hiện <code>with speech_span() ...</code> hoặc gọi <code>span.start()</code> + <code>span.finish()</code> theo cách thủ công.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>model</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên của mô hình được sử dụng để chuyển văn bản thành giọng nói.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>input</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đầu vào văn bản của chuyển văn bản thành giọng nói.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đầu ra âm thanh của tính năng chuyển văn bản thành giọng nói dưới dạng chuỗi byte âm thanh PCM được mã hóa base64.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output_format</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Định dạng đầu ra âm thanh (mặc định là "pcm").</p>
+              </div>
+            </td>
+            <td>
+                  <code>'pcm'</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>model_config</code>
+            </td>
+            <td>
+                  <code>Mapping[str, Any] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cấu hình mô hình (siêu tham số) được sử dụng.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>first_content_at</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Thời gian của byte đầu tiên của đầu ra âm thanh.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>span_id</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID của nhịp. Không bắt buộc. Nếu không được cung cấp, chúng tôi sẽ tạo ID. Chúng tôi khuyên bạn nên sử dụng <code>util.gen_span_id()</code> để tạo ID span nhằm đảm bảo rằng ID được định dạng chính xác.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>parent</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../traces/#agents.tracing.traces.Trace">Trace</a> | <a class="autorefs autorefs-internal" href="../spans/#agents.tracing.spans.Span">Span</a>[<span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khoảng hoặc dấu vết gốc. Nếu không được cung cấp, chúng tôi sẽ tự động sử dụng dấu vết/nhịp hiện tại làm gốc.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>disabled</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu Đúng thì chúng ta sẽ trả về một Span nhưng Span đó sẽ không được ghi lại.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/create.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def speech_span(
+    model: str | None = None,
+    input: str | None = None,
+    output: str | None = None,
+    output_format: str | None = "pcm",
+    model_config: Mapping[str, Any] | None = None,
+    first_content_at: str | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[SpeechSpanData]:
+    """Create a new speech span. The span will not be started automatically, you should either do
+    `with speech_span() ...` or call `span.start()` + `span.finish()` manually.
+
+    Args:
+        model: The name of the model used for the text-to-speech.
+        input: The text input of the text-to-speech.
+        output: The audio output of the text-to-speech as base64 encoded string of PCM audio bytes.
+        output_format: The format of the audio output (defaults to "pcm").
+        model_config: The model configuration (hyperparameters) used.
+        first_content_at: The time of the first byte of the audio output.
+        span_id: The ID of the span. Optional. If not provided, we will generate an ID. We
+            recommend using `util.gen_span_id()` to generate a span ID, to guarantee that IDs are
+            correctly formatted.
+        parent: The parent span or trace. If not provided, we will automatically use the current
+            trace/span as the parent.
+        disabled: If True, we will return a Span but the Span will not be recorded.
+    """
+    return get_trace_provider().create_span(
+        span_data=SpeechSpanData(
+            model=model,
+            input=input,
+            output=output,
+            output_format=output_format,
+            model_config=model_config,
+            first_content_at=first_content_at,
+        ),
+        span_id=span_id,
+        parent=parent,
+        disabled=disabled,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.tracing.create.speech_group_span" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">speech_group_span</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>speech_group_span(
+    input: str | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[SpeechGroupSpanData]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một khoảng nhóm bài phát biểu mới. Khoảng thời gian sẽ không được bắt đầu tự động, bạn nên thực hiện <code>with speech_group_span() ...</code> hoặc gọi <code>span.start()</code> + <code>span.finish()</code> theo cách thủ công.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>input</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Văn bản đầu vào được sử dụng cho yêu cầu giọng nói.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>span_id</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID của nhịp. Không bắt buộc. Nếu không được cung cấp, chúng tôi sẽ tạo ID. Chúng tôi khuyên bạn nên sử dụng <code>util.gen_span_id()</code> để tạo ID span nhằm đảm bảo rằng ID được định dạng chính xác.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>parent</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../traces/#agents.tracing.traces.Trace">Trace</a> | <a class="autorefs autorefs-internal" href="../spans/#agents.tracing.spans.Span">Span</a>[<span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khoảng hoặc dấu vết gốc. Nếu không được cung cấp, chúng tôi sẽ tự động sử dụng dấu vết/nhịp hiện tại làm gốc.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>disabled</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu Đúng thì chúng ta sẽ trả về một Span nhưng Span đó sẽ không được ghi lại.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/create.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def speech_group_span(
+    input: str | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[SpeechGroupSpanData]:
+    """Create a new speech group span. The span will not be started automatically, you should
+    either do `with speech_group_span() ...` or call `span.start()` + `span.finish()` manually.
+
+    Args:
+        input: The input text used for the speech request.
+        span_id: The ID of the span. Optional. If not provided, we will generate an ID. We
+            recommend using `util.gen_span_id()` to generate a span ID, to guarantee that IDs are
+            correctly formatted.
+        parent: The parent span or trace. If not provided, we will automatically use the current
+            trace/span as the parent.
+        disabled: If True, we will return a Span but the Span will not be recorded.
+    """
+    return get_trace_provider().create_span(
+        span_data=SpeechGroupSpanData(input=input),
+        span_id=span_id,
+        parent=parent,
+        disabled=disabled,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="agents.tracing.create.mcp_tools_span" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">mcp_tools_span</span>
+
+
+</h3>
+<div class="language-python doc-signature highlight"><pre><code>mcp_tools_span(
+    server: str | None = None,
+    result: list[str] | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[MCPListToolsSpanData]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một phạm vi công cụ danh sách MCP mới. Khoảng thời gian sẽ không được bắt đầu tự động, bạn nên thực hiện <code>with mcp_tools_span() ...</code> hoặc gọi <code>span.start()</code> + <code>span.finish()</code> theo cách thủ công.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>server</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên của máy chủ MCP.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>result</code>
+            </td>
+            <td>
+                  <code>list[str] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Kết quả của lệnh gọi công cụ danh sách MCP.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>span_id</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID của nhịp. Không bắt buộc. Nếu không được cung cấp, chúng tôi sẽ tạo ID. Chúng tôi khuyên bạn nên sử dụng <code>util.gen_span_id()</code> để tạo ID span nhằm đảm bảo rằng ID được định dạng chính xác.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>parent</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../traces/#agents.tracing.traces.Trace">Trace</a> | <a class="autorefs autorefs-internal" href="../spans/#agents.tracing.spans.Span">Span</a>[<span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khoảng hoặc dấu vết gốc. Nếu không được cung cấp, chúng tôi sẽ tự động sử dụng dấu vết/nhịp hiện tại làm gốc.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>disabled</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu Đúng thì chúng ta sẽ trả về một Span nhưng Span đó sẽ không được ghi lại.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/tracing/create.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def mcp_tools_span(
+    server: str | None = None,
+    result: list[str] | None = None,
+    span_id: str | None = None,
+    parent: Trace | Span[Any] | None = None,
+    disabled: bool = False,
+) -&gt; Span[MCPListToolsSpanData]:
+    """Create a new MCP list tools span. The span will not be started automatically, you should
+    either do `with mcp_tools_span() ...` or call `span.start()` + `span.finish()` manually.
+
+    Args:
+        server: The name of the MCP server.
+        result: The result of the MCP list tools call.
+        span_id: The ID of the span. Optional. If not provided, we will generate an ID. We
+            recommend using `util.gen_span_id()` to generate a span ID, to guarantee that IDs are
+            correctly formatted.
+        parent: The parent span or trace. If not provided, we will automatically use the current
+            trace/span as the parent.
+        disabled: If True, we will return a Span but the Span will not be recorded.
+    """
+    return get_trace_provider().create_span(
+        span_data=MCPListToolsSpanData(server=server, result=result),
+        span_id=span_id,
+        parent=parent,
+        disabled=disabled,
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/tracing/create/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/tracing/create/">Bản nguồn đã dùng</a> · <a href="../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../ref/tracing/"><small>← Trang trước</small>Mô-đun theo dõi</a><a href="../../../ref/tracing/traces/"><small>Trang tiếp →</small>Đối tượng Trace</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

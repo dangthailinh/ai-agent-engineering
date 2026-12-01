@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quy trình phát hành và thay đổi · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Trước khi nâng SDK cho một ứng dụng có phê duyệt công cụ, đọc các mốc phiên bản liên quan rồi chạy lại tình huống tạm dừng và tiếp tục bằng ứng dụng mẫu.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/aidex-robot.svg">
+<script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/paper.css">
+<link rel="stylesheet" href="../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../"><img src="../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../">Bài học</a><a href="../../chuong/">Chương</a><a href="../../ky-nang/">Kỹ năng</a><a href="../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../tai-lieu/">Tài liệu</a> / <a href="../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn · 36 / 135</p><h1 id="release-processchangelog">Quy trình phát hành và thay đổi</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../muc-luc/#extensions">Extensions</a><a href="../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Trước khi nâng SDK cho một ứng dụng có phê duyệt công cụ, đọc các mốc phiên bản liên quan rồi chạy lại tình huống tạm dừng và tiếp tục bằng ứng dụng mẫu.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p>Dự án tuân theo một phiên bản ngữ nghĩa được sửa đổi một chút bằng cách sử dụng biểu mẫu <code>0.Y.Z</code>. <code>0</code> hàng đầu cho biết SDK vẫn đang phát triển nhanh chóng. Tăng các thành phần như sau:</p>
+<h2 id="minor-y-versions">Phiên bản nhỏ (<code>Y</code>)</h2>
+<p>Chúng tôi sẽ tăng các phiên bản nhỏ <code>Y</code> cho <strong>phá vỡ những thay đổi</strong> lên bất kỳ giao diện công khai nào không được đánh dấu là beta. Ví dụ: đi từ <code>0.0.x</code> đến <code>0.1.x</code> có thể bao gồm các thay đổi có thể gây lỗi.</p>
+<p>Nếu bạn không muốn phá vỡ các thay đổi, chúng tôi khuyên bạn nên ghim vào các phiên bản <code>0.0.x</code> trong dự án của mình.</p>
+<h2 id="patch-z-versions">Phiên bản vá lỗi (<code>Z</code>)</h2>
+<p>Chúng tôi sẽ tăng <code>Z</code> đối với những thay đổi không vi phạm:</p>
+<ul>
+<li>Sửa lỗi</li>
+<li>Tính năng mới</li>
+<li>Thay đổi giao diện riêng tư</li>
+<li>Cập nhật các tính năng beta</li>
+</ul>
+<h2 id="breaking-change-changelog">Phá vỡ thay đổi thay đổi</h2>
+<h3 id="0220">0.22.0</h3>
+<p>Phiên bản 0.22.0 thắt chặt việc xử lý lỗi và cách ly dữ liệu cho một số API hiện có. Các ứng dụng xây dựng <code>OpenAIProvider</code> với một ứng dụng khách rõ ràng và cũng chuyển <code>organization</code> hoặc <code>project</code> cho nhà cung cấp phải xóa các đối số trùng lặp đó.</p>
+<p>Điểm nổi bật:</p>
+<ul>
+<li>Khi một quy tắc kiểm tra bảo vệ đầu ra cấp agent chặn đầu ra cuối cùng do công cụ chức năng đầu cuối trực tiếp tạo ra, SDK chỉ giữ lại cặp lệnh gọi/đầu ra hợp lệ phát lại khi các trường được xác thực cho phép tái tạo an toàn. Tải trọng <code>function_call_output</code> ban đầu được thay thế bằng văn bản cố định <code>"Output withheld by an output guardrail."</code> trong lịch sử phiên, <code>RunState</code> và trạng thái kết quả được truyền trực tuyến, đồng thời siêu dữ liệu quy tắc kiểm tra bảo vệ phản hồi hiện tại mang tải trọng sẽ bị xóa hoặc thay thế. Nếu phản hồi hiện tại chứa lý do hoặc hình dạng khác không được hỗ trợ thì thay vào đó, SDK sẽ loại bỏ hậu tố phản hồi hiện tại hoàn chỉnh. Kết quả các lượt rẽ và quy tắc kiểm tra được chấp nhận trước đó vẫn có sẵn. Xem <a href="../guardrails/#output-guardrails">Quy tắc kiểm tra đầu ra</a>.</li>
+<li>Các lệnh gọi Phản hồi OpenAI không phát trực tuyến hiện tăng <code>ModelBehaviorError</code> khi phản hồi được trả về có trạng thái đầu cuối <code>failed</code> hoặc <code>incomplete</code>, khớp với cách xử lý sự kiện đầu cuối được phát trực tuyến hiện có. Điều này áp dụng cho <code>OpenAIResponsesModel</code> và đường dẫn Phản hồi trong <code>AnyLLMModel</code>. Xem <a href="../running_agents/#exceptions">Ngoại lệ</a>.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/models/openai_provider/#agents.models.openai_provider.OpenAIProvider"><code>OpenAIProvider</code></a> hiện cũng tăng <code>UserError</code> khi <code>openai_client</code> được kết hợp với <code>organization</code> hoặc <code>project</code>. Các xung đột hiện có với <code>api_key</code>, <code>base_url</code> và <code>websocket_base_url</code> không thay đổi. Thay vào đó, hãy định cấu hình các giá trị này trên ứng dụng khách <code>AsyncOpenAI</code> rõ ràng. Xem <a href="../config/#api-keys-and-clients">Khóa API và ứng dụng khách</a>.</li>
+<li>Mỗi điểm kiểm tra <code>RunResult.to_state()</code> hiện sở hữu ảnh chụp nhanh mức sử dụng độc lập. Kết quả được tiếp tục bắt đầu bằng tổng điểm kiểm tra và thêm lệnh gọi mô hình của chính nó mà không làm thay đổi kết quả nguồn hoặc điểm kiểm tra anh em. Các sơ yếu lý lịch <code>Agent.as_tool()</code> lồng nhau tiếp tục tổng hợp mức sử dụng sau khi tiếp tục vào hoạt động bên ngoài đang hoạt động. Xem <a href="../usage/#usage-in-runstate-checkpoints">Cách sử dụng trong điểm kiểm tra RunState</a>.</li>
+<li>Trực quan hóa agent hiện mở rộng đệ quy các công cụ, máy chủ MCP và chuyển giao xuôi dòng của mục tiêu đã đăng ký với <code>handoff(agent)</code>, khớp với các mục nhập <code>Agent</code> trực tiếp trong danh sách <code>handoffs</code> của agent. Xem <a href="../visualization/#generating-a-graph">Tạo biểu đồ</a>.</li>
+<li>Hướng dẫn API <code>Agent.clone()</code> và <code>RealtimeAgent.clone()</code> hiện nêu chính xác hành vi sao chép nông hiện có của chúng: các thuộc tính danh sách không bị ghi đè vẫn giữ nguyên các đối tượng danh sách. Chuyển danh sách mới khi bản sao phải sở hữu vùng chứa độc lập. Xem <a href="../agents/#cloningcopying-agents">Agent nhân bản/sao chép</a>.</li>
+</ul>
+<h3 id="0210">0.21.0</h3>
+<p>Phiên bản 0.21.0 yêu cầu <code>openai</code> v3 và chuyển tích hợp HTTP Agents SDK's OpenAI sang HTTPX2. Các ứng dụng sử dụng máy khách OpenAI mặc định không cần thay đổi thiết lập máy khách, nhưng các ứng dụng tùy chỉnh lớp HTTP OpenAI có ​​thể cần phải di chuyển mã đối mặt truyền tải.</p>
+<p>Điểm nổi bật:</p>
+<ul>
+<li>Phần phụ thuộc OpenAI bắt buộc hiện là <code>openai&gt;=3.0.0,&lt;4</code>. Cài đặt lõi sạch sử dụng HTTPX2 và không còn cài đặt <code>httpx</code> cũ dưới dạng phụ thuộc trực tiếp nữa.</li>
+<li>Nhà cung cấp OpenAI mặc định, Nhà cung cấp giọng nói, Hỗ trợ phản hồi WebSocket, nhà xuất theo dõi và chuẩn hóa thử lại nhà cung cấp hiện sử dụng HTTPX2. Hành vi thời gian chạy và cấu hình công khai Agents SDK hiện tại của họ vẫn không thay đổi.</li>
+<li>Các ứng dụng chuyển <code>http_client=</code> đến <code>AsyncOpenAI</code> phải di chuyển ứng dụng khách tùy chỉnh, truyền tải, xác thực, móc sự kiện, truyền tải mô phỏng, giá trị hết thời gian chờ, URL, yêu cầu, phản hồi và xử lý ngoại lệ truyền tải từ <code>httpx</code> đến <code>httpx2</code>. Ưu tiên <code>DefaultAsyncHttpx2Client</code> của OpenAI Python SDK khi ứng dụng cần các giá trị mặc định của ứng dụng khách OpenAI cùng với các tùy chọn HTTP tùy chỉnh. Xem <a href="../config/#custom-http-clients-with-openai-v3">Máy khách HTTP tùy chỉnh với <code>openai</code> v3</a>.</li>
+<li>Agents SDK không chuyển đổi các đối tượng HTTPX cũ tùy ý thành HTTPX2. Đường dẫn tương thích tạm thời với máy khách cũ của OpenAI Python SDK yêu cầu cài đặt <code>httpx</code> rõ ràng và phải được coi như một cầu nối di chuyển.</li>
+<li>Tùy chỉnh HTTP MCP cục bộ tiếp tục tuân theo gói MCP đã cài đặt: MCP Python SDK v1 cung cấp và sử dụng <code>httpx</code> cũ, trong khi MCP Python SDK v2 sử dụng <code>httpx2</code>. Kết nối MCP thông thường không cần thay đổi ứng dụng. Xem <a href="../mcp/#mcp-python-sdk-v1-and-v2">MCP Python SDK v1 và v2</a>.</li>
+<li>Các tiện ích thử nghiệm trung lập với nhà cung cấp công cộng hiện bao gồm mô hình Agent, phiên Sandbox, phiên thời gian thực và quy trình làm việc của kênh thoại mà không phụ thuộc vào nhà cung cấp hoặc quy trình. Xem <a href="../testing/">Kiểm thử</a> để biết các công thức và hướng dẫn về thời điểm giữ lại ranh giới tích hợp hoặc bộ chuyển đổi nhà cung cấp thực sự.</li>
+</ul>
+<h3 id="0200">0.20.0</h3>
+<p>Phiên bản 0.20.0 bao gồm quá trình di chuyển phần phụ thuộc MCP có khả năng bị phá vỡ đối với các ứng dụng tùy chỉnh quá trình truyền tải MCP HTTP cục bộ. Nó cũng cập nhật mô hình mặc định SDK được sử dụng khi một agent hoặc hoạt động không chọn một cách rõ ràng.</p>
+<p>Điểm nổi bật:</p>
+<ul>
+<li>Mô hình mặc định của SDK hiện là <code>gpt-5.6-luna</code> thay vì <code>gpt-5.4-mini</code>. Cài đặt mặc định <code>reasoning.effort="none"</code> và <code>verbosity="low"</code> không thay đổi.</li>
+<li>Các mô hình agent rõ ràng, ghi đè mô hình cấp chạy và biến môi trường <code>OPENAI_DEFAULT_MODEL</code> tiếp tục được ưu tiên hơn mặc định SDK.</li>
+<li>Cài đặt phiên âm đầu vào theo thời gian thực hiện nhận dạng <code>gpt-transcribe</code>, <code>gpt-live-transcribe</code> và <code>gpt-realtime-whisper</code>. Đối với các phiên <code>gpt-live-transcribe</code> có độ trễ thấp, cài đặt <code>audio.input.transcription</code> lồng nhau có thể cung cấp <code>prompt</code>, <code>keywords</code> và nhiều <code>languages</code> dự kiến. Phiên bản máy khách OpenAI được SDK này ghim chỉ hỗ trợ mức độ trễ/độ chính xác <code>delay</code> với <code>gpt-realtime-whisper</code>. Sử dụng <code>gpt-transcribe</code> trên WebSocket để phiên âm sau khi chuyển âm thanh đã cam kết hoặc để xuất ra ngôn ngữ được phát hiện. Cài đặt <code>audio.input.turn_detection=None</code> sẽ vô hiệu hóa rõ ràng tính năng phát hiện rẽ tự động. Xem <a href="../realtime/guide/#input-transcription-settings">Cài đặt phiên âm đầu vào</a>.</li>
+<li>Các kết nối cục bộ MCP được tạo bởi Agents SDK hiện hỗ trợ MCP Python SDK v2 trong khi vẫn duy trì khả năng tương thích v1 thông qua <code>mcp&gt;=1.19.0,&lt;3</code>. Agents SDK tự động điều chỉnh các kết nối HTTP stdio, SSE và Streamable thông thường. Khi cài đặt MCP v2, các kết nối này sử dụng <code>mcp.Client(mode="auto")</code> để thăm dò giao thức được hỗ trợ mới nhất và quay trở lại quy trình bắt tay <code>initialize</code> cũ dành cho các máy chủ cũ hơn. Nếu độ phân giải phụ thuộc chọn MCP v2, các ứng dụng cung cấp đối tượng <code>httpx.Auth</code> hoặc nhà máy <code>httpx.AsyncClient</code> tùy chỉnh phải di chuyển các giá trị đó sang <code>httpx2</code> hoặc ghim <code>mcp&lt;2</code> để giữ lại ngăn xếp HTTP v1. Tùy chọn <code>params["ignore_initialized_notification_failure"] = True</code> của <code>MCPServerStreamableHttp</code> vẫn chỉ ở phiên bản v1. Xem <a href="../mcp/#mcp-python-sdk-v1-and-v2">MCP Python SDK v1 và v2</a> để biết chi tiết di chuyển.</li>
+<li>Xác thực gắn sandbox hiện từ chối vị trí thông tin xác thực không an toàn trước các tác dụng phụ của sandbox hoặc trình trợ giúp gắn kết. Các ứng dụng đáng tin cậy có thể xác nhận việc hiển thị thông tin xác thực phạm vi gắn kết hoặc phạm vi gắn kết cho đường dẫn gắn kết chính xác trong vùng chứa mà không cần thay đổi bảng khả năng lưu trữ. Những xác nhận này chỉ ở trạng thái thời gian chạy và trạng thái sandbox được tuần tự hóa không bao giờ tự cấp quyền xác thực. Tại các ranh giới gắn kết được bảo vệ, SDK trả về một ngoại lệ mới được xử lý lại. Nếu ngoại lệ nguồn là lỗi sandbox SDK được nhận dạng chính xác và các trường có cấu trúc được phê duyệt của nó xác thực thì việc thay thế sẽ giữ nguyên loại phụ đó và các trường an toàn đã xác thực. <code>MountConfigError</code> được công nhận cũng có thể giữ lại thông báo xác thực an toàn do SDK tạo. Nếu không, SDK sẽ trả về một lỗi chung mới được xử lý lại. Các tin nhắn, dữ liệu lệnh, ghi chú, bối cảnh, nguyên nhân và trạng thái truy nguyên nguồn do nhà cung cấp kiểm soát hoặc không được phê duyệt sẽ không được giữ lại. Xem <a href="../sandbox/clients/#mounts-and-remote-storage">Gắn kết và lưu trữ từ xa</a> và <a href="../sandbox/guide/#resume-from-session-state">Tiếp tục từ trạng thái phiên</a>.</li>
+<li>Chính sách thử lại có thể kiểm tra các thông tin ổn định về an toàn khi phát lại và đặt rõ ràng <code>RetryDecision(approve_unsafe_replay=True)</code> cho yêu cầu không phát trực tuyến mà nhà cung cấp đã đánh dấu là không an toàn. Sự phê duyệt này không bỏ qua các hành động hủy bỏ, đầu ra được phát trực tuyến hoặc các quyền phủ quyết riêng biệt theo hiệu ứng phụ cục bộ, chẳng hạn như Lệnh gọi công cụ lập trình. Xem <a href="../models/#runner-managed-retries">Số lần thử lại do runner quản lý</a>.</li>
+<li>Các đối tượng <code>RunState</code> có thể tiếp tục hiện có thể xử lý dữ liệu đầu vào lâu bền của người dùng với <code>add_input()</code> trước lệnh gọi mô hình tiếp theo. Đầu vào theo giai đoạn vẫn tồn tại trong quá trình tuần tự hóa, chạy qua các rào cản đầu vào và tạo ra một lần xuất hiện đầu vào SDK lâu dài trên các phiên cục bộ và các cuộc hội thoại do máy chủ quản lý. Việc phát lại không an toàn đã được phê duyệt rõ ràng vẫn có thể gửi lại đầu vào cho nhà cung cấp và lặp lại công việc của nhà cung cấp. Xem <a href="../results/#add-input-before-resuming">Thêm đầu vào trước khi tiếp tục</a>.</li>
+<li>Các bản sửa lỗi về độ tin cậy của thời gian chạy căn chỉnh <a href="../guardrails/#output-guardrails">sự kiên trì của phiên quy tắc kiểm tra đầu ra</a> được phát trực tuyến và không phát trực tuyến, bảo toàn các lớp con <code>FunctionTool</code> trong quá trình sao chép và đặt không gian tên, đồng thời đưa ra lỗi rõ ràng cho <a href="../models/#chat-completions-compatibility-options">đầu ra âm thanh Chat Completions không được hỗ trợ</a> thay vì âm thầm hoàn thành một luồng trống. Trình bao bọc <code>OpenAIResponsesCompactionSession</code> thử và chờ <a href="../sessions/#auto-compaction-can-block-streaming">phục hồi lịch sử trước khi nén</a> trước khi lệnh hủy đến tay người gọi. Người tiêu dùng <a href="../voice/pipeline/#results"><code>VoicePipeline</code></a> hiện nhận được lỗi đóng phiên phiên mã sau khi chạy sạch, trong khi lỗi ở lượt trước đó vẫn được ưu tiên so với lỗi đóng phiên sau đó. <code>RunState</code> các chuyến đi khứ hồi hiện bảo toàn đầu ra shell cục bộ, kiểm tra an toàn máy tính được thừa nhận, các trường đầu ra công cụ có giá trị mặc định và đầu ra mô hình Pydantic hoặc lớp dữ liệu gặp phải khi duyệt qua từ điển, danh sách hoặc bộ dữ liệu. Chuyển đổi MCP bảo tồn các lược đồ đối tượng và đầu ra hình ảnh dạng tự do, đồng thời tuần tự hóa các khối nội dung thô khác như khối âm thanh và tài nguyên dưới dạng văn bản JSON hợp lệ. <code>MCPServerManager</code> tuần tự hóa các hoạt động vòng đời chồng chéo và áp dụng thời gian chờ mặc định hữu hạn cho kết nối và dọn dẹp. Tính năng phát lại mô hình sẽ xóa siêu dữ liệu <code>created_by</code> do máy chủ sở hữu khỏi các mục đầu ra trước khi sử dụng chúng làm đầu vào.</li>
+</ul>
+<h3 id="0190">0.19.0</h3>
+<p>Bản phát hành nhỏ này <strong>không</strong> giới thiệu một sự thay đổi đột phá. Sự thay đổi phiên bản nhỏ phản ánh một khu vực tính năng Phản hồi OpenAI mới đáng kể: Gọi công cụ lập trình.</p>
+<p>Điểm nổi bật:</p>
+<ul>
+<li>Đã thêm <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ProgrammaticToolCallingTool"><code>ProgrammaticToolCallingTool</code></a>, cho phép các mô hình Phản hồi OpenAI được hỗ trợ tạo JavaScript để điều phối các công cụ đủ điều kiện cho Gọi công cụ lập trình. Nó hỗ trợ mỗi công cụ <code>allowed_callers</code>, đầu ra có cấu trúc từ các phiên bản <code>FunctionTool</code> và tích hợp với tính năng phát trực tuyến của Runner, quy tắc kiểm tra, phê duyệt, phiên và <code>RunState</code>. Xem <a href="../tools/#programmatic-tool-calling">Gọi công cụ lập trình</a> để biết cách thiết lập và các ràng buộc.</li>
+<li>Đã thêm mô-đun <code>agents.decorators</code> công khai và <code>@tool</code> làm bí danh ngắn hơn cho trình trang trí <code>@function_tool</code> hiện có, cùng với các trình trang trí quy tắc kiểm tra hiện có. Các phiên bản <code>FunctionTool</code> hiện cũng hỗ trợ các đối tượng có thể gọi không đồng bộ.</li>
+<li>Cấu hình SDK hiện chấp nhận nhất quán các đối tượng cài đặt đã nhập hoặc từ điển trên các agent, lượt chạy, mô hình, phiên, sandbox và quy trình thoại, với tính năng xác thực cho các cài đặt không xác định.</li>
+<li>Khắc phục lỗi và ghi nhật ký chẩn đoán trên các mô hình, công cụ, MCP, Thời gian thực, phiên, sandbox và theo dõi để tránh làm lộ các tải trọng nhạy cảm thô trong khi vẫn duy trì bối cảnh gỡ lỗi hữu ích.</li>
+<li>Cải thiện khả năng tương thích AnyLLM, LiteLLM và Chat Completions, lưu giữ lịch sử phiên trong các lần thử lại mô hình và thêm hướng dẫn thử lại nhà cung cấp đối với tình trạng quá tải WebSocket xảy ra trước khi bắt đầu phản hồi, do đó, các chính sách thử lại Runner chọn tham gia có thể phát lại lần thử không thành công khi được phép.</li>
+<li>Đã thêm <a href="../sandbox/clients/#mounts-and-remote-storage">Giá treo S3 chỉ có thể được định cấu hình khi sandbox Vercel được tạo</a> đến <code>VercelCloudBucketMountStrategy</code>. Các phiên được gắn kết loại trừ nội dung nhóm khỏi tính bền vững của không gian làm việc và cố ý không hỗ trợ các thay đổi gắn kết động hoặc tiếp tục phiên.</li>
+</ul>
+<h3 id="0180">0.18.0</h3>
+<p>Bản phát hành nhỏ này <strong>không</strong> giới thiệu một sự thay đổi đột phá. Phiên bản nhỏ chỉ dành cho bản cập nhật mô hình mặc định của agent thời gian thực.</p>
+<p>Điểm nổi bật:</p>
+<ul>
+<li>Các agent thời gian thực hiện sử dụng <code>gpt-realtime-2.1</code> làm mô hình mặc định, vì vậy, các thiết lập Thời gian thực mới sẽ sử dụng mô hình được đề xuất mới nhất mà không cần cấu hình bổ sung.</li>
+</ul>
+<h3 id="0170">0.17.0</h3>
+<p>Trong phiên bản này, quá trình hiện thực hóa nguồn cục bộ của sandbox giữ <code>LocalFile.src</code> và <code>LocalDir.src</code> trong quá trình hiện thực hóa <code>base_dir</code> trừ khi đường dẫn nguồn được bao phủ bởi <code>Manifest.extra_path_grants</code>. <code>base_dir</code> là thư mục làm việc hiện tại của quy trình SDK khi áp dụng tệp kê khai; các nguồn cục bộ tương đối được phân giải từ thư mục đó, trong khi các nguồn cục bộ tuyệt đối phải nằm trong thư mục đó hoặc được cấp phép rõ ràng. Điều này sẽ khắc phục sự cố ranh giới giả cục bộ nhưng có thể ảnh hưởng đến các ứng dụng cố tình sao chép các tệp hoặc thư mục máy chủ đáng tin cậy từ bên ngoài thư mục cơ sở đó vào không gian làm việc sandbox.</p>
+<p>Để di chuyển, hãy cấp quyền gốc máy chủ đáng tin cậy ở cấp tệp kê khai với <code>SandboxPathGrant</code>, tốt nhất là ở dạng chỉ đọc khi sandbox chỉ cần đọc các tệp đó:</p>
+<div class="language-python highlight"><pre><code>from pathlib import Path
+
+from agents.sandbox import Manifest, SandboxPathGrant
+from agents.sandbox.entries import Dir, LocalDir
+
+# This is an absolute host path outside the SDK process base_dir.
+TRUSTED_DOCS_ROOT = Path("/opt/my-app/docs")
+
+manifest = Manifest(
+    extra_path_grants=(
+        # This host root is outside the SDK process base_dir, so the manifest must grant it.
+        SandboxPathGrant(path=str(TRUSTED_DOCS_ROOT), read_only=True),
+    ),
+    entries={
+        # No grant is needed for local sources that stay under the SDK process base_dir.
+        "fixtures": LocalDir(src=Path("fixtures"), description="Local test fixtures."),
+        # This entry reads from the granted host root and copies it into the sandbox workspace.
+        "docs": LocalDir(src=TRUSTED_DOCS_ROOT, description="Trusted local documents."),
+        # Dir creates a sandbox workspace directory; it does not read from the host filesystem.
+        "output": Dir(description="Generated artifacts."),
+    },
+)
+</code></pre></div>
+<p>Coi <code>extra_path_grants</code> là cấu hình ứng dụng đáng tin cậy. Không điền các khoản trợ cấp từ đầu ra mô hình hoặc đầu vào tệp kê khai không đáng tin cậy khác trừ khi ứng dụng của bạn đã phê duyệt các đường dẫn máy chủ đó.</p>
+<h3 id="0160">0.16.0</h3>
+<p>Trong phiên bản này, mô hình mặc định SDK hiện là <code>gpt-5.4-mini</code> thay vì <code>gpt-4.1</code>. Điều này ảnh hưởng đến các agent và hoạt động không đặt mô hình một cách rõ ràng. Vì mặc định mới là kiểu GPT-5 nên cài đặt kiểu mặc định ngầm hiện nay bao gồm các giá trị mặc định của GPT-5 như <code>reasoning.effort="none"</code> và <code>verbosity="low"</code>.</p>
+<p>Nếu bạn cần giữ nguyên hành vi của mô hình mặc định trước đó, hãy đặt một mô hình rõ ràng trên agent hoặc chạy cấu hình hoặc đặt biến môi trường <code>OPENAI_DEFAULT_MODEL</code>:</p>
+<div class="language-python highlight"><pre><code>agent = Agent(name="Assistant", model="gpt-4.1")
+</code></pre></div>
+<p>Điểm nổi bật:</p>
+<ul>
+<li><code>Runner.run</code>, <code>Runner.run_sync</code> và <code>Runner.run_streamed</code> hiện chấp nhận <code>max_turns=None</code> để tắt giới hạn lượt.</li>
+<li>Quá trình hydrat hóa không gian làm việc của sandbox hiện từ chối các kho lưu trữ tar có liên kết tượng trưng trỏ ra bên ngoài thư mục gốc của kho lưu trữ, bao gồm các mục tiêu liên kết tượng trưng tuyệt đối, trên các triển khai sandbox cục bộ, Docker và do nhà cung cấp hỗ trợ.</li>
+</ul>
+<h3 id="0150">0.15.0</h3>
+<p>Trong phiên bản này, các từ chối mô hình hiện được hiển thị rõ ràng dưới dạng <code>ModelRefusalError</code> thay vì được coi là đầu ra văn bản trống hoặc đối với đầu ra có cấu trúc, khiến vòng lặp chạy thử lại cho đến <code>MaxTurnsExceeded</code>.</p>
+<p>Điều này ảnh hưởng đến mã mà trước đây dự kiến ​​sẽ hoàn thành phản hồi mô hình chỉ từ chối với <code>final_output == ""</code>. Để xử lý các từ chối mà không tăng, hãy cung cấp trình xử lý lỗi chạy <code>model_refusal</code>:</p>
+<div class="language-python highlight"><pre><code>result = Runner.run_sync(
+    agent,
+    input,
+    error_handlers={"model_refusal": lambda data: data.error.refusal},
+)
+</code></pre></div>
+<p>Đối với agent đầu ra có cấu trúc, trình xử lý có thể trả về một giá trị khớp với lược đồ đầu ra của agent và SDK sẽ xác thực giá trị đó giống như các đầu ra cuối cùng của trình xử lý lỗi chạy khác.</p>
+<h3 id="0140">0.14.0</h3>
+<p>Bản phát hành nhỏ này <strong>không</strong> giới thiệu một thay đổi đột phá nhưng nó bổ sung một khu vực tính năng beta mới chính: Agent sandbox, cộng với hỗ trợ thời gian chạy, chương trình phụ trợ và tài liệu cần thiết để sử dụng chúng trên các môi trường cục bộ, được chứa trong vùng chứa và được lưu trữ.</p>
+<p>Điểm nổi bật:</p>
+<ul>
+<li>Đã thêm bề mặt thời gian chạy sandbox beta mới tập trung vào <code>SandboxAgent</code>, <code>Manifest</code> và <code>SandboxRunConfig</code>, cho phép các agent làm việc bên trong các không gian làm việc biệt lập liên tục với các tệp, thư mục, kho Git, gắn kết, ảnh chụp nhanh và hỗ trợ tiếp tục.</li>
+<li>Đã thêm các chương trình phụ trợ thực thi sandbox để phát triển cục bộ và trong vùng chứa thông qua <code>UnixLocalSandboxClient</code> và <code>DockerSandboxClient</code>, cùng với tích hợp nhà cung cấp dịch vụ lưu trữ cho Blaxel, Cloudflare, Daytona, E2B, Modal, Runloop và Vercel thông qua các tính năng bổ sung phụ thuộc tùy chọn trong gói Python.</li>
+<li>Đã thêm hỗ trợ bộ nhớ sandbox để các lần chạy trong tương lai có thể sử dụng lại các bài học từ các lần chạy trước, với khả năng tiết lộ lũy tiến, nhóm nhiều lượt, ranh giới cách ly có thể định cấu hình và các ví dụ về bộ nhớ lâu dài bao gồm các quy trình làm việc được hỗ trợ bởi S3.</li>
+<li>Đã thêm mô hình sơ yếu lý lịch và không gian làm việc rộng hơn, bao gồm các mục nhập không gian làm việc cục bộ và tổng hợp, các ổ lưu trữ từ xa cho các tệp S3/R2/GCS/Azure Blob Storage/S3, ảnh chụp nhanh di động và luồng tiếp tục qua <code>RunState</code>, <code>SandboxSessionState</code> hoặc ảnh chụp nhanh đã lưu.</li>
+<li>Đã thêm các ví dụ và hướng dẫn đáng kể về sandbox trong <code>examples/sandbox/</code>, bao gồm các nhiệm vụ mã hóa với kỹ năng, chuyển giao, bộ nhớ, thiết lập dành riêng cho nhà cung cấp và quy trình làm việc từ đầu đến cuối như đánh giá mã, QA của phòng dữ liệu và sao chép trang web.</li>
+<li>Mở rộng thời gian chạy lõi và ngăn xếp theo dõi với tính năng chuẩn bị phiên nhận biết sandbox, liên kết khả năng, tuần tự hóa trạng thái, theo dõi hợp nhất, mặc định khóa bộ nhớ đệm nhắc nhở và biên tập đầu ra MCP nhạy cảm an toàn hơn.</li>
+</ul>
+<h3 id="0130">0.13.0</h3>
+<p>Bản phát hành nhỏ này <strong>không</strong> giới thiệu một thay đổi đột phá nhưng nó bao gồm một bản cập nhật mặc định theo thời gian thực đáng chú ý cùng với các khả năng MCP mới và các bản sửa lỗi về độ ổn định thời gian chạy.</p>
+<p>Điểm nổi bật:</p>
+<ul>
+<li>Mô hình thời gian thực websocket mặc định hiện là <code>gpt-realtime-1.5</code>, vì vậy, các thiết lập agent thời gian thực mới sẽ sử dụng mô hình mới hơn mà không cần cấu hình bổ sung.</li>
+<li><code>MCPServer</code> hiện hiển thị <code>list_resources()</code>, <code>list_resource_templates()</code> và <code>read_resource()</code>, đồng thời <code>MCPServerStreamableHttp</code> hiện hiển thị <code>session_id</code> để các phiên sử dụng truyền tải HTTP có thể phát trực tuyến MCP có thể được tiếp tục qua các kết nối lại hoặc nhân viên không trạng thái.</li>
+<li>Các tiện ích tích hợp Chat Completions giờ đây có thể chọn gửi lại nội dung lý luận hiện có thông qua <code>should_replay_reasoning_content</code>, cải thiện tính liên tục của lệnh gọi công cụ/lý luận dành riêng cho nhà cung cấp cho các bộ điều hợp như LiteLLM/DeepSeek.</li>
+<li>Đã khắc phục một số trường hợp biên thời gian chạy và phiên, bao gồm cả lần ghi đầu tiên đồng thời trong <code>SQLAlchemySession</code>, yêu cầu nén với ID thông báo trợ lý mồ côi sau khi loại bỏ lý do, <code>remove_all_tools()</code> để lại MCP/các mục lý do và chạy trong trình thực thi hàng loạt cho các phiên bản <code>FunctionTool</code>.</li>
+</ul>
+<h3 id="0120">0.12.0</h3>
+<p>Bản phát hành nhỏ này <strong>không</strong> giới thiệu một sự thay đổi đột phá. Kiểm tra <a href="https://github.com/openai/openai-agents-python/releases/tag/v0.12.0">ghi chú phát hành</a> để biết các bổ sung tính năng chính.</p>
+<h3 id="0110">0.11.0</h3>
+<p>Bản phát hành nhỏ này <strong>không</strong> giới thiệu một sự thay đổi đột phá. Kiểm tra <a href="https://github.com/openai/openai-agents-python/releases/tag/v0.11.0">ghi chú phát hành</a> để biết các bổ sung tính năng chính.</p>
+<h3 id="0100">0.10.0</h3>
+<p>Bản phát hành nhỏ này <strong>không</strong> giới thiệu một thay đổi đột phá, nhưng nó bao gồm một khu vực tính năng mới quan trọng dành cho người dùng OpenAI Phản hồi: hỗ trợ vận chuyển websocket cho Responses API.</p>
+<p>Điểm nổi bật:</p>
+<ul>
+<li>Đã thêm hỗ trợ truyền tải websocket cho các mô hình Phản hồi OpenAI (chọn tham gia; HTTP vẫn là phương thức truyền tải mặc định).</li>
+<li>Đã thêm trình trợ giúp <code>responses_websocket_session()</code> / <code>ResponsesWebSocketSession</code> để sử dụng lại nhà cung cấp có hỗ trợ websocket được chia sẻ và <code>RunConfig</code> trong các lần chạy nhiều lượt.</li>
+<li>Đã thêm ví dụ về phát trực tuyến websocket mới (<code>examples/basic/stream_ws.py</code>) bao gồm phát trực tuyến, công cụ, phê duyệt và lượt theo dõi.</li>
+</ul>
+<h3 id="090">0.9.0</h3>
+<p>Trong phiên bản này, Python 3.9 không còn được hỗ trợ vì phiên bản chính này đã đạt EOL ba tháng trước. Vui lòng nâng cấp lên phiên bản thời gian chạy mới hơn.</p>
+<p>Ngoài ra, gợi ý loại cho giá trị được trả về từ phương thức <code>Agent#as_tool()</code> đã được thu hẹp từ <code>Tool</code> thành <code>FunctionTool</code>. Thay đổi này thường không gây ra sự cố vi phạm, nhưng nếu mã của bạn dựa vào loại kết hợp rộng hơn, bạn có thể cần phải thực hiện một số điều chỉnh về phía mình.</p>
+<h3 id="080">0.8.0</h3>
+<p>Trong phiên bản này, hai thay đổi về hành vi thời gian chạy có thể yêu cầu công việc di chuyển:</p>
+<ul>
+<li><code>FunctionTool</code> gói phiên bản <strong>đồng bộ</strong> Các lệnh gọi Python hiện thực thi trên các luồng công việc thông qua <code>asyncio.to_thread(...)</code> thay vì chạy trên luồng vòng lặp sự kiện. Nếu logic công cụ của bạn phụ thuộc vào tài nguyên trạng thái luồng cục bộ hoặc luồng liên kết, hãy chuyển sang triển khai công cụ không đồng bộ hoặc làm cho mối quan hệ luồng trở nên rõ ràng trong mã công cụ của bạn.</li>
+<li>Việc xử lý lỗi công cụ MCP cục bộ hiện có thể định cấu hình và hành vi mặc định có thể trả về đầu ra lỗi hiển thị theo mô hình thay vì không thực hiện được toàn bộ quá trình chạy. Nếu bạn dựa vào ngữ nghĩa không nhanh, hãy đặt <code>mcp_config={"failure_error_function": None}</code>. Các giá trị <code>failure_error_function</code> cấp máy chủ ghi đè cài đặt cấp agent, do đó, hãy đặt <code>failure_error_function=None</code> trên mỗi máy chủ MCP cục bộ có trình xử lý rõ ràng.</li>
+</ul>
+<h3 id="070">0.7.0</h3>
+<p>Trong phiên bản này, có một số thay đổi về hành vi có thể ảnh hưởng đến các ứng dụng hiện có:</p>
+<ul>
+<li>Lịch sử chuyển giao lồng nhau hiện là <strong>chọn tham gia</strong> (bị tắt theo mặc định). Nếu bạn phụ thuộc vào hành vi lồng nhau mặc định v0.6.x, hãy đặt rõ ràng <code>RunConfig(nest_handoff_history=True)</code>.</li>
+<li>Mặc định <code>reasoning.effort</code> cho <code>gpt-5.1</code> / <code>gpt-5.2</code> đã thay đổi thành <code>"none"</code> (từ mặc định trước đó <code>"low"</code> được định cấu hình theo mặc định SDK). Nếu lời nhắc hoặc hồ sơ chất lượng/chi phí của bạn dựa vào <code>"low"</code>, hãy đặt nó một cách rõ ràng trong <code>model_settings</code>.</li>
+</ul>
+<h3 id="060">0.6.0</h3>
+<p>Trong phiên bản này, lịch sử chuyển giao mặc định hiện được đóng gói thành một tin nhắn trợ lý duy nhất thay vì chuyển lượt người dùng và trợ lý thành các tin nhắn riêng biệt, cung cấp cho các agent hạ nguồn một bản tóm tắt ngắn gọn, có thể dự đoán được - Bản ghi chuyển giao một tin nhắn hiện tại hiện bắt đầu theo mặc định với văn bản chính xác bằng chữ <code>For context, here is the conversation so far between the user and the previous agent:</code> trước khối <code>&lt;CONVERSATION HISTORY&gt;</code>, do đó các agent hạ nguồn sẽ nhận được một bản tóm tắt được gắn nhãn rõ ràng</p>
+<h3 id="050">0.5.0</h3>
+<p>Phiên bản này không đưa ra bất kỳ thay đổi đột phá nào có thể nhìn thấy được nhưng nó bao gồm các tính năng mới và một số cập nhật quan trọng sau:</p>
+<ul>
+<li>Đã thêm hỗ trợ trong <code>RealtimeRunner</code> để xử lý <a href="https://platform.openai.com/docs/guides/realtime-sip">Kết nối giao thức SIP</a>.</li>
+<li>Đã sửa đổi đáng kể logic bên trong của <code>Runner#run_sync</code> để tương thích với Python 3.14</li>
+</ul>
+<h3 id="040">0.4.0</h3>
+<p>Trong phiên bản này, phiên bản <a href="https://pypi.org/project/openai/">openai</a> gói v1.x không còn được hỗ trợ. Vui lòng sử dụng openai v2.x cùng với SDK này.</p>
+<h3 id="030">0.3.0</h3>
+<p>Trong phiên bản này, hỗ trợ API thời gian thực chuyển sang mô hình gpt-realtime và giao diện API của nó (phiên bản GA).</p>
+<h3 id="020">0.2.0</h3>
+<p>Trong phiên bản này, một số vị trí trước đây lấy <code>Agent</code> làm đối số, giờ đây lấy <code>AgentBase</code> làm đối số. Ví dụ: điều này áp dụng cho chữ ký phương thức <code>list_tools()</code> trong máy chủ MCP. Đây chỉ là thay đổi về cách gõ, bạn vẫn sẽ nhận được các đối tượng <code>Agent</code>. Để cập nhật, chỉ cần sửa lỗi loại bằng cách thay thế <code>Agent</code> bằng <code>AgentBase</code>.</p>
+<h3 id="010">0.1.0</h3>
+<p>Trong phiên bản này, <a class="autorefs autorefs-internal" href="../ref/mcp/server/#agents.mcp.server.MCPServer"><code>MCPServer.list_tools()</code></a> có hai thông số mới: <code>run_context</code> và <code>agent</code>. Bạn sẽ cần thêm các thông số này vào mọi phương thức <code>MCPServer.list_tools()</code> được ghi đè trong các lớp con của <code>MCPServer</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/release/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/release/">Bản nguồn đã dùng</a> · <a href="../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../repl/"><small>← Trang trước</small>Công cụ tương tác REPL</a><a href="../ref/"><small>Trang tiếp →</small>Mô-đun agents</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô hình và nhà cung cấp · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Đưa cùng bộ năm câu hỏi tra cứu tới hai cấu hình mô hình. So sánh tỷ lệ gọi đúng công cụ, câu trả lời và thời gian chờ trước khi chọn cho ứng dụng.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/aidex-robot.svg">
+<script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/paper.css">
+<link rel="stylesheet" href="../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../"><img src="../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../">Bài học</a><a href="../../chuong/">Chương</a><a href="../../ky-nang/">Kỹ năng</a><a href="../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../tai-lieu/">Tài liệu</a> / <a href="../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn · 16 / 135</p><h1 id="models">Mô hình và nhà cung cấp</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../muc-luc/#extensions">Extensions</a><a href="../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Đưa cùng bộ năm câu hỏi tra cứu tới hai cấu hình mô hình. So sánh tỷ lệ gọi đúng công cụ, câu trả lời và thời gian chờ trước khi chọn cho ứng dụng.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p>Agents SDK đi kèm với sự hỗ trợ sẵn có cho các mẫu OpenAI với hai loại:</p>
+<ul>
+<li><strong>Được đề xuất</strong>: <a class="autorefs autorefs-internal" href="../ref/models/openai_responses/#agents.models.openai_responses.OpenAIResponsesModel"><code>OpenAIResponsesModel</code></a>, gọi API OpenAI bằng cách sử dụng <a href="https://platform.openai.com/docs/api-reference/responses">Responses API</a> mới.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/models/openai_chatcompletions/#agents.models.openai_chatcompletions.OpenAIChatCompletionsModel"><code>OpenAIChatCompletionsModel</code></a>, gọi API OpenAI bằng <a href="https://platform.openai.com/docs/api-reference/chat">Chat Completions API</a>.</li>
+</ul>
+<h2 id="decisions-api">API quyết định</h2>
+<p>Sử dụng <a href="https://developers.openai.com/api/docs/guides/decisions">API quyết định OpenAI</a> để phân loại cùng với quá trình chạy agent. Gọi trực tiếp <code>AsyncOpenAI.decisions.create()</code>, sau đó sử dụng câu trả lời trong quy tắc kiểm tra Agents SDK hiện có, gọi lại phê duyệt hoặc bước chọn mô hình. Các quyết định không triển khai giao diện Agents SDK <code>Model</code>.</p>
+<p>Cài đặt <code>openai&gt;=3.26.0,&lt;4</code> để sử dụng ứng dụng khách Quyết định gốc. Chỉ riêng phiên bản phụ thuộc tối thiểu của Agents SDK không đảm bảo rằng tài nguyên Quyết định có sẵn. Định cấu hình ứng dụng khách gốc một cách rõ ràng, bao gồm mọi thông tin xác thực tùy chỉnh hoặc URL cơ sở; Agents SDK các giá trị mặc định như <code>set_default_openai_client()</code> không định cấu hình phiên bản <code>AsyncOpenAI</code> được xây dựng riêng biệt.</p>
+<p><a href="https://github.com/openai/openai-agents-python/tree/main/examples/decisions">ví dụ về Quyết định có thể chạy được</a> thể hiện ba quy trình công việc:</p>
+<table>
+<thead>
+<tr>
+<th>Quy trình làm việc</th>
+<th>API SDK hiện có</th>
+<th>Trách nhiệm ứng dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiểm tra yêu cầu ban đầu</td>
+<td><code>@input_guardrail(run_in_parallel=False)</code></td>
+<td>Chọn một vị từ và một ngưỡng; xử lý các lời từ chối trước khi agent bắt đầu.</td>
+</tr>
+<tr>
+<td>Xem lại nội dung công cụ chức năng</td>
+<td><code>@tool_input_guardrail</code> hoặc có thể gọi được <code>needs_approval</code></td>
+<td>Xác định chính sách nội dung và chọn từ chối cuộc gọi hay yêu cầu sự phê duyệt của con người.</td>
+</tr>
+<tr>
+<td>Chọn một mô hình trước khi chạy</td>
+<td><code>agent.clone(model=...)</code></td>
+<td>Ánh xạ câu trả lời lựa chọn cho một mô hình được phép và chọn phương án dự phòng từ chối.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="read-answers-by-name">Đọc câu trả lời theo tên</h3>
+<p>Một yêu cầu Quyết định có thể chứa các câu hỏi về vị ngữ, sự lựa chọn và điểm số. Phản hồi gốc chứa danh sách <code>answers</code>. Lập chỉ mục các câu trả lời theo tên câu hỏi, sau đó kiểm tra <code>type</code> của từng câu trả lời trước khi đọc các trường dành riêng cho loại câu hỏi đó:</p>
+<div class="language-python highlight"><pre><code>from openai import AsyncOpenAI
+
+
+async def is_support_request(client: AsyncOpenAI, text: str) -&gt; bool:
+    decision = await client.decisions.create(
+        model="gpt-6-luna",
+        input=text,
+        questions=[
+            {
+                "type": "predicate",
+                "name": "in_scope",
+                "instructions": "Is this a request for help with a software product?",
+            }
+        ],
+    )
+    answers = {answer.name: answer for answer in decision.answers}
+    answer = answers.get("in_scope")
+    if answer is None or answer.type != "predicate":
+        return False
+    return answer.probability &gt;= 0.8
+</code></pre></div>
+<p>Ngưỡng trên mang tính chất minh họa. Chọn ngưỡng bằng cách sử dụng các ví dụ được gắn nhãn từ ứng dụng của bạn. Sự từ chối áp dụng cho một câu hỏi; một câu hỏi khác trong cùng một câu trả lời vẫn có thể trả lời câu trả lời. Quyết định riêng cách từng quy trình xử lý việc từ chối, thiếu câu trả lời hoặc lỗi API. Các ví dụ này truyền bá lỗi API thay vì coi trình phân loại không có sẵn là câu trả lời khẳng định.</p>
+<h3 id="define-the-integration-boundary">Xác định ranh giới hội nhập</h3>
+<p>Ví dụ về quy tắc kiểm tra đầu vào chấp nhận một yêu cầu văn bản duy nhất và chặn việc thực thi agent cho đến khi quá trình kiểm tra kết thúc. Ví dụ về công cụ đánh giá các đối số thông báo và chỉ mô phỏng việc xuất bản. Trình phân loại của nó thực hiện chính sách đánh giá biên tập; nó không xác định ủy quyền của người dùng. Thực thi các quyền riêng biệt trong mã ứng dụng đáng tin cậy.</p>
+<p>Với <code>needs_approval</code> có thể gọi được, các công cụ chức năng được trang trí yêu cầu phê duyệt thủ công khi xác thực đối số cần chuyển đổi, mặc định hoặc xác thực do ứng dụng xác định. SDK không gọi lại lệnh gọi lại phê duyệt có điều kiện trong những trường hợp đó. Sau khi được phê duyệt rõ ràng, SDK sẽ tiếp tục lệnh gọi mà không đánh giá lại lệnh gọi lại đó. Các quy tắc kiểm tra đầu vào của công cụ là các bước kiểm tra riêng biệt và có thể chạy lại ngay trước khi gọi. Xem <a href="../human_in_the_loop/">con người trong vòng lặp</a> và <a href="../guardrails/#tool-guardrails">quy tắc kiểm tra dụng cụ</a>.</p>
+<p>Định tuyến trước khi chạy sẽ chọn mô hình của agent khởi đầu. Nó không tự động chọn các mô hình để chuyển giao hoặc định tuyến lại quá trình chạy được tiếp tục. Tự mình cung cấp bằng chứng phân loại dự kiến; những công thức chỉ có văn bản này không truy xuất lịch sử do máy chủ lưu giữ hoặc chuyển đổi các mục hội thoại và tệp đính kèm tùy ý thành đầu vào Quyết định.</p>
+<p>Các cuộc gọi Quyết định Trực tiếp nằm ngoài bộ điều hợp mô hình của Runner. Việc sử dụng chúng có sẵn trên phản hồi gốc và không tự động được đưa vào khoảng thế hệ <code>RunResult.context_wrapper.usage</code> hoặc Agents SDK. Quản lý vòng đời của khách hàng gốc bằng <code>async with AsyncOpenAI() as client</code>, như ví dụ.</p>
+<h2 id="choosing-a-model-setup">Lựa chọn thiết lập mô hình</h2>
+<p>Bắt đầu với đường dẫn đơn giản nhất phù hợp với thiết lập của bạn:</p>
+<table>
+<thead>
+<tr>
+<th>Nếu bạn đang cố gắng...</th>
+<th>Đường dẫn được đề xuất</th>
+<th>Đọc thêm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chỉ sử dụng các mô hình OpenAI</td>
+<td>Sử dụng nhà cung cấp OpenAI mặc định với đường dẫn mô hình Phản hồi</td>
+<td><a href="#openai-models">Mô hình OpenAI</a></td>
+</tr>
+<tr>
+<td>Sử dụng OpenAI Responses API qua truyền tải websocket</td>
+<td>Giữ đường dẫn mô hình Phản hồi và kích hoạt vận chuyển websocket</td>
+<td><a href="#responses-websocket-transport">Phản hồi WebSocket vận chuyển</a></td>
+</tr>
+<tr>
+<td>Sử dụng các agent phụ được lưu trữ trên OpenAI</td>
+<td>Sử dụng mô hình đa agent được lưu trữ thử nghiệm</td>
+<td><a href="#hosted-multi-agent-experimental">Lưu trữ nhiều agent</a></td>
+</tr>
+<tr>
+<td>Sử dụng một nhà cung cấp không thuộc OpenAI</td>
+<td>Bắt đầu với các điểm tích hợp của nhà cung cấp được tích hợp sẵn</td>
+<td><a href="#non-openai-models">Các mô hình AI không phải OpenAI</a></td>
+</tr>
+<tr>
+<td>Kết hợp các mô hình hoặc nhà cung cấp giữa các agent</td>
+<td>Chọn nhà cung cấp trên mỗi lần chạy hoặc trên mỗi agent và xem xét sự khác biệt về tính năng</td>
+<td><a href="#mixing-models-in-one-workflow">Trộn các mô hình trong một quy trình làm việc</a> và <a href="#mixing-models-across-providers">Kết hợp các mô hình giữa các nhà cung cấp</a></td>
+</tr>
+<tr>
+<td>Điều chỉnh cài đặt yêu cầu Phản hồi OpenAI nâng cao</td>
+<td>Sử dụng <code>ModelSettings</code> trên đường dẫn Phản hồi OpenAI</td>
+<td><a href="#advanced-openai-responses-settings">Cài đặt phản hồi OpenAI nâng cao</a></td>
+</tr>
+<tr>
+<td>Sử dụng bộ chuyển đổi của bên thứ ba để định tuyến không phải OpenAI hoặc nhà cung cấp hỗn hợp</td>
+<td>So sánh các bộ điều hợp beta được hỗ trợ và xác thực đường dẫn nhà cung cấp mà bạn dự định gửi</td>
+<td><a href="#third-party-adapters">Bộ điều hợp của bên thứ ba</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="openai-models">Mô hình OpenAI</h2>
+<p>Đối với hầu hết các ứng dụng chỉ dành cho OpenAI, đường dẫn được đề xuất là sử dụng tên mô hình chuỗi với nhà cung cấp OpenAI mặc định và giữ nguyên đường dẫn mô hình Phản hồi.</p>
+<p>Khi <a class="autorefs autorefs-internal" href="../ref/agent/#agents.agent.Agent"><code>Agent</code></a> không chỉ định mô hình, Agents SDK sử dụng <a href="https://developers.openai.com/api/docs/models/gpt-5.6-luna"><code>gpt-5.6-luna</code></a> với <code>reasoning.effort="none"</code> và <code>verbosity="low"</code> theo mặc định cho quy trình làm việc của agent có khối lượng lớn, nhạy cảm với chi phí. Các ứng dụng cần khả năng biên giới có thể đặt rõ ràng <code>model="gpt-5.6-sol"</code> và chọn <code>model_settings</code> phù hợp với khối lượng công việc.</p>
+<p>Nếu bạn muốn chuyển sang các mô hình khác như <code>gpt-5.6-sol</code>, có hai cách để định cấu hình agent của bạn.</p>
+<h3 id="default-model">Mô hình mặc định</h3>
+<p>Trước tiên, nếu bạn muốn sử dụng nhất quán một mô hình cụ thể cho tất cả các agent không đặt mô hình tùy chỉnh, hãy đặt biến môi trường <code>OPENAI_DEFAULT_MODEL</code> trước khi chạy các agent của bạn.</p>
+<div class="language-bash highlight"><pre><code>export OPENAI_DEFAULT_MODEL=gpt-5.6-sol
+python3 my_awesome_agent.py
+</code></pre></div>
+<p>Thứ hai, bạn có thể đặt mô hình mặc định cho lần chạy qua <code>RunConfig</code>. Nếu bạn không đặt mô hình cho agent thì mô hình của lần chạy này sẽ được sử dụng.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, RunConfig, Runner
+
+agent = Agent(
+    name="Assistant",
+    instructions="You're a helpful agent.",
+)
+
+result = await Runner.run(
+    agent,
+    "Hello",
+    run_config=RunConfig(model="gpt-5.6-sol"),
+)
+</code></pre></div>
+<h4 id="gpt-5-models">Mẫu GPT-5</h4>
+<p>Khi bạn sử dụng bất kỳ mẫu GPT-5 nào chẳng hạn như <code>gpt-5.6-sol</code> theo cách này, SDK sẽ áp dụng mặc định <code>ModelSettings</code>. Nó đặt những cái hoạt động tốt nhất cho hầu hết các trường hợp sử dụng. Để điều chỉnh nỗ lực lập luận cho mô hình mặc định, hãy chuyển <code>ModelSettings</code> của riêng bạn:</p>
+<div class="language-python highlight"><pre><code>from openai.types.shared import Reasoning
+from agents import Agent, ModelSettings
+
+my_agent = Agent(
+    name="My Agent",
+    instructions="You're a helpful agent.",
+    # If OPENAI_DEFAULT_MODEL=gpt-5.6-sol is set, passing only model_settings works.
+    # It's also fine to pass a GPT-5 model name explicitly:
+    model="gpt-5.6-sol",
+    model_settings=ModelSettings(reasoning=Reasoning(effort="high"), verbosity="low"),
+)
+</code></pre></div>
+<p>Để có độ trễ thấp hơn, bạn nên sử dụng <code>reasoning.effort="none"</code> với các mẫu GPT-5.</p>
+<p>GPT-5.6 cũng hỗ trợ chế độ lý luận, bối cảnh lý luận được thực hiện qua các lượt hội thoại và mức nỗ lực <code>"max"</code> thông qua cài đặt <code>reasoning</code> hiện có. Các điều khiển này có sẵn trên đường dẫn Responses API:</p>
+<div class="language-python highlight"><pre><code>from openai.types.shared import Reasoning
+from agents import Agent, ModelSettings
+
+agent = Agent(
+    name="Deep research agent",
+    model="gpt-5.6-sol",
+    model_settings=ModelSettings(
+        reasoning=Reasoning(
+            mode="pro",
+            effort="max",
+            context="all_turns",
+        ),
+    ),
+)
+</code></pre></div>
+<p><code>reasoning.mode</code> và <code>reasoning.context</code> là cài đặt chỉ dành cho Phản hồi. Chat Completions chỉ sử dụng <code>reasoning.effort</code> và mức nỗ lực được hỗ trợ tùy thuộc vào mô hình và bề mặt API. Sử dụng Responses API cho nỗ lực GPT-5.6 <code>"max"</code>. Bộ điều hợp Chat Completions bỏ qua chế độ và ngữ cảnh kèm theo cảnh báo; đặt <code>strict_feature_validation=True</code> trên nhà cung cấp OpenAI để biến cảnh báo đó thành lỗi.</p>
+<p>Khi sử dụng <code>context="all_turns"</code>, hãy duy trì cuộc trò chuyện thông qua <code>previous_response_id</code>, cuộc trò chuyện Responses API phía máy chủ hoặc bằng cách bao gồm các mục lý luận trước đó trong yêu cầu tiếp theo. Đối với các lệnh gọi <code>store=False</code> không trạng thái, hãy yêu cầu <code>reasoning.encrypted_content</code> trong phản hồi, sau đó đưa các mục lý do đó làm đầu vào trong yêu cầu tiếp theo.</p>
+<h4 id="computertool-model-selection">Lựa chọn mô hình ComputerTool</h4>
+<p>Nếu một agent bao gồm <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ComputerTool"><code>ComputerTool</code></a>, thì mô hình hiệu quả trên yêu cầu Phản hồi thực tế sẽ xác định tải trọng công cụ máy tính nào mà SDK gửi. Khi agent không đặt <code>model</code>, quyền ưu tiên lựa chọn mô hình SDK thông thường sẽ được áp dụng. Mặc định SDK tích hợp, hiện tại là <a href="https://developers.openai.com/api/docs/models/gpt-5.6-luna"><code>gpt-5.6-luna</code></a>, hỗ trợ công cụ <code>computer</code> tích hợp sẵn của GA. Nếu <code>OPENAI_DEFAULT_MODEL</code> hoặc <code>RunConfig.model</code> ghi đè mặc định đó, hãy chọn kiểu máy hỗ trợ sử dụng máy tính. Đặt <code>model</code> trên agent khi bạn muốn chọn một khả năng và cấu hình chi phí khác cho khối lượng công việc sử dụng máy tính; ví dụ: <code>model="gpt-5.6"</code> sử dụng bí danh mà OpenAI định tuyến tới GPT-5.6 Sol. Các yêu cầu <code>computer-use-preview</code> rõ ràng sẽ giữ lại tải trọng <code>computer_use_preview</code> cũ hơn.</p>
+<p>Cuộc gọi được quản lý nhanh chóng là ngoại lệ chính. Nếu mẫu lời nhắc chỉ định mô hình và SDK bỏ qua <code>model</code> khỏi yêu cầu thì SDK sẽ mặc định sử dụng tải trọng máy tính tương thích với bản xem trước để SDK không đoán được ghim lời nhắc của mô hình nào. Để giữ đường dẫn GA trong luồng đó, hãy tạo mô hình GA được hỗ trợ, chẳng hạn như <code>model="gpt-5.6"</code> rõ ràng theo yêu cầu hoặc buộc bộ chọn GA bằng <code>ModelSettings(tool_choice="computer")</code> hoặc <code>ModelSettings(tool_choice="computer_use")</code>.</p>
+<p>Với <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ComputerTool"><code>ComputerTool</code></a>, <code>tool_choice="computer"</code>, <code>"computer_use"</code> và <code>"computer_use_preview"</code> đã đăng ký được chuẩn hóa thành bộ chọn tích hợp phù hợp với mô hình yêu cầu hiệu quả. Nếu không có <code>ComputerTool</code> nào được đăng ký, các chuỗi đó sẽ tiếp tục hoạt động giống như tên hàm thông thường.</p>
+<p>Các yêu cầu tương thích với bản xem trước phải tuần tự hóa <code>environment</code> và hiển thị kích thước ở phía trước, do đó, các luồng được quản lý nhanh chóng sử dụng nhà máy <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ComputerProvider"><code>ComputerProvider</code></a> phải vượt qua phiên bản <code>Computer</code> hoặc <code>AsyncComputer</code> cụ thể hoặc buộc bộ chọn GA trước khi gửi yêu cầu. Xem <a href="../tools/#computertool-and-the-responses-computer-tool">Công cụ</a> để biết chi tiết di chuyển đầy đủ.</p>
+<h4 id="non-gpt-5-models">Các mẫu không phải GPT-5</h4>
+<p>Nếu bạn chuyển tên mẫu máy không phải GPT-5 mà không có <code>model_settings</code> tùy chỉnh thì SDK sẽ chuyển về dạng chung <code>ModelSettings</code> tương thích với bất kỳ mẫu máy nào.</p>
+<h3 id="responses-only-tool-features">Các tính năng của công cụ chỉ phản hồi</h3>
+<p>Các tính năng công cụ sau chỉ được hỗ trợ với các mô hình Phản hồi OpenAI:</p>
+<ul>
+<li><a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ToolSearchTool"><code>ToolSearchTool</code></a></li>
+<li><a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.tool_namespace"><code>tool_namespace()</code></a></li>
+<li><code>@function_tool(defer_loading=True)</code> và các bề mặt công cụ Phản hồi tải chậm khác</li>
+<li><a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ProgrammaticToolCallingTool"><code>ProgrammaticToolCallingTool</code></a>, <code>allowed_callers</code> và <code>tool_choice="programmatic_tool_calling"</code></li>
+</ul>
+<p>Các tính năng này bị từ chối trên các mô hình Chat Completions và trên các chương trình phụ trợ không có Phản hồi. Khi bạn sử dụng các công cụ tải hoãn lại, hãy thêm <code>ToolSearchTool()</code> vào agent và để mô hình tải các công cụ thông qua lựa chọn công cụ <code>auto</code> hoặc <code>required</code> thay vì buộc các tên không gian tên trống hoặc tên hàm chỉ trì hoãn. Xem <a href="../tools/#hosted-tool-search">Tìm kiếm công cụ được lưu trữ</a> và <a href="../tools/#programmatic-tool-calling">Gọi công cụ lập trình</a> để biết chi tiết thiết lập và các ràng buộc hiện tại.</p>
+<h3 id="responses-websocket-transport">Phản hồi WebSocket vận chuyển</h3>
+<p>Theo mặc định, các yêu cầu OpenAI Responses API sử dụng truyền tải HTTP. Bạn có thể chọn tham gia vận chuyển websocket khi sử dụng đường dẫn nhà cung cấp phản hồi OpenAI.</p>
+<h4 id="basic-setup">Thiết lập cơ bản</h4>
+<div class="language-python highlight"><pre><code>from agents import set_default_openai_responses_transport
+
+set_default_openai_responses_transport("websocket")
+</code></pre></div>
+<p>Điều này ảnh hưởng đến các mô hình Phản hồi OpenAI xuất hiện khi nhà cung cấp OpenAI mặc định phân giải tên mô hình (bao gồm các tên mô hình chuỗi như <code>"gpt-5.6-sol"</code>).</p>
+<p>Lựa chọn truyền tải xảy ra khi SDK phân giải tên mô hình thành một phiên bản mô hình. Nếu bạn truyền một đối tượng <a class="autorefs autorefs-internal" href="../ref/models/interface/#agents.models.interface.Model"><code>Model</code></a> cụ thể, quá trình truyền tải của nó đã được sửa: <a class="autorefs autorefs-internal" href="../ref/models/openai_responses/#agents.models.openai_responses.OpenAIResponsesWSModel"><code>OpenAIResponsesWSModel</code></a> sử dụng websocket, <a class="autorefs autorefs-internal" href="../ref/models/openai_responses/#agents.models.openai_responses.OpenAIResponsesModel"><code>OpenAIResponsesModel</code></a> sử dụng HTTP và <a class="autorefs autorefs-internal" href="../ref/models/openai_chatcompletions/#agents.models.openai_chatcompletions.OpenAIChatCompletionsModel"><code>OpenAIChatCompletionsModel</code></a> vẫn bật Chat Completions. Nếu bạn vượt qua <code>RunConfig(model_provider=...)</code>, nhà cung cấp đó sẽ kiểm soát lựa chọn truyền tải thay vì mặc định chung.</p>
+<h4 id="provider-or-run-level-setup">Thiết lập nhà cung cấp hoặc cấp chạy</h4>
+<p>Bạn cũng có thể định cấu hình truyền tải websocket cho mỗi nhà cung cấp hoặc mỗi lần chạy:</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, OpenAIProvider, RunConfig, Runner
+
+provider = OpenAIProvider(
+    use_responses_websocket=True,
+    # Optional; if omitted, OPENAI_WEBSOCKET_BASE_URL is used when set.
+    websocket_base_url="wss://your-proxy.example/v1",
+    # Optional low-level websocket keepalive settings.
+    responses_websocket_options={"ping_interval": 20.0, "ping_timeout": 60.0},
+)
+
+agent = Agent(name="Assistant")
+result = await Runner.run(
+    agent,
+    "Hello",
+    run_config=RunConfig(model_provider=provider),
+)
+</code></pre></div>
+<p>Các nhà cung cấp định tuyến thông qua tích hợp OpenAI của SDK cũng chấp nhận cấu hình đăng ký agent tùy chọn. Đây là tùy chọn nâng cao dành cho những trường hợp thiết lập OpenAI của bạn yêu cầu siêu dữ liệu đăng ký cấp nhà cung cấp, chẳng hạn như ID khai thác.</p>
+<div class="language-python highlight"><pre><code>from agents import (
+    Agent,
+    OpenAIAgentRegistrationConfig,
+    OpenAIProvider,
+    RunConfig,
+    Runner,
+)
+
+provider = OpenAIProvider(
+    use_responses_websocket=True,
+    agent_registration=OpenAIAgentRegistrationConfig(harness_id="your-harness-id"),
+)
+
+agent = Agent(name="Assistant")
+result = await Runner.run(
+    agent,
+    "Hello",
+    run_config=RunConfig(model_provider=provider),
+)
+</code></pre></div>
+<h4 id="advanced-routing-with-multiprovider">Định tuyến nâng cao với <code>MultiProvider</code></h4>
+<p>Nếu bạn cần định tuyến mô hình dựa trên tiền tố (ví dụ: trộn tên mô hình <code>openai/...</code> và <code>any-llm/...</code> trong một lần chạy), hãy sử dụng <a class="autorefs autorefs-internal" href="../ref/models/multi_provider/#agents.models.multi_provider.MultiProvider"><code>MultiProvider</code></a> và đặt <code>openai_use_responses_websocket=True</code> ở đó.</p>
+<p><code>MultiProvider</code> giữ hai giá trị mặc định lịch sử:</p>
+<ul>
+<li><code>openai/...</code> được coi là bí danh của nhà cung cấp OpenAI, vì vậy <code>openai/gpt-4.1</code> được định tuyến dưới dạng mô hình <code>gpt-4.1</code>.</li>
+<li>Tiền tố không xác định tăng <code>UserError</code> thay vì được chuyển qua.</li>
+</ul>
+<p>Khi bạn trỏ nhà cung cấp OpenAI tới một điểm cuối tương thích với OpenAI cần có ID mô hình được đặt tên theo nghĩa đen, hãy chọn tham gia hành vi chuyển qua một cách rõ ràng. Trong các thiết lập hỗ trợ websocket, hãy giữ <code>openai_use_responses_websocket=True</code> trên <code>MultiProvider</code>:</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, MultiProvider, RunConfig, Runner
+
+provider = MultiProvider(
+    openai_base_url="https://openrouter.ai/api/v1",
+    openai_api_key="...",
+    openai_use_responses_websocket=True,
+    openai_prefix_mode="model_id",
+    unknown_prefix_mode="model_id",
+)
+
+agent = Agent(
+    name="Assistant",
+    instructions="Be concise.",
+    model="openai/gpt-4.1",
+)
+
+result = await Runner.run(
+    agent,
+    "Hello",
+    run_config=RunConfig(model_provider=provider),
+)
+</code></pre></div>
+<p>Sử dụng <code>openai_prefix_mode="model_id"</code> khi chương trình phụ trợ mong đợi chuỗi <code>openai/...</code> theo nghĩa đen. Sử dụng <code>unknown_prefix_mode="model_id"</code> khi phần phụ trợ yêu cầu các ID mô hình được đặt tên khác, chẳng hạn như <code>openrouter/openai/gpt-4.1-mini</code>. Các tùy chọn này cũng hoạt động trên <code>MultiProvider</code> vận chuyển websocket bên ngoài; ví dụ này luôn bật websocket vì đây là một phần của thiết lập truyền tải được mô tả trong phần này. Các tùy chọn tương tự cũng có sẵn trên <a class="autorefs autorefs-internal" href="../ref/responses_websocket_session/#agents.responses_websocket_session"><code>responses_websocket_session()</code></a>.</p>
+<p>Nếu bạn cần siêu dữ liệu đăng ký cấp nhà cung cấp tương tự trong khi định tuyến qua <code>MultiProvider</code>, hãy chuyển <code>openai_agent_registration=OpenAIAgentRegistrationConfig(...)</code> và nó sẽ được chuyển tiếp đến nhà cung cấp OpenAI cơ bản.</p>
+<p>Nếu bạn sử dụng điểm cuối hoặc proxy tùy chỉnh tương thích với OpenAI, thì việc truyền tải websocket cũng yêu cầu điểm cuối websocket <code>/responses</code> tương thích. Trong những thiết lập đó, bạn có thể cần đặt <code>websocket_base_url</code> một cách rõ ràng.</p>
+<h4 id="notes">Ghi chú</h4>
+<ul>
+<li>Đây là Responses API qua truyền tải websocket, không phải <a href="../realtime/guide/">API thời gian thực</a>. Nó không áp dụng cho Chat Completions. Nó chỉ áp dụng cho các nhà cung cấp không thuộc OpenAI nếu họ hỗ trợ điểm cuối websocket Phản hồi <code>/responses</code>.</li>
+<li>Cài đặt gói <code>websockets</code> nếu nó chưa có sẵn trong môi trường của bạn.</li>
+<li>Bạn có thể sử dụng trực tiếp <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.Runner.run_streamed"><code>Runner.run_streamed()</code></a> sau khi bật tính năng truyền tải websocket. Đối với quy trình làm việc nhiều lượt mà bạn muốn sử dụng lại cùng một kết nối websocket qua các lượt (và các lệnh gọi agent dưới dạng công cụ lồng nhau), bạn nên sử dụng trình trợ giúp <a class="autorefs autorefs-internal" href="../ref/responses_websocket_session/#agents.responses_websocket_session"><code>responses_websocket_session()</code></a>. Xem hướng dẫn <a href="../running_agents/">Chạy agent</a> và <a href="https://github.com/openai/openai-agents-python/tree/main/examples/basic/stream_ws.py"><code>examples/basic/stream_ws.py</code></a>.</li>
+<li>Đối với các lượt lý luận dài hoặc mạng có độ trễ tăng đột biến, hãy tùy chỉnh hành vi duy trì websocket bằng <code>responses_websocket_options</code>. Tăng <code>ping_timeout</code> để chấp nhận các khung hình pong bị trễ hoặc đặt <code>ping_timeout=None</code> để tắt thời gian chờ của nhịp tim trong khi vẫn bật ping. Ưu tiên vận chuyển HTTP/SSE khi độ tin cậy quan trọng hơn độ trễ của websocket.</li>
+<li>Theo mặc định, SDK vô hiệu hóa giới hạn kích thước thư đến (<code>max_size=None</code>). Đối với các quy trình agent tồn tại lâu dài đằng sau proxy hoặc trong vùng chứa bị giới hạn bộ nhớ, hãy đặt <code>responses_websocket_options={"max_size": 8 * 1024 * 1024}</code> thành mức sử dụng bộ nhớ bị ràng buộc cho mỗi tin nhắn.</li>
+<li><a href="https://developers.openai.com/api/docs/guides/websocket-mode">Responses API WebSocket dịch vụ</a> xử lý mỗi lần một phản hồi trên mỗi kết nối và giới hạn mỗi kết nối trong 60 phút. Mở kết nối mới sau giới hạn đó; sử dụng nhiều kết nối khi bạn cần chạy song song.</li>
+<li>Dịch vụ chỉ giữ lại phản hồi gần đây nhất trong bộ nhớ kết nối cục bộ. Lượt <code>4xx</code> hoặc <code>5xx</code> không thành công sẽ loại bỏ phản hồi được tham chiếu bởi <code>previous_response_id</code> khỏi bộ nhớ đó. Sau khi kết nối lại, phản hồi đã lưu trữ vẫn có thể được tiếp tục khi khả dụng, nhưng các luồng <code>store=False</code> và ZDR không có dự phòng liên tục. Bắt đầu một chuỗi mới với <code>previous_response_id=None</code> và gửi bối cảnh đầu vào đầy đủ hoặc xây dựng lại bối cảnh đó từ trạng thái phiên được quản lý cục bộ.</li>
+</ul>
+<h3 id="hosted-multi-agent-experimental">Lưu trữ nhiều agent (thử nghiệm)</h3>
+<p>Bản beta đa agent được lưu trữ OpenAI Responses API cho phép mô hình gốc GPT-5.6 tạo và điều phối các agent phụ được lưu trữ trên máy chủ. Agents SDK có thể tiếp tục sử dụng <code>Runner</code> bình thường: điều phối được lưu trữ trên máy chủ vẫn ở trên dịch vụ, trong khi các công cụ chức năng do nhà phát triển xác định sẽ thực thi trong ứng dụng của bạn.</p>
+<p>Việc tích hợp này mang tính thử nghiệm và sử dụng phương thức truyền tải Responses WebSocket để các kết quả đầu ra của hàm cục bộ có thể được trả về một agent được lưu trữ đang hoạt động với <code>response.inject</code>. Nó yêu cầu bản dựng <code>openai[realtime]</code> phiên bản 2.45.0 trở lên để hiển thị <code>client.beta.responses.connect</code>. Các lược đồ giao diện và mục beta có thể thay đổi trước khi có sẵn rộng rãi.</p>
+<h4 id="configure-the-model">Cấu hình mô hình</h4>
+<p>Nhập mô hình từ mô-đun thử nghiệm và gán nó cho SDK <code>Agent</code>:</p>
+<div class="language-python highlight"><pre><code>from agents import Agent
+from agents.extensions.experimental.hosted_multi_agent import OpenAIHostedMultiAgentModel
+
+agent = Agent(
+    name="Research coordinator",
+    instructions="Delegate independent research tasks, then synthesize the findings.",
+    model=OpenAIHostedMultiAgentModel(model="gpt-5.6-sol", config={"max_concurrent_subagents": 3}),
+)
+</code></pre></div>
+<p>Việc xây dựng <code>OpenAIHostedMultiAgentModel</code> kích hoạt <code>multi_agent.enabled</code> và gửi tiêu đề <code>OpenAI-Beta: responses_multi_agent=v1</code> WebSocket. Mô hình này sử dụng ứng dụng khách OpenAI mặc định trừ khi được cung cấp <code>openai_client</code>. Nếu <code>max_concurrent_subagents</code> bị bỏ qua, mặc định dịch vụ sẽ được sử dụng.</p>
+<h4 id="local-function-tools">Công cụ chức năng cục bộ</h4>
+<p>Tất cả các agent được lưu trữ đều chia sẻ mô hình và công cụ được định cấu hình cho yêu cầu. Responses API quyết định agent được lưu trữ nào sẽ gọi một hàm. Trình chạy SDK thông thường thực thi chức năng cục bộ và đưa <code>function_call_output</code> có cùng ID cuộc gọi vào phản hồi WebSocket đang hoạt động, cho phép dịch vụ tiếp tục người gọi được lưu trữ ban đầu. Việc thực thi chức năng vẫn đi qua các quy tắc kiểm tra, móc nối và chuyển đổi lỗi thông thường của Runner. Không hỗ trợ gián đoạn phê duyệt công cụ SDK: mọi công cụ chức năng có cài đặt <code>needs_approval</code> không phải là <code>False</code> đều bị từ chối trước khi yêu cầu được gửi.</p>
+<p>Sử dụng <code>get_hosted_agent_metadata()</code> khi một công cụ cần ghi nhật ký hoặc ủy quyền nhận biết người gọi:</p>
+<div class="language-python highlight"><pre><code>from typing import Any
+
+from agents.decorators import tool
+from agents.extensions.experimental.hosted_multi_agent import get_hosted_agent_metadata
+from agents.tool_context import ToolContext
+
+
+@tool
+def lookup_document(ctx: ToolContext[Any], section: str) -&gt; str:
+    metadata = get_hosted_agent_metadata(ctx)
+    caller = metadata.agent_name if metadata else "unknown"
+    print(f"tool caller: {caller}; call ID: {ctx.tool_call_id}")
+    return f"Contents for {section}"
+</code></pre></div>
+<p>Tên agent được lưu trữ là siêu dữ liệu quan sát, không phải là cơ chế định tuyến cục bộ. Định tuyến đầu ra với ID cuộc gọi do SDK cung cấp. Đối với các công cụ tác dụng phụ, hãy sử dụng ID cuộc gọi đó làm khóa tạm thời và thực thi mọi ủy quyền bắt buộc trong mã ứng dụng trước hoặc trong khi thực thi công cụ; không sử dụng <code>needs_approval</code> với mẫu này. Đối số và đầu ra của công cụ vượt qua ranh giới Responses API.</p>
+<h4 id="output-and-streaming-behavior">Hành vi đầu ra và truyền phát</h4>
+<p>Chỉ tin nhắn được gán cho <code>/root</code> với giai đoạn <code>final_answer</code> mới trở thành tin nhắn cuối cùng bình thường. Bộ điều hợp thử nghiệm lọc các thông báo của agent phụ và các bản ghi điều phối được lưu trữ ở mức cao <code>RunResult</code>; SDK không bao giờ thực thi các bản ghi đó dưới dạng hàm cục bộ.</p>
+<p>Tính năng phát trực tuyến thô tiếp tục hiển thị các sự kiện Phản hồi beta, bao gồm các mục đầu ra được lưu trữ và xác nhận <code>response.inject.created</code>. Bộ điều hợp chia một phản hồi của nhà cung cấp đang hoạt động thành các lượt mô hình logic hiển thị SDK khi lệnh gọi hàm sẵn sàng, sau đó tiếp tục phản hồi tương tự của nhà cung cấp đó sau khi Runner tạo ra kết quả đầu ra. Sử dụng <code>get_hosted_agent_metadata()</code> với mục được lưu trữ thô hoặc <code>ToolContext</code> để xác định agent được lưu trữ mà lệnh gọi mục hoặc công cụ được gán cho.</p>
+<h4 id="relationship-to-sdk-orchestration">Mối quan hệ với việc điều phối SDK</h4>
+<p>Đa agent được lưu trữ tách biệt với chuyển giao SDK và agent dưới dạng công cụ:</p>
+<ul>
+<li>Đa agent được lưu trữ sẽ tạo các agent phụ trên dịch vụ OpenAI. Ứng dụng của bạn không tạo hoặc lên lịch cho các agent phụ đó.</li>
+<li>Việc chuyển giao SDK sẽ thay đổi SDK cục bộ đang hoạt động <code>Agent</code>. Chúng bị từ chối khi sử dụng mô hình thử nghiệm này vì mọi agent được lưu trữ đều nhận được các công cụ chuyển giao giống nhau, điều này sẽ tạo ra xung đột quyền sở hữu.</li>
+<li>Agent dưới dạng công cụ vẫn có sẵn nhưng việc sử dụng chúng sẽ tạo ra sự phối hợp lồng nhau giữa phía máy khách và phía máy chủ. Đánh giá độ trễ bổ sung, chi phí và khả năng sử dụng công cụ một cách có chủ ý.</li>
+</ul>
+<h4 id="current-limitations">Hạn chế hiện tại</h4>
+<p>Mô hình thử nghiệm từ chối <code>reasoning.summary</code>, <code>max_tool_calls</code> và ghi đè <code>multi_agent</code> hoặc <code>betas</code> do người gọi cung cấp. Bản beta không hỗ trợ điểm cuối Phản hồi <code>/compact</code>, mặc dù điểm cuối <code>context_management.compact_threshold</code> rõ ràng có thể được sử dụng vì dịch vụ tự động nén từng bối cảnh agent được lưu trữ một cách độc lập.</p>
+<p>Một phiên bản <code>OpenAIHostedMultiAgentModel</code> sở hữu tối đa một phản hồi được lưu trữ đang hoạt động tại một thời điểm. Nếu quá trình chạy bị hủy trong khi chờ đầu ra hàm cục bộ, hãy gọi <code>await model.close()</code> để giải phóng WebSocket của nó. Việc khôi phục phản hồi được lưu trữ đang diễn ra trong một quy trình hoặc vòng lặp sự kiện khác hiện không được hỗ trợ.</p>
+<p>Xem <a href="https://developers.openai.com/api/docs/guides/tools-multi-agent">Hướng dẫn đa agent OpenAI</a> để biết hành vi beta cơ bản Responses API. Xem <a href="https://github.com/openai/openai-agents-python/tree/main/examples/agent_patterns/hosted_multi_agent_beta.py"><code>examples/agent_patterns/hosted_multi_agent_beta.py</code></a> để biết cách sử dụng SDK không phát trực tuyến và phát trực tuyến.</p>
+<h2 id="non-openai-models">Các mô hình AI không phải OpenAI</h2>
+<p>Nếu bạn cần một nhà cung cấp không phải OpenAI, hãy bắt đầu với các điểm tích hợp nhà cung cấp tích hợp sẵn của SDK. Trong nhiều thiết lập, điều này là đủ mà không cần thêm bộ điều hợp của bên thứ ba. Ví dụ cho từng mẫu có trong <a href="https://github.com/openai/openai-agents-python/tree/main/examples/model_providers/">examples/model_providers</a>.</p>
+<h3 id="ways-to-integrate-non-openai-providers">Các cách tích hợp các nhà cung cấp không thuộc OpenAI</h3>
+<table>
+<thead>
+<tr>
+<th>Cách tiếp cận</th>
+<th>Sử dụng nó khi</th>
+<th>Phạm vi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="autorefs autorefs-internal" href="../ref/#agents.set_default_openai_client"><code>set_default_openai_client</code></a></td>
+<td>Một điểm cuối tương thích với OpenAI phải là điểm mặc định cho hầu hết hoặc tất cả các agent</td>
+<td>Mặc định toàn cầu</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" href="../ref/models/interface/#agents.models.interface.ModelProvider"><code>ModelProvider</code></a></td>
+<td>Một nhà cung cấp tùy chỉnh nên áp dụng cho một lần chạy</td>
+<td>Mỗi lần chạy</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" href="../ref/agent/#agents.agent.Agent.model"><code>Agent.model</code></a></td>
+<td>Các agent khác nhau cần các nhà cung cấp hoặc đối tượng mô hình cụ thể khác nhau</td>
+<td>Mỗi agent</td>
+</tr>
+<tr>
+<td>Bộ điều hợp của bên thứ ba</td>
+<td>Bạn cần phạm vi phủ sóng của nhà cung cấp hoặc định tuyến từ bộ điều hợp vì các đường dẫn tích hợp không cung cấp điều đó</td>
+<td>Xem <a href="#third-party-adapters">Bộ điều hợp của bên thứ ba</a></td>
+</tr>
+</tbody>
+</table>
+<p>Bạn có thể tích hợp các nhà cung cấp LLM khác với các đường dẫn tích hợp sau:</p>
+<ol>
+<li><a class="autorefs autorefs-internal" href="../ref/#agents.set_default_openai_client"><code>set_default_openai_client</code></a> hữu ích trong trường hợp bạn muốn sử dụng phiên bản <code>AsyncOpenAI</code> trên toàn cầu làm ứng dụng khách LLM. Điều này dành cho trường hợp nhà cung cấp LLM có điểm cuối API tương thích với OpenAI và bạn có thể đặt <code>base_url</code> và <code>api_key</code>. Xem ví dụ có thể định cấu hình trong <a href="https://github.com/openai/openai-agents-python/tree/main/examples/model_providers/custom_example_global.py">examples/model_providers/custom_example_global.py</a>.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/models/interface/#agents.models.interface.ModelProvider"><code>ModelProvider</code></a> ở mức <code>Runner.run</code>. Điều này cho phép bạn nói "sử dụng nhà cung cấp mô hình tùy chỉnh cho tất cả các agent trong lần chạy này". Xem ví dụ có thể định cấu hình trong <a href="https://github.com/openai/openai-agents-python/tree/main/examples/model_providers/custom_example_provider.py">examples/model_providers/custom_example_provider.py</a>.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/agent/#agents.agent.Agent.model"><code>Agent.model</code></a> cho phép bạn chỉ định mô hình trên một phiên bản Agent cụ thể. Điều này cho phép bạn kết hợp và kết hợp các nhà cung cấp khác nhau cho các agent khác nhau. Xem ví dụ có thể định cấu hình trong <a href="https://github.com/openai/openai-agents-python/tree/main/examples/model_providers/custom_example_agent.py">examples/model_providers/custom_example_agent.py</a>.</li>
+</ol>
+<p>Trong trường hợp bạn không có khóa API từ <code>platform.openai.com</code>, chúng tôi khuyên bạn nên tắt tính năng theo dõi qua <code>set_tracing_disabled()</code> hoặc thiết lập <a href="../tracing/">bộ xử lý theo dõi khác nhau</a>.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, AsyncOpenAI, OpenAIChatCompletionsModel, set_tracing_disabled
+
+set_tracing_disabled(disabled=True)
+
+client = AsyncOpenAI(api_key="Api_Key", base_url="Base URL of Provider")
+model = OpenAIChatCompletionsModel(model="Model_Name", openai_client=client)
+
+agent = Agent(name="Helping Agent", instructions="You are a Helping Agent", model=model)
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Lưu ý</p>
+<p>Trong các ví dụ này, chúng tôi sử dụng API/mô hình Chat Completions vì nhiều nhà cung cấp LLM vẫn không hỗ trợ Responses API. Nếu nhà cung cấp LLM của bạn hỗ trợ tính năng này, chúng tôi khuyên bạn nên sử dụng Phản hồi.</p>
+</div>
+<h2 id="mixing-models-in-one-workflow">Trộn các mô hình trong một quy trình làm việc</h2>
+<p>Trong một quy trình làm việc duy nhất, bạn có thể muốn sử dụng các mô hình khác nhau cho từng agent. Ví dụ: bạn có thể sử dụng mô hình nhỏ hơn, nhanh hơn để phân loại, trong khi sử dụng mô hình lớn hơn, có khả năng cao hơn cho các nhiệm vụ phức tạp. Khi định cấu hình <a class="autorefs autorefs-internal" href="../ref/agent/#agents.agent.Agent"><code>Agent</code></a>, bạn có thể chọn một kiểu máy cụ thể bằng cách:</p>
+<ol>
+<li>Truyền tên người mẫu.</li>
+<li>Truyền bất kỳ tên mô hình nào + <a class="autorefs autorefs-internal" href="../ref/models/interface/#agents.models.interface.ModelProvider"><code>ModelProvider</code></a> có thể ánh xạ tên đó tới một phiên bản Mô hình.</li>
+<li>Trực tiếp cung cấp triển khai <a class="autorefs autorefs-internal" href="../ref/models/interface/#agents.models.interface.Model"><code>Model</code></a>.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Lưu ý</p>
+<p>Mặc dù SDK của chúng tôi hỗ trợ cả hình dạng <a class="autorefs autorefs-internal" href="../ref/models/openai_responses/#agents.models.openai_responses.OpenAIResponsesModel"><code>OpenAIResponsesModel</code></a> và <a class="autorefs autorefs-internal" href="../ref/models/openai_chatcompletions/#agents.models.openai_chatcompletions.OpenAIChatCompletionsModel"><code>OpenAIChatCompletionsModel</code></a>, nhưng chúng tôi khuyên bạn nên sử dụng một hình dạng mô hình duy nhất cho mỗi quy trình làm việc vì hai hình dạng này hỗ trợ một bộ tính năng và công cụ khác nhau. Nếu quy trình làm việc của bạn yêu cầu trộn và kết hợp các hình dạng mô hình, hãy đảm bảo rằng tất cả các tính năng bạn đang sử dụng đều khả dụng trên cả hai.</p>
+</div>
+<div class="language-python highlight"><pre><code>import asyncio
+
+from agents import Agent, Runner, AsyncOpenAI, OpenAIChatCompletionsModel
+
+spanish_agent = Agent(
+    name="Spanish agent",
+    instructions="You only speak Spanish.",
+    model="gpt-5-mini",  # (1)!
+)
+
+english_agent = Agent(
+    name="English agent",
+    instructions="You only speak English",
+    model=OpenAIChatCompletionsModel(  # (2)!
+        model="gpt-5-nano", openai_client=AsyncOpenAI()
+    ),
+)
+
+triage_agent = Agent(
+    name="Triage agent",
+    instructions="Handoff to the appropriate agent based on the language of the request.",
+    handoffs=[spanish_agent, english_agent],
+    model="gpt-5.6-sol",
+)
+
+
+async def main():
+    result = await Runner.run(triage_agent, input="Hola, ¿cómo estás?")
+    print(result.final_output)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+</code></pre></div>
+<ol>
+<li>Đặt tên trực tiếp cho mô hình OpenAI.</li>
+<li>Cung cấp triển khai <a class="autorefs autorefs-internal" href="../ref/models/interface/#agents.models.interface.Model"><code>Model</code></a>.</li>
+</ol>
+<p>Khi muốn định cấu hình thêm mô hình được sử dụng cho agent, bạn có thể chuyển <a class="autorefs autorefs-internal" href="../ref/model_settings/#agents.model_settings.ModelSettings"><code>ModelSettings</code></a>, cung cấp các tham số cấu hình mô hình tùy chọn như nhiệt độ.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, ModelSettings
+
+english_agent = Agent(
+    name="English agent",
+    instructions="You only speak English",
+    model="gpt-4.1",
+    model_settings=ModelSettings(temperature=0.1),
+)
+</code></pre></div>
+<h2 id="advanced-openai-responses-settings">Cài đặt phản hồi OpenAI nâng cao</h2>
+<p>Khi bạn đang trên đường dẫn Phản hồi OpenAI và cần kiểm soát nhiều hơn, hãy bắt đầu với <code>ModelSettings</code>.</p>
+<h3 id="common-advanced-modelsettings-options">Các tùy chọn <code>ModelSettings</code> nâng cao phổ biến</h3>
+<p>Khi bạn đang sử dụng OpenAI Responses API, một số trường yêu cầu đã có trường <code>ModelSettings</code> trực tiếp, do đó bạn không cần <code>extra_args</code> cho chúng.</p>
+<ul>
+<li><code>parallel_tool_calls</code>: Cho phép hoặc cấm nhiều lệnh gọi công cụ trong cùng một lượt.</li>
+<li><code>truncation</code>: Đặt <code>"auto"</code> để cho phép Responses API thả các mục hội thoại cũ nhất thay vì thất bại khi ngữ cảnh tràn ra.</li>
+<li><code>store</code>: Kiểm soát xem phản hồi được tạo có được lưu trữ phía máy chủ để truy xuất sau hay không. Điều này quan trọng đối với các quy trình công việc tiếp theo dựa vào ID phản hồi và đối với các quy trình nén phiên có thể cần quay lại đầu vào cục bộ khi <code>store=False</code>.</li>
+<li><code>context_management</code>: Định cấu hình xử lý ngữ cảnh phía máy chủ, chẳng hạn như nén Phản hồi bằng <code>compact_threshold</code>.</li>
+<li><code>prompt_cache_retention</code>: Định cấu hình lưu giữ mở rộng cho các dòng mô hình trước đó, chẳng hạn như với <code>"24h"</code>.</li>
+<li><code>prompt_cache_options</code>: Chọn bộ nhớ đệm ẩn hoặc rõ ràng và đối với GPT-5.6, hãy định cấu hình TTL bộ nhớ đệm <code>"30m"</code>.</li>
+<li><code>response_include</code>: Yêu cầu tải trọng phản hồi phong phú hơn chẳng hạn như <code>web_search_call.action.sources</code>, <code>file_search_call.results</code> hoặc <code>reasoning.encrypted_content</code>.</li>
+<li><code>top_logprobs</code>: Yêu cầu logprobs mã thông báo hàng đầu cho văn bản đầu ra. SDK cũng tự động thêm <code>message.output_text.logprobs</code>.</li>
+<li><code>retry</code>: Chọn tham gia cài đặt thử lại do runner quản lý cho các cuộc gọi mô hình. Xem <a href="#runner-managed-retries">Số lần thử lại do runner quản lý</a>.</li>
+</ul>
+<div class="language-python highlight"><pre><code>from agents import Agent, ModelSettings
+
+research_agent = Agent(
+    name="Research agent",
+    model="gpt-5.6-sol",
+    model_settings=ModelSettings(
+        parallel_tool_calls=False,
+        truncation="auto",
+        store=True,
+        context_management=[{"type": "compaction", "compact_threshold": 200000}],
+        prompt_cache_options={"mode": "explicit", "ttl": "30m"},
+        response_include=["web_search_call.action.sources"],
+        top_logprobs=5,
+    ),
+)
+</code></pre></div>
+<p>Với bộ nhớ đệm nhắc nhở rõ ràng, hãy thêm điểm ngắt vào phần nội dung kết thúc tiền tố có thể sử dụng lại. Trường <code>ModelSettings.prompt_cache_options</code> tương tự được chuyển qua Phản hồi và yêu cầu Chat Completions, đồng thời trình chuyển đổi Chat Completions duy trì các điểm dừng trên các phần nội dung văn bản, hình ảnh, âm thanh và tệp.</p>
+<div class="language-python highlight"><pre><code>from agents import Runner
+
+result = await Runner.run(
+    research_agent,
+    [
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_text",
+                    "text": "Reusable background material...",
+                    "prompt_cache_breakpoint": {"mode": "explicit"},
+                },
+                {
+                    "type": "input_text",
+                    "text": "Analyze the latest question.",
+                },
+            ],
+        }
+    ],
+)
+</code></pre></div>
+<p><code>prompt_cache_retention</code> vẫn có sẵn cho các dòng mô hình trước đây sử dụng tính năng kiểm soát lưu giữ cũ. Không kết hợp trường <code>ModelSettings</code> trực tiếp với cùng một khóa trong <code>extra_args</code>.</p>
+<p>Khi bạn đặt <code>store=False</code>, Responses API không giữ lại phản hồi đó để truy xuất phía máy chủ sau này. Điều này hữu ích cho các luồng kiểu không có trạng thái hoặc không lưu giữ dữ liệu, nhưng điều đó cũng có nghĩa là các tính năng có thể sử dụng lại ID phản hồi cần phải dựa vào trạng thái được quản lý cục bộ. Ví dụ: <a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/openai_responses_compaction_session/#agents.memory.openai_responses_compaction_session.OpenAIResponsesCompactionSession"><code>OpenAIResponsesCompactionSession</code></a> chuyển đường dẫn nén <code>"auto"</code> mặc định của nó sang nén dựa trên đầu vào khi phản hồi cuối cùng không được lưu trữ. Xem <a href="../sessions/#openai-responses-compaction-sessions">Hướng dẫn phiên</a>.</p>
+<p>Nén phía máy chủ khác với <a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/openai_responses_compaction_session/#agents.memory.openai_responses_compaction_session.OpenAIResponsesCompactionSession"><code>OpenAIResponsesCompactionSession</code></a>. <code>context_management=[{"type": "compaction", "compact_threshold": ...}]</code> được gửi cùng với mỗi yêu cầu Responses API và API có thể phát ra các mục nén như một phần của phản hồi khi ngữ cảnh được hiển thị vượt qua ngưỡng. <code>OpenAIResponsesCompactionSession</code> gọi điểm cuối <code>responses.compact</code> độc lập giữa các lượt và ghi lại lịch sử phiên cục bộ.</p>
+<h3 id="passing-extra_args">Đạt <code>extra_args</code></h3>
+<p>Sử dụng <code>extra_args</code> khi bạn cần các trường yêu cầu mới hơn hoặc dành riêng cho nhà cung cấp mà SDK chưa hiển thị trực tiếp ở cấp cao nhất.</p>
+<p>Khi bạn sử dụng mô hình OpenAI, <code>extra_args</code> có thể chuyển các tham số tùy chọn cho cả API Responses API và Chat Completions (ví dụ: <code>user</code> và <code>service_tier</code>). Đối với các kiểu máy được hỗ trợ, hãy đặt <code>extra_args={"service_tier": "fast"}</code> để sử dụng <a href="https://developers.openai.com/api/docs/guides/fast-mode">Chế độ nhanh</a>; <code>"priority"</code> vẫn tương đương. Cũng không đặt trường yêu cầu tương tự thông qua trường <code>ModelSettings</code> trực tiếp.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, ModelSettings
+
+english_agent = Agent(
+    name="English agent",
+    instructions="You only speak English",
+    model="gpt-4.1",
+    model_settings=ModelSettings(
+        temperature=0.1,
+        extra_args={"service_tier": "flex", "user": "user_12345"},
+    ),
+)
+</code></pre></div>
+<h2 id="model-call-timeouts">Hết thời gian chờ cuộc gọi mô hình</h2>
+<p>Đặt <a class="autorefs autorefs-internal" href="../ref/model_settings/#agents.model_settings.ModelSettings.timeout"><code>ModelSettings.timeout</code></a> thành số giây dương để giới hạn mỗi lần thử gọi mô hình. Thời gian chờ áp dụng cho các cuộc gọi trực tuyến và không trực tuyến và bao gồm toàn bộ nỗ lực, bao gồm cả thời gian chờ truyền tải. Nó không giới hạn việc chạy toàn bộ agent, thực thi công cụ chức năng hoặc thử lại.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, ModelSettings
+
+agent = Agent(
+    name="Assistant",
+    model_settings=ModelSettings(timeout=30.0),
+)
+</code></pre></div>
+<p>Nếu một lần thử vượt quá giới hạn, SDK sẽ hủy lần thử đó và đợi quá trình dọn dẹp hoàn tất trước khi tăng <a class="autorefs autorefs-internal" href="../ref/exceptions/#agents.exceptions.ModelTimeoutError"><code>ModelTimeoutError</code></a>. Khi bật tính năng thử lại do runner quản lý, SDK sẽ chuyển lỗi hết thời gian chờ sang chính sách thử lại với <code>context.normalized.is_timeout</code> được đặt thành <code>True</code>; ví dụ: <code>retry_policies.network_error()</code> khớp với phân loại đó. Mỗi lần thử lại được phép sẽ nhận được thời gian chờ mới cho mỗi lần thử. SDK vẫn áp dụng <a href="#safety-boundaries">quy tắc an toàn khi chơi lại</a> bình thường trước khi thử lại.</p>
+<h2 id="runner-managed-retries">Số lần thử lại do runner quản lý</h2>
+<p>Việc thử lại chỉ diễn ra trong thời gian chạy và chọn tham gia. SDK không thử lại các yêu cầu mô hình chung trừ khi bạn đặt <code>ModelSettings(retry=...)</code> và chính sách thử lại của bạn chọn thử lại.</p>
+<p>Trên phương tiện truyền tải websocket Phản hồi, <code>retry_policies.provider_suggested()</code> nhận dạng các khung quá tải phản hồi trước và các khung <code>server_error</code> không có mã làm đề xuất thử lại. Điều này không tự cho phép thử lại: bạn vẫn cần <code>ModelRetrySettings</code> và các biện pháp kiểm tra an toàn khi chơi lại thông thường vẫn được áp dụng. Nếu bất kỳ sự kiện phản hồi nào đã đến thì SDK sẽ không phát lại yêu cầu.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, ModelRetrySettings, ModelSettings, retry_policies
+
+agent = Agent(
+    name="Assistant",
+    model="gpt-5.6-sol",
+    model_settings=ModelSettings(
+        retry=ModelRetrySettings(
+            max_retries=4,
+            backoff={
+                "initial_delay": 0.5,
+                "max_delay": 5.0,
+                "multiplier": 2.0,
+                "jitter": True,
+            },
+            policy=retry_policies.any(
+                retry_policies.provider_suggested(),
+                retry_policies.retry_after(),
+                retry_policies.network_error(),
+                retry_policies.http_status([408, 409, 429, 500, 502, 503, 504]),
+            ),
+        )
+    ),
+)
+</code></pre></div>
+<p><code>ModelRetrySettings</code> có ba trường:</p>
+<div class="field-table">
+<table>
+<thead>
+<tr>
+<th>trường</th>
+<th>Kiểu</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max_retries</code></td>
+<td><code>int | None</code></td>
+<td>Số lần thử lại được phép sau yêu cầu ban đầu.</td>
+</tr>
+<tr>
+<td><code>backoff</code></td>
+<td><code>ModelRetryBackoffSettings | dict | None</code></td>
+<td>Chiến lược trì hoãn mặc định khi chính sách thử lại mà không trả về độ trễ rõ ràng. <code>backoff.max_delay</code> chỉ giới hạn độ trễ chờ được tính toán này. Nó không giới hạn độ trễ rõ ràng do chính sách trả về hoặc gợi ý thử lại sau.</td>
+</tr>
+<tr>
+<td><code>policy</code></td>
+<td><code>RetryPolicy | None</code></td>
+<td>Gọi lại để quyết định có thử lại hay không. Trường này chỉ dành cho thời gian chạy và không được tuần tự hóa.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Chính sách thử lại nhận được <a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/retry/#agents.retry.RetryPolicyContext"><code>RetryPolicyContext</code></a> với:</p>
+<ul>
+<li><code>attempt</code> và <code>max_retries</code> để bạn có thể đưa ra quyết định dựa trên nỗ lực.</li>
+<li><code>stream</code> để bạn có thể phân nhánh giữa hành vi được truyền trực tuyến và không được truyền phát.</li>
+<li><code>error</code> để kiểm tra thô.</li>
+<li><code>normalized</code> các dữ kiện như <code>status_code</code>, <code>retry_after</code>, <code>error_code</code>, <code>is_network_error</code>, <code>is_timeout</code> và <code>is_abort</code>.</li>
+<li><code>provider_advice</code> khi bộ điều hợp mô hình cơ bản có thể cung cấp hướng dẫn thử lại.</li>
+<li><code>response_started</code>, <code>replay_safety</code> và <code>stateful_request</code> là các dữ kiện ổn định về an toàn khi phát lại được ghi lại trước khi chính sách được thực thi. <code>replay_safety</code> là <code>"safe"</code>, <code>"unsafe"</code> hoặc <code>"unknown"</code>; <code>stateful_request</code> đúng khi yêu cầu sử dụng <code>previous_response_id</code> hoặc <code>conversation_id</code>.</li>
+</ul>
+<p>Chính sách có thể trả về:</p>
+<ul>
+<li><code>True</code> / <code>False</code> để có quyết định thử lại đơn giản.</li>
+<li><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/retry/#agents.retry.RetryDecision"><code>RetryDecision</code></a> khi bạn muốn ghi đè độ trễ, đính kèm lý do chẩn đoán hoặc phê duyệt rõ ràng một lần phát lại không an toàn trong phạm vi hẹp.</li>
+</ul>
+<p>SDK xuất các trình trợ giúp được tạo sẵn trên <code>retry_policies</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Người trợ giúp</th>
+<th>Hành vi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>retry_policies.never()</code></td>
+<td>Luôn chọn không tham gia.</td>
+</tr>
+<tr>
+<td><code>retry_policies.provider_suggested()</code></td>
+<td>Làm theo lời khuyên thử lại của nhà cung cấp khi có sẵn.</td>
+</tr>
+<tr>
+<td><code>retry_policies.network_error()</code></td>
+<td>Phù hợp với các lỗi vận chuyển nhất thời và thời gian chờ.</td>
+</tr>
+<tr>
+<td><code>retry_policies.http_status([...])</code></td>
+<td>Khớp với mã trạng thái HTTP đã chọn.</td>
+</tr>
+<tr>
+<td><code>retry_policies.retry_after()</code></td>
+<td>Chỉ thử lại khi có gợi ý thử lại sau, sử dụng độ trễ đó. Trình trợ giúp này coi giá trị thử lại sau là độ trễ chính sách rõ ràng, vì vậy <code>backoff.max_delay</code> không giới hạn giá trị đó.</td>
+</tr>
+<tr>
+<td><code>retry_policies.any(...)</code></td>
+<td>Thử lại khi có bất kỳ chính sách lồng nhau nào được chọn tham gia.</td>
+</tr>
+<tr>
+<td><code>retry_policies.all(...)</code></td>
+<td>Chỉ thử lại khi mọi chính sách lồng nhau đều chọn tham gia.</td>
+</tr>
+</tbody>
+</table>
+<p>Khi bạn soạn thảo các chính sách, <code>provider_suggested()</code> là khối xây dựng đầu tiên an toàn nhất vì nó duy trì quyền phủ quyết của nhà cung cấp và phê duyệt an toàn khi phát lại khi nhà cung cấp có thể phân biệt chúng.</p>
+<h5 id="safety-boundaries">Ranh giới an toàn</h5>
+<p>Một số lỗi không bao giờ được thử lại:</p>
+<ul>
+<li>Hủy bỏ lỗi.</li>
+<li>Các lần chạy được phát trực tuyến sau khi đầu ra đã bắt đầu theo cách khiến việc phát lại không an toàn.</li>
+<li>Các yêu cầu có quyền phủ quyết phát lại theo tác dụng phụ cục bộ riêng biệt, bao gồm các yêu cầu Gọi công cụ lập trình, trừ khi nhà cung cấp đã đánh dấu độc lập an toàn phát lại.</li>
+</ul>
+<p>Các lỗi không an toàn do nhà cung cấp đánh dấu cũng bị chặn theo mặc định. Đối với yêu cầu không phát trực tuyến không có quyền phủ quyết tác dụng phụ cục bộ riêng biệt, ứng dụng có thể chấp nhận rủi ro phát lại phía nhà cung cấp bằng cách trả về <code>RetryDecision(retry=True, approve_unsafe_replay=True)</code>. Kiểm tra <code>context.response_started</code>, <code>context.replay_safety</code> và <code>context.stateful_request</code> trước khi cấp phê duyệt này và chỉ cấp phê duyệt khi chấp nhận được việc lặp lại công việc của nhà cung cấp. Một <code>RetryDecision(retry=True)</code> thông thường không bao giờ bỏ qua tính năng bảo vệ phát lại và <code>approve_unsafe_replay=True</code> không thể cho phép thử lại theo luồng hoặc tác dụng phụ cục bộ.</p>
+<p>Yêu cầu theo dõi trạng thái sử dụng <code>previous_response_id</code> hoặc <code>conversation_id</code> không được đóng khi không xác định được độ an toàn khi phát lại. Đối với những yêu cầu đó, bản thân các biến vị ngữ không phải của nhà cung cấp như <code>network_error()</code> hoặc <code>http_status([500])</code> là không đủ. Bao gồm phê duyệt an toàn khi phát lại từ nhà cung cấp, thường thông qua <code>retry_policies.provider_suggested()</code> hoặc phê duyệt rõ ràng lỗi không phát trực tuyến mà nhà cung cấp đã đánh dấu là không an toàn như mô tả ở trên.</p>
+<h5 id="runner-and-agent-merge-behavior">Hành vi hợp nhất của runner và agent</h5>
+<p><code>retry</code> được hợp nhất sâu giữa cấp độ runner và cấp độ agent <code>ModelSettings</code>:</p>
+<ul>
+<li>Một agent chỉ có thể ghi đè <code>retry.max_retries</code> và vẫn kế thừa <code>policy</code> của runner.</li>
+<li>Một agent chỉ có thể ghi đè một phần của <code>retry.backoff</code> và giữ các trường lùi lại anh em khỏi runner.</li>
+<li><code>policy</code> chỉ dành cho thời gian chạy, do đó, <code>ModelSettings</code> được tuần tự hóa giữ <code>max_retries</code> và <code>backoff</code> nhưng bỏ qua lệnh gọi lại.</li>
+</ul>
+<p>Để biết ví dụ đầy đủ hơn, hãy xem <a href="https://github.com/openai/openai-agents-python/tree/main/examples/basic/retry.py"><code>examples/basic/retry.py</code></a> và <a href="https://github.com/openai/openai-agents-python/tree/main/examples/basic/retry_litellm.py">ví dụ về thử lại được hỗ trợ bởi bộ điều hợp</a>.</p>
+<h2 id="troubleshooting-non-openai-providers">Khắc phục sự cố của các nhà cung cấp không phải OpenAI</h2>
+<h3 id="tracing-client-error-401">Truy tìm lỗi máy khách 401</h3>
+<p>Nếu bạn gặp lỗi liên quan đến việc theo dõi thì nguyên nhân là do dấu vết được tải lên máy chủ OpenAI và bạn không có khóa API OpenAI. Bạn có ba lựa chọn để giải quyết vấn đề này:</p>
+<ol>
+<li>Tắt hoàn toàn tính năng theo dõi: <a class="autorefs autorefs-internal" href="../ref/#agents.set_tracing_disabled"><code>set_tracing_disabled(True)</code></a>.</li>
+<li>Đặt khóa OpenAI để theo dõi: <a class="autorefs autorefs-internal" href="../ref/#agents.set_tracing_export_api_key"><code>set_tracing_export_api_key(...)</code></a>. Khóa API này sẽ chỉ được sử dụng để tải lên dấu vết và phải từ <a href="https://platform.openai.com/">platform.openai.com</a>.</li>
+<li>Sử dụng bộ xử lý theo dõi không phải OpenAI. Xem <a href="../tracing/#custom-tracing-processors">tài liệu truy tìm</a>.</li>
+</ol>
+<h3 id="responses-api-support">Responses API hỗ trợ</h3>
+<p>Với mô hình OpenAI, SDK mặc định gọi Responses API. Phía trên mỗi lần gọi, SDK cung cấp môi trường thực thi để điều phối cả tác vụ.</p>
+<ol>
+<li>Gọi <a class="autorefs autorefs-internal" href="../ref/#agents.set_default_openai_api"><code>set_default_openai_api("chat_completions")</code></a>. Điều này hoạt động nếu bạn đang cài đặt <code>OPENAI_API_KEY</code> và <code>OPENAI_BASE_URL</code> thông qua các biến môi trường.</li>
+<li>Sử dụng <a class="autorefs autorefs-internal" href="../ref/models/openai_chatcompletions/#agents.models.openai_chatcompletions.OpenAIChatCompletionsModel"><code>OpenAIChatCompletionsModel</code></a>. Có những ví dụ <a href="https://github.com/openai/openai-agents-python/tree/main/examples/model_providers/">ở đây</a>.</li>
+</ol>
+<h3 id="chat-completions-compatibility-options">Chat Completions tùy chọn tương thích</h3>
+<p>Khi bạn định tuyến qua Chat Completions, SDK sẽ duy trì khả năng tương thích bằng cách âm thầm loại bỏ các trường chỉ Phản hồi mà Chat Completions không thể gửi, chẳng hạn như <code>previous_response_id</code>, <code>conversation_id</code>, trường Responses API <code>prompt</code> hoặc đầu ra công cụ không chỉ có văn bản. Nếu bạn muốn những điểm không khớp đó nhanh chóng bị lỗi trong quá trình phát triển, hãy bật xác thực tính năng nghiêm ngặt trên nhà cung cấp OpenAI:</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, OpenAIProvider, RunConfig, Runner
+
+provider = OpenAIProvider(
+    use_responses=False,
+    strict_feature_validation=True,
+)
+
+agent = Agent(name="Assistant")
+result = await Runner.run(
+    agent,
+    "Hello",
+    run_config=RunConfig(model_provider=provider),
+)
+</code></pre></div>
+<p>Nếu bạn sử dụng <a class="autorefs autorefs-internal" href="../ref/models/multi_provider/#agents.models.multi_provider.MultiProvider"><code>MultiProvider</code></a>, thay vào đó hãy chuyển <code>openai_strict_feature_validation=True</code>.</p>
+<p>API OpenAI Chat Completions có thể trả về đầu ra âm thanh, nhưng <a class="autorefs autorefs-internal" href="../ref/models/openai_chatcompletions/#agents.models.openai_chatcompletions.OpenAIChatCompletionsModel"><code>OpenAIChatCompletionsModel</code></a> hiện không chuyển đổi đầu ra âm thanh thành các mục chạy Agents SDK. Nếu một tin nhắn không phát trực tuyến hoặc đồng bằng phát trực tuyến chứa đầu ra âm thanh, bộ chuyển đổi sẽ tăng <code>AgentsException("Audio is not currently supported")</code> thay vì trả về kết quả một phần hoặc kết quả trống. Sử dụng <a href="../realtime/guide/">Agent thời gian thực</a> hoặc <a href="../voice/quickstart/">Agent giọng nói</a> cho quy trình làm việc âm thanh do SDK quản lý.</p>
+<p>Nếu phản hồi phát trực tuyến hoặc không phát trực tuyến Chat Completions kết thúc bằng <code>finish_reason="length"</code> trước khi tạo văn bản trợ lý, lệnh gọi công cụ hoặc từ chối, bộ điều hợp sẽ tăng <a class="autorefs autorefs-internal" href="../ref/exceptions/#agents.exceptions.ModelBehaviorError"><code>ModelBehaviorError</code></a>. SDK coi kết quả trống này là sự cạn kiệt ngân sách mã thông báo hoặc lý do, chứ không phải là sự từ chối chính sách nội dung, do đó, trình xử lý từ chối mô hình sẽ không chạy theo nó.</p>
+<p>Một số nhà cung cấp Chat Completions tương thích với OpenAI truyền phát các delta lệnh gọi công cụ theo từng đoạn không đủ tin cậy để xử lý SDK gia tăng. Trong trường hợp đó, hãy bật tính năng đệm cuộc gọi công cụ được truyền trực tuyến để SDK chỉ phát ra các cuộc gọi công cụ sau khi luồng nhà cung cấp kết thúc:</p>
+<div class="language-python highlight"><pre><code>from agents import OpenAIProvider
+
+provider = OpenAIProvider(
+    use_responses=False,
+    buffer_streamed_tool_calls=True,
+)
+</code></pre></div>
+<p>Đối với <a class="autorefs autorefs-internal" href="../ref/models/multi_provider/#agents.models.multi_provider.MultiProvider"><code>MultiProvider</code></a>, hãy sử dụng <code>openai_buffer_streamed_tool_calls=True</code>.</p>
+<h3 id="structured-outputs-support">Hỗ trợ đầu ra có cấu trúc</h3>
+<p>Một số nhà cung cấp mô hình không hỗ trợ <a href="https://platform.openai.com/docs/guides/structured-outputs">kết quả đầu ra có cấu trúc</a>. Điều này đôi khi dẫn đến một lỗi trông giống như thế này:</p>
+<div class="language-text highlight"><pre><code>BadRequestError: Error code: 400 - {'error': {'message': "'response_format.type' : value is not one of the allowed values ['text','json_object']", 'type': 'invalid_request_error'}}
+</code></pre></div>
+<p>Đây là một thiếu sót của một số nhà cung cấp mô hình - họ hỗ trợ đầu ra JSON, nhưng không cho phép bạn chỉ định <code>json_schema</code> để sử dụng cho đầu ra. Chúng tôi đang tìm cách khắc phục sự cố này nhưng bạn nên dựa vào các nhà cung cấp có hỗ trợ đầu ra lược đồ JSON, vì nếu không, ứng dụng của bạn sẽ thường xuyên bị hỏng do JSON không đúng định dạng.</p>
+<h2 id="mixing-models-across-providers">Kết hợp các mô hình giữa các nhà cung cấp</h2>
+<p>Bạn cần lưu ý về sự khác biệt về tính năng giữa các nhà cung cấp mô hình, nếu không bạn có thể gặp lỗi. Ví dụ: OpenAI hỗ trợ đầu ra có cấu trúc, đầu vào đa phương thức, tìm kiếm tệp được lưu trữ và tìm kiếm trên web, nhưng nhiều nhà cung cấp khác không hỗ trợ các tính năng này. Hãy nhận biết những hạn chế này:</p>
+<ul>
+<li>Đừng gửi <code>tools</code> không được hỗ trợ cho các nhà cung cấp không hiểu chúng</li>
+<li>Lọc các đầu vào đa phương thức trước khi gọi các mô hình chỉ có văn bản</li>
+<li>Xin lưu ý rằng các nhà cung cấp không hỗ trợ kết quả đầu ra JSON có cấu trúc đôi khi sẽ tạo ra JSON không hợp lệ.</li>
+</ul>
+<h2 id="third-party-adapters">Bộ điều hợp của bên thứ ba</h2>
+<p>Chỉ tiếp cận bộ điều hợp của bên thứ ba khi các điểm tích hợp nhà cung cấp tích hợp sẵn của SDK không đủ. Nếu bạn chỉ sử dụng các mô hình OpenAI với SDK này, hãy ưu tiên đường dẫn <a class="autorefs autorefs-internal" href="../ref/models/openai_responses/#agents.models.openai_responses.OpenAIResponsesModel"><code>OpenAIResponsesModel</code></a> tích hợp thay vì Any-LLM hoặc LiteLLM. Bộ điều hợp của bên thứ ba dành cho những trường hợp bạn cần kết hợp các mô hình OpenAI với các nhà cung cấp không phải OpenAI hoặc cần phạm vi phủ sóng hay định tuyến của nhà cung cấp mà chỉ bộ điều hợp cung cấp. Bộ điều hợp thêm một lớp tương thích khác giữa SDK và nhà cung cấp mô hình ngược dòng, do đó, ngữ nghĩa yêu cầu và hỗ trợ tính năng có thể khác nhau tùy theo nhà cung cấp. SDK hiện bao gồm Any-LLM và LiteLLM dưới dạng tích hợp bộ điều hợp beta, nỗ lực tốt nhất.</p>
+<h3 id="any-llm">Any-LLM</h3>
+<p>Hỗ trợ Any-LLM được bao gồm trên cơ sở beta, nỗ lực cao nhất cho những trường hợp bạn cần bảo hiểm hoặc định tuyến của nhà cung cấp Any-LLM quản lý.</p>
+<p>Tùy thuộc vào đường dẫn của nhà cung cấp ngược dòng, Any-LLM có thể sử dụng các API tương thích với Responses API, Chat Completions hoặc các lớp tương thích dành riêng cho nhà cung cấp.</p>
+<p>Nếu bạn cần Any-LLM, hãy cài đặt <code>openai-agents[any-llm]</code>, sau đó bắt đầu từ <a href="https://github.com/openai/openai-agents-python/tree/main/examples/model_providers/any_llm_auto.py"><code>examples/model_providers/any_llm_auto.py</code></a> hoặc <a href="https://github.com/openai/openai-agents-python/tree/main/examples/model_providers/any_llm_provider.py"><code>examples/model_providers/any_llm_provider.py</code></a>. Bạn có thể sử dụng tên mô hình <code>any-llm/...</code> với <a class="autorefs autorefs-internal" href="../ref/models/multi_provider/#agents.models.multi_provider.MultiProvider"><code>MultiProvider</code></a>, khởi tạo <code>AnyLLMModel</code> trực tiếp hoặc sử dụng <code>AnyLLMProvider</code> ở phạm vi chạy. Nếu bạn cần ghim bề mặt mô hình một cách rõ ràng, hãy chuyển <code>api="responses"</code> hoặc <code>api="chat_completions"</code> khi xây dựng <code>AnyLLMModel</code>.</p>
+<p>Trên đường dẫn Any-LLM Chat Completions, <a class="autorefs autorefs-internal" href="../ref/model_settings/#agents.model_settings.ModelSettings.extra_body"><code>ModelSettings.extra_body</code></a> vẫn là đối số <code>extra_body</code> lồng nhau. Agents SDK không hợp nhất ánh xạ đó vào các đối số lệnh gọi cấp cao nhất của Any-LLM, vì vậy hãy giữ các trường nội dung yêu cầu dành riêng cho nhà cung cấp bên trong ánh xạ <code>extra_body</code>.</p>
+<p>Any-LLM vẫn là lớp bộ chuyển đổi của bên thứ ba, do đó, các phần phụ thuộc của nhà cung cấp và khoảng trống về khả năng được xác định ngược dòng bởi Any-LLM chứ không phải bởi SDK. Các chỉ số sử dụng được truyền tự động khi nhà cung cấp ngược dòng trả về chúng, nhưng các chương trình phụ trợ Chat Completions được truyền trực tuyến có thể yêu cầu <code>ModelSettings(include_usage=True)</code> trước khi chúng phát ra các khối sử dụng. Xác thực chương trình phụ trợ chính xác của nhà cung cấp mà bạn dự định triển khai nếu bạn phụ thuộc vào kết quả đầu ra có cấu trúc, lệnh gọi công cụ, báo cáo sử dụng hoặc hành vi dành riêng cho Phản hồi.</p>
+<h3 id="litellm">LiteLLM</h3>
+<p>Hỗ trợ LiteLLM được bao gồm trên cơ sở beta, nỗ lực tốt nhất cho các trường hợp bạn cần phạm vi bảo hiểm hoặc định tuyến của nhà cung cấp dành riêng cho LiteLLM.</p>
+<p>Nếu bạn cần LiteLLM, hãy cài đặt <code>openai-agents[litellm]</code>, sau đó bắt đầu từ <a href="https://github.com/openai/openai-agents-python/tree/main/examples/model_providers/litellm_auto.py"><code>examples/model_providers/litellm_auto.py</code></a> hoặc <a href="https://github.com/openai/openai-agents-python/tree/main/examples/model_providers/litellm_provider.py"><code>examples/model_providers/litellm_provider.py</code></a>. Bạn có thể sử dụng tên mô hình <code>litellm/...</code> hoặc khởi tạo trực tiếp <a class="autorefs autorefs-internal" href="../ref/extensions/models/litellm_model/#agents.extensions.models.litellm_model.LitellmModel"><code>LitellmModel</code></a>.</p>
+<p>Một số nhà cung cấp được truy cập thông qua bộ chuyển đổi LiteLLM không điền số liệu sử dụng SDK theo mặc định. Nếu bạn cần báo cáo mức sử dụng, hãy vượt qua <code>ModelSettings(include_usage=True)</code> và xác thực chương trình phụ trợ chính xác của nhà cung cấp mà bạn dự định triển khai nếu bạn phụ thuộc vào kết quả đầu ra có cấu trúc, lệnh gọi công cụ, báo cáo mức sử dụng hoặc hành vi định tuyến dành riêng cho bộ điều hợp.</p>
+<p>Nếu LiteLLM phát ra cảnh báo trình tuần tự hóa Pydantic cho các đối tượng phản hồi, bạn có thể chọn tham gia bản vá tương thích của SDK trước khi nhập bộ điều hợp LiteLLM:</p>
+<div class="language-bash highlight"><pre><code>export OPENAI_AGENTS_ENABLE_LITELLM_SERIALIZER_PATCH=true
+</code></pre></div>
+<p>Bản vá bị tắt theo mặc định và chỉ được bật cho các giá trị <code>1</code> hoặc <code>true</code>. Nó chặn một lớp cảnh báo tuần tự hóa phản hồi LiteLLM cụ thể bằng cách gói một trình trợ giúp ghi nhật ký LiteLLM riêng tư, vì vậy hãy coi nó như một giải pháp có mục tiêu thay vì cài đặt tuần tự hóa chung. Vì nó phụ thuộc vào API LiteLLM riêng tư nên hãy xác thực lại khi nâng cấp LiteLLM và xóa biến môi trường khi cảnh báo ngược dòng không còn xảy ra.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/models/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/models/">Bản nguồn đã dùng</a> · <a href="../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../voice/tracing/"><small>← Trang trước</small>Theo dõi pipeline giọng nói</a><a href="../tools/"><small>Trang tiếp →</small>Công cụ</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

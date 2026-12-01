@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đọc kết quả lần chạy · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Sau khi dịch một câu, màn hình chỉ cần final_output. Khi điều tra vì sao kết quả sai, người vận hành cần cả các mục đã tạo trong lần chạy, chẳng hạn lần gọi công cụ và đầu ra của nó.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/aidex-robot.svg">
+<script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/paper.css">
+<link rel="stylesheet" href="../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../"><img src="../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../">Bài học</a><a href="../../chuong/">Chương</a><a href="../../ky-nang/">Kỹ năng</a><a href="../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../tai-lieu/">Tài liệu</a> / <a href="../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn · 23 / 135</p><h1 id="results">Đọc kết quả lần chạy</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../muc-luc/#extensions">Extensions</a><a href="../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Sau khi dịch một câu, màn hình chỉ cần final_output. Khi điều tra vì sao kết quả sai, người vận hành cần cả các mục đã tạo trong lần chạy, chẳng hạn lần gọi công cụ và đầu ra của nó.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p>Khi gọi phương thức <code>Runner.run</code>, bạn sẽ nhận được một trong hai loại kết quả:</p>
+<ul>
+<li><a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResult"><code>RunResult</code></a> từ <code>Runner.run(...)</code> hoặc <code>Runner.run_sync(...)</code></li>
+<li><a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming"><code>RunResultStreaming</code></a> từ <code>Runner.run_streamed(...)</code></li>
+</ul>
+<p>Cả hai đều kế thừa từ <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase"><code>RunResultBase</code></a>, hiển thị các bề mặt kết quả được chia sẻ như <code>final_output</code>, <code>new_items</code>, <code>last_agent</code>, <code>raw_responses</code> và <code>to_state()</code>.</p>
+<p><code>RunResultStreaming</code> thêm các điều khiển dành riêng cho việc phát trực tuyến như <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming.stream_events"><code>stream_events()</code></a>, <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming.current_agent"><code>current_agent</code></a>, <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming.is_complete"><code>is_complete</code></a> và <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming.cancel"><code>cancel(...)</code></a>.</p>
+<h2 id="choose-the-right-result-surface">Chọn bề mặt kết quả phù hợp</h2>
+<p>Hầu hết các ứng dụng chỉ cần một vài thuộc tính kết quả hoặc trợ giúp:</p>
+<table>
+<thead>
+<tr>
+<th>Nếu bạn cần...</th>
+<th>sử dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Câu trả lời cuối cùng sẽ hiển thị cho người dùng</td>
+<td><code>final_output</code></td>
+</tr>
+<tr>
+<td>Danh sách đầu vào ở lượt tiếp theo sẵn sàng phát lại với bản ghi cục bộ đầy đủ</td>
+<td><code>to_input_list()</code></td>
+</tr>
+<tr>
+<td>Các mục chạy phong phú với siêu dữ liệu agent, công cụ, chuyển giao và phê duyệt</td>
+<td><code>new_items</code></td>
+</tr>
+<tr>
+<td>Agent thường xử lý lượt người dùng tiếp theo</td>
+<td><code>last_agent</code></td>
+</tr>
+<tr>
+<td>OpenAI Responses API nối với <code>previous_response_id</code></td>
+<td><code>last_response_id</code></td>
+</tr>
+<tr>
+<td>Đang chờ phê duyệt và ảnh chụp nhanh có thể tiếp tục</td>
+<td><code>interruptions</code> và <code>to_state()</code></td>
+</tr>
+<tr>
+<td>Siêu dữ liệu về lệnh gọi <code>Agent.as_tool()</code> lồng nhau hiện tại</td>
+<td><code>agent_tool_invocation</code></td>
+</tr>
+<tr>
+<td>Cuộc gọi mô hình thô hoặc chẩn đoán quy tắc kiểm tra</td>
+<td><code>raw_responses</code> và mảng kết quả quy tắc kiểm tra</td>
+</tr>
+</tbody>
+</table>
+<h2 id="final-output">Đầu ra cuối cùng</h2>
+<p>Thuộc tính <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase.final_output"><code>final_output</code></a> chứa đầu ra cuối cùng của agent cuối cùng đã chạy. Đây là:</p>
+<ul>
+<li>a <code>str</code>, nếu agent cuối cùng không có <code>output_type</code> được xác định</li>
+<li>một đối tượng thuộc loại <code>last_agent.output_type</code>, nếu agent cuối cùng có loại đầu ra được xác định</li>
+<li><code>None</code>, nếu quá trình chạy dừng trước khi đầu ra cuối cùng được tạo ra, chẳng hạn như do nó bị tạm dừng khi bị gián đoạn phê duyệt</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Lưu ý</p>
+<p><code>final_output</code> được gõ là <code>Any</code>. Việc chuyển giao có thể thay đổi agent nào kết thúc quá trình chạy, do đó SDK không thể biết tĩnh toàn bộ các loại đầu ra có thể có.</p>
+</div>
+<p>Ở chế độ phát trực tuyến, <code>final_output</code> duy trì <code>None</code> cho đến khi luồng xử lý xong. Xem <a href="../streaming/">Nhận kết quả theo luồng</a> để biết quy trình theo từng sự kiện.</p>
+<h2 id="input-next-turn-history-and-new-items">Đầu vào, lịch sử lượt tiếp theo và các mục mới</h2>
+<p>Những bề mặt này trả lời các câu hỏi khác nhau:</p>
+<table>
+<thead>
+<tr>
+<th>Tài sản hoặc người trợ giúp</th>
+<th>Nó chứa gì</th>
+<th>Tốt nhất cho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase.input"><code>input</code></a></td>
+<td>Đầu vào cơ sở cho phân đoạn chạy này. Nếu bộ lọc đầu vào chuyển giao viết lại lịch sử, điều này phản ánh đầu vào đã lọc mà quá trình chạy tiếp tục diễn ra.</td>
+<td>Kiểm tra những gì lần chạy này thực sự được sử dụng làm đầu vào</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase.to_input_list"><code>to_input_list()</code></a></td>
+<td>Chế độ xem mục đầu vào của lần chạy. <code>mode="preserve_all"</code> mặc định giữ lịch sử đã chuyển đổi từ <code>new_items</code>, ngoại trừ nó không nối thêm lần xuất hiện mục phiên chính xác đã được chuyển vào lịch sử chuyển giao lồng nhau mặc định của SDK lần thứ hai; <code>mode="normalized"</code> ưu tiên đầu vào tiếp tục chuẩn khi bộ lọc chuyển giao ghi lại lịch sử mô hình.</td>
+<td>Vòng trò chuyện thủ công, trạng thái hội thoại do khách hàng quản lý và kiểm tra lịch sử mục đơn giản</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase.new_items"><code>new_items</code></a></td>
+<td>Trình bao bọc <a class="autorefs autorefs-internal" href="../ref/items/#agents.items.RunItem"><code>RunItem</code></a> phong phú với siêu dữ liệu agent, công cụ, chuyển giao và phê duyệt.</td>
+<td>Nhật ký, giao diện người dùng, kiểm tra và gỡ lỗi</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase.raw_responses"><code>raw_responses</code></a></td>
+<td>Các đối tượng <a class="autorefs autorefs-internal" href="../ref/items/#agents.items.ModelResponse"><code>ModelResponse</code></a> thô từ mỗi lệnh gọi mô hình đang chạy.</td>
+<td>Chẩn đoán cấp nhà cung cấp hoặc kiểm tra phản hồi thô</td>
+</tr>
+</tbody>
+</table>
+<p>Trong thực tế:</p>
+<ul>
+<li>Sử dụng <code>to_input_list()</code> khi bạn muốn xem mục đầu vào đơn giản của lần chạy.</li>
+<li>Sử dụng <code>to_input_list(mode="normalized")</code> khi bạn muốn đầu vào cục bộ chuẩn cho cuộc gọi <code>Runner.run(..., input=...)</code> tiếp theo sau khi lọc chuyển giao hoặc ghi lại lịch sử chuyển giao lồng nhau.</li>
+<li>Sử dụng <a href="../sessions/"><code>session=...</code></a> khi bạn muốn SDK tải và lưu lịch sử cho bạn.</li>
+<li>Nếu bạn đang sử dụng trạng thái do máy chủ OpenAI quản lý với <code>conversation_id</code> hoặc <code>previous_response_id</code>, thường chỉ chuyển thông tin đầu vào của người dùng mới và sử dụng lại ID đã lưu trữ thay vì gửi lại <code>to_input_list()</code>.</li>
+<li>Sử dụng chế độ <code>to_input_list()</code> mặc định hoặc <code>new_items</code> khi bạn cần toàn bộ lịch sử được chuyển đổi cho nhật ký, giao diện người dùng hoặc kiểm tra.</li>
+</ul>
+<p>Khi lịch sử chuyển giao lồng nhau mặc định của SDK lưu giữ nguyên văn mục tin nhắn, Phiên, <code>RunState</code> và <code>to_input_list()</code> theo dõi chính xác lần xuất hiện thuộc sở hữu thay vì loại bỏ trùng lặp theo nội dung. Các tin nhắn giống hệt nhau xảy ra riêng biệt vẫn riêng biệt; chỉ có sự xuất hiện đã được sở hữu mới không được thêm vào lần thứ hai.</p>
+<p>Khi đầu ra của mô hình được chuyển đổi thành đầu vào có thể phát lại, <code>to_input_list()</code>, <a class="autorefs autorefs-internal" href="../ref/items/#agents.items.ModelResponse.to_input_items"><code>ModelResponse.to_input_items()</code></a> và mỗi lệnh gọi <a class="autorefs autorefs-internal" href="../ref/items/#agents.items.RunItemBase.to_input_item"><code>RunItemBase.to_input_item()</code></a> sẽ loại bỏ siêu dữ liệu chỉ dành cho đầu ra của nhà cung cấp <code>created_by</code>. Điều này bao gồm <code>created_by</code> trên các khối <code>shell_call_output</code> lồng nhau. Việc chuyển đổi sẽ xây dựng lại các ánh xạ bị ảnh hưởng và không làm thay đổi mục thô ban đầu.</p>
+<p>Không giống như SDK JavaScript, Python không hiển thị thuộc tính <code>output</code> riêng biệt chỉ chứa các mục định dạng mô hình mới được tạo trong quá trình chạy. Sử dụng <code>new_items</code> khi bạn cần siêu dữ liệu SDK hoặc kiểm tra <code>raw_responses</code> khi bạn cần tải trọng mô hình thô.</p>
+<p>Việc gửi lại các mục công cụ máy tính làm đầu vào cuộc hội thoại sẽ sử dụng hình dạng tải trọng Phản hồi thô. Các mục trong mô hình xem trước <code>computer_call</code> lưu giữ một <code>action</code> duy nhất, trong khi <code>gpt-5.5</code> lệnh gọi máy tính có thể lưu giữ theo lô <code>actions[]</code>. <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase.to_input_list"><code>to_input_list()</code></a> và <a class="autorefs autorefs-internal" href="../ref/run_state/#agents.run_state.RunState"><code>RunState</code></a> giữ nguyên bất kỳ hình dạng nào mà mô hình tạo ra, do đó, việc gửi lại các mục đó theo cách thủ công dưới dạng đầu vào cuộc hội thoại, luồng tạm dừng/tiếp tục và bản ghi được lưu trữ sẽ tiếp tục hoạt động trên cả lệnh gọi công cụ máy tính GA và bản xem trước. Kết quả thực thi cục bộ vẫn xuất hiện dưới dạng mục <code>computer_call_output</code> trong <code>new_items</code>.</p>
+<h3 id="new-items">Vật phẩm mới</h3>
+<p><a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase.new_items"><code>new_items</code></a> mang đến cho bạn cái nhìn phong phú nhất về những gì đã xảy ra trong quá trình chạy. Các loại vật phẩm phổ biến là:</p>
+<ul>
+<li><a class="autorefs autorefs-internal" href="../ref/items/#agents.items.InputItem"><code>InputItem</code></a> đối với đầu vào được chấp nhận từ <code>RunState.pending_input</code> ngay trước khi cuộc gọi mô hình được tiếp tục</li>
+<li><a class="autorefs autorefs-internal" href="../ref/items/#agents.items.MessageOutputItem"><code>MessageOutputItem</code></a> cho tin nhắn trợ lý</li>
+<li><a class="autorefs autorefs-internal" href="../ref/items/#agents.items.ReasoningItem"><code>ReasoningItem</code></a> cho các mục lý luận</li>
+<li><a class="autorefs autorefs-internal" href="../ref/items/#agents.items.ToolSearchCallItem"><code>ToolSearchCallItem</code></a> và <a class="autorefs autorefs-internal" href="../ref/items/#agents.items.ToolSearchOutputItem"><code>ToolSearchOutputItem</code></a> cho các yêu cầu tìm kiếm công cụ Phản hồi và kết quả tìm kiếm công cụ được tải</li>
+<li><a class="autorefs autorefs-internal" href="../ref/items/#agents.items.ToolCallItem"><code>ToolCallItem</code></a> và <a class="autorefs autorefs-internal" href="../ref/items/#agents.items.ToolCallOutputItem"><code>ToolCallOutputItem</code></a> cho lệnh gọi công cụ và kết quả của chúng</li>
+<li><a class="autorefs autorefs-internal" href="../ref/items/#agents.items.ToolApprovalItem"><code>ToolApprovalItem</code></a> đối với các lệnh gọi công cụ đã tạm dừng để phê duyệt</li>
+<li><a class="autorefs autorefs-internal" href="../ref/items/#agents.items.MCPApprovalRequestItem"><code>MCPApprovalRequestItem</code></a>, <a class="autorefs autorefs-internal" href="../ref/items/#agents.items.MCPApprovalResponseItem"><code>MCPApprovalResponseItem</code></a> và <a class="autorefs autorefs-internal" href="../ref/items/#agents.items.MCPListToolsItem"><code>MCPListToolsItem</code></a> cho danh mục công cụ và phê duyệt MCP được lưu trữ</li>
+<li><a class="autorefs autorefs-internal" href="../ref/items/#agents.items.HandoffCallItem"><code>HandoffCallItem</code></a> và <a class="autorefs autorefs-internal" href="../ref/items/#agents.items.HandoffOutputItem"><code>HandoffOutputItem</code></a> đối với các yêu cầu chuyển giao và chuyển khoản đã hoàn tất</li>
+</ul>
+<p>Chọn <code>new_items</code> trên <code>to_input_list()</code> bất cứ khi nào bạn cần liên kết agent, đầu ra công cụ, ranh giới chuyển giao hoặc ranh giới phê duyệt.</p>
+<p>Khi bạn sử dụng tìm kiếm công cụ được lưu trữ, hãy kiểm tra <code>ToolSearchCallItem.raw_item</code> để xem yêu cầu tìm kiếm mà mô hình đã phát ra và <code>ToolSearchOutputItem.raw_item</code> để xem không gian tên, chức năng hoặc máy chủ MCP được lưu trữ nào đã được tải cho lượt đó.</p>
+<p>Với Lệnh gọi công cụ lập trình, <code>program</code> được tạo là <code>ToolCallItem</code>, các lệnh gọi công cụ con thông thường do chương trình đó sở hữu cũng là <code>ToolCallItem</code> mục nhập và <code>program_output</code> phù hợp là <code>ToolCallOutputItem</code>. Các mục MCP <code>mcp_approval_request</code> và <code>mcp_list_tools</code> được lưu trữ do chương trình sở hữu là trường hợp ngoại lệ: chúng trở thành mục nhập <code>MCPApprovalRequestItem</code> và <code>MCPListToolsItem</code>.</p>
+<p>Các mục thô có thể được nhập vào đối tượng hoặc ánh xạ Phản hồi. Cụ thể, các lệnh gọi shell và bản vá ứng dụng do chương trình sở hữu sử dụng ánh xạ. Sử dụng mẫu kiểm tra an toàn bản đồ:</p>
+<div class="language-python highlight"><pre><code>from collections.abc import Mapping
+
+
+def raw_field(item, name):
+    raw_item = item.raw_item
+    if isinstance(raw_item, Mapping):
+        return raw_item.get(name)
+    return getattr(raw_item, name, None)
+
+
+raw_type = raw_field(item, "type")
+caller = raw_field(item, "caller")
+caller_id = (
+    caller.get("caller_id") if isinstance(caller, Mapping) else getattr(caller, "caller_id", None)
+)
+</code></pre></div>
+<p>Đối với lệnh gọi con thuộc sở hữu của chương trình, trường <code>type</code> của <code>caller</code> là <code>program</code> và <code>caller_id</code> xác định lệnh gọi chương trình gốc.</p>
+<h2 id="continue-or-resume-the-conversation">Tiếp tục hoặc tiếp tục cuộc trò chuyện</h2>
+<h3 id="next-turn-agent">Agent lượt tiếp theo</h3>
+<p><a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase.last_agent"><code>last_agent</code></a> chứa agent cuối cùng đã chạy. Đây thường là agent tốt nhất để sử dụng lại cho người dùng tiếp theo sau khi chuyển giao.</p>
+<p>Ở chế độ phát trực tuyến, <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming.current_agent"><code>RunResultStreaming.current_agent</code></a> cập nhật khi quá trình chạy diễn ra, do đó bạn có thể quan sát quá trình chuyển giao trước khi luồng kết thúc.</p>
+<h3 id="interruptions-and-run-state">Gián đoạn và trạng thái chạy</h3>
+<p>Nếu một công cụ cần phê duyệt, các phê duyệt đang chờ xử lý sẽ hiển thị trong <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResult.interruptions"><code>RunResult.interruptions</code></a> hoặc <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming.interruptions"><code>RunResultStreaming.interruptions</code></a>. Điều này có thể bao gồm các phê duyệt được đưa ra bởi các công cụ trực tiếp, bởi các công cụ đạt được sau khi chuyển giao hoặc bằng các lần chạy <a class="autorefs autorefs-internal" href="../ref/agent/#agents.agent.Agent.as_tool"><code>Agent.as_tool()</code></a> lồng nhau.</p>
+<p>Gọi <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResult.to_state"><code>to_state()</code></a> để ghi lại <a class="autorefs autorefs-internal" href="../ref/run_state/#agents.run_state.RunState"><code>RunState</code></a> có thể tiếp tục, phê duyệt hoặc từ chối các mục đang chờ xử lý, sau đó tiếp tục bằng <code>Runner.run(...)</code> hoặc <code>Runner.run_streamed(...)</code>.</p>
+<p>Khi đầu ra <a class="autorefs autorefs-internal" href="../ref/items/#agents.items.ToolCallOutputItem"><code>ToolCallOutputItem</code></a> là mô hình hoặc lớp dữ liệu Pydantic, <code>RunState</code> sẽ tuần tự hóa đầu ra đó dưới dạng dữ liệu có cấu trúc. <code>RunState</code> cũng duyệt qua các từ điển, danh sách và bộ dữ liệu, đồng thời chuyển đổi các mô hình hoặc lớp dữ liệu Pydantic mà nó gặp trong các vùng chứa đó; các bộ dữ liệu được khôi phục dưới dạng danh sách sau một chuyến đi khứ hồi JSON. Các giá trị không tương thích với JSON khác có thể quay trở lại biểu diễn chuỗi của chúng, do đó, hãy trả về dữ liệu tương thích JSON một cách rõ ràng khi loại tùy chỉnh chính xác phải tồn tại trong quá trình tuần tự hóa.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, Runner
+
+agent = Agent(name="Assistant", instructions="Use tools when needed.")
+result = await Runner.run(agent, "Delete temp files that are no longer needed.")
+
+if result.interruptions:
+    state = result.to_state()
+    for interruption in result.interruptions:
+        state.approve(interruption)
+    result = await Runner.run(agent, state)
+</code></pre></div>
+<h4 id="recover-a-failed-resumed-session-write">Khôi phục ghi phiên được tiếp tục không thành công</h4>
+<p>Quá trình chạy được tiếp tục có thể hoàn thành công việc công cụ đã được phê duyệt mà vẫn dẫn đến một lệnh gọi mô hình khác, bao gồm cả việc chuyển giao trong cùng một phản hồi mô hình, sau đó không thành công khi ghi các lệnh gọi công cụ đã hoàn thành và xuất ra <a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session/#agents.memory.session.Session"><code>Session</code></a> do khách hàng quản lý. Giữ nguyên <a class="autorefs autorefs-internal" href="../ref/run_state/#agents.run_state.RunState"><code>RunState</code></a> hoặc tuần tự hóa và khôi phục nó rồi thử lại <code>Runner.run(...)</code> hoặc <code>Runner.run_streamed(...)</code> với phần phụ trợ Phiên ban đầu và <code>session_id</code>. Trước bất kỳ lệnh gọi mô hình nào sau này, SDK sẽ đối chiếu lô đang chờ xử lý với lịch sử Phiên. Nếu Phiên đã cam kết toàn bộ lô nhưng quá trình xác nhận không thành công thì SDK sẽ nhận ra phần đuôi lịch sử chính xác và không thêm lại lô đó. Nếu quá trình ghi không được thực hiện thì SDK sẽ thử nối lại. SDK không thực thi lại các công cụ đã hoàn thiện, thanh chắn công cụ, móc nối hoặc chuyển giao. Quá trình chạy được tiếp tục tiếp tục với agent được chọn sau quá trình chuyển giao đã hoàn thành.</p>
+<p>Quá trình khôi phục không thành công khi lịch sử Phiên không khớp chính xác. Sử dụng chương trình phụ trợ Phiên ban đầu và <code>session_id</code>, đồng thời cấp quyền truy cập độc quyền cho lần chạy được tiếp tục vào lịch sử đó. Nếu một người viết khác thay đổi đuôi lịch sử, thì chỉ có một phần của lô đang chờ xử lý hoặc lịch sử không rõ ràng, SDK sẽ tăng <a class="autorefs autorefs-internal" href="../ref/exceptions/#agents.exceptions.UserError"><code>UserError</code></a> trước một lệnh gọi mô hình khác. Sửa chữa lịch sử Phiên ban đầu trước khi tiếp tục; không chạy lại tác phẩm đã hoàn thành. Kết quả lô đang chờ xử lý, agent được chọn và quy tắc kiểm tra bảo vệ công cụ tích lũy vẫn tồn tại <code>RunState</code> JSON và các chuyến đi khứ hồi theo chuỗi, bao gồm cả việc gián đoạn phê duyệt sau này trước khi quá trình khôi phục kết thúc. Sau khi <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming.stream_events"><code>stream_events()</code></a> phát sinh lỗi ghi Phiên, <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming.to_state"><code>RunResultStreaming.to_state()</code></a> cũng trả về trạng thái tách rời vẫn giữ nguyên dữ liệu khôi phục.</p>
+<p>Quá trình khôi phục này không áp dụng sau khi quá trình chạy đã chấp nhận đầu ra cuối cùng, hoàn thành các thanh chắn đầu ra và móc đầu cuối, sau đó không thể duy trì lượt cuối cùng đó. Việc phát lại trạng thái đó có thể lặp lại các hiệu ứng trong vòng đời của thiết bị đầu cuối, vì vậy SDK đánh dấu <code>RunState</code> là không thể khôi phục. Mỗi lần thử <code>Runner.run(...)</code> hoặc <code>Runner.run_streamed(...)</code> sau đó với trạng thái đó sẽ tăng <a class="autorefs autorefs-internal" href="../ref/exceptions/#agents.exceptions.UserError"><code>UserError</code></a> trước khi đối chiếu Phiên, chuẩn bị sandbox, lệnh gọi mô hình, công cụ, quy tắc kiểm tra hoặc móc. Điểm đánh dấu vẫn tồn tại trong quá trình tuần tự hóa <code>RunState</code>. Bắt đầu lần chạy mới thay vì thử lại trạng thái đó. Ranh giới này cũng áp dụng cho đầu ra công cụ chức năng đầu cuối và đầu ra trình xử lý <code>max_turns</code> đã được chấp nhận cho lịch sử.</p>
+<h4 id="add-input-before-resuming">Thêm đầu vào trước khi tiếp tục</h4>
+<p>Sử dụng <a class="autorefs autorefs-internal" href="../ref/run_state/#agents.run_state.RunState.add_input"><code>RunState.add_input()</code></a> khi đầu vào của người dùng mới xuất hiện sau khi một lượt chạy tạm dừng hoặc dừng sau một lượt hoàn thành nhưng trước khi lượt chạy chưa hoàn thành đạt đến lệnh gọi mô hình tiếp theo. Một chuỗi sẽ trở thành một tin nhắn của người dùng và nhiều lệnh gọi sẽ giữ nguyên thứ tự chèn. Đầu vào theo giai đoạn là một phần của <code>RunState</code> được tuần tự hóa, do đó, nó tồn tại trong các chuyến đi khứ hồi <code>to_json()</code> / <code>from_json()</code> và <code>to_string()</code> / <code>from_string()</code>.</p>
+<div class="language-python highlight"><pre><code>state = result.to_state()
+state.add_input("Also keep the generated report in the project folder.")
+
+for interruption in state.get_interruptions():
+    state.approve(interruption)
+
+result = await Runner.run(agent, state)
+</code></pre></div>
+<p>Khi tiếp tục, trình chạy chỉ áp dụng cả các rào cản đầu vào của agent hiện tại và các quy tắc kiểm tra đầu vào từ <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.RunConfig"><code>RunConfig</code></a> cho đầu vào theo giai đoạn. Khi định cấu hình <a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session/#agents.memory.session.Session"><code>Session</code></a> do khách hàng quản lý, trình chạy sẽ chuyển đổi đầu vào theo giai đoạn được chấp nhận thành <a class="autorefs autorefs-internal" href="../ref/items/#agents.items.InputItem"><code>InputItem</code></a> bền bỉ và chờ ghi phiên trước khi đưa ra yêu cầu mô hình. Nếu không có phiên do khách hàng quản lý hoặc cuộc trò chuyện do máy chủ quản lý, trình chạy sẽ chuyển đổi đầu vào theo giai đoạn được chấp nhận thành <code>InputItem</code> trước khi đưa ra yêu cầu mô hình. Đối với cuộc hội thoại do máy chủ quản lý, thông tin đầu vào vẫn đang chờ xử lý cho đến khi yêu cầu máy chủ chấp nhận. Trong các lần thử tuần tự hóa, tiếp tục và thử lại an toàn, SDK duy trì một lần xuất hiện <code>InputItem</code> lâu dài. Bảo đảm xảy ra SDK này không phải là bảo đảm phân phối của nhà cung cấp: nếu chính sách thử lại trả về <code>RetryDecision(approve_unsafe_replay=True)</code> sau khi yêu cầu có thể đã đến nhà cung cấp, runner có thể gửi lại đầu vào theo giai đoạn và công việc phía nhà cung cấp có thể lặp lại. Đầu vào được thừa nhận thành công sẽ xuất hiện trong <code>new_items</code> dưới dạng <code>InputItem</code>. Đọc <a class="autorefs autorefs-internal" href="../ref/run_state/#agents.run_state.RunState.pending_input"><code>RunState.pending_input</code></a> để có bản sao tách rời hoặc gọi <a class="autorefs autorefs-internal" href="../ref/run_state/#agents.run_state.RunState.clear_pending_input"><code>RunState.clear_pending_input()</code></a> để loại bỏ tất cả đầu vào theo giai đoạn trước khi tiếp tục.</p>
+<p><code>RunState.add_input()</code> từ chối trạng thái đầu cuối, trạng thái không còn lượt mô hình nào, trạng thái trong đó phản hồi mô hình được chấp nhận đang chờ xử lý cục bộ và trạng thái bị gián đoạn mà kết quả công cụ đang chờ xử lý có thể kết thúc quá trình chạy trước một lệnh gọi mô hình khác. Trong những trường hợp đó, hãy kết thúc lượt chạy hiện tại và bắt đầu lượt người dùng mới.</p>
+<p>Đối với các lần phát trực tuyến, hãy sử dụng xong <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming.stream_events"><code>stream_events()</code></a> trước, sau đó kiểm tra <code>result.interruptions</code> và tiếp tục từ <code>result.to_state()</code>. Để biết quy trình phê duyệt đầy đủ, hãy xem <a href="../human_in_the_loop/">Phê duyệt bởi người dùng</a>.</p>
+<h3 id="server-managed-continuation">Tiếp tục do máy chủ quản lý</h3>
+<p><a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase.last_response_id"><code>last_response_id</code></a> là ID phản hồi mô hình mới nhất trong quá trình chạy. Chuyển nó trở lại dưới dạng <code>previous_response_id</code> ở lượt tiếp theo khi bạn muốn tiếp tục chuỗi OpenAI Responses API.</p>
+<p>Nếu bạn đã tiếp tục cuộc trò chuyện bằng <code>to_input_list()</code>, <code>session</code> hoặc <code>conversation_id</code> thì bạn thường không cần <code>last_response_id</code>. Nếu bạn cần mọi phản hồi của mô hình từ quá trình chạy nhiều bước, thay vào đó hãy kiểm tra <code>raw_responses</code>.</p>
+<h2 id="agent-as-tool-metadata">Siêu dữ liệu agent như một công cụ</h2>
+<p>Khi một kết quả đến từ một lần chạy <a class="autorefs autorefs-internal" href="../ref/agent/#agents.agent.Agent.as_tool"><code>Agent.as_tool()</code></a> lồng nhau, <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase.agent_tool_invocation"><code>agent_tool_invocation</code></a> sẽ hiển thị siêu dữ liệu bất biến về lệnh gọi <code>Agent.as_tool()</code> kèm theo:</p>
+<ul>
+<li><code>tool_name</code></li>
+<li><code>tool_call_id</code></li>
+<li><code>tool_arguments</code></li>
+</ul>
+<p>Đối với các lần chạy cấp cao nhất thông thường, <code>agent_tool_invocation</code> là <code>None</code>.</p>
+<p>Điều này đặc biệt hữu ích bên trong <code>custom_output_extractor</code>, nơi bạn có thể cần tên công cụ của cuộc gọi <code>Agent.as_tool()</code> kèm theo, ID cuộc gọi hoặc đối số thô trong khi xử lý hậu kỳ kết quả lồng nhau. Xem <a href="../tools/">Công cụ</a> để biết các mẫu <code>Agent.as_tool()</code> xung quanh.</p>
+<p>Nếu bạn cũng cần đầu vào có cấu trúc được phân tích cú pháp cho lần chạy lồng nhau đó, hãy đọc <code>context_wrapper.tool_input</code>. Đó là trường <a class="autorefs autorefs-internal" href="../ref/run_state/#agents.run_state.RunState"><code>RunState</code></a> tuần tự hóa một cách tổng quát cho đầu vào công cụ lồng nhau, trong khi <code>agent_tool_invocation</code> hiển thị siêu dữ liệu cho lệnh gọi lồng nhau hiện tại ngay trên kết quả.</p>
+<h2 id="streaming-lifecycle-and-diagnostics">Truyền phát vòng đời và chẩn đoán</h2>
+<p><a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming"><code>RunResultStreaming</code></a> kế thừa các bề mặt kết quả tương tự ở trên nhưng thêm các điều khiển dành riêng cho phát trực tuyến:</p>
+<ul>
+<li><a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming.stream_events"><code>stream_events()</code></a> để sử dụng các sự kiện luồng ngữ nghĩa</li>
+<li><a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming.current_agent"><code>current_agent</code></a> để theo dõi agent đang hoạt động giữa chừng</li>
+<li><a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming.is_complete"><code>is_complete</code></a> để xem liệu quá trình phát trực tuyến đã hoàn tất chưa</li>
+<li><a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming.cancel"><code>cancel(...)</code></a> để dừng cuộc chạy ngay lập tức hoặc sau lượt hiện tại</li>
+</ul>
+<p>Tiếp tục tiêu thụ <code>stream_events()</code> cho đến khi trình vòng lặp không đồng bộ kết thúc. Quá trình phát trực tuyến chưa hoàn tất cho đến khi trình vòng lặp đó kết thúc và các thuộc tính tóm tắt như <code>final_output</code>, <code>interruptions</code>, <code>raw_responses</code> và các tác dụng phụ duy trì phiên có thể vẫn được giải quyết sau khi mã thông báo hiển thị cuối cùng xuất hiện.</p>
+<p>Nếu bạn gọi <code>cancel()</code>, hãy tiếp tục sử dụng <code>stream_events()</code> để việc hủy và dọn dẹp có thể hoàn tất chính xác.</p>
+<p>Python không hiển thị thuộc tính <code>completed</code> hoặc thuộc tính <code>error</code> được truyền trực tuyến riêng biệt. Lỗi phát trực tuyến làm chấm dứt quá trình chạy được tăng lên <code>stream_events()</code> và <code>is_complete</code> phản ánh liệu lần chạy đã đạt đến trạng thái cuối hay chưa.</p>
+<h3 id="raw-responses">Phản hồi thô</h3>
+<p><a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase.raw_responses"><code>raw_responses</code></a> chứa các phản hồi mô hình thô được thu thập trong quá trình chạy. Việc chạy nhiều bước có thể tạo ra nhiều hơn một phản hồi, ví dụ như qua các lần chuyển giao hoặc các chu kỳ mô hình/công cụ/mô hình lặp lại.</p>
+<p><a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase.last_response_id"><code>last_response_id</code></a> chỉ là ID từ mục nhập cuối cùng trong <code>raw_responses</code>.</p>
+<p>Mỗi <a class="autorefs autorefs-internal" href="../ref/items/#agents.items.ModelResponse"><code>ModelResponse</code></a> cũng hiển thị hai chẩn đoán áp dụng cho lệnh gọi mô hình riêng lẻ đó:</p>
+<ul>
+<li><a class="autorefs autorefs-internal" href="../ref/items/#agents.items.ModelResponse.request_id"><code>request_id</code></a> là ID yêu cầu vận chuyển khi bộ điều hợp mô hình và phương tiện truyền tải lan truyền một. <code>OpenAIResponsesModel</code> và <code>OpenAIChatCompletionsModel</code> tích hợp truyền bá <code>x-request-id</code> do máy chủ tạo sẵn trên đường dẫn truyền tải HTTP và SSE của chúng. Khi điểm cuối được định cấu hình là API OpenAI, hãy ghi lại giá trị không phải <code>None</code> trong quá trình sản xuất để bạn có thể so sánh các lỗi tương quan với hỗ trợ OpenAI; đối với nhà cung cấp hoặc proxy tương thích OpenAI, thay vào đó hãy sử dụng kênh hỗ trợ của dịch vụ đó. <code>OpenAIResponsesWSModel</code> hiện rời khỏi <code>request_id</code> với tư cách là <code>None</code>. Bộ điều hợp của bên thứ ba không đảm bảo việc truyền bá ID yêu cầu. Bộ chuyển đổi AnyLLM Chat Completions và <code>LitellmModel</code> hiện để lại <code>request_id</code> dưới dạng <code>None</code>. Bộ chuyển đổi phản hồi Agents SDK AnyLLM cũng có thể để lại <code>request_id</code> dưới dạng <code>None</code> khi nó bình thường hóa phản hồi của nhà cung cấp mà không lưu giữ ID yêu cầu truyền tải.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/items/#agents.items.ModelResponse.raw_usage"><code>raw_usage</code></a> là ảnh chụp nhanh tương thích với JSON về tải trọng sử dụng của nhà cung cấp trước khi Agents SDK bình thường hóa tải trọng. Bật <code>raw_usage</code> với <code>ModelSettings(preserve_raw_usage=True)</code>; xem <a href="../usage/#preserving-provider-usage-payloads">Duy trì tải trọng sử dụng của nhà cung cấp</a>.</li>
+</ul>
+<p><code>ModelResponse.request_id</code> và <code>ModelResponse.raw_usage</code> đều có thể là <code>None</code>, vì vậy hãy xử lý các giá trị này dưới dạng chẩn đoán tùy chọn thay vì trạng thái hội thoại.</p>
+<h3 id="guardrail-results">Kết quả quy tắc kiểm tra</h3>
+<p>Các quy tắc kiểm tra cấp đặc vụ được hiển thị dưới dạng <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase.input_guardrail_results"><code>input_guardrail_results</code></a> và <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase.output_guardrail_results"><code>output_guardrail_results</code></a>.</p>
+<p>Các quy tắc kiểm tra bảo vệ dụng cụ được trưng bày riêng biệt dưới dạng <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase.tool_input_guardrail_results"><code>tool_input_guardrail_results</code></a> và <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase.tool_output_guardrail_results"><code>tool_output_guardrail_results</code></a>.</p>
+<p>Các mảng này tích lũy trong suốt quá trình chạy, vì vậy chúng rất hữu ích cho việc ghi nhật ký các quyết định, lưu trữ siêu dữ liệu quy tắc kiểm tra bổ sung hoặc gỡ lỗi tại sao một lần chạy bị chặn.</p>
+<p>Một quy tắc biên tập được áp dụng khi thanh chắn đầu ra cấp agent chặn đầu ra cuối cùng do công cụ chức năng đầu cuối trực tiếp tạo ra. Đối với phản hồi hiện tại bị chặn, <code>output_guardrail_results</code> thay thế đầu ra agent bị từ chối và xóa siêu dữ liệu đầu ra chịu tải, trong khi <code>tool_output_guardrail_results</code> thay thế siêu dữ liệu của công cụ chịu tải. Kết quả được chấp nhận trước đó vẫn không thay đổi. Kết quả quy tắc kiểm tra đầu ra đã được vệ sinh được hiển thị dưới dạng <code>guardrail_result</code> trên <a class="autorefs autorefs-internal" href="../ref/exceptions/#agents.exceptions.OutputGuardrailTripwireTriggered"><code>OutputGuardrailTripwireTriggered</code></a>. Các kết quả quy tắc kiểm tra đầu ra được vệ sinh và quy tắc kiểm tra đầu ra công cụ cũng được hiển thị thông qua trạng thái kết quả được truyền trực tuyến và <code>RunState</code>; xem <a href="../guardrails/#output-guardrails">Quy tắc kiểm tra đầu ra</a>.</p>
+<h3 id="context-and-usage">Bối cảnh và cách sử dụng</h3>
+<p><a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase.context_wrapper"><code>context_wrapper</code></a> hiển thị bối cảnh ứng dụng của bạn cùng với siêu dữ liệu thời gian chạy do SDK quản lý, chẳng hạn như phê duyệt, mức sử dụng và <code>tool_input</code> lồng nhau.</p>
+<p>Việc sử dụng được theo dõi trên <code>context_wrapper.usage</code>. Đối với các lần chạy trực tuyến, tổng mức sử dụng có thể bị trễ cho đến khi các đoạn cuối cùng của luồng được xử lý. Xem <a href="../context/">Quản lý ngữ cảnh</a> để biết hình dạng bao bọc đầy đủ và các lưu ý về độ bền.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/results/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/results/">Bản nguồn đã dùng</a> · <a href="../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../handoffs/"><small>← Trang trước</small>Chuyển giao giữa các agent</a><a href="../human_in_the_loop/"><small>Trang tiếp →</small>Phê duyệt bởi người dùng</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

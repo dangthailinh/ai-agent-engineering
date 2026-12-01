@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rút gọn đầu ra công cụ · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Công cụ trả lại một bảng dài nhưng câu hỏi chỉ cần vài dòng. So kết quả trước và sau khi rút gọn để xác nhận số liệu và thông tin nhận diện cần thiết còn đủ.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../assets/aidex-robot.svg">
+<script src="../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../"><img src="../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../">Bài học</a><a href="../../../../chuong/">Chương</a><a href="../../../../ky-nang/">Kỹ năng</a><a href="../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../tai-lieu/">Tài liệu</a> / <a href="../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Phần mở rộng · 128 / 135</p><h1 id="tool-output-trimmer">Rút gọn đầu ra công cụ</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../muc-luc/#extensions">Extensions</a><a href="../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Công cụ trả lại một bảng dài nhưng câu hỏi chỉ cần vài dòng. So kết quả trước và sau khi rút gọn để xác nhận số liệu và thông tin nhận diện cần thiết còn đủ.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.extensions.tool_output_trimmer"></a>
+    <div class="doc doc-contents first">
+
+        <p>Tích hợp call_model_input_filter giúp cắt bớt các đầu ra dao lớn từ các vòng quay cũ hơn.</p>
+<p>Các ứng dụng agent thường tích lũy các đầu ra công cụ lớn (kết quả tìm kiếm, đầu ra thực thi mã, phân tích lỗi) tiêu tốn nhiều mã thông báo nhưng mất đi mức độ liên quan khi cuộc trò chuyện diễn ra. Mô-đun này cung cấp một bộ lọc có thể định cấu hình để cắt bớt một cách phẫu thuật các đầu ra của công cụ cồng kềnh từ các vòng quay cũ hơn trong khi vẫn giữ các vòng quay gần đây ở độ trung thực hoàn toàn.</p>
+<p>Cách sử dụng::</p>
+<div class="language-text highlight"><pre><code>from agents import RunConfig
+from agents.extensions import ToolOutputTrimmer
+
+config = RunConfig(
+    call_model_input_filter=ToolOutputTrimmer(
+        recent_turns=2,
+        max_output_chars=500,
+        preview_chars=200,
+        trimmable_tools={"search", "execute_code"},
+    ),
+)
+</code></pre></div>
+<p>Công cụ cắt xén hoạt động như một cửa sổ trượt: tin nhắn cuối cùng của người dùng <code>recent_turns</code> (và tất cả các mục sau chúng) không bao giờ được sửa đổi. Đầu ra của công cụ cũ hơn vượt quá <code>max_output_chars</code> — và tùy ý thuộc về <code>trimmable_tools</code> — được thay thế bằng bản xem trước nhỏ gọn.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.extensions.tool_output_trimmer.ToolOutputTrimmer" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ToolOutputTrimmer</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Bộ lọc có thể định cấu hình giúp cắt bớt các đầu ra công cụ lớn từ các lượt hội thoại cũ hơn.</p>
+<p>Lớp này triển khai giao thức <code>CallModelInputFilter</code> và có thể được chuyển trực tiếp đến <code>RunConfig.call_model_input_filter</code>. Nó chạy ngay trước mỗi lệnh gọi mô hình và thay thế các đầu ra công cụ lớn từ các lượt cũ hơn bằng bản xem trước ngắn gọn, giảm mức sử dụng mã thông báo mà không làm mất bối cảnh của những gì đã xảy ra.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>recent_turns</code>
+            </td>
+            <td>
+                  <code>int</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Số lượng tin nhắn gần đây của người dùng có các mục xung quanh không bao giờ bị cắt bớt. Mặc định là 2.</p>
+              </div>
+            </td>
+            <td>
+                  <code>2</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>max_output_chars</code>
+            </td>
+            <td>
+                  <code>int</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đầu ra của công cụ vượt quá số lượng ký tự này là ứng cử viên cho việc cắt xén. Các đầu ra có cấu trúc tính tải trọng chuỗi đối với mô hình của chúng mà không cần chi phí biểu diễn Python hoặc JSON và các thay thế của chúng phù hợp với ngân sách này. Mặc định là 500.</p>
+              </div>
+            </td>
+            <td>
+                  <code>500</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>preview_chars</code>
+            </td>
+            <td>
+                  <code>int</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Số ký tự tối đa của đầu ra chuỗi hoặc các phần văn bản của đầu ra có cấu trúc để giữ nguyên dưới dạng bản xem trước khi cắt xén. Bản xem trước có cấu trúc có thể ngắn hơn khi cần để phù hợp với <code>max_output_chars</code>. Mặc định là 200.</p>
+              </div>
+            </td>
+            <td>
+                  <code>200</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>trimmable_tools</code>
+            </td>
+            <td>
+                  <code>str | Iterable[str] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên công cụ tùy chọn hoặc bộ tên công cụ có đầu ra có thể được cắt bớt. Đối với các công cụ được đặt tên, cả tên trần và mục nhập <code>namespace.name</code> đủ điều kiện đều được hỗ trợ. Nếu <code>None</code>, tất cả đầu ra của công cụ đều đủ điều kiện để cắt. Mặc định là <code>None</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/extensions/tool_output_trimmer.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class ToolOutputTrimmer:
+    """Configurable filter that trims large tool outputs from older conversation turns.
+
+    This class implements the ``CallModelInputFilter`` protocol and can be passed directly
+    to ``RunConfig.call_model_input_filter``. It runs immediately before each model call
+    and replaces large tool outputs from older turns with a concise preview, reducing token
+    usage without losing the context of what happened.
+
+    Args:
+        recent_turns: Number of recent user messages whose surrounding items are never
+            trimmed. Defaults to 2.
+        max_output_chars: Tool outputs above this character count are candidates for
+            trimming. Structured outputs count their model-facing string payloads without
+            Python or JSON representation overhead, and their replacements fit within this
+            budget. Defaults to 500.
+        preview_chars: Maximum number of characters of a string output, or the text parts of
+            a structured output, to preserve as a preview when trimming. Structured previews
+            may be shorter when needed to fit ``max_output_chars``. Defaults to 200.
+        trimmable_tools: Optional tool name or set of tool names whose outputs can be trimmed.
+            For namespaced tools, both bare names and qualified ``namespace.name`` entries are
+            supported. If ``None``, all tool outputs are eligible for trimming. Defaults
+            to ``None``.
+    """
+
+    recent_turns: int = 2
+    max_output_chars: int = 500
+    preview_chars: int = 200
+    trimmable_tools: str | Iterable[str] | None = field(default=None)
+
+    def __post_init__(self) -&gt; None:
+        if self.recent_turns &lt; 1:
+            raise ValueError(f"recent_turns must be &gt;= 1, got {self.recent_turns}")
+        if self.max_output_chars &lt; 1:
+            raise ValueError(f"max_output_chars must be &gt;= 1, got {self.max_output_chars}")
+        if self.preview_chars &lt; 0:
+            raise ValueError(f"preview_chars must be &gt;= 0, got {self.preview_chars}")
+        # Coerce configured tool names to frozenset for immutability.
+        if self.trimmable_tools is not None:
+            if isinstance(self.trimmable_tools, str):
+                trimmable_tools = frozenset({self.trimmable_tools})
+            elif isinstance(self.trimmable_tools, bytes):
+                raise ValueError("trimmable_tools must be a string or iterable of strings")
+            elif isinstance(self.trimmable_tools, frozenset):
+                trimmable_tools = self.trimmable_tools
+            else:
+                trimmable_tools = frozenset(self.trimmable_tools)
+            object.__setattr__(self, "trimmable_tools", trimmable_tools)
+
+    def __call__(self, data: CallModelData[Any]) -&gt; ModelInputData:
+        """Filter callback invoked before each model call.
+
+        Finds the boundary between old and recent items, then trims large tool outputs
+        from old turns. Does NOT mutate the original items — creates shallow copies when
+        needed.
+        """
+        from ..run_config import ModelInputData as _ModelInputData
+
+        model_data = data.model_data
+        items = model_data.input
+
+        if not items:
+            return model_data
+
+        boundary = self._find_recent_boundary(items)
+        if boundary == 0:
+            return model_data
+
+        call_id_to_names = self._build_call_id_to_names(items)
+
+        trimmed_count = 0
+        chars_saved = 0
+        new_items: list[Any] = []
+
+        for i, item in enumerate(items):
+            if i &lt; boundary and isinstance(item, dict):
+                item_dict = cast(dict[str, Any], item)
+                item_type = item_dict.get("type")
+                call_id = str(item_dict.get("call_id") or item_dict.get("id") or "")
+                tool_names = call_id_to_names.get(
+                    call_id,
+                    ("tool_search",) if item_type == "tool_search_output" else (),
+                )
+
+                trimmable_tools = cast(frozenset[str] | None, self.trimmable_tools)
+                if trimmable_tools is not None and not any(
+                    candidate in trimmable_tools for candidate in tool_names
+                ):
+                    new_items.append(item)
+                    continue
+
+                trimmed_item: dict[str, Any] | None = None
+                saved_chars = 0
+                if item_type == "function_call_output":
+                    trimmed_item, saved_chars = self._trim_function_call_output(
+                        item_dict, tool_names
+                    )
+                elif item_type == "tool_search_output":
+                    trimmed_item, saved_chars = self._trim_tool_search_output(item_dict)
+
+                if trimmed_item is not None:
+                    new_items.append(trimmed_item)
+                    trimmed_count += 1
+                    chars_saved += saved_chars
+                    continue
+
+            new_items.append(item)
+
+        if trimmed_count &gt; 0:
+            logger.debug(
+                "ToolOutputTrimmer: trimmed %s tool output(s), saved ~%s chars",
+                trimmed_count,
+                chars_saved,
+            )
+
+        return _ModelInputData(input=new_items, instructions=model_data.instructions)
+
+    def _find_recent_boundary(self, items: list[Any]) -&gt; int:
+        """Find the index separating 'old' items from 'recent' items.
+
+        Walks backward through the items list counting user messages. Returns the index
+        of the Nth user message from the end, where N = ``recent_turns``. Items at or
+        after this index are considered recent and will not be trimmed.
+
+        If there are fewer than N user messages, returns 0 (nothing is old).
+        """
+        user_msg_count = 0
+        for i in range(len(items) - 1, -1, -1):
+            item = items[i]
+            if isinstance(item, dict) and item.get("role") == "user":
+                user_msg_count += 1
+                if user_msg_count &gt;= self.recent_turns:
+                    return i
+        return 0
+
+    def _build_call_id_to_names(self, items: list[Any]) -&gt; dict[str, tuple[str, ...]]:
+        """Build a mapping from function call_id to candidate tool names."""
+        mapping: dict[str, tuple[str, ...]] = {}
+        for item in items:
+            if isinstance(item, dict) and item.get("type") == "function_call":
+                call_id = item.get("call_id")
+                qualified_name = get_tool_call_trace_name(item)
+                bare_name = get_tool_call_name(item)
+                names: list[str] = []
+                if qualified_name:
+                    names.append(qualified_name)
+                if bare_name and bare_name != qualified_name:
+                    names.append(bare_name)
+                if call_id and names:
+                    mapping[str(call_id)] = tuple(names)
+            elif isinstance(item, dict) and item.get("type") == "tool_search_call":
+                call_id = item.get("call_id") or item.get("id")
+                if call_id:
+                    mapping[str(call_id)] = ("tool_search",)
+        return mapping
+
+    def _trim_function_call_output(
+        self,
+        item: dict[str, Any],
+        tool_names: tuple[str, ...],
+    ) -&gt; tuple[dict[str, Any] | None, int]:
+        """Trim a function_call_output item when its serialized output is too large."""
+        output = item.get("output", "")
+        if isinstance(output, list):
+            return self._trim_structured_function_call_output(item, output, tool_names)
+
+        output_str = output if isinstance(output, str) else str(output)
+        output_len = len(output_str)
+        if output_len &lt;= self.max_output_chars:
+            return None, 0
+
+        tool_name = tool_names[0] if tool_names else ""
+        display_name = tool_name or "unknown_tool"
+        preview = output_str[: self.preview_chars]
+        summary = (
+            f"[Trimmed: {display_name} output — {output_len} chars → "
+            f"{self.preview_chars} char preview]\n{preview}..."
+        )
+        if len(summary) &gt;= output_len:
+            return None, 0
+
+        trimmed_item = dict(item)
+        trimmed_item["output"] = summary
+        return trimmed_item, output_len - len(summary)
+
+    def _trim_structured_function_call_output(
+        self,
+        item: dict[str, Any],
+        parts: list[Any],
+        tool_names: tuple[str, ...],
+    ) -&gt; tuple[dict[str, Any] | None, int]:
+        """Trim a canonical structured function output without previewing opaque payloads."""
+        details = self._structured_output_details(parts)
+        if details is None:
+            return None, 0
+
+        output_len, text_content, dropped_part_types = details
+        if output_len &lt;= self.max_output_chars:
+            return None, 0
+
+        display_name = (tool_names[0] if tool_names else "") or "unknown_tool"
+        dropped_note = ""
+        if dropped_part_types:
+            dropped_note = "; dropped " + ", ".join(
+                f"{count} {part_type}" for part_type, count in sorted(dropped_part_types.items())
+            )
+
+        minimal_header = "[Trimmed]"
+        if self.max_output_chars &lt; len(minimal_header):
+            summary = minimal_header[: self.max_output_chars]
+        else:
+            preview_budget = self.max_output_chars - len(minimal_header) - 1
+            preview_len = min(len(text_content), self.preview_chars, max(0, preview_budget))
+            body = f"\n{text_content[:preview_len]}" if preview_len else ""
+            if (
+                preview_len &lt; len(text_content)
+                and len(minimal_header) + len(body) + len("...") &lt;= self.max_output_chars
+            ):
+                body += "..."
+
+            preview_note = f"; preview {preview_len}" if text_content else ""
+            headers = [
+                f"[Trimmed: {display_name}; payload {output_len}{preview_note}{dropped_note}]"
+            ]
+            if dropped_part_types:
+                dropped_types = ", ".join(sorted(dropped_part_types))
+                headers.extend(
+                    [
+                        f"[Trimmed: {display_name}{dropped_note}]",
+                        f"[Trimmed{dropped_note}]",
+                        f"[Trimmed: {dropped_types}]",
+                        f"[Trimmed: dropped {sum(dropped_part_types.values())} opaque]",
+                    ]
+                )
+            headers.extend(
+                [
+                    f"[Trimmed: payload {output_len}]",
+                    f"[Trimmed: {display_name}]",
+                    minimal_header,
+                ]
+            )
+            summary = next(
+                header + body
+                for header in headers
+                if len(header) + len(body) &lt;= self.max_output_chars
+            )
+
+        trimmed_item = dict(item)
+        trimmed_item["output"] = summary
+        return trimmed_item, output_len - len(summary)
+
+    def _structured_output_details(
+        self,
+        parts: list[Any],
+    ) -&gt; tuple[int, str, dict[str, int]] | None:
+        """Return payload size, readable text, and dropped-part counts for canonical parts."""
+        if not parts:
+            return None
+
+        output_len = 0
+        text_segments: list[str] = []
+        dropped_part_types: dict[str, int] = {}
+
+        for part in parts:
+            if not isinstance(part, dict):
+                return None
+
+            part_type = part.get("type")
+            if not isinstance(part_type, str):
+                return None
+            allowed_fields = _STRUCTURED_OUTPUT_FIELDS.get(part_type)
+            if allowed_fields is None or not set(part).issubset(allowed_fields):
+                return None
+            if any(key != "type" and not isinstance(value, str) for key, value in part.items()):
+                return None
+
+            if part_type == "input_text":
+                text = part.get("text")
+                if not isinstance(text, str):
+                    return None
+                text_segments.append(text)
+            elif part_type == "input_image":
+                if not isinstance(part.get("image_url"), str) and not isinstance(
+                    part.get("file_id"), str
+                ):
+                    return None
+                if "detail" in part and part["detail"] not in _IMAGE_DETAILS:
+                    return None
+                dropped_part_types[part_type] = dropped_part_types.get(part_type, 0) + 1
+            elif part_type == "input_file":
+                if not any(
+                    isinstance(part.get(field), str)
+                    for field in ("file_data", "file_url", "file_id")
+                ):
+                    return None
+                dropped_part_types[part_type] = dropped_part_types.get(part_type, 0) + 1
+
+            output_len += sum(
+                len(value)
+                for key, value in part.items()
+                if key != "type" and isinstance(value, str)
+            )
+
+        return output_len, "\n".join(text_segments), dropped_part_types
+
+    def _trim_tool_search_output(self, item: dict[str, Any]) -&gt; tuple[dict[str, Any] | None, int]:
+        """Trim a tool_search_output item while keeping a valid replayable shape."""
+        if isinstance(item.get("results"), list):
+            return self._trim_legacy_tool_search_results(item)
+
+        tools = item.get("tools")
+        if not isinstance(tools, list):
+            return None, 0
+
+        original = self._serialize_json_like(tools)
+        if len(original) &lt;= self.max_output_chars:
+            return None, 0
+
+        trimmed_tools = [self._trim_tool_search_tool(tool) for tool in tools]
+        trimmed = self._serialize_json_like(trimmed_tools)
+        if len(trimmed) &gt;= len(original):
+            return None, 0
+
+        trimmed_item = dict(item)
+        trimmed_item["tools"] = trimmed_tools
+        return trimmed_item, len(original) - len(trimmed)
+
+    def _trim_legacy_tool_search_results(
+        self,
+        item: dict[str, Any],
+    ) -&gt; tuple[dict[str, Any] | None, int]:
+        """Trim legacy partial tool_search_output snapshots that still store free-text results."""
+        serialized_results = self._serialize_json_like(item.get("results"))
+        output_len = len(serialized_results)
+        if output_len &lt;= self.max_output_chars:
+            return None, 0
+
+        preview = serialized_results[: self.preview_chars]
+        summary = (
+            f"[Trimmed: tool_search output — {output_len} chars → "
+            f"{self.preview_chars} char preview]\n{preview}..."
+        )
+        if len(summary) &gt;= output_len:
+            return None, 0
+
+        trimmed_item = dict(item)
+        trimmed_item["results"] = [{"text": summary}]
+        return trimmed_item, output_len - len(summary)
+
+    def _trim_tool_search_tool(self, tool: Any) -&gt; Any:
+        """Recursively strip bulky descriptions and schema prose from tool search results."""
+        if not isinstance(tool, dict):
+            return tool
+
+        trimmed_tool = dict(tool)
+        if isinstance(trimmed_tool.get("description"), str):
+            trimmed_tool["description"] = trimmed_tool["description"][: self.preview_chars]
+            if len(tool["description"]) &gt; self.preview_chars:
+                trimmed_tool["description"] += "..."
+
+        tool_type = trimmed_tool.get("type")
+        if tool_type == "function" and isinstance(trimmed_tool.get("parameters"), dict):
+            trimmed_tool["parameters"] = self._trim_json_schema(trimmed_tool["parameters"])
+        elif tool_type == "namespace" and isinstance(trimmed_tool.get("tools"), list):
+            trimmed_tool["tools"] = [
+                self._trim_tool_search_tool(nested_tool) for nested_tool in trimmed_tool["tools"]
+            ]
+
+        return trimmed_tool
+
+    def _trim_json_schema(self, schema: dict[str, Any]) -&gt; dict[str, Any]:
+        """Remove verbose prose from a JSON schema while preserving its structure."""
+        trimmed_schema: dict[str, Any] = {}
+        for key, value in schema.items():
+            if key in _PROSE_SCHEMA_KEYWORDS:
+                continue
+            if key in _SCHEMA_VALUE_KEYWORDS:
+                if isinstance(value, dict):
+                    trimmed_schema[key] = self._trim_json_schema(value)
+                elif key == "items" and isinstance(value, list):
+                    trimmed_schema[key] = [
+                        self._trim_json_schema(item) if isinstance(item, dict) else item
+                        for item in value
+                    ]
+                else:
+                    trimmed_schema[key] = value
+                continue
+            if key in _SCHEMA_LIST_KEYWORDS and isinstance(value, list):
+                trimmed_schema[key] = [
+                    self._trim_json_schema(item) if isinstance(item, dict) else item
+                    for item in value
+                ]
+                continue
+            if key in _SCHEMA_MAP_KEYWORDS and isinstance(value, dict):
+                trimmed_schema[key] = {
+                    name: self._trim_json_schema(sub) if isinstance(sub, dict) else sub
+                    for name, sub in value.items()
+                }
+                continue
+            if key in _SCHEMA_OR_PROPERTY_LIST_MAP_KEYWORDS and isinstance(value, dict):
+                trimmed_schema[key] = {
+                    name: self._trim_json_schema(dependency)
+                    if isinstance(dependency, dict)
+                    else dependency
+                    for name, dependency in value.items()
+                }
+                continue
+            trimmed_schema[key] = value
+        return trimmed_schema
+
+    def _serialize_json_like(self, value: Any) -&gt; str:
+        """Serialize structured tool output for sizing comparisons."""
+        try:
+            return json.dumps(value, ensure_ascii=False, sort_keys=True, default=str)
+        except Exception:
+            return str(value)
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.extensions.tool_output_trimmer.ToolOutputTrimmer.__call__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">__call__</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>__call__(data: CallModelData[Any]) -&gt; ModelInputData
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lệnh gọi lại bộ lọc được gọi trước mỗi lệnh gọi mô hình.</p>
+<p>Tìm ranh giới giữa các mục cũ và gần đây, sau đó cắt các đầu ra dao lớn từ các lượt cũ. KHÔNG thay đổi các mục gốc - tạo bản sao nông khi cần.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/extensions/tool_output_trimmer.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def __call__(self, data: CallModelData[Any]) -&gt; ModelInputData:
+    """Filter callback invoked before each model call.
+
+    Finds the boundary between old and recent items, then trims large tool outputs
+    from old turns. Does NOT mutate the original items — creates shallow copies when
+    needed.
+    """
+    from ..run_config import ModelInputData as _ModelInputData
+
+    model_data = data.model_data
+    items = model_data.input
+
+    if not items:
+        return model_data
+
+    boundary = self._find_recent_boundary(items)
+    if boundary == 0:
+        return model_data
+
+    call_id_to_names = self._build_call_id_to_names(items)
+
+    trimmed_count = 0
+    chars_saved = 0
+    new_items: list[Any] = []
+
+    for i, item in enumerate(items):
+        if i &lt; boundary and isinstance(item, dict):
+            item_dict = cast(dict[str, Any], item)
+            item_type = item_dict.get("type")
+            call_id = str(item_dict.get("call_id") or item_dict.get("id") or "")
+            tool_names = call_id_to_names.get(
+                call_id,
+                ("tool_search",) if item_type == "tool_search_output" else (),
+            )
+
+            trimmable_tools = cast(frozenset[str] | None, self.trimmable_tools)
+            if trimmable_tools is not None and not any(
+                candidate in trimmable_tools for candidate in tool_names
+            ):
+                new_items.append(item)
+                continue
+
+            trimmed_item: dict[str, Any] | None = None
+            saved_chars = 0
+            if item_type == "function_call_output":
+                trimmed_item, saved_chars = self._trim_function_call_output(
+                    item_dict, tool_names
+                )
+            elif item_type == "tool_search_output":
+                trimmed_item, saved_chars = self._trim_tool_search_output(item_dict)
+
+            if trimmed_item is not None:
+                new_items.append(trimmed_item)
+                trimmed_count += 1
+                chars_saved += saved_chars
+                continue
+
+        new_items.append(item)
+
+    if trimmed_count &gt; 0:
+        logger.debug(
+            "ToolOutputTrimmer: trimmed %s tool output(s), saved ~%s chars",
+            trimmed_count,
+            chars_saved,
+        )
+
+    return _ModelInputData(input=new_items, instructions=model_data.instructions)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/extensions/tool_output_trimmer/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/extensions/tool_output_trimmer/">Bản nguồn đã dùng</a> · <a href="../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../ref/extensions/models/litellm_provider/"><small>← Trang trước</small>Nhà cung cấp LiteLLM</a><a href="../../../ref/extensions/memory/sqlalchemy_session/"><small>Trang tiếp →</small>Phiên lưu bằng SQLAlchemy</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

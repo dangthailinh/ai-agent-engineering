@@ -1,0 +1,1962 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giao diện lưu lịch sử hội thoại · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Lưu hai tin nhắn vào phiên thử rồi đọc lại theo thứ tự. Khi triển khai backend phiên riêng, kiểm tra cả thao tác thêm, lấy và xóa một mục.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../assets/aidex-robot.svg">
+<script src="../../../assets/theme.js"></script><link rel="stylesheet" href="../../../assets/paper.css">
+<link rel="stylesheet" href="../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../"><img src="../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../">Bài học</a><a href="../../../chuong/">Chương</a><a href="../../../ky-nang/">Kỹ năng</a><a href="../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../tai-lieu/">Tài liệu</a> / <a href="../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent · 63 / 135</p><h1 id="memory">Giao diện lưu lịch sử hội thoại</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../muc-luc/#extensions">Extensions</a><a href="../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Lưu hai tin nhắn vào phiên thử rồi đọc lại theo thứ tự. Khi triển khai backend phiên riêng, kiểm tra cả thao tác thêm, lấy và xóa một mục.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.memory"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.memory.Session" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Phiên</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>Protocol</code></p>
+
+
+
+        <p>Giao thức thực hiện phiên.</p>
+<p>Phiên lưu trữ lịch sử hội thoại cho một phiên cụ thể, cho phép agent duy trì ngữ cảnh mà không yêu cầu quản lý bộ nhớ thủ công rõ ràng.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/memory/session.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@runtime_checkable
+class Session(Protocol):
+    """Protocol for session implementations.
+
+    Session stores conversation history for a specific session, allowing
+    agents to maintain context without requiring explicit manual memory management.
+    """
+
+    session_id: str
+    session_settings: SessionSettings | None = None
+
+    async def get_items(self, limit: int | None = None) -&gt; list[TResponseInputItem]:
+        """Retrieve the conversation history for this session.
+
+        Args:
+            limit: Maximum number of items to retrieve. If None, retrieves all items.
+                   When specified, returns the latest N items in chronological order.
+
+        Returns:
+            List of input items representing the conversation history
+        """
+        ...
+
+    async def add_items(self, items: list[TResponseInputItem]) -&gt; None:
+        """Add new items to the conversation history.
+
+        Args:
+            items: List of input items to add to the history
+        """
+        ...
+
+    async def pop_item(self) -&gt; TResponseInputItem | None:
+        """Remove and return the most recent item from the session.
+
+        Returns:
+            The most recent item if it exists, None if the session is empty
+        """
+        ...
+
+    async def clear_session(self) -&gt; None:
+        """Clear all items for this session."""
+        ...
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.memory.Session.get_items" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_items</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>get_items(
+    limit: int | None = None,
+) -&gt; list[TResponseInputItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Truy xuất lịch sử hội thoại cho phiên này.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>limit</code>
+            </td>
+            <td>
+                  <code>int | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Số lượng mục tối đa cần truy xuất. Nếu Không, lấy tất cả các mục. Khi được chỉ định, trả về N mục mới nhất theo thứ tự thời gian.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="../items/#agents.items.TResponseInputItem">TResponseInputItem</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Danh sách các mục đầu vào đại diện cho lịch sử hội thoại</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/memory/session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def get_items(self, limit: int | None = None) -&gt; list[TResponseInputItem]:
+    """Retrieve the conversation history for this session.
+
+    Args:
+        limit: Maximum number of items to retrieve. If None, retrieves all items.
+               When specified, returns the latest N items in chronological order.
+
+    Returns:
+        List of input items representing the conversation history
+    """
+    ...
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.memory.Session.add_items" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">add_items</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>add_items(items: list[TResponseInputItem]) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thêm mục mới vào lịch sử hội thoại.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>items</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="../items/#agents.items.TResponseInputItem">TResponseInputItem</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Danh sách các mục đầu vào để thêm vào lịch sử</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/memory/session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def add_items(self, items: list[TResponseInputItem]) -&gt; None:
+    """Add new items to the conversation history.
+
+    Args:
+        items: List of input items to add to the history
+    """
+    ...
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.memory.Session.pop_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">pop_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>pop_item() -&gt; TResponseInputItem | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xóa và trả lại mục gần đây nhất khỏi phiên.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../items/#agents.items.TResponseInputItem">TResponseInputItem</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mục gần đây nhất nếu nó tồn tại, Không có nếu phiên trống</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/memory/session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def pop_item(self) -&gt; TResponseInputItem | None:
+    """Remove and return the most recent item from the session.
+
+    Returns:
+        The most recent item if it exists, None if the session is empty
+    """
+    ...
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.memory.Session.clear_session" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">clear_session</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>clear_session() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xóa tất cả các mục cho phiên này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/memory/session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def clear_session(self) -&gt; None:
+    """Clear all items for this session."""
+    ...
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.memory.SQLiteSession" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">SQLiteSession</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session/#agents.memory.session.SessionABC">SessionABC</a></code></p>
+
+
+
+        <p>Triển khai lưu trữ phiên dựa trên SQLite.</p>
+<p>Việc triển khai này lưu trữ lịch sử hội thoại trong cơ sở dữ liệu SQLite. Theo mặc định, sử dụng cơ sở dữ liệu trong bộ nhớ sẽ bị mất khi quá trình kết thúc. Để lưu trữ liên tục, hãy cung cấp đường dẫn tệp.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/memory/sqlite_session.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class SQLiteSession(SessionABC):
+    """SQLite-based implementation of session storage.
+
+    This implementation stores conversation history in a SQLite database.
+    By default, uses an in-memory database that is lost when the process ends.
+    For persistent storage, provide a file path.
+    """
+
+    session_settings: SessionSettings | None = None
+    _file_locks: ClassVar[dict[Path, threading.RLock]] = {}
+    _file_lock_counts: ClassVar[dict[Path, int]] = {}
+    _file_locks_guard: ClassVar[threading.Lock] = threading.Lock()
+
+    def __init__(
+        self,
+        session_id: str,
+        db_path: str | Path = ":memory:",
+        sessions_table: str = "agent_sessions",
+        messages_table: str = "agent_messages",
+        session_settings: SessionSettings | dict[str, Any] | None = None,
+    ):
+        """Initialize the SQLite session.
+
+        Args:
+            session_id: Unique identifier for the conversation session
+            db_path: Path to the SQLite database file. Defaults to ':memory:' (in-memory database)
+            sessions_table: Name of the table to store session metadata. Defaults to
+                'agent_sessions'
+            messages_table: Name of the table to store message data. Defaults to 'agent_messages'
+            session_settings: Session configuration settings including default limit for
+                retrieving items. If None, uses default SessionSettings().
+        """
+        self.session_id = session_id
+        self.session_settings = (
+            coerce_session_settings(session_settings)
+            if session_settings is not None
+            else SessionSettings()
+        )
+        self.db_path = db_path
+        self.sessions_table = sessions_table
+        self.messages_table = messages_table
+        self._local = threading.local()
+        self._connections: set[sqlite3.Connection] = set()
+        self._connection_owners: dict[sqlite3.Connection, threading.Thread] = {}
+        self._quarantined_connections: set[sqlite3.Connection] = set()
+        self._connections_lock = threading.Lock()
+        self._closed = False
+
+        # For in-memory databases, we need a shared connection to avoid thread isolation
+        # For file databases, we use thread-local connections for better concurrency
+        self._is_memory_db = str(db_path) == ":memory:"
+        self._lock_path: Path | None = None
+        self._lock_released = False
+        if self._is_memory_db:
+            self._lock = threading.RLock()
+        else:
+            self._lock_path, self._lock = self._acquire_file_lock(Path(self.db_path))
+
+        try:
+            if self._is_memory_db:
+                self._shared_connection = sqlite3.connect(":memory:", check_same_thread=False)
+                self._configure_connection(self._shared_connection)
+                self._init_db_for_connection(self._shared_connection)
+            else:
+                # For file databases, initialize the schema once since it persists
+                with self._lock:
+                    with closing(
+                        sqlite3.connect(str(self.db_path), check_same_thread=False)
+                    ) as init_conn:
+                        self._configure_connection(init_conn)
+                        self._init_db_for_connection(init_conn)
+        except Exception:
+            if self._lock_path is not None and not self._lock_released:
+                self._release_file_lock(self._lock_path)
+                self._lock_released = True
+            raise
+
+    @classmethod
+    def _acquire_file_lock(cls, db_path: Path) -&gt; tuple[Path, threading.RLock]:
+        """Return the path key and process-local lock for sessions sharing one SQLite file."""
+        lock_path = db_path.expanduser().resolve()
+        with cls._file_locks_guard:
+            lock = cls._file_locks.get(lock_path)
+            if lock is None:
+                lock = threading.RLock()
+                cls._file_locks[lock_path] = lock
+                cls._file_lock_counts[lock_path] = 0
+            cls._file_lock_counts[lock_path] += 1
+            return lock_path, lock
+
+    @classmethod
+    def _release_file_lock(cls, lock_path: Path) -&gt; None:
+        """Drop the shared lock for a file-backed DB once the last session closes."""
+        with cls._file_locks_guard:
+            ref_count = cls._file_lock_counts.get(lock_path)
+            if ref_count is None:
+                return
+            if ref_count &lt;= 1:
+                cls._file_lock_counts.pop(lock_path, None)
+                cls._file_locks.pop(lock_path, None)
+            else:
+                cls._file_lock_counts[lock_path] = ref_count - 1
+
+    @contextmanager
+    def _locked_connection(self) -&gt; Iterator[sqlite3.Connection]:
+        """Serialize sqlite3 access while each operation runs in a worker thread."""
+        with self._lock:
+            yield self._get_connection()
+
+    def _check_not_closed(self) -&gt; None:
+        """Raise if the session has already been closed."""
+        if self._closed:
+            raise RuntimeError("SQLiteSession is closed")
+
+    @contextmanager
+    def _write_connection(self) -&gt; Iterator[sqlite3.Connection]:
+        """Provide a connection that cannot retain a failed write transaction."""
+        with self._locked_connection() as conn:
+            try:
+                yield conn
+            except BaseException:
+                try:
+                    conn.rollback()
+                except BaseException:
+                    self._invalidate_connection(conn)
+                raise
+
+    def _invalidate_connection(self, conn: sqlite3.Connection) -&gt; None:
+        """Close and evict a connection that could not roll back safely."""
+        try:
+            conn.close()
+        except BaseException:
+            close_failed = True
+        else:
+            close_failed = False
+
+        with self._connections_lock:
+            self._connections.discard(conn)
+            self._connection_owners.pop(conn, None)
+            if close_failed:
+                self._quarantined_connections.add(conn)
+            else:
+                self._quarantined_connections.discard(conn)
+        if getattr(self._local, "connection", None) is conn:
+            del self._local.connection
+        if self._is_memory_db or close_failed:
+            self._closed = True
+
+    def _get_connection(self) -&gt; sqlite3.Connection:
+        """Get a database connection."""
+        self._check_not_closed()
+
+        if self._is_memory_db:
+            # Use shared connection for in-memory database to avoid thread isolation
+            return self._shared_connection
+        else:
+            # Use thread-local connections for file databases
+            if not hasattr(self._local, "connection"):
+                # Release retired workers' connections before opening the replacement, so a
+                # burst of exits cannot exhaust the descriptors this allocation needs.
+                with self._connections_lock:
+                    self._close_connections_from_exited_threads()
+                connection = sqlite3.connect(
+                    str(self.db_path),
+                    check_same_thread=False,
+                )
+                self._configure_connection(connection)
+                self._local.connection = connection
+                with self._connections_lock:
+                    self._connections.add(connection)
+                    self._connection_owners[connection] = threading.current_thread()
+            assert isinstance(self._local.connection, sqlite3.Connection), (
+                f"Expected sqlite3.Connection, got {type(self._local.connection)}"
+            )
+            return self._local.connection
+
+    def _close_connections_from_exited_threads(self) -&gt; None:
+        """Close tracked connections whose owning worker thread has exited."""
+        # Callers hold _connections_lock. A worker's thread-local connection is
+        # unreachable once its thread is gone, so this registry is the only reference.
+        for conn, owner in list(self._connection_owners.items()):
+            if owner.is_alive():
+                continue
+            try:
+                conn.close()
+            except Exception:
+                self._quarantined_connections.add(conn)
+            # Evicted after the close, so an interrupt cannot drop an open connection.
+            del self._connection_owners[conn]
+            self._connections.discard(conn)
+
+    @staticmethod
+    def _configure_connection(conn: sqlite3.Connection) -&gt; None:
+        """Enable WAL, retrying its transient cross-process initialization lock."""
+        timeout_row = conn.execute("PRAGMA busy_timeout").fetchone()
+        timeout_seconds = (timeout_row[0] if timeout_row is not None else 0) / 1000
+        deadline = time.monotonic() + timeout_seconds
+        while True:
+            try:
+                conn.execute("PRAGMA journal_mode=WAL")
+                return
+            except sqlite3.OperationalError as exc:
+                if "locked" not in str(exc).lower() or time.monotonic() &gt;= deadline:
+                    raise
+                time.sleep(min(0.01, max(0, deadline - time.monotonic())))
+
+    def _init_db_for_connection(self, conn: sqlite3.Connection) -&gt; None:
+        """Initialize the database schema for a specific connection."""
+        self._create_schema_for_connection(conn)
+        conn.commit()
+
+    def _create_schema_for_connection(self, conn: sqlite3.Connection) -&gt; None:
+        """Create the database schema without committing the current transaction."""
+        conn.execute(
+            f"""
+            CREATE TABLE IF NOT EXISTS {self.sessions_table} (
+                session_id TEXT PRIMARY KEY,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """
+        )
+
+        conn.execute(
+            f"""
+            CREATE TABLE IF NOT EXISTS {self.messages_table} (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                session_id TEXT NOT NULL,
+                message_data TEXT NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (session_id) REFERENCES {self.sessions_table} (session_id)
+                    ON DELETE CASCADE
+            )
+        """
+        )
+
+        conn.execute(
+            f"""
+            CREATE INDEX IF NOT EXISTS idx_{self.messages_table}_session_id
+            ON {self.messages_table} (session_id, id)
+        """
+        )
+
+    def _insert_items(self, conn: sqlite3.Connection, items: list[TResponseInputItem]) -&gt; None:
+        conn.execute(
+            f"""
+            INSERT OR IGNORE INTO {self.sessions_table} (session_id) VALUES (?)
+        """,
+            (self.session_id,),
+        )
+
+        message_data = ((self.session_id, json.dumps(item)) for item in items)
+        conn.executemany(
+            f"""
+            INSERT INTO {self.messages_table} (session_id, message_data) VALUES (?, ?)
+        """,
+            message_data,
+        )
+
+        conn.execute(
+            f"""
+            UPDATE {self.sessions_table}
+            SET updated_at = CURRENT_TIMESTAMP
+            WHERE session_id = ?
+        """,
+            (self.session_id,),
+        )
+
+    async def get_items(self, limit: int | None = None) -&gt; list[TResponseInputItem]:
+        """Retrieve the conversation history for this session.
+
+        Args:
+            limit: Maximum number of items to retrieve. If None, uses session_settings.limit.
+                   When specified, returns the latest N items in chronological order.
+
+        Returns:
+            List of input items representing the conversation history
+        """
+        session_limit = resolve_session_limit(limit, self.session_settings)
+
+        def _decode_rows(rows: list[Any]) -&gt; list[TResponseInputItem]:
+            items: list[TResponseInputItem] = []
+            for (message_data,) in rows:
+                try:
+                    item = json.loads(message_data)
+                    if item is not None:
+                        items.append(item)
+                except (json.JSONDecodeError, TypeError):
+                    # Skip invalid JSON entries
+                    continue
+            return items
+
+        def _get_items_sync():
+            with self._locked_connection() as conn:
+                if session_limit is None:
+                    # Fetch all items in chronological order
+                    cursor = conn.execute(
+                        f"""
+                        SELECT message_data FROM {self.messages_table}
+                        WHERE session_id = ?
+                        ORDER BY id ASC
+                    """,
+                        (self.session_id,),
+                    )
+                    return _decode_rows(cursor.fetchall())
+
+                if session_limit &gt; 0:
+                    # Expand the fetch window when corrupt rows sit among the newest entries so
+                    # limit counts valid conversation items, matching EncryptedSession and pop_item.
+                    window = session_limit
+                    while True:
+                        cursor = conn.execute(
+                            f"""
+                            SELECT message_data FROM {self.messages_table}
+                            WHERE session_id = ?
+                            ORDER BY id DESC
+                            LIMIT ?
+                            """,
+                            (self.session_id, window),
+                        )
+                        rows = cursor.fetchall()
+                        items = _decode_rows(list(reversed(rows)))
+                        if len(items) &gt;= session_limit:
+                            return items[-session_limit:]
+                        if len(rows) &lt; window:
+                            return items
+                        window *= 2
+
+                # Preserve historical non-positive LIMIT semantics (including SQLite's
+                # unlimited behavior for negative values).
+                cursor = conn.execute(
+                    f"""
+                    SELECT message_data FROM {self.messages_table}
+                    WHERE session_id = ?
+                    ORDER BY id DESC
+                    LIMIT ?
+                    """,
+                    (self.session_id, session_limit),
+                )
+                return _decode_rows(list(reversed(cursor.fetchall())))
+
+        return await asyncio.to_thread(_get_items_sync)
+
+    async def _get_compaction_snapshot(
+        self,
+        limit: int,
+        *,
+        prune_prefix: Callable[[TResponseInputItem], bool] | None = None,
+    ) -&gt; _CompactionSnapshot | None:
+        # Subclasses may maintain extra indexes or transform get/add items. They must
+        # supply their own snapshot operation rather than inherit a bypass of those hooks.
+        if type(self) is not SQLiteSession:
+            return None
+
+        def read_rows():
+            with self._locked_connection() as conn:
+                rows = conn.execute(
+                    f"SELECT id, message_data FROM {self.messages_table} "
+                    "WHERE session_id = ? ORDER BY id DESC LIMIT ?",
+                    (self.session_id, limit),
+                ).fetchall()[::-1]
+                complete = (
+                    len(rows) &lt; limit
+                    or not conn.execute(
+                        f"SELECT 1 FROM {self.messages_table} "
+                        "WHERE session_id = ? AND id &lt; ? LIMIT 1",
+                        (self.session_id, rows[0][0]),
+                    ).fetchone()
+                )
+                return rows, complete
+
+        rows, complete = await asyncio.to_thread(read_rows)
+        try:
+            items = [json.loads(data) for _, data in rows]
+        except (json.JSONDecodeError, TypeError):
+            return None
+
+        async def replace_suffix(start: int, output: list[TResponseInputItem]) -&gt; bool:
+            expected = rows[start:]
+            if not expected:
+                return False
+
+            def replace_sync() -&gt; bool:
+                with self._write_connection() as conn:
+                    conn.execute("BEGIN IMMEDIATE")
+                    current = conn.execute(
+                        f"SELECT id, message_data FROM {self.messages_table} "
+                        "WHERE session_id = ? ORDER BY id DESC LIMIT ?",
+                        (self.session_id, len(expected)),
+                    ).fetchall()[::-1]
+                    if current != expected:
+                        conn.rollback()
+                        return False
+                    if prune_prefix is not None:
+                        while True:
+                            prefix = conn.execute(
+                                f"SELECT id, message_data FROM {self.messages_table} "
+                                "WHERE session_id = ? AND id &lt; ? ORDER BY id LIMIT ?",
+                                (self.session_id, expected[0][0], limit),
+                            ).fetchall()
+                            expired_end = None
+                            for row_id, data in prefix:
+                                try:
+                                    item = json.loads(data)
+                                except (json.JSONDecodeError, TypeError):
+                                    break
+                                if not prune_prefix(item):
+                                    break
+                                expired_end = row_id
+                            if expired_end is None:
+                                break
+                            conn.execute(
+                                f"DELETE FROM {self.messages_table} "
+                                "WHERE session_id = ? AND id &lt;= ?",
+                                (self.session_id, expired_end),
+                            )
+                            if expired_end != prefix[-1][0] or len(prefix) &lt; limit:
+                                break
+                    conn.execute(
+                        f"DELETE FROM {self.messages_table} WHERE session_id = ? AND id &gt;= ?",
+                        (self.session_id, expected[0][0]),
+                    )
+                    self._insert_items(conn, output)
+                    conn.commit()
+                    return True
+
+            return await _await_mutation(asyncio.to_thread(replace_sync))
+
+        return _CompactionSnapshot(items, complete, replace_suffix)
+
+    async def add_items(self, items: list[TResponseInputItem]) -&gt; None:
+        """Add new items to the conversation history.
+
+        Args:
+            items: List of input items to add to the history
+        """
+        # Checked before the empty-list fast path, which would otherwise return
+        # successfully on a closed session.
+        self._check_not_closed()
+        if not items:
+            return
+
+        def _add_items_sync():
+            with self._write_connection() as conn:
+                self._insert_items(conn, items)
+                conn.commit()
+
+        await _await_mutation(asyncio.to_thread(_add_items_sync))
+
+    async def pop_item(self) -&gt; TResponseInputItem | None:
+        """Remove and return the most recent item from the session.
+
+        Returns:
+            The most recent item if it exists, None if the session is empty
+        """
+        return await self._pop_item_with_validation()
+
+    async def _pop_item_with_validation(
+        self, validate: Callable[[TResponseInputItem], None] | None = None
+    ) -&gt; TResponseInputItem | None:
+        """Validate the claimed item before committing its removal.
+
+        A validation exception rolls back the deletion, preserving the row's ID
+        and position. The callback runs synchronously in the SQLite worker thread.
+        """
+
+        def _pop_item_sync():
+            with self._write_connection() as conn:
+                while True:
+                    # Claim the tail inside the transaction that owns validation.
+                    with closing(
+                        conn.execute(
+                            f"""
+                            DELETE FROM {self.messages_table}
+                            WHERE id = (
+                                SELECT id FROM {self.messages_table}
+                                WHERE session_id = ?
+                                ORDER BY id DESC
+                                LIMIT 1
+                            )
+                            RETURNING message_data
+                            """,
+                            (self.session_id,),
+                        )
+                    ) as cursor:
+                        result = cursor.fetchone()
+
+                    if result is None:
+                        conn.commit()
+                        return None
+
+                    try:
+                        item = json.loads(result[0])
+                    except (json.JSONDecodeError, TypeError):
+                        # Drop corrupted JSON entries and keep looking for a valid item.
+                        conn.commit()
+                        continue
+                    if validate is not None:
+                        validate(item)
+                    conn.commit()
+                    return item
+
+        return await _await_mutation(asyncio.to_thread(_pop_item_sync))
+
+    async def clear_session(self) -&gt; None:
+        """Clear all items for this session."""
+
+        def _clear_session_sync():
+            with self._write_connection() as conn:
+                conn.execute(
+                    f"DELETE FROM {self.messages_table} WHERE session_id = ?",
+                    (self.session_id,),
+                )
+                conn.execute(
+                    f"DELETE FROM {self.sessions_table} WHERE session_id = ?",
+                    (self.session_id,),
+                )
+                conn.commit()
+
+        await _await_mutation(asyncio.to_thread(_clear_session_sync))
+
+    def close(self) -&gt; None:
+        """Close the database connection."""
+        with self._lock:
+            self._closed = True
+            with self._connections_lock:
+                connections = self._connections | self._quarantined_connections
+            if self._is_memory_db:
+                if hasattr(self, "_shared_connection"):
+                    connections.add(self._shared_connection)
+
+            first_error: BaseException | None = None
+            for connection in connections:
+                try:
+                    connection.close()
+                except BaseException as exc:
+                    if first_error is None:
+                        first_error = exc
+                    with self._connections_lock:
+                        self._connections.discard(connection)
+                        self._quarantined_connections.add(connection)
+                else:
+                    with self._connections_lock:
+                        self._connections.discard(connection)
+                        self._quarantined_connections.discard(connection)
+
+            if getattr(self._local, "connection", None) in connections:
+                del self._local.connection
+
+            with self._connections_lock:
+                self._connection_owners.clear()
+                has_unclosed_connections = bool(self._quarantined_connections)
+            if not has_unclosed_connections and self._lock_path is not None:
+                with self._connections_lock:
+                    self._connections.clear()
+                if not self._lock_released:
+                    self._release_file_lock(self._lock_path)
+                    self._lock_released = True
+
+            if first_error is not None:
+                raise first_error
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.memory.SQLiteSession.__init__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">__init__</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>__init__(
+    session_id: str,
+    db_path: str | Path = ":memory:",
+    sessions_table: str = "agent_sessions",
+    messages_table: str = "agent_messages",
+    session_settings: SessionSettings
+    | dict[str, Any]
+    | None = None,
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Khởi tạo phiên SQLite.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>session_id</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mã định danh duy nhất cho phiên trò chuyện</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>db_path</code>
+            </td>
+            <td>
+                  <code>str | Path</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đường dẫn đến tệp cơ sở dữ liệu SQLite. Mặc định là ':memory:' (cơ sở dữ liệu trong bộ nhớ)</p>
+              </div>
+            </td>
+            <td>
+                  <code>':memory:'</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>sessions_table</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên bảng để lưu trữ siêu dữ liệu phiên. Mặc định là 'agent_sessions'</p>
+              </div>
+            </td>
+            <td>
+                  <code>'agent_sessions'</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>messages_table</code>
+            </td>
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tên bảng lưu trữ dữ liệu tin nhắn. Mặc định là 'agent_messages'</p>
+              </div>
+            </td>
+            <td>
+                  <code>'agent_messages'</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>session_settings</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session_settings/#agents.memory.session_settings.SessionSettings">SessionSettings</a> | <span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cài đặt cấu hình phiên bao gồm giới hạn mặc định để truy xuất các mục. Nếu Không, hãy sử dụng SessionSettings() mặc định.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/memory/sqlite_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def __init__(
+    self,
+    session_id: str,
+    db_path: str | Path = ":memory:",
+    sessions_table: str = "agent_sessions",
+    messages_table: str = "agent_messages",
+    session_settings: SessionSettings | dict[str, Any] | None = None,
+):
+    """Initialize the SQLite session.
+
+    Args:
+        session_id: Unique identifier for the conversation session
+        db_path: Path to the SQLite database file. Defaults to ':memory:' (in-memory database)
+        sessions_table: Name of the table to store session metadata. Defaults to
+            'agent_sessions'
+        messages_table: Name of the table to store message data. Defaults to 'agent_messages'
+        session_settings: Session configuration settings including default limit for
+            retrieving items. If None, uses default SessionSettings().
+    """
+    self.session_id = session_id
+    self.session_settings = (
+        coerce_session_settings(session_settings)
+        if session_settings is not None
+        else SessionSettings()
+    )
+    self.db_path = db_path
+    self.sessions_table = sessions_table
+    self.messages_table = messages_table
+    self._local = threading.local()
+    self._connections: set[sqlite3.Connection] = set()
+    self._connection_owners: dict[sqlite3.Connection, threading.Thread] = {}
+    self._quarantined_connections: set[sqlite3.Connection] = set()
+    self._connections_lock = threading.Lock()
+    self._closed = False
+
+    # For in-memory databases, we need a shared connection to avoid thread isolation
+    # For file databases, we use thread-local connections for better concurrency
+    self._is_memory_db = str(db_path) == ":memory:"
+    self._lock_path: Path | None = None
+    self._lock_released = False
+    if self._is_memory_db:
+        self._lock = threading.RLock()
+    else:
+        self._lock_path, self._lock = self._acquire_file_lock(Path(self.db_path))
+
+    try:
+        if self._is_memory_db:
+            self._shared_connection = sqlite3.connect(":memory:", check_same_thread=False)
+            self._configure_connection(self._shared_connection)
+            self._init_db_for_connection(self._shared_connection)
+        else:
+            # For file databases, initialize the schema once since it persists
+            with self._lock:
+                with closing(
+                    sqlite3.connect(str(self.db_path), check_same_thread=False)
+                ) as init_conn:
+                    self._configure_connection(init_conn)
+                    self._init_db_for_connection(init_conn)
+    except Exception:
+        if self._lock_path is not None and not self._lock_released:
+            self._release_file_lock(self._lock_path)
+            self._lock_released = True
+        raise
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.memory.SQLiteSession.get_items" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_items</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>get_items(
+    limit: int | None = None,
+) -&gt; list[TResponseInputItem]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Truy xuất lịch sử hội thoại cho phiên này.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>limit</code>
+            </td>
+            <td>
+                  <code>int | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Số lượng mục tối đa cần truy xuất. Nếu Không, hãy sử dụng session_settings.limit. Khi được chỉ định, trả về N mục mới nhất theo thứ tự thời gian.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="../items/#agents.items.TResponseInputItem">TResponseInputItem</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Danh sách các mục đầu vào đại diện cho lịch sử hội thoại</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/memory/sqlite_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def get_items(self, limit: int | None = None) -&gt; list[TResponseInputItem]:
+    """Retrieve the conversation history for this session.
+
+    Args:
+        limit: Maximum number of items to retrieve. If None, uses session_settings.limit.
+               When specified, returns the latest N items in chronological order.
+
+    Returns:
+        List of input items representing the conversation history
+    """
+    session_limit = resolve_session_limit(limit, self.session_settings)
+
+    def _decode_rows(rows: list[Any]) -&gt; list[TResponseInputItem]:
+        items: list[TResponseInputItem] = []
+        for (message_data,) in rows:
+            try:
+                item = json.loads(message_data)
+                if item is not None:
+                    items.append(item)
+            except (json.JSONDecodeError, TypeError):
+                # Skip invalid JSON entries
+                continue
+        return items
+
+    def _get_items_sync():
+        with self._locked_connection() as conn:
+            if session_limit is None:
+                # Fetch all items in chronological order
+                cursor = conn.execute(
+                    f"""
+                    SELECT message_data FROM {self.messages_table}
+                    WHERE session_id = ?
+                    ORDER BY id ASC
+                """,
+                    (self.session_id,),
+                )
+                return _decode_rows(cursor.fetchall())
+
+            if session_limit &gt; 0:
+                # Expand the fetch window when corrupt rows sit among the newest entries so
+                # limit counts valid conversation items, matching EncryptedSession and pop_item.
+                window = session_limit
+                while True:
+                    cursor = conn.execute(
+                        f"""
+                        SELECT message_data FROM {self.messages_table}
+                        WHERE session_id = ?
+                        ORDER BY id DESC
+                        LIMIT ?
+                        """,
+                        (self.session_id, window),
+                    )
+                    rows = cursor.fetchall()
+                    items = _decode_rows(list(reversed(rows)))
+                    if len(items) &gt;= session_limit:
+                        return items[-session_limit:]
+                    if len(rows) &lt; window:
+                        return items
+                    window *= 2
+
+            # Preserve historical non-positive LIMIT semantics (including SQLite's
+            # unlimited behavior for negative values).
+            cursor = conn.execute(
+                f"""
+                SELECT message_data FROM {self.messages_table}
+                WHERE session_id = ?
+                ORDER BY id DESC
+                LIMIT ?
+                """,
+                (self.session_id, session_limit),
+            )
+            return _decode_rows(list(reversed(cursor.fetchall())))
+
+    return await asyncio.to_thread(_get_items_sync)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.memory.SQLiteSession.add_items" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">add_items</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>add_items(items: list[TResponseInputItem]) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thêm mục mới vào lịch sử hội thoại.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>items</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="../items/#agents.items.TResponseInputItem">TResponseInputItem</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Danh sách các mục đầu vào để thêm vào lịch sử</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/memory/sqlite_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def add_items(self, items: list[TResponseInputItem]) -&gt; None:
+    """Add new items to the conversation history.
+
+    Args:
+        items: List of input items to add to the history
+    """
+    # Checked before the empty-list fast path, which would otherwise return
+    # successfully on a closed session.
+    self._check_not_closed()
+    if not items:
+        return
+
+    def _add_items_sync():
+        with self._write_connection() as conn:
+            self._insert_items(conn, items)
+            conn.commit()
+
+    await _await_mutation(asyncio.to_thread(_add_items_sync))
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.memory.SQLiteSession.pop_item" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">pop_item</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>pop_item() -&gt; TResponseInputItem | None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xóa và trả lại mục gần đây nhất khỏi phiên.</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../items/#agents.items.TResponseInputItem">TResponseInputItem</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mục gần đây nhất nếu nó tồn tại, Không có nếu phiên trống</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/memory/sqlite_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def pop_item(self) -&gt; TResponseInputItem | None:
+    """Remove and return the most recent item from the session.
+
+    Returns:
+        The most recent item if it exists, None if the session is empty
+    """
+    return await self._pop_item_with_validation()
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.memory.SQLiteSession.clear_session" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">clear_session</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>clear_session() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Xóa tất cả các mục cho phiên này.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/memory/sqlite_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def clear_session(self) -&gt; None:
+    """Clear all items for this session."""
+
+    def _clear_session_sync():
+        with self._write_connection() as conn:
+            conn.execute(
+                f"DELETE FROM {self.messages_table} WHERE session_id = ?",
+                (self.session_id,),
+            )
+            conn.execute(
+                f"DELETE FROM {self.sessions_table} WHERE session_id = ?",
+                (self.session_id,),
+            )
+            conn.commit()
+
+    await _await_mutation(asyncio.to_thread(_clear_session_sync))
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.memory.SQLiteSession.close" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">đóng</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>close() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đóng kết nối cơ sở dữ liệu.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/memory/sqlite_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def close(self) -&gt; None:
+    """Close the database connection."""
+    with self._lock:
+        self._closed = True
+        with self._connections_lock:
+            connections = self._connections | self._quarantined_connections
+        if self._is_memory_db:
+            if hasattr(self, "_shared_connection"):
+                connections.add(self._shared_connection)
+
+        first_error: BaseException | None = None
+        for connection in connections:
+            try:
+                connection.close()
+            except BaseException as exc:
+                if first_error is None:
+                    first_error = exc
+                with self._connections_lock:
+                    self._connections.discard(connection)
+                    self._quarantined_connections.add(connection)
+            else:
+                with self._connections_lock:
+                    self._connections.discard(connection)
+                    self._quarantined_connections.discard(connection)
+
+        if getattr(self._local, "connection", None) in connections:
+            del self._local.connection
+
+        with self._connections_lock:
+            self._connection_owners.clear()
+            has_unclosed_connections = bool(self._quarantined_connections)
+        if not has_unclosed_connections and self._lock_path is not None:
+            with self._connections_lock:
+                self._connections.clear()
+            if not self._lock_released:
+                self._release_file_lock(self._lock_path)
+                self._lock_released = True
+
+        if first_error is not None:
+            raise first_error
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.memory.OpenAIConversationsSession" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">OpenAIConversationsSession</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/session/#agents.memory.session.SessionABC">SessionABC</a></code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/memory/openai_conversations_session.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class OpenAIConversationsSession(SessionABC):
+    session_settings: SessionSettings | None = None
+
+    def __init__(
+        self,
+        *,
+        conversation_id: str | None = None,
+        openai_client: AsyncOpenAI | None = None,
+        session_settings: SessionSettings | dict[str, Any] | None = None,
+    ):
+        self._session_id: str | None = conversation_id
+        self._session_id_lock = asyncio.Lock()
+        self._mutation_lock = asyncio.Lock()
+        self.session_settings = (
+            coerce_session_settings(session_settings)
+            if session_settings is not None
+            else SessionSettings()
+        )
+        _openai_client = openai_client
+        if _openai_client is None:
+            default_client = get_default_openai_client()
+            _openai_client = default_client if default_client is not None else AsyncOpenAI()
+        # this never be None here
+        self._openai_client: AsyncOpenAI = _openai_client
+
+    @property
+    def session_id(self) -&gt; str:
+        """Get the session ID (conversation ID).
+
+        Returns:
+            The conversation ID for this session.
+
+        Raises:
+            ValueError: If the session has not been initialized yet.
+                Call a session method that accesses the remote conversation, such as
+                get_items() or add_items() with a non-empty list, to initialize it.
+        """
+        if self._session_id is None:
+            raise ValueError(
+                "Session ID not yet available. The session is lazily initialized "
+                "on first API call. Call get_items(), add_items() with a non-empty list, "
+                "or a similar method first."
+            )
+        return self._session_id
+
+    @session_id.setter
+    def session_id(self, value: str) -&gt; None:
+        """Set the session ID (conversation ID)."""
+        self._session_id = value
+
+    async def _get_session_id(self) -&gt; str:
+        async with self._session_id_lock:
+            if self._session_id is None:
+                self._session_id = await start_openai_conversations_session(self._openai_client)
+            return self._session_id
+
+    async def _clear_session_id(self) -&gt; None:
+        self._session_id = None
+
+    async def get_items(self, limit: int | None = None) -&gt; list[TResponseInputItem]:
+        async with self._mutation_lock:
+            return await self._get_items(limit)
+
+    async def _get_items(self, limit: int | None = None) -&gt; list[TResponseInputItem]:
+        """Read history while the caller holds the instance's mutation lock."""
+        session_id = await self._get_session_id()
+
+        session_limit = resolve_session_limit(limit, self.session_settings)
+        if session_limit == 0:
+            return []
+
+        all_items = []
+        if session_limit is None:
+            async for item in self._openai_client.conversations.items.list(
+                conversation_id=session_id,
+                order="asc",
+            ):
+                all_items.append(item.model_dump(exclude_unset=True, by_alias=True))
+        else:
+            # Omit provider page size. Apply the session cutoff locally after pagination.
+            async for item in self._openai_client.conversations.items.list(
+                conversation_id=session_id,
+                order="desc",
+            ):
+                all_items.append(item.model_dump(exclude_unset=True, by_alias=True))
+                if session_limit is not None and len(all_items) &gt;= session_limit:
+                    break
+            all_items.reverse()
+
+        return all_items  # type: ignore
+
+    async def add_items(self, items: list[TResponseInputItem]) -&gt; None:
+        """Append items in order, in requests of at most 20 items each.
+
+        Reads and mutations through this session instance are serialized. Separate instances
+        or external writers require application-level coordination.
+
+        Writes spanning multiple requests are not atomic. If a request fails or
+        is cancelled, earlier batches remain saved and later batches are not
+        sent. For multi-request writes, cancellation waits for the current request
+        to complete or fail before releasing the instance lock and propagating
+        cancellation. Single-request writes retain their existing cancellation behavior.
+        Automatic client retries are disabled for multi-request writes, even if
+        the supplied client enables retries, to avoid duplicating a saved chunk
+        after a lost response. Single-request writes retain the client's retry policy.
+        The original exception propagates. Before retrying, callers must
+        reconcile the remote history; retrying the entire list can duplicate
+        items that were already saved, including an unacknowledged request.
+        """
+        if not items:
+            return
+
+        async with self._mutation_lock:
+            session_id = await self._get_session_id()
+            multiple_requests = len(items) &gt; _MAX_ITEMS_PER_REQUEST
+            client = (
+                self._openai_client.with_options(max_retries=0)
+                if multiple_requests
+                else self._openai_client
+            )
+            # The Conversations items-create endpoint accepts up to 20 items per request.
+            for offset in range(0, len(items), _MAX_ITEMS_PER_REQUEST):
+                if offset:
+                    # Deliver queued cancellation before scheduling another mutation.
+                    await asyncio.sleep(0)
+                request = client.conversations.items.create(
+                    conversation_id=session_id,
+                    items=items[offset : offset + _MAX_ITEMS_PER_REQUEST],
+                )
+                if multiple_requests:
+                    await _await_mutation(request)
+                else:
+                    await request
+
+    async def pop_item(self) -&gt; TResponseInputItem | None:
+        async with self._mutation_lock:
+            session_id = await self._get_session_id()
+            items = await self._get_items(limit=1)
+            if not items:
+                return None
+            item_id: str = str(items[0]["id"])  # type: ignore [typeddict-item]
+            await self._openai_client.conversations.items.delete(
+                conversation_id=session_id, item_id=item_id
+            )
+            return items[0]
+
+    async def clear_session(self) -&gt; None:
+        async with self._mutation_lock, self._session_id_lock:
+            if self._session_id is None:
+                return
+
+            session_id = self._session_id
+
+            async def delete_and_clear_session_id() -&gt; None:
+                await self._openai_client.conversations.delete(
+                    conversation_id=session_id,
+                )
+                if self._session_id == session_id:
+                    self._session_id = None
+
+            await _await_mutation(delete_and_clear_session_id())
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.memory.OpenAIConversationsSession.session_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">session_id</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+      <small class="doc doc-label doc-label-writable"><code>writable</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>session_id: str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Lấy ID phiên (ID hội thoại).</p>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ID cuộc trò chuyện cho phiên này.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Ngoại lệ</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>ValueError</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nếu phiên chưa được khởi tạo. Gọi một phương thức phiên truy cập vào cuộc trò chuyện từ xa, chẳng hạn như get_items() hoặc add_items() với danh sách không trống, để khởi tạo nó.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.memory.OpenAIConversationsSession.add_items" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">add_items</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>add_items(items: list[TResponseInputItem]) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Nối các mục theo thứ tự, theo yêu cầu tối đa 20 mục mỗi mục.</p>
+<p>Các lần đọc và đột biến thông qua phiên bản này được tuần tự hóa. Các trường hợp riêng biệt hoặc người viết bên ngoài yêu cầu phối hợp ở cấp độ ứng dụng.</p>
+<p>Viết trải rộng trên nhiều yêu cầu không phải là nguyên tử. Nếu yêu cầu không thành công hoặc bị hủy, các đợt trước đó vẫn được lưu và các đợt sau sẽ không được gửi. Đối với việc ghi nhiều yêu cầu, việc hủy sẽ đợi yêu cầu hiện tại hoàn thành hoặc không thành công trước khi nhả khóa phiên bản và hủy truyền bá. Yêu cầu ghi duy nhất giữ lại hành vi hủy hiện tại của họ. Việc thử lại máy khách tự động bị vô hiệu hóa đối với việc ghi nhiều yêu cầu, ngay cả khi máy khách được cung cấp cho phép thử lại, để tránh trùng lặp một đoạn đã lưu sau khi mất phản hồi. Việc ghi một yêu cầu duy trì chính sách thử lại của khách hàng. Ngoại lệ ban đầu lan truyền. Trước khi thử lại, người gọi phải đối chiếu lịch sử từ xa; việc thử lại toàn bộ danh sách có thể trùng lặp các mục đã được lưu, bao gồm cả yêu cầu chưa được xác nhận.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/memory/openai_conversations_session.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def add_items(self, items: list[TResponseInputItem]) -&gt; None:
+    """Append items in order, in requests of at most 20 items each.
+
+    Reads and mutations through this session instance are serialized. Separate instances
+    or external writers require application-level coordination.
+
+    Writes spanning multiple requests are not atomic. If a request fails or
+    is cancelled, earlier batches remain saved and later batches are not
+    sent. For multi-request writes, cancellation waits for the current request
+    to complete or fail before releasing the instance lock and propagating
+    cancellation. Single-request writes retain their existing cancellation behavior.
+    Automatic client retries are disabled for multi-request writes, even if
+    the supplied client enables retries, to avoid duplicating a saved chunk
+    after a lost response. Single-request writes retain the client's retry policy.
+    The original exception propagates. Before retrying, callers must
+    reconcile the remote history; retrying the entire list can duplicate
+    items that were already saved, including an unacknowledged request.
+    """
+    if not items:
+        return
+
+    async with self._mutation_lock:
+        session_id = await self._get_session_id()
+        multiple_requests = len(items) &gt; _MAX_ITEMS_PER_REQUEST
+        client = (
+            self._openai_client.with_options(max_retries=0)
+            if multiple_requests
+            else self._openai_client
+        )
+        # The Conversations items-create endpoint accepts up to 20 items per request.
+        for offset in range(0, len(items), _MAX_ITEMS_PER_REQUEST):
+            if offset:
+                # Deliver queued cancellation before scheduling another mutation.
+                await asyncio.sleep(0)
+            request = client.conversations.items.create(
+                conversation_id=session_id,
+                items=items[offset : offset + _MAX_ITEMS_PER_REQUEST],
+            )
+            if multiple_requests:
+                await _await_mutation(request)
+            else:
+                await request
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/memory/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/memory/">Bản nguồn đã dùng</a> · <a href="../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../ref/run_error_handlers/"><small>← Trang trước</small>Xử lý lỗi lần chạy</a><a href="../../ref/repl/"><small>Trang tiếp →</small>API của REPL</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

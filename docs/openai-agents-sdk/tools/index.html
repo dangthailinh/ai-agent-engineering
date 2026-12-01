@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Công cụ · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Tạo hàm tra đơn nhận mã DH-17 và trả về trạng thái từ bảng dữ liệu mẫu. Thử cả mã không tồn tại để agent học cách báo chưa có dữ liệu.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/aidex-robot.svg">
+<script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/paper.css">
+<link rel="stylesheet" href="../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../"><img src="../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../">Bài học</a><a href="../../chuong/">Chương</a><a href="../../ky-nang/">Kỹ năng</a><a href="../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../tai-lieu/">Tài liệu</a> / <a href="../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn · 17 / 135</p><h1 id="tools">Công cụ</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../muc-luc/#extensions">Extensions</a><a href="../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Tạo hàm tra đơn nhận mã DH-17 và trả về trạng thái từ bảng dữ liệu mẫu. Thử cả mã không tồn tại để agent học cách báo chưa có dữ liệu.</p><pre tabindex="0"><code>from agents import function_tool
+
+@function_tool
+def tra_don(ma: str) -&gt; str:
+    &quot;&quot;&quot;Tra trạng thái một đơn theo mã.&quot;&quot;&quot;
+    return {&quot;DH-17&quot;: &quot;Đang giao&quot;}.get(ma, &quot;Không tìm thấy&quot;)
+
+print(tra_don.name)
+print(tra_don.params_json_schema[&quot;properties&quot;])</code></pre><p><strong>Quan sát.</strong> Có thể chạy ngoại tuyến sau khi cài SDK. Tên công cụ là tra_don, schema chứa tham số ma kiểu chuỗi. Đưa công cụ vào tools=[tra_don] khi tạo agent để mô hình có thể sử dụng.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p>Các công cụ cho phép agent thực hiện các hành động: những việc như tìm nạp dữ liệu, chạy mã, gọi các API bên ngoài và thậm chí cả việc sử dụng máy tính. SDK hỗ trợ năm loại:</p>
+<ul>
+<li>Công cụ OpenAI được lưu trữ: thực thi cho mô hình trên máy chủ OpenAI.</li>
+<li>Các công cụ thực thi cục bộ/thời gian chạy: <code>ComputerTool</code> và <code>ApplyPatchTool</code> luôn chạy trong môi trường của bạn, trong khi <code>ShellTool</code> có ​​thể chạy cục bộ hoặc trong vùng chứa được lưu trữ.</li>
+<li><code>FunctionTool</code> trường hợp: gói bất kỳ hàm Python nào làm công cụ.</li>
+<li>Agent là công cụ: hiển thị agent như một công cụ có thể gọi được mà không cần chuyển giao đầy đủ.</li>
+<li>Thử nghiệm: Công cụ Codex: chạy các tác vụ Codex trong phạm vi không gian làm việc từ lệnh gọi công cụ.</li>
+</ul>
+<h2 id="choosing-a-tool-type">Lựa chọn loại công cụ</h2>
+<p>Sử dụng trang này làm danh mục, sau đó chuyển đến phần phù hợp với thời gian chạy mà bạn kiểm soát.</p>
+<table>
+<thead>
+<tr>
+<th>Nếu bạn muốn...</th>
+<th>Bắt đầu từ đây</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sử dụng các công cụ do OpenAI quản lý (tìm kiếm trên web, tìm kiếm tệp, trình thông dịch mã, MCP được lưu trữ, tạo hình ảnh)</td>
+<td><a href="#hosted-tools">Công cụ được lưu trữ</a></td>
+</tr>
+<tr>
+<td>Trì hoãn các bề mặt công cụ lớn cho đến khi chạy với tính năng tìm kiếm công cụ</td>
+<td><a href="#hosted-tool-search">Tìm kiếm công cụ được lưu trữ</a></td>
+</tr>
+<tr>
+<td>Điều phối một số lệnh gọi công cụ từ JavaScript được tạo</td>
+<td><a href="#programmatic-tool-calling">Gọi công cụ lập trình</a></td>
+</tr>
+<tr>
+<td>Chạy các công cụ trong quy trình hoặc môi trường của riêng bạn</td>
+<td><a href="#local-runtime-tools">Công cụ thời gian chạy cục bộ</a></td>
+</tr>
+<tr>
+<td>Gói các hàm Python làm công cụ</td>
+<td><a href="#function-tools">Công cụ từ hàm Python</a></td>
+</tr>
+<tr>
+<td>Hãy để một agent gọi cho một agent khác mà không cần chuyển giao</td>
+<td><a href="#agents-as-tools">Agent là công cụ</a></td>
+</tr>
+<tr>
+<td>Chạy các tác vụ Codex trong phạm vi không gian làm việc từ một agent</td>
+<td><a href="#experimental-codex-tool">Thực nghiệm: Công cụ Codex</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="hosted-tools">Công cụ được lưu trữ</h2>
+<p>OpenAI cung cấp một số công cụ tích hợp khi sử dụng <a class="autorefs autorefs-internal" href="../ref/models/openai_responses/#agents.models.openai_responses.OpenAIResponsesModel"><code>OpenAIResponsesModel</code></a>:</p>
+<ul>
+<li><a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.WebSearchTool"><code>WebSearchTool</code></a> cho phép agent tìm kiếm trên web.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.FileSearchTool"><code>FileSearchTool</code></a> cho phép truy xuất thông tin từ Cửa hàng Vector OpenAI của bạn.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.CodeInterpreterTool"><code>CodeInterpreterTool</code></a> cho phép LLM thực thi mã trong môi trường sandbox.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.HostedMCPTool"><code>HostedMCPTool</code></a> hiển thị các công cụ của máy chủ MCP từ xa cho mô hình.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ImageGenerationTool"><code>ImageGenerationTool</code></a> tạo hình ảnh từ lời nhắc.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ToolSearchTool"><code>ToolSearchTool</code></a> cho phép mô hình tải các công cụ bị trì hoãn, không gian tên hoặc máy chủ MCP được lưu trữ theo yêu cầu.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ProgrammaticToolCallingTool"><code>ProgrammaticToolCallingTool</code></a> cho phép mô hình điều phối các công cụ đủ điều kiện từ JavaScript được tạo.</li>
+</ul>
+<p>Tùy chọn tìm kiếm được lưu trữ nâng cao:</p>
+<ul>
+<li><code>FileSearchTool</code> hỗ trợ <code>filters</code>, <code>ranking_options</code> và <code>include_search_results</code> ngoài <code>vector_store_ids</code> và <code>max_num_results</code>. Đặt <code>max_num_results</code> thành số nguyên từ 1 đến 50; <code>None</code> hoặc 0 sử dụng mặc định của nhà cung cấp.</li>
+<li><code>WebSearchTool</code> hỗ trợ <code>filters</code>, <code>user_location</code>, <code>search_context_size</code>, <code>external_web_access</code>, <code>search_content_types</code> và <code>image_settings</code>.</li>
+</ul>
+<div class="language-python highlight"><pre><code>from agents import Agent, FileSearchTool, Runner, WebSearchTool
+
+agent = Agent(
+    name="Assistant",
+    tools=[
+        WebSearchTool(
+            search_content_types=["image", "text"],
+            image_settings={"max_results": 3, "caption": True},
+        ),
+        FileSearchTool(
+            max_num_results=3,
+            vector_store_ids=["VECTOR_STORE_ID"],
+        ),
+    ],
+)
+
+
+async def main():
+    result = await Runner.run(
+        agent, "Find recent images and supporting text about the Golden Gate Bridge at sunset."
+    )
+    print(result.final_output)
+</code></pre></div>
+<p>Đặt <code>search_content_types</code> để bao gồm <code>"image"</code> khi tìm kiếm trên web sẽ trả về hình ảnh và cũng bao gồm <code>"text"</code> khi mô hình cần hỗ trợ kết quả văn bản. <code>image_settings.max_results</code> yêu cầu số lượng kết quả hình ảnh tích cực, trong khi <code>image_settings.caption</code> yêu cầu mô tả ngắn nếu có. Khi có <code>"image"</code>, SDK sẽ tự động yêu cầu <code>web_search_call.results</code>. Những kết quả thô đó được lưu trữ trên mục <code>web_search_call</code> trong <a href="../results/#raw-responses"><code>RunResult.raw_responses</code></a>, tách biệt với tin nhắn trợ lý và có thể bao gồm <code>image_url</code>, <code>source_website_url</code>, <code>thumbnail_url</code> và <code>caption</code>. Xem OpenAI <a href="https://developers.openai.com/api/docs/guides/tools-web-search#image-search-results">hướng dẫn kết quả tìm kiếm hình ảnh</a>.</p>
+<h3 id="hosted-tool-search">Tìm kiếm công cụ được lưu trữ</h3>
+<p>Tìm kiếm công cụ cho phép các mô hình Phản hồi OpenAI trì hoãn các bề mặt công cụ lớn cho đến khi chạy, do đó mô hình chỉ tải tập hợp con cần cho lượt hiện tại. Điều này hữu ích khi bạn có nhiều công cụ chức năng, nhóm không gian tên hoặc máy chủ MCP được lưu trữ và muốn giảm mã thông báo lược đồ công cụ mà không hiển thị trước mọi công cụ.</p>
+<p>Bắt đầu với tìm kiếm công cụ được lưu trữ khi các công cụ ứng viên đã được biết đến khi bạn xây dựng agent. Nếu ứng dụng của bạn cần quyết định tải động những gì thì Responses API cũng hỗ trợ tìm kiếm công cụ do máy khách thực thi, nhưng <code>Runner</code> tiêu chuẩn không tự động thực thi chế độ đó.</p>
+<div class="language-python highlight"><pre><code>from typing import Annotated
+
+from agents import Agent, Runner, ToolSearchTool, tool_namespace
+from agents.decorators import tool
+
+
+@tool(defer_loading=True)
+def get_customer_profile(
+    customer_id: Annotated[str, "The customer ID to look up."],
+) -&gt; str:
+    """Fetch a CRM customer profile."""
+    return f"profile for {customer_id}"
+
+
+@tool(defer_loading=True)
+def list_open_orders(
+    customer_id: Annotated[str, "The customer ID to look up."],
+) -&gt; str:
+    """List open orders for a customer."""
+    return f"open orders for {customer_id}"
+
+
+crm_tools = tool_namespace(
+    name="crm",
+    description="CRM tools for customer lookups.",
+    tools=[get_customer_profile, list_open_orders],
+)
+
+
+agent = Agent(
+    name="Operations assistant",
+    model="gpt-5.6-sol",
+    instructions="Load the crm namespace before using CRM tools.",
+    tools=[*crm_tools, ToolSearchTool()],
+)
+
+result = await Runner.run(agent, "Look up customer_42 and list their open orders.")
+print(result.final_output)
+</code></pre></div>
+<p>Những điều cần biết:</p>
+<ul>
+<li>Tìm kiếm công cụ được lưu trữ chỉ khả dụng với các mô hình Phản hồi OpenAI.</li>
+<li>Thêm chính xác một <code>ToolSearchTool()</code> khi bạn định cấu hình các bề mặt tải chậm trên một agent.</li>
+<li>Các bề mặt có thể tìm kiếm bao gồm <code>@function_tool(defer_loading=True)</code>, <code>tool_namespace(name=..., description=..., tools=[...])</code> và <code>HostedMCPTool(tool_config={..., "defer_loading": True})</code>.</li>
+<li>Các công cụ chức năng tải chậm phải được ghép nối với <code>ToolSearchTool()</code>. Các thiết lập chỉ dành cho không gian tên cũng có thể sử dụng <code>ToolSearchTool()</code> để cho phép mô hình tải đúng nhóm theo yêu cầu.</li>
+<li><code>tool_namespace()</code> nhóm <code>FunctionTool</code> phiên bản dưới tên và mô tả không gian tên chung. Đây thường là cách phù hợp nhất khi bạn có nhiều công cụ liên quan, chẳng hạn như <code>crm</code>, <code>billing</code> hoặc <code>shipping</code>.</li>
+<li>Hướng dẫn thực hành tốt nhất chính thức của OpenAI là <a href="https://developers.openai.com/api/docs/guides/tools-tool-search#use-namespaces-where-possible">Sử dụng không gian tên nếu có thể</a>.</li>
+<li>Ưu tiên các không gian tên hoặc máy chủ MCP được lưu trữ hơn nhiều chức năng trì hoãn riêng lẻ khi có thể. Chúng thường cung cấp cho mô hình một bề mặt tìm kiếm cấp cao tốt hơn và tiết kiệm mã thông báo tốt hơn.</li>
+<li>Không gian tên có thể kết hợp các công cụ ngay lập tức và trì hoãn. Các công cụ không có <code>defer_loading=True</code> vẫn có thể gọi được ngay lập tức, trong khi các công cụ bị trì hoãn trong cùng một không gian tên sẽ được tải thông qua tìm kiếm công cụ.</li>
+<li>Theo nguyên tắc chung, hãy giữ mỗi không gian tên khá nhỏ, lý tưởng là ít hơn 10 hàm.</li>
+<li>Được đặt tên <code>tool_choice</code> không thể nhắm mục tiêu tên không gian tên trống hoặc các công cụ chỉ trì hoãn. Thích <code>auto</code>, <code>required</code> hoặc tên công cụ có thể gọi cấp cao nhất thực sự.</li>
+<li><code>ToolSearchTool(execution="client")</code> dành cho việc điều phối Phản hồi thủ công. Nếu mô hình phát ra <code>tool_search_call</code> do khách hàng thực thi, thì <code>Runner</code> tiêu chuẩn sẽ tăng lên thay vì thực thi nó cho bạn.</li>
+<li>Hoạt động tìm kiếm công cụ xuất hiện trong <a href="../results/#new-items"><code>RunResult.new_items</code></a> và <a href="../streaming/#run-item-event-names"><code>RunItemStreamEvent</code></a> với các loại sự kiện và vật phẩm chuyên dụng.</li>
+<li>Xem <code>examples/tools/tool_search.py</code> để biết các ví dụ hoàn chỉnh có thể chạy được bao gồm cả công cụ tải không gian tên và công cụ trì hoãn cấp cao nhất.</li>
+<li>Hướng dẫn nền tảng chính thức: <a href="https://developers.openai.com/api/docs/guides/tools-tool-search">Tìm kiếm công cụ</a>.</li>
+</ul>
+<h3 id="programmatic-tool-calling">Gọi công cụ lập trình</h3>
+<p>Tính năng gọi công cụ theo lập trình cho phép mô hình Phản hồi OpenAI được hỗ trợ tạo ra JavaScript để gọi các công cụ đủ điều kiện, kết hợp kết quả đầu ra của chúng và trả về một kết quả cho mô hình. Tính năng này rất hữu ích cho các quy trình công việc bị giới hạn được hưởng lợi từ vòng lặp, phân nhánh, lệnh gọi song song hoặc tính toán trung gian mà không cần thực hiện chuyến đi khứ hồi mô hình sau mỗi lệnh gọi công cụ.</p>
+<p>Chương trình được tạo chạy trong môi trường V8 được lưu trữ mới. Nó không có API Node.js, hệ thống tệp hoặc quyền truy cập mạng hoặc quy trình liên tục. Chương trình chỉ có thể tương tác với các công cụ mà bạn cho phép rõ ràng.</p>
+<div class="language-python highlight"><pre><code>from pydantic import BaseModel
+
+from agents import (
+    Agent,
+    ModelSettings,
+    ProgrammaticToolCallingTool,
+    Runner,
+)
+from agents.decorators import tool
+
+
+class InventoryOutput(BaseModel):
+    sku: str
+    available_units: int
+
+
+@tool(allowed_callers=["programmatic"])
+def get_inventory(sku: str) -&gt; InventoryOutput:
+    return InventoryOutput(sku=sku, available_units=42)
+
+
+agent = Agent(
+    name="Inventory planner",
+    model="gpt-5.6",
+    model_settings=ModelSettings(tool_choice="programmatic_tool_calling"),
+    tools=[get_inventory, ProgrammaticToolCallingTool()],
+)
+
+result = Runner.run_sync(agent, "Check inventory for desk-lamp and summarize it.")
+print(result.final_output)
+</code></pre></div>
+<p>Những điều cần biết:</p>
+<ul>
+<li>Tính năng Gọi công cụ lập trình chỉ khả dụng với các mô hình Phản hồi OpenAI được hỗ trợ. <code>ProgrammaticToolCallingTool()</code> và <code>tool_choice="programmatic_tool_calling"</code> bị từ chối bởi các mô hình Chat Completions và các chương trình phụ trợ không có Phản hồi.</li>
+<li>Thêm tối đa một <code>ProgrammaticToolCallingTool()</code> vào agent. Agent cũng phải hiển thị ít nhất một công cụ có thể gọi theo chương trình, <code>ToolSearchTool()</code> được hỗ trợ bởi một vùng tên, chức năng trì hoãn hoặc máy chủ MCP được lưu trữ trì hoãn hoặc bề mặt công cụ được quản lý theo lời nhắc mờ đục. <code>ToolSearchTool()</code> trần không có bề mặt có thể tìm kiếm sẽ bị từ chối.</li>
+<li><code>allowed_callers</code> kiểm soát cách một công cụ có thể được gọi. Việc bỏ qua nó chỉ cho phép gọi mô hình trực tiếp. Sử dụng <code>["programmatic"]</code> để chỉ truy cập vào chương trình hoặc <code>["direct", "programmatic"]</code> để cho phép cả hai.</li>
+<li>Các loại công cụ SDK có thể chọn tham gia là <code>FunctionTool</code>, <code>CustomTool</code>, <code>ShellTool</code>, <code>ApplyPatchTool</code>, <code>HostedMCPTool</code> và <code>CodeInterpreterTool</code>. Các công cụ chức năng, tùy chỉnh, shell và áp dụng bản vá hiển thị trực tiếp <code>allowed_callers</code>. Đối với MCP được lưu trữ và trình thông dịch mã, hãy đặt <code>allowed_callers</code> bên trong <code>tool_config</code>.</li>
+<li>Đối với <code>@function_tool(allowed_callers=[...])</code>, chú thích trả về có cấu trúc chẳng hạn như mô hình Pydantic, TypedDict hoặc lớp dữ liệu sẽ tự động trở thành một lược đồ đầu ra đối tượng nghiêm ngặt và giá trị trả về được xác thực dựa trên lược đồ đó trước khi nó được trả về chương trình. Sử dụng <code>output_type=...</code> khi hàm không có chú thích nào có thể sử dụng được hoặc cửa sổ thoát <code>output_json_schema={...}</code> cấp thấp hơn khi bạn đã có lược đồ đối tượng nghiêm ngặt. <code>output_type</code> và <code>output_json_schema</code> loại trừ lẫn nhau. Trả về các chú thích <code>str</code>, <code>Any</code> hoặc <code>None</code> không tạo lược đồ đầu ra. Đối với lệnh gọi thuộc sở hữu của chương trình được hỗ trợ bằng lược đồ, trình định dạng lỗi mặc định bị tắt vì văn bản dạng tự do của nó không đáp ứng lược đồ đầu ra. Do đó, một ngoại lệ của trình xử lý sẽ lan truyền trừ khi bạn cung cấp <code>failure_error_function</code> tùy chỉnh trả về JSON tuân thủ lược đồ.</li>
+<li>Các công cụ SDK do chương trình sở hữu vẫn sử dụng vòng đời Runner bình thường. Các quy tắc kiểm tra đầu vào và đầu ra của công cụ, móc nối, thời gian chờ, giới hạn đồng thời, phê duyệt, phiên và hành vi tạm dừng/tiếp tục <code>RunState</code> tiếp tục được áp dụng và SDK duy trì mối quan hệ với người gọi chương trình của mỗi lệnh gọi con.</li>
+<li>Việc thử lại yêu cầu mô hình sử dụng ranh giới an toàn khi phát lại chặt chẽ hơn bất cứ khi nào có <code>ProgrammaticToolCallingTool()</code>, ngay cả trước khi chương trình thực thi. SDK vô hiệu hóa các lần thử lại do nhà cung cấp quản lý và các lần thử lại trước sự kiện WebSocket đối với các yêu cầu này. Chính sách thử lại của Runner chỉ thử lại khi lời khuyên của nhà cung cấp đánh dấu rõ ràng việc chơi lại là an toàn; <code>retry_policies.network_error()</code> bản thân nó không ghi đè lên ranh giới này.</li>
+<li>Các công cụ có tác động cao hoặc nhạy cảm với phê duyệt thường tốt hơn nên được lưu giữ dưới dạng cuộc gọi trực tiếp để một người có thể xem xét từng hành động trước khi nó trở thành một phần của chương trình lớn hơn. Nếu cuộc gọi thuộc sở hữu của chương trình tạm dừng để phê duyệt, hãy giải quyết tình trạng gián đoạn thông qua <code>RunState</code> và tiếp tục quá trình chạy ban đầu như bình thường.</li>
+<li>Gọi công cụ lập trình có thể được kết hợp với <a href="#hosted-tool-search">tìm kiếm công cụ được lưu trữ</a>. Mô hình phải tải các công cụ trì hoãn trước khi chương trình được tạo có thể gọi chúng.</li>
+<li>Mục <code>program</code> và lệnh gọi công cụ con thông thường thuộc sở hữu của chương trình xuất hiện dưới dạng mục nhập <a class="autorefs autorefs-internal" href="../ref/items/#agents.items.ToolCallItem"><code>ToolCallItem</code></a>. <code>program_output</code> phù hợp sẽ xuất hiện dưới dạng <a class="autorefs autorefs-internal" href="../ref/items/#agents.items.ToolCallOutputItem"><code>ToolCallOutputItem</code></a>. Thay vào đó, các yêu cầu phê duyệt MCP được lưu trữ và danh mục công cụ sử dụng các mục MCP chuyên biệt và các sự kiện truyền phát. Xem <a href="../results/#new-items">Kết quả</a> và <a href="../streaming/#run-item-event-names">Nhận kết quả theo luồng</a> để biết chi tiết kiểm tra.</li>
+<li>Xem <code>examples/tools/programmatic_tool_calling.py</code> để biết ví dụ hoàn chỉnh về lập kế hoạch tồn kho đồng thời.</li>
+<li>Hướng dẫn nền tảng chính thức: <a href="https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling">Gọi công cụ lập trình</a>.</li>
+</ul>
+<h3 id="hosted-container-shell-skills">Vỏ container + kỹ năng được lưu trữ</h3>
+<p><code>ShellTool</code> cũng hỗ trợ thực thi vùng chứa được lưu trữ trên máy chủ OpenAI. Sử dụng chế độ này khi bạn muốn mô hình chạy các lệnh shell trong vùng chứa được quản lý thay vì thời gian chạy cục bộ của bạn.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, Runner, ShellTool, ShellToolSkillReference
+
+csv_skill: ShellToolSkillReference = {
+    "type": "skill_reference",
+    "skill_id": "skill_698bbe879adc81918725cbc69dcae7960bc5613dadaed377",
+    "version": "1",
+}
+
+agent = Agent(
+    name="Container shell agent",
+    model="gpt-5.6-sol",
+    instructions="Use the mounted skill when helpful.",
+    tools=[
+        ShellTool(
+            environment={
+                "type": "container_auto",
+                "network_policy": {"type": "disabled"},
+                "skills": [csv_skill],
+            }
+        )
+    ],
+)
+
+result = await Runner.run(
+    agent,
+    "Use the configured skill to analyze CSV files in /mnt/data and summarize totals by region.",
+)
+print(result.final_output)
+</code></pre></div>
+<p>Để sử dụng lại vùng chứa hiện có trong các lần chạy sau, hãy đặt <code>environment={"type": "container_reference", "container_id": "cntr_..."}</code>.</p>
+<p>Những điều cần biết:</p>
+<ul>
+<li>Shell được lưu trữ có sẵn thông qua công cụ shell Responses API.</li>
+<li><code>container_auto</code> cung cấp vùng chứa cho yêu cầu; <code>container_reference</code> tái sử dụng cái hiện có.</li>
+<li><code>container_auto</code> cũng có thể bao gồm <code>file_ids</code> và <code>memory_limit</code>.</li>
+<li><code>environment.skills</code> chấp nhận tài liệu tham khảo kỹ năng và gói kỹ năng nội tuyến.</li>
+<li>Với môi trường được lưu trữ, không đặt <code>executor</code>, <code>needs_approval</code> hoặc <code>on_approval</code> trên <code>ShellTool</code>.</li>
+<li><code>network_policy</code> hỗ trợ chế độ <code>disabled</code> và <code>allowlist</code>.</li>
+<li>Ở chế độ danh sách cho phép, <code>network_policy.domain_secrets</code> có thể đưa các bí mật trong phạm vi miền theo tên.</li>
+<li>Xem <code>examples/tools/container_shell_skill_reference.py</code> và <code>examples/tools/container_shell_inline_skill.py</code> để biết ví dụ đầy đủ.</li>
+<li>Hướng dẫn nền tảng OpenAI: <a href="https://platform.openai.com/docs/guides/tools-shell">Vỏ</a> và <a href="https://platform.openai.com/docs/guides/tools-skills">Kỹ năng</a>.</li>
+</ul>
+<h2 id="local-runtime-tools">Công cụ thời gian chạy cục bộ</h2>
+<p>Các công cụ thời gian chạy cục bộ thực thi bên ngoài phản hồi của mô hình. Mô hình vẫn quyết định thời điểm gọi chúng, nhưng ứng dụng hoặc môi trường thực thi được định cấu hình của bạn sẽ thực hiện công việc thực tế.</p>
+<p><code>ComputerTool</code> và <code>ApplyPatchTool</code> luôn yêu cầu triển khai cục bộ mà bạn cung cấp. <code>ShellTool</code> mở rộng cả hai chế độ: sử dụng cấu hình vùng chứa được lưu trữ ở trên khi bạn muốn thực thi được quản lý hoặc cấu hình thời gian chạy cục bộ bên dưới khi bạn muốn các lệnh chạy trong quy trình của riêng mình.</p>
+<p>Các công cụ thời gian chạy cục bộ yêu cầu bạn cung cấp các triển khai:</p>
+<ul>
+<li><a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ComputerTool"><code>ComputerTool</code></a>: triển khai giao diện <a class="autorefs autorefs-internal" href="../ref/computer/#agents.computer.Computer"><code>Computer</code></a> hoặc <a class="autorefs autorefs-internal" href="../ref/computer/#agents.computer.AsyncComputer"><code>AsyncComputer</code></a> để bật tự động hóa GUI/trình duyệt.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ShellTool"><code>ShellTool</code></a>: công cụ shell mới nhất cho cả thực thi cục bộ và thực thi vùng chứa được lưu trữ.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.LocalShellTool"><code>LocalShellTool</code></a>: tích hợp shell cục bộ cũ.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ApplyPatchTool"><code>ApplyPatchTool</code></a>: triển khai <a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/editor/#agents.editor.ApplyPatchEditor"><code>ApplyPatchEditor</code></a> để áp dụng các khác biệt cục bộ.</li>
+<li>Kỹ năng vỏ cục bộ có sẵn với <code>ShellTool(environment={"type": "local", "skills": [...]})</code>.</li>
+</ul>
+<p>Thời gian chờ tác vụ Shell sử dụng mili giây nguyên dương cho thời gian chờ hữu hạn. SDK coi cả <code>0</code> và <code>None</code> là không có thời gian chờ rõ ràng trước khi gọi trình thực thi <code>ShellTool</code> cục bộ vì số 0 không có ý nghĩa di động trong quá trình triển khai trình thực thi; các giá trị khác bị từ chối trước khi lệnh thực thi được gọi. Điều này dành riêng cho trường thời gian chờ: <code>max_output_length=0</code> vẫn là yêu cầu được hỗ trợ cho đầu ra được ghi trống.</p>
+<h3 id="approval-for-local-shell-and-file-edits">Phê duyệt các chỉnh sửa tệp và shell cục bộ</h3>
+<p><code>ShellTool</code> cục bộ và <code>ApplyPatchTool</code> mặc định là <code>needs_approval=False</code>. Với cài đặt này, SDK có thể gọi trình thực thi hoặc trình chỉnh sửa của bạn mà không cần yêu cầu phê duyệt. Việc triển khai của bạn xác định nơi chạy lệnh hoặc nơi tệp thay đổi và phải thực thi các quyền và cách ly tài nguyên dự định; Phê duyệt SDK không cung cấp sandbox.</p>
+<p>Đối với các lệnh hoặc chỉnh sửa tệp yêu cầu xem xét, hãy đặt <code>needs_approval=True</code> trên công cụ hoặc cung cấp chính sách có thể gọi được trả về <code>True</code> cho các lệnh gọi yêu cầu phê duyệt. Nếu không có lệnh gọi lại <code>on_approval</code>, quá trình chạy sẽ tạm dừng trước khi gọi trình thực thi hoặc trình chỉnh sửa và trả về các yêu cầu đang chờ xử lý trong <code>result.interruptions</code>. Phê duyệt hoặc từ chối những yêu cầu đó thông qua <code>RunState</code>, sau đó tiếp tục chạy như được mô tả trong <a href="../human_in_the_loop/">hướng dẫn về con người trong vòng lặp</a>.</p>
+<p>Để quyết định ngay lập tức trong mã ứng dụng, hãy đặt cả <code>needs_approval</code> và <code>on_approval</code>. SDK chỉ gọi <code>on_approval</code> khi cuộc gọi yêu cầu phê duyệt và hiện chưa có quyết định phê duyệt nào; chỉ thiết lập cuộc gọi lại không cho phép phê duyệt. Xem <code>examples/tools/shell.py</code> để biết lời nhắc CLI và <code>examples/tools/shell_human_in_the_loop.py</code> để biết cách xử lý gián đoạn thủ công. Thay vào đó, ví dụ <code>examples/tools/apply_patch.py</code> sẽ nhắc bên trong trình chỉnh sửa của nó trước khi thay đổi tệp.</p>
+<p>Các quyết định liên tục cho <code>ShellTool</code> và <code>ApplyPatchTool</code> cục bộ có thể chuyển giao sang công cụ cùng loại và tên của agent khác hoặc qua các lần chạy riêng biệt sử dụng lại cùng một <code>RunContextWrapper</code>. Sử dụng các quyết định cho mỗi cuộc gọi khi các quyền của người thực thi hoặc người chỉnh sửa khác nhau và một trình bao bọc mới khi bắt đầu một lần chạy mới với các quyền thực thi khác nhau; hãy xem <a href="../human_in_the_loop/#how-the-approval-flow-works">cảnh báo phạm vi phê duyệt</a> để biết thông tin chi tiết, bao gồm lý do tại sao các quyết định cho mỗi cuộc gọi và ghi đè ngữ cảnh trong quá trình tiếp tục không xóa các phê duyệt được lưu trữ.</p>
+<p>Giữ <code>needs_approval=False</code> khi ứng dụng của bạn cố tình cho phép thực thi tự động, chẳng hạn như thông qua người thực thi thực thi chính sách sandbox của bạn. Môi trường shell được lưu trữ không hỗ trợ cài đặt <code>needs_approval</code> hoặc <code>on_approval</code> cục bộ của SDK.</p>
+<h3 id="computertool-and-the-responses-computer-tool">ComputerTool và công cụ máy tính Responses</h3>
+<p><code>ComputerTool</code> vẫn là khai thác cục bộ: bạn cung cấp triển khai <a class="autorefs autorefs-internal" href="../ref/computer/#agents.computer.Computer"><code>Computer</code></a> hoặc <a class="autorefs autorefs-internal" href="../ref/computer/#agents.computer.AsyncComputer"><code>AsyncComputer</code></a> và SDK ánh xạ khai thác lên bề mặt máy tính OpenAI Responses API.</p>
+<p>Khi <a class="autorefs autorefs-internal" href="../ref/agent/#agents.agent.Agent"><code>Agent</code></a> không được đặt <code>model</code>, quyền ưu tiên lựa chọn mô hình SDK thông thường sẽ được áp dụng. Mặc định SDK tích hợp, hiện tại là <a href="https://developers.openai.com/api/docs/models/gpt-5.6-luna"><code>gpt-5.6-luna</code></a>, hỗ trợ sử dụng máy tính. Nếu <code>OPENAI_DEFAULT_MODEL</code> hoặc <code>RunConfig.model</code> ghi đè mặc định đó, hãy chọn kiểu máy hỗ trợ sử dụng máy tính. Đặt <code>model</code> trên agent khi bạn muốn chọn một khả năng và hồ sơ chi phí khác cho khối lượng công việc sử dụng máy tính. Ví dụ bên dưới sử dụng bí danh <a href="https://developers.openai.com/api/docs/models/gpt-5.6"><code>gpt-5.6</code></a> mà OpenAI định tuyến tới GPT-5.6 Sol; thay vào đó, bạn có thể chọn kiểu máy khác hỗ trợ sử dụng máy tính, chẳng hạn như <a href="https://developers.openai.com/api/docs/models/gpt-5.6-terra">GPT-5.6 Terra</a> hoặc <a href="https://developers.openai.com/api/docs/models/gpt-5.6-luna">GPT-5.6 Luna</a>.</p>
+<p>Đối với các yêu cầu rõ ràng đối với một mô hình hỗ trợ công cụ máy tính tích hợp GA, chẳng hạn như <code>gpt-5.6</code>, SDK sẽ gửi tải trọng <code>{"type": "computer"}</code>. Đối với các yêu cầu tới mô hình <code>computer-use-preview</code> cũ hơn, SDK tiếp tục gửi tải trọng xem trước <code>{"type": "computer_use_preview", "environment": ..., "display_width": ..., "display_height": ...}</code>. Điều này phản ánh <a href="https://developers.openai.com/api/docs/guides/tools-computer-use-integration#migration-from-computer-use-preview">di chuyển từ <code>computer-use-preview</code></a> của nền tảng:</p>
+<ul>
+<li>Mẫu: <code>computer-use-preview</code> -&gt; <code>gpt-5.6-sol</code></li>
+<li>Bộ chọn công cụ: <code>computer_use_preview</code> -&gt; <code>computer</code></li>
+<li>Hình dạng cuộc gọi máy tính: một <code>action</code> mỗi <code>computer_call</code> -&gt; theo đợt <code>actions[]</code> trên <code>computer_call</code></li>
+<li>Cắt ngắn: <code>ModelSettings(truncation="auto")</code> bắt buộc trên đường dẫn xem trước -&gt; không bắt buộc trên đường dẫn GA</li>
+</ul>
+<p>SDK chọn hình dạng dây đó từ mô hình hiệu quả theo yêu cầu Phản hồi thực tế. Nếu bạn sử dụng mẫu lời nhắc và yêu cầu bỏ qua <code>model</code> vì lời nhắc sở hữu nó, SDK sẽ giữ tải trọng máy tính tương thích với bản xem trước trừ khi bạn tạo mô hình GA được hỗ trợ như <code>model="gpt-5.6"</code> rõ ràng hoặc buộc bộ chọn GA bằng <code>ModelSettings(tool_choice="computer")</code> hoặc <code>ModelSettings(tool_choice="computer_use")</code>.</p>
+<p>Khi có <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ComputerTool"><code>ComputerTool</code></a>, <code>tool_choice="computer"</code>, <code>"computer_use"</code> và <code>"computer_use_preview"</code> đều được chấp nhận và chuẩn hóa thành bộ chọn tích hợp phù hợp với mô hình yêu cầu hiệu quả. Nếu không có <code>ComputerTool</code>, các chuỗi đó vẫn hoạt động giống như tên hàm thông thường.</p>
+<p>Sự khác biệt này quan trọng khi <code>ComputerTool</code> được hỗ trợ bởi nhà máy <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ComputerProvider"><code>ComputerProvider</code></a>. Tải trọng GA <code>computer</code> không cần <code>environment</code> hoặc kích thước tại thời điểm tuần tự hóa, do đó, việc tuần tự hóa có thể xảy ra trước khi nhà máy tạo ra phiên bản <code>Computer</code> hoặc <code>AsyncComputer</code>. Quá trình tuần tự hóa tương thích với bản xem trước vẫn cần phiên bản <code>Computer</code> hoặc <code>AsyncComputer</code> đã được giải quyết để SDK có thể gửi <code>environment</code>, <code>display_width</code> và <code>display_height</code>.</p>
+<p>Trong thời gian chạy, cả hai đường dẫn vẫn sử dụng cùng một khai thác cục bộ. Xem trước phản hồi phát ra <code>computer_call</code> mục chỉ bằng một <code>action</code>; Phản hồi GA có thể phát ra <code>actions[]</code> theo đợt và SDK thực thi chúng theo thứ tự trước khi tạo ra mục ảnh chụp màn hình <code>computer_call_output</code>. Xem <code>examples/tools/computer_use.py</code> để biết cách khai thác dựa trên Playwright có thể chạy được.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, ApplyPatchTool, ComputerTool, ShellTool
+from agents.computer import AsyncComputer
+from agents.editor import ApplyPatchResult, ApplyPatchOperation, ApplyPatchEditor
+
+
+class NoopComputer(AsyncComputer):
+    environment = "browser"
+    dimensions = (1024, 768)
+
+    async def screenshot(self):
+        return ""
+
+    async def click(self, x, y, button): ...
+    async def double_click(self, x, y): ...
+    async def scroll(self, x, y, scroll_x, scroll_y): ...
+    async def type(self, text): ...
+    async def wait(self): ...
+    async def move(self, x, y): ...
+    async def keypress(self, keys): ...
+    async def drag(self, path): ...
+
+
+class NoopEditor(ApplyPatchEditor):
+    async def create_file(self, op: ApplyPatchOperation):
+        return ApplyPatchResult(status="completed")
+
+    async def update_file(self, op: ApplyPatchOperation):
+        return ApplyPatchResult(status="completed")
+
+    async def delete_file(self, op: ApplyPatchOperation):
+        return ApplyPatchResult(status="completed")
+
+
+async def run_shell(request):
+    return "shell output"
+
+
+agent = Agent(
+    name="Local tools agent",
+    tools=[
+        ShellTool(executor=run_shell),
+        ApplyPatchTool(editor=NoopEditor()),
+        ComputerTool(computer=NoopComputer()),
+    ],
+    # Optional: omit this argument to use the configured or built-in default model.
+    model="gpt-5.6",
+)
+</code></pre></div>
+<h4 id="pending-computer-safety-checks">Đang chờ kiểm tra an toàn máy tính</h4>
+<p>Responses API có thể bao gồm <code>pending_safety_checks</code> trong <code>computer_call</code> để gắn cờ các mối lo ngại để đơn đăng ký của bạn xem xét. Mỗi bước kiểm tra có các trường <code>id</code> và các trường <code>code</code> và <code>message</code> tùy chọn mô tả loại mối lo ngại và cung cấp thông tin chi tiết. Những lần kiểm tra này đến từ API; Agents SDK chuyển chúng tới cuộc gọi lại của bạn. Xem <a href="https://developers.openai.com/api/reference/resources/responses/methods/create">Responses API tham khảo</a> cho <code>pending_safety_checks</code> và <code>acknowledged_safety_checks</code> và <a href="https://developers.openai.com/api/docs/guides/tools-computer-use#run-safely">hướng dẫn an toàn khi sử dụng máy tính</a> để biết các biện pháp phòng ngừa ở cấp độ ứng dụng.</p>
+<p>Định cấu hình <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ComputerTool.on_safety_check"><code>ComputerTool.on_safety_check</code></a> để quyết định xem có tiếp tục cuộc gọi máy tính được gắn cờ hay không. SDK chỉ gọi lệnh gọi lại này khi lệnh gọi bao gồm các bước kiểm tra đang chờ xử lý trước khi thực hiện hành động của lệnh gọi.</p>
+<p>Cuộc gọi lại nhận được một <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ComputerToolSafetyCheckData"><code>ComputerToolSafetyCheckData</code></a> mỗi lần. Quay lại <code>True</code> để xác nhận việc kiểm tra đó. Trả về <code>False</code> để tăng <a class="autorefs autorefs-internal" href="../ref/exceptions/#agents.exceptions.UserError"><code>UserError</code></a> trước khi thực hiện hành động của cuộc gọi hoặc ảnh chụp màn hình. SDK yêu cầu tất cả các lần kiểm tra được báo cáo đều phải được xác nhận khi lệnh gọi lại được định cấu hình. Cuộc gọi lại có thể đồng bộ hoặc không đồng bộ.</p>
+<p>Nếu <code>on_safety_check</code> bị bỏ qua, SDK sẽ tiếp tục thực thi và không xác nhận các bước kiểm tra. SDK không tự động nhắc nhở một người. Định cấu hình cuộc gọi lại một cách rõ ràng khi ứng dụng của bạn yêu cầu xem xét các cuộc gọi được gắn cờ. Ví dụ: chính sách bảo thủ này từ chối mọi cuộc gọi được gắn cờ:</p>
+<div class="language-python highlight"><pre><code>from agents import AsyncComputer, Computer, ComputerTool
+from agents.tool import ComputerToolSafetyCheckData
+
+
+def reject_flagged_call(data: ComputerToolSafetyCheckData) -&gt; bool:
+    return False
+
+
+def computer_tool_with_safety_checks(computer: Computer | AsyncComputer) -&gt; ComputerTool:
+    return ComputerTool(computer=computer, on_safety_check=reject_flagged_call)
+</code></pre></div>
+<p>Để cho phép các cuộc gọi được xem xét, hãy thay thế <code>reject_flagged_call</code> bằng một lệnh gọi lại hiển thị <code>data.safety_check</code> và <code>data.tool_call</code> được đề xuất cho người xem xét ứng dụng của bạn, chờ quyết định và trả lại quyết định đó. Hãy coi các mã kiểm tra không xác định cũng cần được xem xét.</p>
+<p>Cuộc gọi máy tính không có kiểm tra đang chờ xử lý sẽ không gọi lại lệnh gọi lại này. Thực thi bất kỳ chính sách nào phải áp dụng cho mọi hành động của máy tính trong bộ khai thác máy tính của bạn. Để thu thập quyết định của một người, cuộc gọi lại của bạn phải sắp xếp sự tương tác đó và trả lại quyết định; SDK không điền <code>RunResult.interruptions</code> hoặc sử dụng luồng tạm dừng và tiếp tục được mô tả trong <a href="../human_in_the_loop/">Phê duyệt bởi người dùng</a>.</p>
+<h2 id="function-tools">Công cụ từ hàm Python</h2>
+<p>Bạn có thể sử dụng bất kỳ chức năng Python nào làm công cụ. Agents SDK sẽ tự động thiết lập công cụ:</p>
+<ul>
+<li>Tên của công cụ sẽ là tên hàm Python (hoặc bạn có thể cung cấp tên)</li>
+<li>Mô tả công cụ sẽ được lấy từ chuỗi doc của hàm (hoặc bạn có thể cung cấp mô tả)</li>
+<li>Lược đồ cho đầu vào của hàm được tạo tự động từ các đối số của hàm</li>
+<li>Mô tả cho mỗi đầu vào được lấy từ chuỗi tài liệu của hàm, trừ khi bị tắt</li>
+</ul>
+<p>Các công cụ được tạo bởi <code>@tool</code> hiển thị Python gốc có thể gọi được thông qua thuộc tính <code>__wrapped__</code> chỉ đọc. Điều này rất hữu ích cho việc kiểm tra và thử nghiệm, nhưng việc gọi nó trực tiếp sẽ bỏ qua quy trình chạy công cụ, bao gồm xác thực lược đồ, chèn ngữ cảnh, quy tắc kiểm tra, thời gian chờ, xử lý lỗi và theo dõi. Các phiên bản <code>FunctionTool</code> được tạo thủ công không để lộ <code>__wrapped__</code>.</p>
+<p>Chúng tôi sử dụng mô-đun <code>inspect</code> của Python để trích xuất chữ ký hàm, cùng với <a href="https://mkdocstrings.github.io/griffe/"><code>griffe</code></a> để phân tích chuỗi tài liệu và <code>pydantic</code> để tạo lược đồ.</p>
+<p>Khi bạn đang sử dụng các mô hình Phản hồi OpenAI, <code>@function_tool(defer_loading=True)</code> ẩn một công cụ chức năng cho đến khi <code>ToolSearchTool()</code> tải nó. Bạn cũng có thể nhóm các công cụ chức năng liên quan bằng <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.tool_namespace"><code>tool_namespace()</code></a>. Xem <a href="#hosted-tool-search">Tìm kiếm công cụ được lưu trữ</a> để biết toàn bộ thiết lập và các ràng buộc.</p>
+<div class="language-python highlight"><pre><code>import json
+
+from typing_extensions import TypedDict, Any
+
+from agents import Agent, FunctionTool, RunContextWrapper
+from agents.decorators import tool
+
+
+class Location(TypedDict):
+    lat: float
+    long: float
+
+
+@tool  # (1)!
+async def fetch_weather(location: Location) -&gt; str:
+    # (2)!
+    """Fetch the weather for a given location.
+
+    Args:
+        location: The location to fetch the weather for.
+    """
+    # In real life, we'd fetch the weather from a weather API
+    return "sunny"
+
+
+@tool(name_override="fetch_data")  # (3)!
+def read_file(ctx: RunContextWrapper[Any], path: str, directory: str | None = None) -&gt; str:
+    """Read the contents of a file.
+
+    Args:
+        path: The path to the file to read.
+        directory: The directory to read the file from.
+    """
+    # In real life, we'd read the file from the file system
+    return "&lt;file contents&gt;"
+
+
+agent = Agent(
+    name="Assistant",
+    tools=[fetch_weather, read_file],  # (4)!
+)
+
+for tool in agent.tools:
+    if isinstance(tool, FunctionTool):
+        print(tool.name)
+        print(tool.description)
+        print(json.dumps(tool.params_json_schema, indent=2))
+        print()
+</code></pre></div>
+<ol>
+<li>Bạn có thể sử dụng bất kỳ loại Python nào làm đối số cho hàm của mình và hàm có thể được đồng bộ hóa hoặc không đồng bộ.</li>
+<li>Chuỗi tài liệu, nếu có, được sử dụng để nắm bắt các mô tả và mô tả đối số</li>
+<li>Các hàm có thể tùy ý lấy bối cảnh đang chạy làm đối số đầu tiên của chúng. Bạn cũng có thể đặt phần ghi đè, như tên của công cụ, mô tả, kiểu chuỗi tài liệu nào sẽ sử dụng, v.v.</li>
+<li>Bạn có thể chuyển các chức năng được trang trí vào danh sách các công cụ.</li>
+</ol>
+<details class="note">
+<summary>Mở rộng để xem đầu ra</summary>
+<div class="language-text highlight"><pre><code>fetch_weather
+Fetch the weather for a given location.
+{
+"$defs": {
+  "Location": {
+    "properties": {
+      "lat": {
+        "title": "Lat",
+        "type": "number"
+      },
+      "long": {
+        "title": "Long",
+        "type": "number"
+      }
+    },
+    "required": [
+      "lat",
+      "long"
+    ],
+    "title": "Location",
+    "type": "object"
+  }
+},
+"properties": {
+  "location": {
+    "$ref": "#/$defs/Location",
+    "description": "The location to fetch the weather for."
+  }
+},
+"required": [
+  "location"
+],
+"title": "fetch_weather_args",
+"type": "object"
+}
+
+fetch_data
+Read the contents of a file.
+{
+"properties": {
+  "path": {
+    "description": "The path to the file to read.",
+    "title": "Path",
+    "type": "string"
+  },
+  "directory": {
+    "anyOf": [
+      {
+        "type": "string"
+      },
+      {
+        "type": "null"
+      }
+    ],
+    "default": null,
+    "description": "The directory to read the file from.",
+    "title": "Directory"
+  }
+},
+"required": [
+  "path"
+],
+"title": "fetch_data_args",
+"type": "object"
+}
+</code></pre></div>
+</details>
+<h3 id="returning-images-or-files-from-function-tools">Trả lại hình ảnh hoặc tập tin từ các công cụ chức năng</h3>
+<p>Ngoài việc trả về kết quả đầu ra văn bản, bạn có thể trả về một hoặc nhiều hình ảnh hoặc tệp dưới dạng đầu ra của một công cụ chức năng. Để làm như vậy, bạn có thể trả lại bất kỳ:</p>
+<ul>
+<li>Hình ảnh: <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ToolOutputImage"><code>ToolOutputImage</code></a> (hoặc phiên bản TypedDict, <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ToolOutputImageDict"><code>ToolOutputImageDict</code></a>)</li>
+<li>Tệp: <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ToolOutputFileContent"><code>ToolOutputFileContent</code></a> (hoặc phiên bản TypedDict, <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ToolOutputFileContentDict"><code>ToolOutputFileContentDict</code></a>)</li>
+<li>Văn bản: một chuỗi hoặc các đối tượng có thể xâu chuỗi hoặc <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ToolOutputText"><code>ToolOutputText</code></a> (hoặc phiên bản TypedDict, <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ToolOutputTextDict"><code>ToolOutputTextDict</code></a>)</li>
+</ul>
+<h3 id="custom-function-tools">Công cụ chức năng tùy chỉnh</h3>
+<p>Đôi khi, bạn không muốn sử dụng hàm Python làm công cụ. Bạn có thể trực tiếp tạo <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.FunctionTool"><code>FunctionTool</code></a> nếu muốn. Bạn sẽ cần phải cung cấp:</p>
+<ul>
+<li><code>name</code></li>
+<li><code>description</code></li>
+<li><code>params_json_schema</code>, là lược đồ JSON cho các đối số</li>
+<li><code>on_invoke_tool</code>, là hàm không đồng bộ nhận <a class="autorefs autorefs-internal" href="../ref/tool_context/#agents.tool_context.ToolContext"><code>ToolContext</code></a> và các đối số dưới dạng chuỗi JSON, đồng thời trả về đầu ra của công cụ (ví dụ: văn bản, đối tượng đầu ra của công cụ có cấu trúc hoặc danh sách đầu ra).</li>
+</ul>
+<div class="language-python highlight"><pre><code>from typing import Any
+
+from pydantic import BaseModel
+
+from agents import RunContextWrapper, FunctionTool
+
+
+def do_some_work(data: str) -&gt; str:
+    return "done"
+
+
+class FunctionArgs(BaseModel):
+    username: str
+    age: int
+
+
+async def run_function(ctx: RunContextWrapper[Any], args: str) -&gt; str:
+    parsed = FunctionArgs.model_validate_json(args)
+    return do_some_work(data=f"{parsed.username} is {parsed.age} years old")
+
+
+tool = FunctionTool(
+    name="process_user",
+    description="Processes extracted user data",
+    params_json_schema=FunctionArgs.model_json_schema(),
+    on_invoke_tool=run_function,
+)
+</code></pre></div>
+<h3 id="automatic-argument-and-docstring-parsing">Tự động phân tích đối số và chuỗi tài liệu</h3>
+<p>Như đã đề cập trước đó, chúng tôi tự động phân tích cú pháp chữ ký hàm để trích xuất lược đồ cho công cụ và chúng tôi phân tích chuỗi tài liệu để trích xuất mô tả cho công cụ và cho từng đối số riêng lẻ. Một số lưu ý về điều đó:</p>
+<ol>
+<li>Việc phân tích chữ ký được thực hiện thông qua mô-đun <code>inspect</code>. Chúng tôi sử dụng chú thích kiểu để hiểu các loại đối số và tự động xây dựng mô hình Pydantic để thể hiện lược đồ tổng thể. Nó hỗ trợ hầu hết các loại, bao gồm cả Python nguyên thủy, mô hình Pydantic, TypedDicts, v.v.</li>
+<li>Chúng tôi sử dụng <code>griffe</code> để phân tích chuỗi tài liệu. Các định dạng chuỗi tài liệu được hỗ trợ là <code>google</code>, <code>sphinx</code> và <code>numpy</code>. Chúng tôi cố gắng tự động phát hiện định dạng chuỗi tài liệu, nhưng đây là nỗ lực tốt nhất và bạn có thể đặt định dạng đó một cách rõ ràng khi gọi <code>function_tool</code>. Bạn cũng có thể tắt tính năng phân tích cú pháp chuỗi tài liệu bằng cách đặt <code>use_docstring_info</code> thành <code>False</code>. Đối với các chuỗi tài liệu kiểu Google, trình phân tích cú pháp cũng chấp nhận phần <code>Args:</code>, <code>Arguments:</code>, <code>Params:</code> hoặc <code>Parameters:</code> ngay sau văn bản tóm tắt mà không có dòng trống xen vào.</li>
+</ol>
+<p>Mã để trích xuất lược đồ có dạng <a class="autorefs autorefs-internal" href="../ref/function_schema/#agents.function_schema"><code>agents.function_schema</code></a>.</p>
+<h3 id="constraining-and-describing-arguments-with-pydantic-field">Ràng buộc và mô tả các đối số với Pydantic Field</h3>
+<p>Bạn có thể sử dụng <a href="https://docs.pydantic.dev/latest/concepts/fields/"><code>Field</code></a> của Pydantic để thêm các ràng buộc (ví dụ: tối thiểu/tối đa cho số, độ dài hoặc mẫu cho chuỗi) và mô tả cho đối số công cụ. Giống như trong Pydantic, cả hai dạng đều được hỗ trợ: dựa trên mặc định (<code>arg: int = Field(..., ge=1)</code>) và <code>Annotated</code> (<code>arg: Annotated[int, Field(..., ge=1)]</code>). Lược đồ JSON được tạo và xác thực bao gồm các ràng buộc này.</p>
+<p>Đối với các tham số biến thiên, chú thích mô tả từng giá trị được thu thập. Do đó, SDK áp dụng các ràng buộc <code>Annotated[..., Field(...)]</code> cho từng giá trị được cung cấp thông qua <code>*args</code> hoặc <code>**kwargs</code>, trong khi các tham số biến đổi bị bỏ qua vẫn giữ nguyên các bộ sưu tập trống hợp lệ.</p>
+<p>SDK bỏ qua <code>Field(description=...)</code> trong chú thích của tham số biến đổi (<code>*args</code> hoặc <code>**kwargs</code>). Để mô tả tham số đã thu thập, hãy sử dụng mục nhập tham số trong chuỗi tài liệu hàm hoặc chuỗi trong <code>Annotated</code>, ví dụ: <code>*scores: Annotated[int, "Exam scores", Field(ge=0, le=100)]</code>. Khi tính năng phân tích chuỗi tài liệu được bật và cả hai nguồn đều cung cấp mô tả thì mô tả chuỗi tài liệu sẽ được ưu tiên.</p>
+<p>Đối với <code>**kwargs</code>, hãy sử dụng <code>@tool(strict_mode=False)</code> và cung cấp các giá trị từ khóa trong đối tượng lồng nhau được đặt tên theo tham số. Ví dụ: một công cụ có <code>**scores: int</code> nhận được <code>{"scores": {"exam": 90}}</code>.</p>
+<p>Chú thích các giá trị vị trí vô hướng là <code>*args: T</code>. Nếu bản thân mỗi giá trị vị trí là một bộ đồng nhất, hãy sử dụng <code>*args: tuple[T, ...]</code>; SDK từ chối các chú thích bộ dữ liệu có độ dài cố định, chẳng hạn như <code>*args: tuple[int, str]</code> vì một hình dạng bộ dữ liệu cố định không thể mô tả một chuỗi các giá trị vị trí có độ dài cố định.</p>
+<div class="language-python highlight"><pre><code>from typing import Annotated
+from pydantic import Field
+from agents.decorators import tool
+
+
+# Default-based form
+@tool
+def score_a(score: int = Field(..., ge=0, le=100, description="Score from 0 to 100")) -&gt; str:
+    return f"Score recorded: {score}"
+
+
+# Annotated form
+@tool
+def score_b(
+    score: Annotated[int, Field(..., ge=0, le=100, description="Score from 0 to 100")],
+) -&gt; str:
+    return f"Score recorded: {score}"
+</code></pre></div>
+<h3 id="function-tool-timeouts">Hết thời gian chờ của công cụ chức năng</h3>
+<p>Bạn có thể đặt thời gian chờ cho mỗi cuộc gọi cho các công cụ chức năng không đồng bộ bằng <code>@function_tool(timeout=...)</code>.</p>
+<div class="language-python highlight"><pre><code>import asyncio
+from agents import Agent
+from agents.decorators import tool
+
+
+@tool(timeout=2.0)
+async def slow_lookup(query: str) -&gt; str:
+    await asyncio.sleep(10)
+    return f"Result for {query}"
+
+
+agent = Agent(
+    name="Timeout demo",
+    instructions="Use tools when helpful.",
+    tools=[slow_lookup],
+)
+</code></pre></div>
+<p>Khi đạt đến thời gian chờ, hành vi mặc định là <code>timeout_behavior="error_as_result"</code>, hành vi này sẽ gửi thông báo hết thời gian chờ hiển thị trên mô hình (ví dụ: <code>Tool 'slow_lookup' timed out after 2 seconds.</code>).</p>
+<p>Bạn có thể kiểm soát việc xử lý thời gian chờ:</p>
+<ul>
+<li><code>timeout_behavior="error_as_result"</code> (mặc định): trả lại thông báo hết thời gian chờ cho mô hình để mô hình có thể khôi phục.</li>
+<li><code>timeout_behavior="raise_exception"</code>: tăng <a class="autorefs autorefs-internal" href="../ref/exceptions/#agents.exceptions.ToolTimeoutError"><code>ToolTimeoutError</code></a> và không chạy được.</li>
+<li><code>timeout_error_function=...</code>: tùy chỉnh thông báo hết thời gian chờ khi sử dụng <code>error_as_result</code>.</li>
+</ul>
+<div class="language-python highlight"><pre><code>import asyncio
+from agents import Agent, Runner, ToolTimeoutError
+from agents.decorators import tool
+
+
+@tool(timeout=1.5, timeout_behavior="raise_exception")
+async def slow_tool() -&gt; str:
+    await asyncio.sleep(5)
+    return "done"
+
+
+agent = Agent(name="Timeout hard-fail", tools=[slow_tool])
+
+try:
+    await Runner.run(agent, "Run the tool")
+except ToolTimeoutError as e:
+    print(f"{e.tool_name} timed out in {e.timeout_seconds} seconds")
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Lưu ý</p>
+<p>Cấu hình thời gian chờ chỉ được hỗ trợ cho trình xử lý không đồng bộ <code>@function_tool</code>.</p>
+</div>
+<h3 id="handling-errors-in-function-tools">Xử lý lỗi trong các công cụ chức năng</h3>
+<p>Khi bạn tạo một công cụ chức năng thông qua <code>@function_tool</code>, bạn có thể chuyển <code>failure_error_function</code>. Đây là chức năng cung cấp phản hồi lỗi cho LLM trong trường hợp lệnh gọi công cụ gặp sự cố.</p>
+<ul>
+<li>Theo mặc định (tức là nếu bạn không chuyển bất cứ thứ gì), nó sẽ chạy <code>default_tool_error_function</code> để thông báo cho LLM đã xảy ra lỗi.</li>
+<li>Nếu bạn chuyển hàm lỗi của riêng mình, nó sẽ chạy hàm đó và gửi phản hồi đến LLM.</li>
+<li>Nếu bạn vượt qua <code>None</code> một cách rõ ràng thì mọi lỗi gọi công cụ sẽ được đưa ra lại để bạn xử lý. Đây có thể là <code>ModelBehaviorError</code> nếu mô hình tạo ra JSON không hợp lệ hoặc <code>UserError</code> nếu mã của bạn bị lỗi, v.v.</li>
+</ul>
+<div class="language-python highlight"><pre><code>from agents import RunContextWrapper
+from agents.decorators import tool
+from typing import Any
+
+
+def my_custom_error_function(context: RunContextWrapper[Any], error: Exception) -&gt; str:
+    """A custom function to provide a user-friendly error message."""
+    print(f"A tool call failed with the following error: {error}")
+    return "An internal server error occurred. Please try again later."
+
+
+@tool(failure_error_function=my_custom_error_function)
+def get_user_profile(user_id: str) -&gt; str:
+    """Fetches a user profile from a mock API.
+    This function demonstrates a 'flaky' or failing API call.
+    """
+    if user_id == "user_123":
+        return "User profile for user_123 successfully retrieved."
+    else:
+        raise ValueError(
+            f"Could not retrieve profile for user_id: {user_id}. API returned an error."
+        )
+</code></pre></div>
+<p>Nếu bạn đang tạo đối tượng <code>FunctionTool</code> theo cách thủ công thì bạn phải xử lý các lỗi bên trong hàm <code>on_invoke_tool</code>.</p>
+<h2 id="agents-as-tools">Agent là công cụ</h2>
+<p>Trong một số quy trình làm việc, bạn có thể muốn một agent trung tâm điều phối một mạng lưới các agent chuyên biệt, thay vì chuyển giao quyền kiểm soát. Bạn có thể làm điều này bằng cách mô hình hóa các agent làm công cụ.</p>
+<div class="language-python highlight"><pre><code>import asyncio
+
+from agents import Agent, Runner
+
+spanish_agent = Agent(
+    name="Spanish agent",
+    instructions="You translate the user's message to Spanish",
+)
+
+french_agent = Agent(
+    name="French agent",
+    instructions="You translate the user's message to French",
+)
+
+orchestrator_agent = Agent(
+    name="orchestrator_agent",
+    instructions=(
+        "You are a translation agent. You use the tools given to you to translate. "
+        "If asked for multiple translations, you call the relevant tools."
+    ),
+    tools=[
+        spanish_agent.as_tool(
+            tool_name="translate_to_spanish",
+            tool_description="Translate the user's message to Spanish",
+        ),
+        french_agent.as_tool(
+            tool_name="translate_to_french",
+            tool_description="Translate the user's message to French",
+        ),
+    ],
+)
+
+
+async def main():
+    result = await Runner.run(orchestrator_agent, input="Say 'Hello, how are you?' in Spanish.")
+    print(result.final_output)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+</code></pre></div>
+<h3 id="customizing-tool-agents">Tùy chỉnh agent công cụ</h3>
+<p><code>agent.as_tool</code> là một phương pháp tiện lợi để biến agent thành công cụ. Nó hỗ trợ các tùy chọn thời gian chạy phổ biến như <code>max_turns</code>, <code>run_config</code>, <code>hooks</code>, <code>previous_response_id</code>, <code>conversation_id</code>, <code>session</code> và <code>needs_approval</code>. Nó cũng hỗ trợ đầu vào có cấu trúc với <code>parameters</code>, <code>input_builder</code> và <code>include_input_schema</code>.</p>
+<p>Các tùy chọn trạng thái định cấu hình quá trình chạy agent lồng nhau được bắt đầu bằng lệnh gọi công cụ; trạng thái hội thoại của lần chạy gốc không được kế thừa tự động. Để chia sẻ lịch sử do khách hàng quản lý giữa các lần chạy chính và các lần chạy lồng nhau, hãy chuyển rõ ràng cùng một <code>session</code> cho cả hai. Giống như <code>Runner.run</code>, hãy chọn một chiến lược trạng thái cho lần chạy lồng nhau: <code>session</code> do khách hàng quản lý hoặc tiếp tục do máy chủ quản lý thông qua <code>previous_response_id</code> hoặc <code>conversation_id</code>.</p>
+<div class="language-python highlight"><pre><code>from agents.decorators import tool
+
+
+@tool
+async def run_my_agent() -&gt; str:
+    """A tool that runs the agent with custom configs"""
+
+    agent = Agent(name="My agent", instructions="...")
+
+    result = await Runner.run(agent, input="...", max_turns=5, run_config=...)
+
+    return str(result.final_output)
+</code></pre></div>
+<h3 id="structured-input-for-tool-agents">Đầu vào có cấu trúc cho agent công cụ</h3>
+<p>Theo mặc định, <code>Agent.as_tool()</code> mong đợi một đối tượng có một trường chuỗi, <code>input</code> (<code>{"input": "..."}</code>), nhưng bạn có thể hiển thị lược đồ có cấu trúc bằng cách chuyển <code>parameters</code> (loại mô hình Pydantic hoặc loại lớp dữ liệu).</p>
+<p>Tùy chọn bổ sung:</p>
+<ul>
+<li><code>include_input_schema=True</code> bao gồm Lược đồ JSON đầy đủ trong đầu vào lồng nhau được tạo.</li>
+<li><code>input_builder=...</code> cho phép bạn tùy chỉnh đầy đủ cách các đối số công cụ có cấu trúc trở thành đầu vào agent lồng nhau.</li>
+<li><code>RunContextWrapper.tool_input</code> chứa tải trọng có cấu trúc được phân tích cú pháp bên trong ngữ cảnh chạy lồng nhau.</li>
+</ul>
+<div class="language-python highlight"><pre><code>from pydantic import BaseModel, Field
+
+
+class TranslationInput(BaseModel):
+    text: str = Field(description="Text to translate.")
+    source: str = Field(description="Source language.")
+    target: str = Field(description="Target language.")
+
+
+translator_tool = translator_agent.as_tool(
+    tool_name="translate_text",
+    tool_description="Translate text between languages.",
+    parameters=TranslationInput,
+    include_input_schema=True,
+)
+</code></pre></div>
+<p>Xem <code>examples/agent_patterns/agents_as_tools_structured.py</code> để biết ví dụ hoàn chỉnh về khả năng chạy được.</p>
+<h3 id="approval-gates-for-tool-agents">Cổng phê duyệt cho các agent công cụ</h3>
+<p><code>Agent.as_tool(..., needs_approval=...)</code> sử dụng quy trình phê duyệt tương tự như <code>function_tool</code>. Nếu cần phải phê duyệt, quá trình chạy sẽ tạm dừng và các mục đang chờ xử lý sẽ xuất hiện trong <code>result.interruptions</code>; sau đó sử dụng <code>result.to_state()</code> và tiếp tục sau khi gọi <code>state.approve(...)</code> hoặc <code>state.reject(...)</code>. Xem <a href="../human_in_the_loop/">Hướng dẫn về con người trong vòng lặp</a> để biết mẫu tạm dừng/tiếp tục đầy đủ.</p>
+<h3 id="custom-output-extraction">Trích xuất đầu ra tùy chỉnh</h3>
+<p>Trong một số trường hợp nhất định, bạn có thể muốn sửa đổi đầu ra của agent công cụ trước khi trả lại cho agent trung tâm. Điều này có thể hữu ích nếu bạn muốn:</p>
+<ul>
+<li>Trích xuất một phần thông tin cụ thể (ví dụ: tải trọng JSON) từ lịch sử trò chuyện của agent phụ.</li>
+<li>Chuyển đổi hoặc định dạng lại câu trả lời cuối cùng của agent (ví dụ: chuyển Markdown thành văn bản thuần túy hoặc CSV).</li>
+<li>Xác thực đầu ra hoặc cung cấp giá trị dự phòng khi phản hồi của agent bị thiếu hoặc không đúng định dạng.</li>
+</ul>
+<p>Bạn có thể thực hiện việc này bằng cách cung cấp đối số <code>custom_output_extractor</code> cho phương thức <code>as_tool</code>:</p>
+<div class="language-python highlight"><pre><code>async def extract_json_payload(run_result: RunResult) -&gt; str:
+    # Scan the agent’s outputs in reverse order until we find a JSON-like message from a tool call.
+    for item in reversed(run_result.new_items):
+        if isinstance(item, ToolCallOutputItem) and item.output.strip().startswith("{"):
+            return item.output.strip()
+    # Fallback to an empty JSON object if nothing was found
+    return "{}"
+
+
+json_tool = data_agent.as_tool(
+    tool_name="get_data_json",
+    tool_description="Run the data agent and return only its JSON payload",
+    custom_output_extractor=extract_json_payload,
+)
+</code></pre></div>
+<p>Bên trong trình trích xuất tùy chỉnh, <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResult"><code>RunResult</code></a> lồng nhau cũng hiển thị <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultBase.agent_tool_invocation"><code>agent_tool_invocation</code></a>, rất hữu ích khi bạn cần tên công cụ bên ngoài, ID cuộc gọi hoặc đối số thô trong khi xử lý hậu kỳ kết quả lồng nhau. Xem <a href="../results/#agent-as-tool-metadata">Hướng dẫn kết quả</a>.</p>
+<h3 id="streaming-nested-agent-runs">Truyền trực tuyến các hoạt động của agent lồng nhau</h3>
+<p>Chuyển lệnh gọi lại <code>on_stream</code> tới <code>as_tool</code> để nghe các sự kiện phát trực tuyến do agent lồng nhau phát ra trong khi vẫn trả về đầu ra cuối cùng sau khi luồng hoàn tất.</p>
+<div class="language-python highlight"><pre><code>from agents import AgentToolStreamEvent
+
+
+async def handle_stream(event: AgentToolStreamEvent) -&gt; None:
+    # Inspect the underlying StreamEvent along with agent metadata.
+    print(f"[stream] {event['agent'].name} :: {event['event'].type}")
+
+
+billing_agent_tool = billing_agent.as_tool(
+    tool_name="billing_helper",
+    tool_description="Answer billing questions.",
+    on_stream=handle_stream,  # Can be sync or async.
+)
+</code></pre></div>
+<p>Những gì mong đợi:</p>
+<ul>
+<li>Các loại sự kiện phản chiếu <code>StreamEvent["type"]</code>: <code>raw_response_event</code>, <code>run_item_stream_event</code>, <code>agent_updated_stream_event</code>.</li>
+<li>Việc cung cấp <code>on_stream</code> tự động chạy agent lồng nhau ở chế độ phát trực tuyến và thoát luồng trước khi trả về đầu ra cuối cùng.</li>
+<li>Trình xử lý có thể đồng bộ hoặc không đồng bộ; mỗi sự kiện được phân phối theo thứ tự khi nó đến.</li>
+<li><code>tool_call</code> xuất hiện khi công cụ được gọi thông qua lệnh gọi công cụ mô hình; cuộc gọi trực tiếp có thể để lại nó <code>None</code>.</li>
+<li>Xem <code>examples/agent_patterns/agents_as_tools_streaming.py</code> để biết mẫu có thể chạy hoàn chỉnh.</li>
+</ul>
+<h3 id="conditional-tool-enabling">Cho phép công cụ có điều kiện</h3>
+<p>Bạn có thể bật hoặc tắt có điều kiện các công cụ agent trong thời gian chạy bằng tham số <code>is_enabled</code>. Điều này cho phép bạn lọc động những công cụ nào có sẵn cho LLM dựa trên ngữ cảnh, tùy chọn của người dùng hoặc điều kiện thời gian chạy.</p>
+<div class="language-python highlight"><pre><code>import asyncio
+from agents import Agent, AgentBase, Runner, RunContextWrapper
+from pydantic import BaseModel
+
+
+class LanguageContext(BaseModel):
+    language_preference: str = "french_spanish"
+
+
+def french_enabled(ctx: RunContextWrapper[LanguageContext], agent: AgentBase) -&gt; bool:
+    """Enable French for French+Spanish preference."""
+    return ctx.context.language_preference == "french_spanish"
+
+
+# Create specialized agents
+spanish_agent = Agent(
+    name="spanish_agent",
+    instructions="You respond in Spanish. Always reply to the user's question in Spanish.",
+)
+
+french_agent = Agent(
+    name="french_agent",
+    instructions="You respond in French. Always reply to the user's question in French.",
+)
+
+# Create orchestrator with conditional tools
+orchestrator = Agent(
+    name="orchestrator",
+    instructions=(
+        "You are a multilingual assistant. You use the tools given to you to respond to users. "
+        "You must call ALL available tools to provide responses in different languages. "
+        "You never respond in languages yourself, you always use the provided tools."
+    ),
+    tools=[
+        spanish_agent.as_tool(
+            tool_name="respond_spanish",
+            tool_description="Respond to the user's question in Spanish",
+            is_enabled=True,  # Always enabled
+        ),
+        french_agent.as_tool(
+            tool_name="respond_french",
+            tool_description="Respond to the user's question in French",
+            is_enabled=french_enabled,
+        ),
+    ],
+)
+
+
+async def main():
+    context = LanguageContext(language_preference="french_spanish")
+    result = await Runner.run(orchestrator, "How are you?", context=context)
+    print(result.final_output)
+
+
+asyncio.run(main())
+</code></pre></div>
+<p>Tham số <code>is_enabled</code> chấp nhận:</p>
+<ul>
+<li><strong>Giá trị Boolean</strong>: <code>True</code> (luôn bật) hoặc <code>False</code> (luôn tắt)</li>
+<li><strong>Các hàm có thể gọi được</strong>: Các hàm nhận <code>(context, agent)</code> và trả về một boolean</li>
+<li><strong>Hàm không đồng bộ</strong>: Hàm không đồng bộ cho logic có điều kiện phức tạp</li>
+</ul>
+<p>Các công cụ bị vô hiệu hóa sẽ bị ẩn hoàn toàn khỏi LLM trong thời gian chạy, điều này rất hữu ích cho:</p>
+<ul>
+<li>Khả năng hiển thị khả năng trong phạm vi yêu cầu</li>
+<li>Tính khả dụng của công cụ dành riêng cho môi trường (dev vs prod)</li>
+<li>Thử nghiệm A/B các cấu hình công cụ khác nhau</li>
+<li>Lọc công cụ động dựa trên trạng thái thời gian chạy</li>
+</ul>
+<p>Đối với các công cụ chức năng được định cấu hình cục bộ, trình chạy cũng đánh giá lại <code>is_enabled</code> trước khi gọi. Tuy nhiên, <code>is_enabled</code> kiểm soát khả năng hiển thị và gửi đi; nó không thay thế ủy quyền phụ thuộc vào đối số công cụ hoặc tài nguyên đang được truy cập. Thực thi các bước kiểm tra đó trong quá trình triển khai công cụ hoặc sử dụng <a href="../guardrails/#tool-guardrails">quy tắc kiểm tra đầu vào công cụ</a> và <a href="../human_in_the_loop/">phê duyệt</a> khi thích hợp. Máy chủ MCP phải ủy quyền cho các hoạt động được bảo vệ của riêng chúng.</p>
+<p>Xem <a href="../context/#use-local-context-for-capability-visibility">quản lý bối cảnh</a> để biết mẫu áp dụng một chính sách ứng dụng trên các công cụ chức năng, công cụ MCP và chuyển giao.</p>
+<h2 id="experimental-codex-tool">Thực nghiệm: Công cụ Codex</h2>
+<p><code>codex_tool</code> bao bọc Codex CLI để agent có thể chạy các tác vụ trong phạm vi không gian làm việc (shell, chỉnh sửa tệp, công cụ MCP) trong khi gọi công cụ. Bề mặt này là thử nghiệm và có thể thay đổi.</p>
+<p>Sử dụng nó khi bạn muốn agent chính ủy quyền một tác vụ không gian làm việc được giới hạn cho Codex mà không cần rời khỏi hoạt động hiện tại. Theo mặc định, tên công cụ là <code>codex</code>. Nếu bạn đặt tên tùy chỉnh thì tên đó phải là <code>codex</code> hoặc bắt đầu bằng <code>codex_</code>. Khi một agent bao gồm nhiều công cụ Codex, mỗi agent phải sử dụng một tên duy nhất.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent
+from agents.extensions.experimental.codex import ThreadOptions, TurnOptions, codex_tool
+
+agent = Agent(
+    name="Codex Agent",
+    instructions="Use the codex tool to inspect the workspace and answer the question.",
+    tools=[
+        codex_tool(
+            sandbox_mode="workspace-write",
+            working_directory="/path/to/repo",
+            default_thread_options=ThreadOptions(
+                model="gpt-5.5",
+                model_reasoning_effort="low",
+                network_access_enabled=True,
+                web_search_mode="disabled",
+                approval_policy="never",
+            ),
+            default_turn_options=TurnOptions(
+                idle_timeout_seconds=60,
+            ),
+            persist_session=True,
+        )
+    ],
+)
+</code></pre></div>
+<p>Bắt đầu với các nhóm tùy chọn sau:</p>
+<ul>
+<li>Bề mặt thực thi: <code>sandbox_mode</code> và <code>working_directory</code> xác định nơi Codex có thể hoạt động. Ghép nối chúng lại với nhau và đặt <code>skip_git_repo_check=True</code> khi thư mục làm việc không nằm trong kho Git.</li>
+<li>Mặc định của luồng: <code>default_thread_options=ThreadOptions(...)</code> định cấu hình mô hình, nỗ lực lý luận, chính sách phê duyệt, thư mục bổ sung, quyền truy cập mạng và chế độ tìm kiếm trên web. Thích <code>web_search_mode</code> hơn <code>web_search_enabled</code> cũ.</li>
+<li>Mặc định của lượt: <code>default_turn_options=TurnOptions(...)</code> định cấu hình hành vi mỗi lượt như <code>idle_timeout_seconds</code> và tùy chọn hủy <code>signal</code>.</li>
+<li>Công cụ I/O: lệnh gọi công cụ phải bao gồm ít nhất một mục <code>inputs</code> với <code>{ "type": "text", "text": ... }</code> hoặc <code>{ "type": "local_image", "path": ... }</code>. <code>output_schema</code> cho phép bạn yêu cầu phản hồi Codex có cấu trúc.</li>
+</ul>
+<p>Tái sử dụng luồng và tính bền bỉ là các điều khiển riêng biệt:</p>
+<ul>
+<li><code>persist_session=True</code> sử dụng lại một luồng Codex cho các lệnh gọi lặp lại đến cùng một phiên bản công cụ.</li>
+<li><code>use_run_context_thread_id=True</code> lưu trữ và sử dụng lại ID luồng trong ngữ cảnh chạy trên các lần chạy có chung đối tượng ngữ cảnh có thể thay đổi.</li>
+<li>Mức độ ưu tiên của ID luồng là: mỗi cuộc gọi <code>thread_id</code>, sau đó là ID luồng ngữ cảnh chạy (nếu được bật), sau đó là tùy chọn <code>thread_id</code> được định cấu hình.</li>
+<li>Khóa ngữ cảnh chạy mặc định là <code>codex_thread_id</code> cho <code>name="codex"</code> và <code>codex_thread_id_&lt;suffix&gt;</code> cho <code>name="codex_&lt;suffix&gt;"</code>. Ghi đè nó bằng <code>run_context_thread_id_key</code>.</li>
+</ul>
+<p>Cấu hình thời gian chạy:</p>
+<ul>
+<li>Xác thực: đặt <code>CODEX_API_KEY</code> (ưu tiên) hoặc <code>OPENAI_API_KEY</code> hoặc vượt qua <code>codex_options={"api_key": "..."}</code>.</li>
+<li>Thời gian chạy: <code>codex_options.base_url</code> ghi đè URL cơ sở CLI.</li>
+<li>Độ phân giải nhị phân: đặt <code>codex_options.codex_path_override</code> (hoặc <code>CODEX_PATH</code>) để ghim đường dẫn CLI. Nếu không, SDK sẽ phân giải <code>codex</code> từ <code>PATH</code>, sau đó quay trở lại tệp nhị phân của nhà cung cấp đi kèm.</li>
+<li>Môi trường: <code>codex_options.env</code> kiểm soát hoàn toàn môi trường quy trình con. Khi được cung cấp, quy trình con không kế thừa <code>os.environ</code>.</li>
+<li>Giới hạn luồng: <code>codex_options.codex_subprocess_stream_limit_bytes</code> (hoặc <code>OPENAI_AGENTS_CODEX_SUBPROCESS_STREAM_LIMIT_BYTES</code>) kiểm soát giới hạn trình đọc stdout/stderr. Phạm vi hợp lệ là <code>65536</code> đến <code>67108864</code>; mặc định là <code>8388608</code>.</li>
+<li>Truyền trực tuyến: <code>on_stream</code> nhận các sự kiện trong vòng đời của chuỗi/lượt và sự kiện mục (<code>reasoning</code>, <code>command_execution</code>, <code>mcp_tool_call</code>, <code>file_change</code>, <code>web_search</code>, <code>todo_list</code> và <code>error</code> cập nhật mục).</li>
+<li>Đầu ra: kết quả bao gồm <code>response</code>, <code>usage</code> và <code>thread_id</code>; mức sử dụng được thêm vào <code>RunContextWrapper.usage</code>.</li>
+</ul>
+<p>Tham khảo:</p>
+<ul>
+<li><a href="https://openai.github.io/openai-agents-python/ref/extensions/experimental/codex/codex_tool/">Tham khảo API công cụ Codex</a></li>
+<li><a href="https://openai.github.io/openai-agents-python/ref/extensions/experimental/codex/thread_options/">Tham khảo ThreadOptions</a></li>
+<li><a href="https://openai.github.io/openai-agents-python/ref/extensions/experimental/codex/turn_options/">Tham khảo TurnOptions</a></li>
+<li>Xem <code>examples/tools/codex.py</code> và <code>examples/tools/codex_same_thread.py</code> để biết các mẫu có thể chạy hoàn chỉnh.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/tools/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/tools/">Bản nguồn đã dùng</a> · <a href="../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../models/"><small>← Trang trước</small>Mô hình và nhà cung cấp</a><a href="../guardrails/"><small>Trang tiếp →</small>Quy tắc kiểm tra</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

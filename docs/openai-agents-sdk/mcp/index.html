@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giao thức MCP · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Máy chủ MCP của thư viện cung cấp thao tác tìm sách. Agent kết nối, nhận mô tả công cụ rồi dùng tên sách làm đối số. Thử tên sách không tồn tại để kiểm tra cách báo kết quả rỗng.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/aidex-robot.svg">
+<script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/paper.css">
+<link rel="stylesheet" href="../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../"><img src="../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../">Bài học</a><a href="../../chuong/">Chương</a><a href="../../ky-nang/">Kỹ năng</a><a href="../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../tai-lieu/">Tài liệu</a> / <a href="../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn · 31 / 135</p><h1 id="model-context-protocol-mcp">Giao thức MCP</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../muc-luc/#extensions">Extensions</a><a href="../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Máy chủ MCP của thư viện cung cấp thao tác tìm sách. Agent kết nối, nhận mô tả công cụ rồi dùng tên sách làm đối số. Thử tên sách không tồn tại để kiểm tra cách báo kết quả rỗng.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p><a href="https://modelcontextprotocol.io/introduction">Giao thức bối cảnh mô hình</a> (MCP) tiêu chuẩn hóa cách ứng dụng hiển thị các công cụ và ngữ cảnh cho các mô hình ngôn ngữ. Từ tài liệu chính thức:</p>
+<blockquote>
+<p>MCP là một giao thức mở tiêu chuẩn hóa cách ứng dụng cung cấp ngữ cảnh cho LLM. Hãy coi MCP giống như cổng USB-C cho các ứng dụng AI. Giống như USB-C cung cấp một cách tiêu chuẩn hóa để kết nối thiết bị của bạn với các thiết bị ngoại vi và phụ kiện khác nhau, MCP cung cấp một cách tiêu chuẩn hóa để kết nối các mô hình AI với các nguồn dữ liệu và công cụ khác nhau.</p>
+</blockquote>
+<p>SDK Python của Agent hiểu được nhiều phương thức vận chuyển MCP. Điều này cho phép bạn sử dụng lại các máy chủ MCP hiện có hoặc xây dựng máy chủ của riêng bạn để hiển thị các công cụ được hỗ trợ bởi hệ thống tệp, HTTP hoặc trình kết nối cho một agent.</p>
+<div class="admonition warning">
+<p class="admonition-title">Tin tưởng máy chủ MCP trước khi kết nối</p>
+<p>Các công cụ MCP có thể hiển thị dữ liệu từ ngữ cảnh mô hình và thực hiện các hành động với thông tin xác thực bạn cung cấp. Chỉ kết nối với các máy chủ mà bạn tin cậy, sử dụng thông tin xác thực có ít đặc quyền nhất, giữ mã thông báo truy cập trong các trường hoặc tiêu đề ủy quyền thay vì URL và yêu cầu phê duyệt cho các hoạt động nhạy cảm. Xem <a href="https://developers.openai.com/api/docs/guides/tools-connectors-mcp#risks-and-safety">Hướng dẫn bảo mật OpenAI MCP</a>.</p>
+</div>
+<h2 id="choosing-an-mcp-integration">Chọn tích hợp MCP</h2>
+<p>Trước khi kết nối máy chủ MCP với một agent, hãy quyết định nơi các lệnh gọi công cụ sẽ thực thi và phương thức vận chuyển nào bạn có thể tiếp cận. Ma trận bên dưới tóm tắt các tùy chọn mà Python SDK hỗ trợ.</p>
+<table>
+<thead>
+<tr>
+<th>Những gì bạn cần</th>
+<th>Tùy chọn được đề xuất</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hãy để Responses API của OpenAI gọi đến máy chủ MCP có thể truy cập công khai thay mặt cho mô hình</td>
+<td><strong>Công cụ máy chủ MCP được lưu trữ</strong> qua <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.HostedMCPTool"><code>HostedMCPTool</code></a></td>
+</tr>
+<tr>
+<td>Kết nối với các máy chủ HTTP có thể phát trực tuyến mà bạn chạy cục bộ hoặc từ xa</td>
+<td><strong>Máy chủ HTTP MCP có thể phát trực tuyến</strong> qua <a class="autorefs autorefs-internal" href="../ref/mcp/server/#agents.mcp.server.MCPServerStreamableHttp"><code>MCPServerStreamableHttp</code></a></td>
+</tr>
+<tr>
+<td>Nói chuyện với các máy chủ triển khai HTTP bằng Sự kiện do máy chủ gửi</td>
+<td><strong>HTTP với máy chủ SSE MCP</strong> qua <a class="autorefs autorefs-internal" href="../ref/mcp/server/#agents.mcp.server.MCPServerSse"><code>MCPServerSse</code></a></td>
+</tr>
+<tr>
+<td>Khởi chạy một quy trình cục bộ và liên lạc qua stdin/stdout</td>
+<td><strong>máy chủ stdio MCP</strong> qua <a class="autorefs autorefs-internal" href="../ref/mcp/server/#agents.mcp.server.MCPServerStdio"><code>MCPServerStdio</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>Các phần bên dưới sẽ hướng dẫn từng tùy chọn, cách định cấu hình tùy chọn đó và khi nào nên ưu tiên phương thức vận chuyển này hơn phương thức vận chuyển khác.</p>
+<p>Đối với máy chủ MCP từ xa, hãy lấy URL điểm cuối và các yêu cầu xác thực từ tài liệu của nhà cung cấp máy chủ. Bạn cũng có thể tìm thấy các máy chủ đã xuất bản trong <a href="https://registry.modelcontextprotocol.io/">Cơ quan đăng ký MCP chính thức</a>. Định cấu hình SDK bằng URL điểm cuối MCP của nhà cung cấp, URL này có thể khác với URL trang web của nhà cung cấp.</p>
+<h2 id="mcp-python-sdk-v1-and-v2">MCP Python SDK v1 và v2</h2>
+<p>Agents SDK hỗ trợ cả hai phiên bản chính của gói <code>mcp</code> Python thông qua phạm vi phụ thuộc <code>mcp&gt;=1.19.0,&lt;3</code>. Phiên bản gói <code>mcp</code> đã cài đặt tách biệt với phiên bản giao thức MCP được thương lượng với máy chủ. Agents SDK phát hiện phiên bản chính của gói đã cài đặt và tự động điều chỉnh các kết nối HTTP stdio, SSE và Streamable, do đó cấu hình máy chủ thông thường không cần chuyển đổi phiên bản.</p>
+<p>Khi MCP Python SDK v2 được cài đặt, Agents SDK tạo v2 <code>mcp.Client</code> với <code>mode="auto"</code> xung quanh giao thông cục bộ được định cấu hình. Trước tiên, khách hàng gửi thăm dò <code>server/discover</code> ở phiên bản giao thức mới nhất được hỗ trợ bởi SDK MCP đã cài đặt. Một máy chủ hiện đại trả lời cuộc thăm dò và khách hàng sẽ chấp nhận kết quả. Nếu máy chủ cũ hơn không hỗ trợ <code>server/discover</code>, máy khách sẽ quay lại bắt tay <code>initialize</code> cũ và sử dụng phiên bản giao thức được thương lượng ở đó. Do đó, việc cài đặt MCP Python SDK v2 không buộc mọi kết nối phải sử dụng phiên bản giao thức MCP mới nhất. Xem MCP Python SDK của <a href="https://py.sdk.modelcontextprotocol.io/protocol-versions/">hướng dẫn đàm phán phiên bản giao thức</a>.</p>
+<p>Hầu hết các ứng dụng nên để trình phân giải phụ thuộc của chúng chọn một phiên bản tương thích. Nếu ứng dụng của bạn phải duy trì trên một phiên bản chính, hãy thêm ràng buộc rõ ràng cùng với <code>openai-agents</code>:</p>
+<div class="language-bash highlight"><pre><code># MCP Python SDK v1
+pip install "mcp&gt;=1.19.0,&lt;2"
+
+# MCP Python SDK v2
+pip install "mcp&gt;=2,&lt;3"
+</code></pre></div>
+<p>Tùy chỉnh truyền tải HTTP phải sử dụng ngăn xếp HTTP thuộc sở hữu của gói MCP đã cài đặt:</p>
+<table>
+<thead>
+<tr>
+<th>Tùy chỉnh</th>
+<th>MCP Python SDK v1</th>
+<th>MCP Python SDK v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>params["auth"]</code></td>
+<td><code>httpx.Auth</code></td>
+<td><code>httpx2.Auth</code></td>
+</tr>
+<tr>
+<td><code>params["httpx_client_factory"]</code> giá trị trả về</td>
+<td><code>httpx.AsyncClient</code></td>
+<td><code>httpx2.AsyncClient</code></td>
+</tr>
+<tr>
+<td><code>MCPServerStreamableHttp</code> <code>params["ignore_initialized_notification_failure"] = True</code></td>
+<td>Được hỗ trợ</td>
+<td>Không được hỗ trợ; bị từ chối trước khi kết nối</td>
+</tr>
+</tbody>
+</table>
+<p>Sử dụng tiêu đề <code>Authorization</code> khi có thể, như minh họa trong ví dụ về HTTP có thể phát trực tuyến bên dưới; tiêu đề <code>Authorization</code> hoạt động không thay đổi với cả hai phiên bản gói. Khi ứng dụng cung cấp <code>params["auth"]</code> hoặc <code>params["httpx_client_factory"]</code>, các giá trị đó phải sử dụng loại HTTP cho phiên bản chính của gói <code>mcp</code> đã cài đặt. Khi ứng dụng đặt <code>MCPServerStreamableHttp</code>'s <code>params["ignore_initialized_notification_failure"] = True</code>, ứng dụng phải giữ <code>mcp&lt;2</code> hoặc tắt tùy chọn trước khi nâng cấp.</p>
+<p>Các yêu cầu phụ thuộc <code>mcp</code> cục bộ này không áp dụng cho <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.HostedMCPTool"><code>HostedMCPTool</code></a> vì OpenAI Responses API sở hữu kết nối MCP từ xa.</p>
+<h2 id="agent-level-mcp-configuration">Cấu hình MCP cấp agent</h2>
+<p>Ngoài việc chọn phương tiện vận chuyển, bạn có thể điều chỉnh cách chuẩn bị các công cụ MCP bằng cách đặt <code>Agent.mcp_config</code>.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent
+
+agent = Agent(
+    name="Assistant",
+    mcp_servers=[server],
+    mcp_config={
+        # Try to convert MCP tool schemas to strict JSON schema.
+        "convert_schemas_to_strict": True,
+        # If None, MCP tool failures are raised as exceptions instead of
+        # returning model-visible error text.
+        "failure_error_function": None,
+        # Prefix local MCP tool names with their server name.
+        "include_server_in_tool_names": True,
+    },
+)
+</code></pre></div>
+<p>Ghi chú:</p>
+<ul>
+<li><code>convert_schemas_to_strict</code> là nỗ lực tốt nhất. Nếu một lược đồ không thể chuyển đổi được thì lược đồ gốc sẽ được sử dụng.</li>
+<li><code>failure_error_function</code> kiểm soát cách hiển thị lỗi cuộc gọi công cụ MCP trong mô hình.</li>
+<li>Khi <code>failure_error_function</code> không được đặt, SDK sẽ sử dụng trình định dạng lỗi công cụ mặc định.</li>
+<li>Cấp máy chủ <code>failure_error_function</code> ghi đè <code>Agent.mcp_config["failure_error_function"]</code> cho máy chủ đó.</li>
+<li><code>include_server_in_tool_names</code> là chọn tham gia. Khi được bật, mỗi công cụ MCP cục bộ sẽ hiển thị với mô hình có tên tiền tố máy chủ xác định, giúp tránh xung đột khi nhiều máy chủ MCP xuất bản các công cụ có cùng tên. Tên được tạo là an toàn ASCII, nằm trong giới hạn độ dài tên cho các phiên bản <code>FunctionTool</code> và không xung đột với tên đã định cấu hình của các phiên bản <code>FunctionTool</code> cục bộ hoặc chuyển giao được kích hoạt trên cùng một agent. SDK vẫn gọi tên công cụ MCP gốc trên máy chủ gốc.</li>
+</ul>
+<h2 id="shared-patterns-across-transports">Các mô hình được chia sẻ trên các phương tiện giao thông</h2>
+<p>Sau khi bạn chọn phương tiện vận chuyển, hầu hết các hoạt động tích hợp đều cần các quyết định tiếp theo giống nhau:</p>
+<ul>
+<li>Cách chỉ hiển thị một tập hợp con các công cụ (<a href="#tool-filtering">Lọc công cụ</a>).</li>
+<li>Liệu máy chủ có cung cấp lời nhắc có thể sử dụng lại hay không (<a href="#prompts">Lời nhắc</a>)</li>
+<li>Liệu <code>list_tools()</code> có nên được lưu vào bộ nhớ đệm (<a href="#caching">Bộ nhớ đệm</a>) hay không.</li>
+<li>Cách hoạt động MCP xuất hiện trong dấu vết (<a href="#tracing">Theo dõi lần chạy</a>).</li>
+</ul>
+<p>Đối với các máy chủ MCP cục bộ (<code>MCPServerStdio</code>, <code>MCPServerSse</code>, <code>MCPServerStreamableHttp</code>), chính sách phê duyệt và tải trọng mỗi cuộc gọi <code>_meta</code> cũng là những khái niệm được chia sẻ. Phần HTTP có thể phát trực tuyến hiển thị các ví dụ đầy đủ nhất và các mẫu tương tự áp dụng cho các phương tiện truyền tải cục bộ khác.</p>
+<h2 id="1-hosted-mcp-server-tools">1. Công cụ máy chủ MCP được lưu trữ</h2>
+<p>Các công cụ được lưu trữ sẽ đẩy toàn bộ công cụ này vào cơ sở hạ tầng của OpenAI. Thay vì các công cụ gọi và liệt kê mã của bạn, <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.HostedMCPTool"><code>HostedMCPTool</code></a> chuyển tiếp nhãn máy chủ (và siêu dữ liệu trình kết nối tùy chọn) tới Responses API. Mô hình này liệt kê các công cụ của máy chủ từ xa và gọi chúng mà không cần gọi lại quy trình Python của bạn. Các công cụ được lưu trữ hiện hoạt động với các mô hình OpenAI hỗ trợ tích hợp MCP được lưu trữ trên máy chủ của Responses API.</p>
+<h3 id="basic-hosted-mcp-tool">Công cụ MCP được lưu trữ cơ bản</h3>
+<p>Tạo công cụ được lưu trữ bằng cách thêm <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.HostedMCPTool"><code>HostedMCPTool</code></a> vào danh sách <code>tools</code> của agent. Lệnh <code>tool_config</code> phản ánh JSON mà bạn sẽ gửi tới API REST:</p>
+<div class="language-python highlight"><pre><code>import asyncio
+
+from agents import Agent, HostedMCPTool, Runner
+
+
+async def main() -&gt; None:
+    agent = Agent(
+        name="Assistant",
+        instructions="Use the DeepWiki hosted MCP server to inspect openai/openai-agents-python.",
+        tools=[
+            HostedMCPTool(
+                tool_config={
+                    "type": "mcp",
+                    "server_label": "deepwiki",
+                    "server_url": "https://mcp.deepwiki.com/mcp",
+                    "require_approval": "never",
+                }
+            )
+        ],
+    )
+
+    result = await Runner.run(
+        agent,
+        "Which language is the repository openai/openai-agents-python written in?",
+    )
+    print(result.final_output)
+
+
+asyncio.run(main())
+</code></pre></div>
+<p>Máy chủ được lưu trữ tự động hiển thị các công cụ của nó; bạn không thêm nó vào <code>mcp_servers</code>.</p>
+<p>Nếu bạn muốn tìm kiếm công cụ được lưu trữ tải máy chủ MCP được lưu trữ một cách lười biếng, hãy đặt <code>tool_config["defer_loading"] = True</code> và thêm <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ToolSearchTool"><code>ToolSearchTool</code></a> vào agent. Điều này chỉ được hỗ trợ trên các mô hình Phản hồi OpenAI. Xem <a href="../tools/#hosted-tool-search">Công cụ</a> để biết đầy đủ các ràng buộc và thiết lập tìm kiếm công cụ.</p>
+<h3 id="streaming-hosted-mcp-results">Truyền phát kết quả MCP được lưu trữ</h3>
+<p>Các công cụ được lưu trữ hỗ trợ truyền phát kết quả theo cách giống hệt như các công cụ chức năng. Sử dụng <code>Runner.run_streamed</code> để sử dụng đầu ra MCP gia tăng trong khi mô hình vẫn đang hoạt động:</p>
+<div class="language-python highlight"><pre><code>result = Runner.run_streamed(agent, "Summarise this repository's top languages")
+async for event in result.stream_events():
+    if event.type == "run_item_stream_event":
+        print(f"Received: {event.item}")
+print(result.final_output)
+</code></pre></div>
+<h3 id="optional-approval-flows">Luồng phê duyệt tùy chọn</h3>
+<p>Nếu máy chủ có thể thực hiện các hoạt động nhạy cảm, bạn có thể yêu cầu sự phê duyệt của con người hoặc chương trình trước mỗi lần thực thi công cụ. Định cấu hình <code>require_approval</code> trong <code>tool_config</code> bằng một chính sách duy nhất (<code>"always"</code>, <code>"never"</code>) hoặc một công cụ ánh xạ chính tả đặt tên cho các chính sách. Để đưa ra quyết định bên trong Python, hãy cung cấp lệnh gọi lại <code>on_approval_request</code>.</p>
+<div class="language-python highlight"><pre><code>from agents import MCPToolApprovalFunctionResult, MCPToolApprovalRequest
+
+SAFE_TOOLS = {"read_wiki_structure", "read_wiki_contents", "ask_question"}
+
+
+def approve_tool(request: MCPToolApprovalRequest) -&gt; MCPToolApprovalFunctionResult:
+    if request.data.name in SAFE_TOOLS:
+        return {"approve": True}
+    return {"approve": False, "reason": "Escalate to a human reviewer"}
+
+
+agent = Agent(
+    name="Assistant",
+    tools=[
+        HostedMCPTool(
+            tool_config={
+                "type": "mcp",
+                "server_label": "deepwiki",
+                "server_url": "https://mcp.deepwiki.com/mcp",
+                "require_approval": "always",
+            },
+            on_approval_request=approve_tool,
+        )
+    ],
+)
+</code></pre></div>
+<p>Lệnh gọi lại có thể đồng bộ hoặc không đồng bộ và được gọi bất cứ khi nào mô hình cần dữ liệu phê duyệt để tiếp tục chạy.</p>
+<h3 id="connector-backed-hosted-servers">Máy chủ lưu trữ được hỗ trợ bởi trình kết nối</h3>
+<p>Được lưu trữ MCP cũng hỗ trợ trình kết nối OpenAI. Thay vì chỉ định <code>server_url</code>, hãy cung cấp <code>connector_id</code> và mã thông báo truy cập. Responses API xử lý xác thực và máy chủ được lưu trữ sẽ hiển thị các công cụ của trình kết nối.</p>
+<div class="language-python highlight"><pre><code>import os
+
+HostedMCPTool(
+    tool_config={
+        "type": "mcp",
+        "server_label": "google_calendar",
+        "connector_id": "connector_googlecalendar",
+        "authorization": os.environ["GOOGLE_CALENDAR_AUTHORIZATION"],
+        "require_approval": "never",
+    }
+)
+</code></pre></div>
+<p>Các mẫu công cụ được lưu trữ hoạt động đầy đủ—bao gồm phát trực tuyến, phê duyệt và trình kết nối—có sẵn trong <a href="https://github.com/openai/openai-agents-python/tree/main/examples/hosted_mcp"><code>examples/hosted_mcp</code></a>.</p>
+<h2 id="2-streamable-http-mcp-servers">2. Máy chủ HTTP MCP có thể phát trực tuyến</h2>
+<p>Khi bạn muốn tự mình quản lý kết nối mạng, hãy sử dụng <a class="autorefs autorefs-internal" href="../ref/mcp/server/#agents.mcp.server.MCPServerStreamableHttp"><code>MCPServerStreamableHttp</code></a>. Máy chủ HTTP có thể phát trực tuyến lý tưởng khi bạn kiểm soát việc truyền tải hoặc muốn chạy máy chủ bên trong cơ sở hạ tầng của chính mình trong khi vẫn giữ độ trễ ở mức thấp.</p>
+<div class="language-python highlight"><pre><code>import asyncio
+import os
+
+from agents import Agent, Runner
+from agents.mcp import MCPServerStreamableHttp
+from agents.model_settings import ModelSettings
+
+
+async def main() -&gt; None:
+    token = os.environ["MCP_SERVER_TOKEN"]
+    async with MCPServerStreamableHttp(
+        name="Streamable HTTP Python Server",
+        params={
+            "url": "http://localhost:8000/mcp",
+            "headers": {"Authorization": f"Bearer {token}"},
+            "timeout": 10,
+        },
+        cache_tools_list=True,
+        max_retry_attempts=3,
+    ) as server:
+        agent = Agent(
+            name="Assistant",
+            instructions="Use the MCP tools to answer the questions.",
+            mcp_servers=[server],
+            model_settings=ModelSettings(tool_choice="required"),
+        )
+
+        result = await Runner.run(agent, "Add 7 and 22.")
+        print(result.final_output)
+
+
+asyncio.run(main())
+</code></pre></div>
+<p>Hàm tạo chấp nhận các tùy chọn bổ sung:</p>
+<ul>
+<li><code>client_session_timeout_seconds</code> kiểm soát thời gian chờ đọc MCP ClientSession và mặc định là <code>5</code> giây trên <code>MCPServerStdio</code>, <code>MCPServerSse</code> và <code>MCPServerStreamableHttp</code>. Các giá trị hữu hạn dương được biểu thị bằng <code>datetime.timedelta</code> và ít nhất một micro giây đặt thời gian chờ hữu hạn; <code>None</code> và <code>0</code> vô hiệu hóa nó. Các giá trị khác bị từ chối khi máy chủ được xây dựng.</li>
+<li><code>use_structured_content</code> chuyển đổi xem <code>tool_result.structured_content</code> có được ưa thích hơn đầu ra văn bản hay không.</li>
+<li><code>max_retry_attempts</code> và <code>retry_backoff_seconds_base</code> thêm số lần thử tự động cho <code>list_tools()</code> và <code>call_tool()</code>.</li>
+<li><code>retry_backoff_seconds_max</code> giới hạn độ trễ giữa các lần thử tính bằng giây; <code>None</code> (mặc định) không giới hạn thời gian chờ theo cấp số nhân.</li>
+<li><code>max_list_pages</code> giới hạn các trang thành công cho mỗi lệnh gọi <code>list_tools()</code> hoặc <code>list_prompts()</code> tự động. <code>None</code> (mặc định) không áp dụng giới hạn trang. Với giới hạn số nguyên dương, việc hoàn thành trang được phép cuối cùng sẽ thành công; việc tiếp tục tiếp tục tăng <code>UserError</code> mà không trả lại hoặc lưu vào bộ nhớ đệm một phần danh sách.</li>
+<li><code>tool_filter</code> cho phép bạn chỉ hiển thị một tập hợp con các công cụ (xem <a href="#tool-filtering">Lọc công cụ</a>).</li>
+<li><code>require_approval</code> kích hoạt các chính sách phê duyệt của con người trong vòng lặp trên các công cụ MCP cục bộ.</li>
+<li><code>failure_error_function</code> tùy chỉnh các thông báo lỗi của công cụ MCP hiển thị trên mô hình; thay vào đó hãy đặt nó thành <code>None</code> để tăng lỗi.</li>
+<li><code>tool_meta_resolver</code> chèn tải trọng MCP cho mỗi cuộc gọi <code>_meta</code> trước <code>call_tool()</code>.</li>
+<li><code>custom_data_extractor</code> nhận <code>MCPToolCustomDataContext</code> và trả về dữ liệu tùy chỉnh chỉ SDK cho các mục đầu ra của công cụ MCP được phát ra.</li>
+</ul>
+<h3 id="approval-policies-for-local-mcp-servers">Chính sách phê duyệt cho máy chủ MCP cục bộ</h3>
+<p><code>MCPServerStdio</code>, <code>MCPServerSse</code> và <code>MCPServerStreamableHttp</code> đều chấp nhận <code>require_approval</code>.</p>
+<p>Các hình thức được hỗ trợ:</p>
+<ul>
+<li><code>"always"</code> hoặc <code>"never"</code> cho tất cả các công cụ.</li>
+<li><code>True</code> yêu cầu phê duyệt cho tất cả các công cụ và <code>False</code> không yêu cầu phê duyệt cho bất kỳ công cụ nào (tương đương với <code>"always"</code> và <code>"never"</code>, tương ứng).</li>
+<li>Bản đồ cho mỗi công cụ, ví dụ: <code>{"delete_file": "always", "read_file": "never"}</code>.</li>
+<li>Một đối tượng được nhóm: <code>{"always": {"tool_names": [...]}, "never": {"tool_names": [...]}}</code>.</li>
+<li>Có thể gọi đồng bộ hoặc không đồng bộ với chữ ký <code>(run_context, agent, tool) -&gt; bool | Awaitable[bool]</code>. Quay lại <code>True</code> để yêu cầu phê duyệt hoặc <code>False</code> để cho phép cuộc gọi mà không cần phê duyệt.</li>
+</ul>
+<p>Cả bản đồ mỗi công cụ và đối tượng được nhóm đều khớp chính xác với tên công cụ MCP. Các công cụ bạn bỏ qua có thể chạy mà không cần phê duyệt, bao gồm cả các công cụ mà máy chủ thêm vào sau này. <code>"*"</code> chỉ khớp với công cụ có tên <code>*</code>.</p>
+<p>Đặt <code>require_approval="always"</code> để yêu cầu phê duyệt cho tất cả các công cụ. Để tạo ngoại lệ, hãy sử dụng một lệnh có thể gọi được. Ví dụ này yêu cầu phê duyệt mọi công cụ ngoại trừ <code>list_files</code>.</p>
+<div class="language-python highlight"><pre><code>from agents.mcp import MCPServerStreamableHttp
+
+server = MCPServerStreamableHttp(
+    name="Filesystem MCP",
+    params={"url": "http://localhost:8000/mcp"},
+    require_approval=lambda run_context, agent, tool: tool.name not in {"list_files"},
+)
+</code></pre></div>
+<p>Đối tượng có thể gọi sẽ nhận được <code>RunContextWrapper</code> hiện tại, agent và SDK MCP gốc <code>Tool</code>, bao gồm <code>tool.annotations</code>. Có thể gọi được có thể sử dụng ngữ cảnh ứng dụng hoặc siêu dữ liệu công cụ để quyết định xem có cần phê duyệt hay không. Các chú thích do máy chủ cung cấp là gợi ý tư vấn; chỉ sử dụng chúng để bỏ qua phê duyệt khi ứng dụng của bạn tin cậy vào phân loại của máy chủ.</p>
+<p>Không giống như <code>FunctionTool.needs_approval</code> có thể gọi, MCP cục bộ <code>require_approval</code> có thể gọi không nhận được đối số hoặc ID cuộc gọi của cuộc gọi cụ thể.</p>
+<p>Nếu bạn gọi trực tiếp <code>MCPUtil.to_function_tool()</code> mà không cung cấp <code>agent</code>, chính sách có thể gọi sẽ không được gọi và công cụ được chuyển đổi cần được phê duyệt. Dự phòng đóng không thành công này áp dụng cho các lệnh gọi chuyển đổi trực tiếp cũ.</p>
+<p>Để biết toàn bộ quy trình tạm dừng/tiếp tục, hãy xem <a href="../human_in_the_loop/">Phê duyệt bởi người dùng</a> và <code>examples/mcp/get_all_mcp_tools_example/main.py</code>.</p>
+<h3 id="per-call-metadata-with-tool_meta_resolver">Siêu dữ liệu mỗi cuộc gọi với <code>tool_meta_resolver</code></h3>
+<p>Sử dụng <code>tool_meta_resolver</code> khi máy chủ MCP của bạn mong đợi siêu dữ liệu yêu cầu ở <code>_meta</code> (ví dụ: ID đối tượng thuê hoặc bối cảnh theo dõi). Ví dụ bên dưới giả sử bạn chuyển <code>dict</code> dưới dạng <code>context</code> đến <code>Runner.run(...)</code>.</p>
+<div class="language-python highlight"><pre><code>from agents.mcp import MCPServerStreamableHttp, MCPToolMetaContext
+
+
+def resolve_meta(context: MCPToolMetaContext) -&gt; dict[str, str] | None:
+    run_context_data = context.run_context.context or {}
+    tenant_id = run_context_data.get("tenant_id")
+    if tenant_id is None:
+        return None
+    return {"tenant_id": str(tenant_id), "source": "agents-sdk"}
+
+
+server = MCPServerStreamableHttp(
+    name="Metadata-aware MCP",
+    params={"url": "http://localhost:8000/mcp"},
+    tool_meta_resolver=resolve_meta,
+)
+</code></pre></div>
+<p>Nếu ngữ cảnh chạy của bạn là mô hình Pydantic, lớp dữ liệu hoặc lớp tùy chỉnh, thay vào đó hãy đọc ID đối tượng thuê có quyền truy cập thuộc tính.</p>
+<h3 id="mcp-tool-outputs-text-images-and-other-content">Đầu ra của công cụ MCP: văn bản, hình ảnh và nội dung khác</h3>
+<p>Khi kết quả MCP sử dụng các khối nội dung của nó, SDK sẽ chuyển tiếp nội dung văn bản dưới dạng đầu ra văn bản và ánh xạ nội dung hình ảnh tới các mục nhập loại hình ảnh trong đầu ra của công cụ. Đối với các loại khối nội dung MCP khác, bao gồm các khối âm thanh và tài nguyên, SDK sẽ chuyển tiếp đầu ra văn bản có giá trị là tuần tự hóa JSON hợp lệ của khối. Phản hồi chứa nhiều khối nội dung sẽ được chuyển tiếp dưới dạng danh sách các mục đầu ra. Nếu <code>use_structured_content=True</code> chọn tải trọng <code>structuredContent</code> không trống, không lỗi thì tải trọng có cấu trúc đó sẽ được ưu tiên hơn các khối nội dung này. Nội dung có cấu trúc bị thiếu hoặc trống sẽ quay trở lại các khối nội dung.</p>
+<h2 id="3-http-with-sse-mcp-servers">3. HTTP với máy chủ SSE MCP</h2>
+<div class="admonition warning">
+<p class="admonition-title">Lưu ý</p>
+<p>Dự án MCP đã ngừng truyền tải Sự kiện do máy chủ gửi. Ưu tiên HTTP hoặc stdio có thể phát trực tuyến cho các tích hợp mới và chỉ giữ SSE cho các máy chủ cũ.</p>
+</div>
+<p>Nếu máy chủ MCP triển khai HTTP bằng truyền tải SSE, hãy khởi tạo <a class="autorefs autorefs-internal" href="../ref/mcp/server/#agents.mcp.server.MCPServerSse"><code>MCPServerSse</code></a>. Ngoài việc vận chuyển, API giống hệt với máy chủ HTTP có thể phát trực tuyến.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, Runner
+from agents.model_settings import ModelSettings
+from agents.mcp import MCPServerSse
+
+workspace_id = "demo-workspace"
+
+async with MCPServerSse(
+    name="SSE Python Server",
+    params={
+        "url": "http://localhost:8000/sse",
+        "headers": {"X-Workspace": workspace_id},
+    },
+    cache_tools_list=True,
+) as server:
+    agent = Agent(
+        name="Assistant",
+        mcp_servers=[server],
+        model_settings=ModelSettings(tool_choice="required"),
+    )
+    result = await Runner.run(agent, "What's the weather in Tokyo?")
+    print(result.final_output)
+</code></pre></div>
+<h2 id="4-stdio-mcp-servers">4. máy chủ MCP stdio</h2>
+<p>Đối với các máy chủ MCP chạy dưới dạng quy trình con cục bộ, hãy sử dụng <a class="autorefs autorefs-internal" href="../ref/mcp/server/#agents.mcp.server.MCPServerStdio"><code>MCPServerStdio</code></a>. SDK tạo ra quy trình, giữ cho các đường dẫn luôn mở và tự động đóng chúng khi trình quản lý bối cảnh thoát. Tùy chọn này hữu ích cho việc chứng minh khái niệm nhanh chóng hoặc khi máy chủ chỉ hiển thị điểm nhập dòng lệnh.</p>
+<div class="language-python highlight"><pre><code>from pathlib import Path
+from agents import Agent, Runner
+from agents.mcp import MCPServerStdio
+
+current_dir = Path(__file__).parent
+samples_dir = current_dir / "sample_files"
+
+async with MCPServerStdio(
+    name="Filesystem Server via npx",
+    params={
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-filesystem", str(samples_dir)],
+    },
+    client_session_timeout_seconds=30,
+) as server:
+    agent = Agent(
+        name="Assistant",
+        instructions="Use the files in the sample directory to answer questions.",
+        mcp_servers=[server],
+    )
+    result = await Runner.run(agent, "List the files available to you.")
+    print(result.final_output)
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Runner gói khởi động nguội</p>
+<p>Những runner gói như <code>npx -y</code> và <code>uvx</code> có thể tải xuống các gói trước khi máy chủ MCP khởi động. Cài đặt gói trước khi kết nối để tránh tốn thời gian thiết lập kết nối cho những lần tải xuống này.</p>
+<p>Ví dụ này tăng <code>client_session_timeout_seconds</code> để có thêm thời gian khởi tạo và các yêu cầu phiên tiếp theo. Với MCP Python SDK v1, điều này cũng có thể đáp ứng việc tải xuống gói trong quá trình khởi tạo. Với MCP Python SDK v2, yêu cầu <code>server/discover</code> ban đầu có thời gian chờ riêng mà cài đặt này không thay đổi. Cài đặt sẵn gói để khởi động nguội v2 chậm; riêng việc tăng thời gian chờ của phiên không kiểm soát được mọi giai đoạn thiết lập kết nối.</p>
+</div>
+<h2 id="5-mcp-server-manager">5. Trình quản lý máy chủ MCP</h2>
+<p>Khi bạn có nhiều máy chủ MCP, hãy sử dụng <code>MCPServerManager</code> để kết nối chúng trước và hiển thị tập hợp con được kết nối thành công của các máy chủ đó cho agent của bạn. Xem <a href="../ref/mcp/manager/">Tham chiếu API MCPServerManager</a> để biết các tùy chọn hàm tạo và hành vi kết nối lại.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, Runner
+from agents.mcp import MCPServerManager, MCPServerStreamableHttp
+
+servers = [
+    MCPServerStreamableHttp(name="calendar", params={"url": "http://localhost:8000/mcp"}),
+    MCPServerStreamableHttp(name="docs", params={"url": "http://localhost:8001/mcp"}),
+]
+
+async with MCPServerManager(servers) as manager:
+    agent = Agent(
+        name="Assistant",
+        instructions="Use MCP tools when they help.",
+        mcp_servers=manager.active_servers,
+    )
+    result = await Runner.run(agent, "Which MCP tools are available?")
+    print(result.final_output)
+</code></pre></div>
+<p>Các hành vi chính:</p>
+<ul>
+<li><code>active_servers</code> chỉ bao gồm các máy chủ được kết nối thành công khi <code>drop_failed_servers=True</code> (mặc định).</li>
+<li>Nếu đầu vào lặp lại cùng một đối tượng máy chủ thì người quản lý sẽ sở hữu máy chủ đó một lần: <code>all_servers</code> và <code>active_servers</code> chứa một mục nhập, đồng thời kết nối và dọn dẹp sẽ chạy một lần cho máy chủ đó.</li>
+<li>Các lỗi được theo dõi trong <code>failed_servers</code> và <code>errors</code>.</li>
+<li>Đặt <code>strict=True</code> để tăng khi kết nối thất bại lần đầu tiên.</li>
+<li>Gọi <code>reconnect(failed_only=True)</code> để thử lại các máy chủ bị lỗi hoặc <code>reconnect(failed_only=False)</code> để khởi động lại tất cả các máy chủ.</li>
+<li>Các lệnh gọi đến <code>connect_all()</code>, <code>reconnect()</code> và <code>cleanup_all()</code> được tuần tự hóa. Nếu một thao tác trong vòng đời đang chạy thì một thao tác khác trong vòng đời sẽ đợi nó kết thúc thay vì đồng thời kết nối hoặc dọn dẹp cùng các máy chủ.</li>
+<li>Đặt <code>connect_timeout_seconds</code>, <code>cleanup_timeout_seconds</code> và <code>connect_in_parallel</code> để điều chỉnh hành vi trong vòng đời. Cả hai thời gian chờ của vòng đời đều mặc định là 10 giây. Chúng chấp nhận những giây hữu hạn dương hoặc <code>None</code> để vô hiệu hóa chúng và được xác thực cả trong quá trình xây dựng và phân công; số 0 bị từ chối vì nó sẽ tạo ra thời hạn ngay lập tức.</li>
+</ul>
+<h2 id="common-server-capabilities">Khả năng máy chủ phổ biến</h2>
+<p>Các phần bên dưới áp dụng trên các quá trình vận chuyển máy chủ MCP (với bề mặt API chính xác tùy thuộc vào loại máy chủ).</p>
+<h2 id="tool-filtering">Lọc công cụ</h2>
+<p>Mỗi máy chủ MCP hỗ trợ các bộ lọc công cụ để bạn chỉ có thể hiển thị các chức năng mà agent của bạn cần. Quá trình lọc có thể xảy ra tại thời điểm xây dựng hoặc tự động trong mỗi lần chạy.</p>
+<h3 id="static-tool-filtering">Lọc công cụ tĩnh</h3>
+<p>Sử dụng <a class="autorefs autorefs-internal" href="../ref/mcp/util/#agents.mcp.util.create_static_tool_filter"><code>create_static_tool_filter</code></a> để định cấu hình danh sách cho phép/chặn đơn giản:</p>
+<div class="language-python highlight"><pre><code>from pathlib import Path
+
+from agents.mcp import MCPServerStdio, create_static_tool_filter
+
+samples_dir = Path("/path/to/files")
+
+filesystem_server = MCPServerStdio(
+    params={
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-filesystem", str(samples_dir)],
+    },
+    tool_filter=create_static_tool_filter(allowed_tool_names=["read_file", "write_file"]),
+)
+</code></pre></div>
+<p>Khi cả <code>allowed_tool_names</code> và <code>blocked_tool_names</code> đều được cung cấp, SDK sẽ áp dụng danh sách cho phép trước rồi xóa mọi công cụ bị chặn khỏi nhóm còn lại.</p>
+<h3 id="dynamic-tool-filtering">Lọc công cụ động</h3>
+<p>Để có logic phức tạp hơn, hãy chuyển một lệnh gọi có thể nhận được <a class="autorefs autorefs-internal" href="../ref/mcp/util/#agents.mcp.util.ToolFilterContext"><code>ToolFilterContext</code></a>. Có thể gọi được có thể đồng bộ hoặc không đồng bộ và trả về <code>True</code> khi công cụ được hiển thị.</p>
+<div class="language-python highlight"><pre><code>from pathlib import Path
+
+from agents.mcp import MCPServerStdio, ToolFilterContext
+
+samples_dir = Path("/path/to/files")
+
+
+async def context_aware_filter(context: ToolFilterContext, tool) -&gt; bool:
+    if context.agent.name == "Code Reviewer" and tool.name.startswith("danger_"):
+        return False
+    return True
+
+
+async with MCPServerStdio(
+    params={
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-filesystem", str(samples_dir)],
+    },
+    tool_filter=context_aware_filter,
+) as server:
+    ...
+</code></pre></div>
+<p>Ngữ cảnh bộ lọc hiển thị <code>run_context</code> đang hoạt động, <code>agent</code> yêu cầu công cụ và <code>server_name</code>.</p>
+<h2 id="tool-guardrails">Quy tắc kiểm tra dụng cụ</h2>
+<p>Các lớp máy chủ MCP cục bộ chấp nhận <code>tool_input_guardrails</code> và <code>tool_output_guardrails</code>. SDK gắn các quy tắc kiểm tra bảo vệ trên toàn máy chủ này vào mọi công cụ MCP còn lại sau khi lọc. Các quy tắc kiểm tra đầu vào có thể ngăn lệnh gọi máy chủ MCP và cung cấp nội dung thay thế, trong khi các quy tắc kiểm tra đầu ra kiểm tra kết quả MCP đã chuyển đổi trước khi SDK gửi kết quả đó trở lại mô hình. Các quy tắc kiểm tra này sử dụng cùng một quy trình thực thi công cụ-chức năng, thứ tự phê duyệt, theo dõi kết quả và các ngoại lệ về dây nối được mô tả trong <a href="../guardrails/#tool-guardrails">Quy tắc kiểm tra dụng cụ</a>.</p>
+<div class="language-python highlight"><pre><code>import json
+
+from agents import ToolGuardrailFunctionOutput
+from agents.decorators import tool_input_guardrail
+from agents.mcp import MCPServerStdio
+
+
+@tool_input_guardrail
+def block_secret_arguments(data):
+    arguments = json.loads(data.context.tool_arguments or "{}")
+    if "secret" in arguments:
+        return ToolGuardrailFunctionOutput.reject_content(
+            "Remove secrets before calling this MCP tool."
+        )
+    return ToolGuardrailFunctionOutput.allow()
+
+
+filesystem_server = MCPServerStdio(
+    params={
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-filesystem", "."],
+    },
+    tool_input_guardrails=[block_secret_arguments],
+)
+</code></pre></div>
+<p>Cấu hình này chỉ áp dụng cho các công cụ được hiển thị bởi các đối tượng máy chủ MCP cục bộ như <code>MCPServerStdio</code>, <code>MCPServerSse</code> và <code>MCPServerStreamableHttp</code>. Nó không thêm các thanh bảo vệ công cụ phía máy khách vào <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.HostedMCPTool"><code>HostedMCPTool</code></a> mà Responses API thực thi như một công cụ được lưu trữ.</p>
+<h2 id="prompts">Lời nhắc</h2>
+<p>Máy chủ MCP cũng có thể cung cấp lời nhắc tạo động các hướng dẫn agent. Máy chủ hỗ trợ lời nhắc hiển thị hai phương pháp:</p>
+<ul>
+<li><code>list_prompts()</code> liệt kê các mẫu lời nhắc có sẵn.</li>
+<li><code>get_prompt(name, arguments)</code> tìm nạp lời nhắc cụ thể, tùy chọn với các tham số.</li>
+</ul>
+<div class="language-python highlight"><pre><code>from agents import Agent
+
+prompt_result = await server.get_prompt(
+    "generate_code_review_instructions",
+    {"focus": "security vulnerabilities", "language": "python"},
+)
+instructions = prompt_result.messages[0].content.text
+
+agent = Agent(
+    name="Code Reviewer",
+    instructions=instructions,
+    mcp_servers=[server],
+)
+</code></pre></div>
+<h2 id="pagination">Phân trang</h2>
+<p>Các lớp máy chủ MCP cục bộ tích hợp sẵn sẽ tự động tuân theo <code>nextCursor</code> khi liệt kê các công cụ và lời nhắc. <code>list_tools()</code> thu thập danh sách công cụ hoàn chỉnh trước khi áp dụng bộ lọc hoặc điền vào bộ đệm của nó và <code>list_prompts()</code> trả về một kết quả kết hợp với <code>nextCursor=None</code>. Nếu trang sau bị lỗi hoặc máy chủ lặp lại con trỏ, thao tác sẽ phát sinh lỗi thay vì hiển thị hoặc lưu một phần kết quả vào bộ nhớ đệm.</p>
+<p>Tài nguyên vẫn được phân trang rõ ràng. Chuyển <code>nextCursor</code> từ <code>list_resources()</code> hoặc <code>list_resource_templates()</code> trở lại làm đối số <code>cursor</code> để truy xuất trang tiếp theo.</p>
+<h2 id="caching">Bộ nhớ đệm</h2>
+<p>Mọi agent đều thực hiện cuộc gọi <code>list_tools()</code> trên mỗi máy chủ MCP. Các máy chủ từ xa có thể gây ra độ trễ đáng chú ý, vì vậy tất cả các lớp máy chủ MCP đều hiển thị tùy chọn <code>cache_tools_list</code>. Chỉ đặt nó thành <code>True</code> nếu bạn tin chắc rằng định nghĩa công cụ không thay đổi thường xuyên. Để buộc tạo danh sách mới sau này, hãy gọi <code>invalidate_tools_cache()</code> trên phiên bản máy chủ.</p>
+<p>Khi bật bộ nhớ đệm, mỗi kết quả <code>list_tools()</code> chứa các bản sao tách rời của định nghĩa công cụ được lưu trong bộ nhớ đệm, bao gồm cả các lược đồ đầu vào lồng nhau. Lệnh gọi lại bộ lọc công cụ động cũng kiểm tra các bản sao tách rời. Do đó, việc thay đổi một công cụ được trả về hoặc một công cụ mà bộ lọc nhận được sẽ không làm thay đổi lược đồ được lưu trong bộ nhớ đệm của máy chủ hoặc các kết quả <code>list_tools()</code> sau này.</p>
+<h2 id="tracing">Theo dõi lần chạy</h2>
+<p><a href="../tracing/">Theo dõi lần chạy</a> tự động ghi lại hoạt động MCP, bao gồm:</p>
+<ol>
+<li>Gọi đến máy chủ MCP để liệt kê các công cụ.</li>
+<li>Thông tin liên quan đến MCP về các lệnh gọi công cụ.</li>
+</ol>
+<p><img alt="Ảnh chụp màn hình theo dõi MCP" src="../assets/images/mcp-tracing.jpg"></p>
+<h2 id="further-reading">Đọc thêm</h2>
+<ul>
+<li><a href="https://modelcontextprotocol.io/">Giao thức bối cảnh mô hình</a> – hướng dẫn đặc điểm kỹ thuật và thiết kế.</li>
+<li><a href="https://github.com/openai/openai-agents-python/tree/main/examples/mcp">ví dụ/mcp</a> – các mẫu stdio, SSE và HTTP có thể chạy được.</li>
+<li><a href="https://github.com/openai/openai-agents-python/tree/main/examples/hosted_mcp">examples/hosted_mcp</a> – hoàn thành các bản trình diễn MCP được lưu trữ bao gồm phê duyệt và trình kết nối.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/mcp/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/mcp/">Bản nguồn đã dùng</a> · <a href="../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../usage/"><small>← Trang trước</small>Mức sử dụng và token</a><a href="../tracing/"><small>Trang tiếp →</small>Theo dõi một lần chạy</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoicePipeline · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Cấp đoạn âm thanh “Mấy giờ mở cửa?” cho pipeline. Xem kết quả đầu ra như chuỗi sự kiện để phát phản hồi khi dữ liệu sẵn sàng.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../assets/aidex-robot.svg">
+<script src="../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../"><img src="../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../">Bài học</a><a href="../../../../chuong/">Chương</a><a href="../../../../ky-nang/">Kỹ năng</a><a href="../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../tai-lieu/">Tài liệu</a> / <a href="../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Giọng nói · 109 / 135</p><h1 id="pipeline">VoicePipeline</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../muc-luc/#extensions">Extensions</a><a href="../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Cấp đoạn âm thanh “Mấy giờ mở cửa?” cho pipeline. Xem kết quả đầu ra như chuỗi sự kiện để phát phản hồi khi dữ liệu sẵn sàng.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.voice.pipeline"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.voice.pipeline.VoicePipeline" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">VoicePipeline</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Một đường dẫn agent giọng nói có quan điểm. Nó hoạt động theo ba bước: 1. Chuyển âm thanh đầu vào thành văn bản. 2. Chạy <code>workflow</code> được cung cấp để tạo ra một chuỗi phản hồi văn bản. 3. Chuyển đổi phản hồi văn bản thành đầu ra âm thanh phát trực tuyến.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/voice/pipeline.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class VoicePipeline:
+    """An opinionated voice agent pipeline. It works in three steps:
+    1. Transcribe audio input into text.
+    2. Run the provided `workflow`, which produces a sequence of text responses.
+    3. Convert the text responses into streaming audio output.
+    """
+
+    def __init__(
+        self,
+        *,
+        workflow: VoiceWorkflowBase,
+        stt_model: STTModel | str | None = None,
+        tts_model: TTSModel | str | None = None,
+        config: VoicePipelineConfig | dict[str, Any] | None = None,
+    ):
+        """Create a new voice pipeline.
+
+        Args:
+            workflow: The workflow to run. See `VoiceWorkflowBase`.
+            stt_model: The speech-to-text model to use. If not provided, a default OpenAI
+                model will be used.
+            tts_model: The text-to-speech model to use. If not provided, a default OpenAI
+                model will be used.
+            config: The pipeline configuration. If not provided, a default configuration will be
+                used.
+        """
+        self.workflow = workflow
+        self.stt_model = stt_model if isinstance(stt_model, STTModel) else None
+        self.tts_model = tts_model if isinstance(tts_model, TTSModel) else None
+        self._stt_model_name = stt_model if isinstance(stt_model, str) else None
+        self._tts_model_name = tts_model if isinstance(tts_model, str) else None
+        self.config = (
+            coerce_dataclass_config(config, VoicePipelineConfig, parameter_name="voice.pipeline")
+            if config is not None
+            else VoicePipelineConfig()
+        )
+
+    async def run(self, audio_input: AudioInput | StreamedAudioInput) -&gt; StreamedAudioResult:
+        """Run the voice pipeline.
+
+        Args:
+            audio_input: The audio input to process. This can either be an `AudioInput` instance,
+                which is a single static buffer, or a `StreamedAudioInput` instance, which is a
+                stream of audio data that you can append to.
+
+        Returns:
+            A `StreamedAudioResult` instance. You can use this object to stream audio events and
+            play them out.
+        """
+        if isinstance(audio_input, AudioInput):
+            return await self._run_single_turn(audio_input)
+        elif isinstance(audio_input, StreamedAudioInput):
+            return await self._run_multi_turn(audio_input)
+        else:
+            raise UserError(f"Unsupported audio input type: {type(audio_input)}")
+
+    def _get_tts_model(self) -&gt; TTSModel:
+        if not self.tts_model:
+            self.tts_model = self.config.model_provider.get_tts_model(self._tts_model_name)
+        return self.tts_model
+
+    def _get_stt_model(self) -&gt; STTModel:
+        if not self.stt_model:
+            self.stt_model = self.config.model_provider.get_stt_model(self._stt_model_name)
+        return self.stt_model
+
+    async def _process_audio_input(self, audio_input: AudioInput) -&gt; str:
+        model = self._get_stt_model()
+        return await model.transcribe(
+            audio_input,
+            self.config.stt_settings,
+            self.config.trace_include_sensitive_data,
+            self.config.trace_include_sensitive_audio_data,
+        )
+
+    @contextmanager
+    def _trace_context(self) -&gt; Iterator[None]:
+        if self.config.tracing_disabled:
+            # Let the configured provider mask both inherited contexts in the producer task.
+            provider = get_trace_provider()
+            with (
+                provider.create_trace(
+                    name=self.config.workflow_name or "Voice Agent",
+                    group_id=self.config.group_id,
+                    metadata=self.config.trace_metadata,
+                    tracing=self.config.tracing,
+                    disabled=True,
+                ),
+                provider.create_span(CustomSpanData(name="Voice pipeline", data={}), disabled=True),
+            ):
+                yield
+            return
+        with TraceCtxManager(
+            workflow_name=self.config.workflow_name or "Voice Agent",
+            trace_id=None,
+            group_id=self.config.group_id,
+            metadata=self.config.trace_metadata,
+            tracing=self.config.tracing,
+            disabled=False,
+        ):
+            yield
+
+    async def _run_single_turn(self, audio_input: AudioInput) -&gt; StreamedAudioResult:
+        output = StreamedAudioResult(self._get_tts_model(), self.config.tts_settings, self.config)
+
+        async def stream_events():
+            # Keep the trace scope active for the entire async processing lifecycle.
+            with self._trace_context():
+                try:
+                    input_text = await self._process_audio_input(audio_input)
+                    async for text_event in self.workflow.run(input_text):
+                        await output._add_text(text_event)
+                    await output._turn_done()
+                    await output._done()
+                except asyncio.CancelledError:
+                    await output._cancel()
+                    raise
+                except Exception as e:
+                    log_model_and_tool_action_error(logger, "Error processing single voice turn", e)
+                    await output._add_error(e)
+                    raise
+
+        output._set_task(asyncio.create_task(stream_events()))
+        return output
+
+    async def _run_multi_turn(self, audio_input: StreamedAudioInput) -&gt; StreamedAudioResult:
+        output = StreamedAudioResult(self._get_tts_model(), self.config.tts_settings, self.config)
+
+        async def process_turns():
+            # Keep the trace scope active for the full streamed session.
+            with self._trace_context():
+                transcription_session = None
+                try:
+                    primary_exception: BaseException | None = None
+                    try:
+                        try:
+                            emitted_intro = False
+                            try:
+                                async for intro_text in self.workflow.on_start():
+                                    await output._add_text(intro_text)
+                                    emitted_intro = True
+                            except Exception as e:
+                                log_model_and_tool_action_warning(
+                                    logger, "Voice workflow on_start failed", e
+                                )
+
+                            if emitted_intro:
+                                # Finalize the intro turn as part of startup. Leaving it open would
+                                # hold a greeting with no sentence-final punctuation until the
+                                # session ends, or merge it into the first user turn.
+                                await output._turn_done()
+
+                            transcription_session = await self._get_stt_model().create_session(
+                                audio_input,
+                                self.config.stt_settings,
+                                self.config.trace_include_sensitive_data,
+                                self.config.trace_include_sensitive_audio_data,
+                            )
+
+                            async for input_text in transcription_session.transcribe_turns():
+                                result = self.workflow.run(input_text)
+                                async for text_event in result:
+                                    await output._add_text(text_event)
+                                await output._turn_done()
+                        except asyncio.CancelledError as e:
+                            primary_exception = e
+                        except Exception as e:
+                            # Report before closing the session below. A close failure must not
+                            # replace this primary turn error.
+                            log_model_and_tool_action_error(
+                                logger, "Error processing voice turns", e
+                            )
+                            await output._add_error(e)
+                            primary_exception = e
+                    finally:
+                        if transcription_session is not None:
+                            close_future = asyncio.gather(
+                                transcription_session.close(), return_exceptions=True
+                            )
+                            while True:
+                                try:
+                                    close_result = (await asyncio.shield(close_future))[0]
+                                    break
+                                except asyncio.CancelledError as e:
+                                    if primary_exception is None:
+                                        primary_exception = e
+
+                            if isinstance(close_result, asyncio.CancelledError):
+                                if primary_exception is None:
+                                    primary_exception = close_result
+                            elif isinstance(close_result, Exception):
+                                log_model_and_tool_action_error(
+                                    logger,
+                                    "Error closing voice transcription session",
+                                    close_result,
+                                )
+                                if primary_exception is None:
+                                    await output._add_error(close_result)
+                                    primary_exception = close_result
+
+                    if primary_exception is not None:
+                        raise primary_exception
+
+                    await output._done()
+                except asyncio.CancelledError:
+                    await output._cancel()
+                    raise
+
+        output._set_task(asyncio.create_task(process_turns()))
+        return output
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.voice.pipeline.VoicePipeline.__init__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">__init__</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>__init__(
+    *,
+    workflow: VoiceWorkflowBase,
+    stt_model: STTModel | str | None = None,
+    tts_model: TTSModel | str | None = None,
+    config: VoicePipelineConfig
+    | dict[str, Any]
+    | None = None,
+)
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo một đường dẫn thoại mới.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>workflow</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../workflow/#agents.voice.workflow.VoiceWorkflowBase">VoiceWorkflowBase</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Quy trình làm việc để chạy. Xem <code>VoiceWorkflowBase</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>stt_model</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../model/#agents.voice.model.STTModel">STTModel</a> | <span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mô hình chuyển giọng nói thành văn bản sẽ sử dụng. Nếu không được cung cấp, mô hình OpenAI mặc định sẽ được sử dụng.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>tts_model</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../model/#agents.voice.model.TTSModel">TTSModel</a> | <span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mô hình chuyển văn bản thành giọng nói sẽ sử dụng. Nếu không được cung cấp, mô hình OpenAI mặc định sẽ được sử dụng.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>config</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../pipeline_config/#agents.voice.pipeline_config.VoicePipelineConfig">VoicePipelineConfig</a> | <span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cấu hình đường ống. Nếu không được cung cấp, cấu hình mặc định sẽ được sử dụng.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/voice/pipeline.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def __init__(
+    self,
+    *,
+    workflow: VoiceWorkflowBase,
+    stt_model: STTModel | str | None = None,
+    tts_model: TTSModel | str | None = None,
+    config: VoicePipelineConfig | dict[str, Any] | None = None,
+):
+    """Create a new voice pipeline.
+
+    Args:
+        workflow: The workflow to run. See `VoiceWorkflowBase`.
+        stt_model: The speech-to-text model to use. If not provided, a default OpenAI
+            model will be used.
+        tts_model: The text-to-speech model to use. If not provided, a default OpenAI
+            model will be used.
+        config: The pipeline configuration. If not provided, a default configuration will be
+            used.
+    """
+    self.workflow = workflow
+    self.stt_model = stt_model if isinstance(stt_model, STTModel) else None
+    self.tts_model = tts_model if isinstance(tts_model, TTSModel) else None
+    self._stt_model_name = stt_model if isinstance(stt_model, str) else None
+    self._tts_model_name = tts_model if isinstance(tts_model, str) else None
+    self.config = (
+        coerce_dataclass_config(config, VoicePipelineConfig, parameter_name="voice.pipeline")
+        if config is not None
+        else VoicePipelineConfig()
+    )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.voice.pipeline.VoicePipeline.run" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">chạy</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>run(
+    audio_input: AudioInput | StreamedAudioInput,
+) -&gt; StreamedAudioResult
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Chạy đường ống thoại.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>audio_input</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../input/#agents.voice.input.AudioInput">AudioInput</a> | <a class="autorefs autorefs-internal" href="../input/#agents.voice.input.StreamedAudioInput">StreamedAudioInput</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Đầu vào âm thanh để xử lý. Đây có thể là phiên bản <code>AudioInput</code>, là một bộ đệm tĩnh duy nhất hoặc phiên bản <code>StreamedAudioInput</code>, là luồng dữ liệu âm thanh mà bạn có thể thêm vào.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Giá trị trả về</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../result/#agents.voice.result.StreamedAudioResult">StreamedAudioResult</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Một ví dụ <code>StreamedAudioResult</code>. Bạn có thể sử dụng đối tượng này để truyền phát các sự kiện âm thanh và</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../result/#agents.voice.result.StreamedAudioResult">StreamedAudioResult</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>chơi chúng đi.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/voice/pipeline.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def run(self, audio_input: AudioInput | StreamedAudioInput) -&gt; StreamedAudioResult:
+    """Run the voice pipeline.
+
+    Args:
+        audio_input: The audio input to process. This can either be an `AudioInput` instance,
+            which is a single static buffer, or a `StreamedAudioInput` instance, which is a
+            stream of audio data that you can append to.
+
+    Returns:
+        A `StreamedAudioResult` instance. You can use this object to stream audio events and
+        play them out.
+    """
+    if isinstance(audio_input, AudioInput):
+        return await self._run_single_turn(audio_input)
+    elif isinstance(audio_input, StreamedAudioInput):
+        return await self._run_multi_turn(audio_input)
+    else:
+        raise UserError(f"Unsupported audio input type: {type(audio_input)}")
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/voice/pipeline/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/voice/pipeline/">Bản nguồn đã dùng</a> · <a href="../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../ref/realtime/testing/"><small>← Trang trước</small>Kiểm thử thời gian thực</a><a href="../../../ref/voice/workflow/"><small>Trang tiếp →</small>Workflow giọng nói</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

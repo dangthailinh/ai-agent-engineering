@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nhà cung cấp OpenAI · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Dùng cấu hình provider chung để các agent trong ứng dụng chọn model khi chạy. Thử yêu cầu đơn giản trước khi ghép provider vào workflow nhiều bước.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../assets/aidex-robot.svg">
+<script src="../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../"><img src="../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../">Bài học</a><a href="../../../../chuong/">Chương</a><a href="../../../../ky-nang/">Kỹ năng</a><a href="../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../tai-lieu/">Tài liệu</a> / <a href="../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Agent · 87 / 135</p><h1 id="openai-provider">Nhà cung cấp OpenAI</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../muc-luc/#extensions">Extensions</a><a href="../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Dùng cấu hình provider chung để các agent trong ứng dụng chọn model khi chạy. Thử yêu cầu đơn giản trước khi ghép provider vào workflow nhiều bước.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.models.openai_provider"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.models.openai_provider.OpenAIProvider" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">OpenAIProvider</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="../interface/#agents.models.interface.ModelProvider">ModelProvider</a></code></p>
+
+
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/models/openai_provider.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class OpenAIProvider(ModelProvider):
+    def __init__(
+        self,
+        *,
+        api_key: str | None = None,
+        base_url: str | None = None,
+        websocket_base_url: str | None = None,
+        openai_client: AsyncOpenAI | None = None,
+        organization: str | None = None,
+        project: str | None = None,
+        use_responses: bool | None = None,
+        use_responses_websocket: bool | None = None,
+        strict_feature_validation: bool = False,
+        agent_registration: OpenAIAgentRegistrationConfig | dict[str, Any] | None = None,
+        responses_websocket_options: OpenAIResponsesWebSocketOptions | None = None,
+        buffer_streamed_tool_calls: bool = False,
+    ) -&gt; None:
+        """Create a new OpenAI provider.
+
+        Args:
+            api_key: The API key to use for the OpenAI client. If not provided, we will use the
+                default API key.
+            base_url: The base URL to use for the OpenAI client. If not provided, we will use the
+                default base URL.
+            websocket_base_url: The websocket base URL to use for the OpenAI client. If not
+                provided, we will use the OPENAI_WEBSOCKET_BASE_URL environment variable when set.
+            openai_client: An optional OpenAI client to use. If not provided, we will create a new
+                OpenAI client using the api_key and base_url.
+            organization: The organization to use for the OpenAI client.
+            project: The project to use for the OpenAI client.
+            use_responses: Whether to use the OpenAI responses API.
+            use_responses_websocket: Whether to use websocket transport for the OpenAI responses
+                API.
+            strict_feature_validation: Whether Chat Completions models should raise a UserError
+                when callers pass Responses-only features such as previous_response_id,
+                conversation_id, prompt, or non-text-only tool outputs. Defaults to False, which
+                preserves the default compatibility behavior.
+            agent_registration: Optional agent registration configuration.
+            responses_websocket_options: Optional low-level websocket keepalive options for the
+                OpenAI Responses websocket transport.
+            buffer_streamed_tool_calls: Whether Chat Completions models should buffer streamed
+                function tool-call deltas and emit them to the SDK only after the provider stream
+                finishes. This is useful for OpenAI-compatible providers whose streamed tool-call
+                chunk semantics are not reliable enough for incremental processing.
+        """
+        if openai_client is not None:
+            if any(
+                value is not None
+                for value in (api_key, base_url, websocket_base_url, organization, project)
+            ):
+                raise UserError(
+                    "Don't provide api_key, base_url, websocket_base_url, organization, or project "
+                    "if you provide openai_client"
+                )
+            self._client: AsyncOpenAI | None = openai_client
+        else:
+            self._client = None
+            self._stored_api_key = api_key
+            self._stored_base_url = base_url
+            self._stored_websocket_base_url = websocket_base_url
+            self._stored_organization = organization
+            self._stored_project = project
+
+        if use_responses is not None:
+            self._use_responses = use_responses
+        else:
+            self._use_responses = _openai_shared.get_use_responses_by_default()
+
+        if use_responses_websocket is not None:
+            self._responses_transport: _openai_shared.OpenAIResponsesTransport = (
+                "websocket" if use_responses_websocket else "http"
+            )
+        else:
+            self._responses_transport = _openai_shared.get_default_openai_responses_transport()
+        # Backward-compatibility shim for internal tests/diagnostics that inspect the legacy flag.
+        self._use_responses_websocket = self._responses_transport == "websocket"
+        self._strict_feature_validation = strict_feature_validation
+        self._responses_websocket_options = responses_websocket_options
+        self._buffer_streamed_tool_calls = buffer_streamed_tool_calls
+
+        # Reuse websocket model wrappers so websocket transport can keep a persistent connection
+        # when callers pass model names as strings through a shared provider.
+        self._ws_model_cache_by_loop: weakref.WeakKeyDictionary[
+            asyncio.AbstractEventLoop, _WSLoopModelCache
+        ] = weakref.WeakKeyDictionary()
+        self._agent_registration = resolve_openai_agent_registration_config(agent_registration)
+
+    @property
+    def agent_registration(self) -&gt; ResolvedOpenAIAgentRegistrationConfig | None:
+        return self._agent_registration
+
+    # We lazy load the client in case you never actually use OpenAIProvider(). Otherwise
+    # AsyncOpenAI() raises an error if you don't have an API key set.
+    def _get_client(self) -&gt; AsyncOpenAI:
+        if self._client is None:
+            has_explicit_client_options = any(
+                value is not None
+                for value in (
+                    self._stored_api_key,
+                    self._stored_base_url,
+                    self._stored_websocket_base_url,
+                    self._stored_organization,
+                    self._stored_project,
+                )
+            )
+            default_client = (
+                None if has_explicit_client_options else _openai_shared.get_default_openai_client()
+            )
+            self._client = (
+                default_client
+                if default_client is not None
+                else AsyncOpenAI(
+                    api_key=(
+                        self._stored_api_key
+                        if self._stored_api_key is not None
+                        else _openai_shared.get_default_openai_key()
+                    ),
+                    base_url=(
+                        self._stored_base_url
+                        if self._stored_base_url is not None
+                        else os.getenv("OPENAI_BASE_URL")
+                    ),
+                    websocket_base_url=(
+                        self._stored_websocket_base_url
+                        if self._stored_websocket_base_url is not None
+                        else os.getenv("OPENAI_WEBSOCKET_BASE_URL")
+                    ),
+                    organization=self._stored_organization,
+                    project=self._stored_project,
+                    http_client=shared_http_client(),
+                )
+            )
+
+        return self._client
+
+    def _get_running_loop(self) -&gt; asyncio.AbstractEventLoop | None:
+        try:
+            return asyncio.get_running_loop()
+        except RuntimeError:
+            return None
+
+    async def _close_ws_models_for_loop(
+        self,
+        loop: asyncio.AbstractEventLoop,
+        models: list[Model],
+        current_loop: asyncio.AbstractEventLoop,
+    ) -&gt; None:
+        if not models:
+            return
+        if loop is current_loop:
+            await self._close_models(models)
+            return
+        if loop.is_running():
+            for model in models:
+                future = asyncio.run_coroutine_threadsafe(model.close(), loop)
+                await asyncio.wrap_future(future)
+            return
+        # Do not run an inactive foreign loop on another thread. This also covers closed loops.
+        # Close from the current loop and rely on model-specific cross-loop cleanup fallbacks.
+        await self._close_models(models)
+
+    async def _close_models(self, models: list[Model]) -&gt; None:
+        for model in models:
+            await model.close()
+
+    def _clear_ws_loop_cache_entry(
+        self, loop: asyncio.AbstractEventLoop, loop_cache: _WSLoopModelCache
+    ) -&gt; None:
+        loop_cache.clear()
+        try:
+            del self._ws_model_cache_by_loop[loop]
+        except KeyError:
+            pass
+
+    def _collect_unique_cached_models(
+        self, loop_cache: _WSLoopModelCache, seen: set[int]
+    ) -&gt; list[Model]:
+        models_to_close: list[Model] = []
+        for model in list(loop_cache.values()):
+            model_id = id(model)
+            if model_id in seen:
+                continue
+            seen.add(model_id)
+            models_to_close.append(model)
+        return models_to_close
+
+    def _prune_closed_ws_loop_caches(self) -&gt; None:
+        """Drop websocket model cache entries for loops that are already closed."""
+        for loop, loop_cache in list(self._ws_model_cache_by_loop.items()):
+            if not loop.is_closed():
+                continue
+
+            for model in list(loop_cache.values()):
+                if isinstance(model, OpenAIResponsesWSModel):
+                    model._force_drop_websocket_connection_sync()
+
+            self._clear_ws_loop_cache_entry(loop, loop_cache)
+
+    def get_model(self, model_name: str | None) -&gt; Model:
+        model_is_explicit = model_name is not None
+        resolved_model_name = model_name if model_name is not None else get_default_model()
+        cache_key: _WSModelCacheKey = (
+            resolved_model_name,
+            model_is_explicit,
+        )
+        running_loop: asyncio.AbstractEventLoop | None = None
+        loop_cache: _WSLoopModelCache | None = None
+
+        use_websocket_transport = self._responses_transport == "websocket"
+        if self._use_responses and use_websocket_transport:
+            self._prune_closed_ws_loop_caches()
+            running_loop = self._get_running_loop()
+            loop_cache = (
+                self._ws_model_cache_by_loop.setdefault(running_loop, {})
+                if running_loop is not None
+                else None
+            )
+            if loop_cache is not None and (cached_model := loop_cache.get(cache_key)):
+                return cached_model
+        client = self._get_client()
+        model: Model
+
+        if not self._use_responses:
+            return OpenAIChatCompletionsModel(
+                model=resolved_model_name,
+                openai_client=client,
+                strict_feature_validation=self._strict_feature_validation,
+                buffer_streamed_tool_calls=self._buffer_streamed_tool_calls,
+            )
+
+        if use_websocket_transport:
+            model = OpenAIResponsesWSModel(
+                model=resolved_model_name,
+                openai_client=client,
+                model_is_explicit=model_is_explicit,
+                websocket_options=self._responses_websocket_options,
+            )
+            if loop_cache is not None:
+                loop_cache[cache_key] = model
+            return model
+
+        model = OpenAIResponsesModel(
+            model=resolved_model_name,
+            openai_client=client,
+            model_is_explicit=model_is_explicit,
+        )
+        return model
+
+    async def aclose(self) -&gt; None:
+        """Close any cached model resources held by this provider.
+
+        This primarily releases persistent websocket connections opened by
+        ``OpenAIResponsesWSModel`` instances. It intentionally does not close the
+        underlying ``AsyncOpenAI`` client because the SDK may be sharing the HTTP client
+        across providers/process-wide.
+        """
+        seen: set[int] = set()
+        current_loop = self._get_running_loop()
+        if current_loop is None:
+            return
+        for loop, loop_cache in list(self._ws_model_cache_by_loop.items()):
+            models_to_close = self._collect_unique_cached_models(loop_cache, seen)
+            await self._close_ws_models_for_loop(loop, models_to_close, current_loop)
+            self._clear_ws_loop_cache_entry(loop, loop_cache)
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.models.openai_provider.OpenAIProvider.__init__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">__init__</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>__init__(
+    *,
+    api_key: str | None = None,
+    base_url: str | None = None,
+    websocket_base_url: str | None = None,
+    openai_client: AsyncOpenAI | None = None,
+    organization: str | None = None,
+    project: str | None = None,
+    use_responses: bool | None = None,
+    use_responses_websocket: bool | None = None,
+    strict_feature_validation: bool = False,
+    agent_registration: OpenAIAgentRegistrationConfig
+    | dict[str, Any]
+    | None = None,
+    responses_websocket_options: OpenAIResponsesWebSocketOptions
+    | None = None,
+    buffer_streamed_tool_calls: bool = False,
+) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tạo nhà cung cấp OpenAI mới.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>api_key</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Khóa API để sử dụng cho ứng dụng khách OpenAI. Nếu không được cung cấp, chúng tôi sẽ sử dụng khóa API mặc định.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>base_url</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>URL cơ sở để sử dụng cho ứng dụng khách OpenAI. Nếu không được cung cấp, chúng tôi sẽ sử dụng URL cơ sở mặc định.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>websocket_base_url</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>URL cơ sở websocket để sử dụng cho ứng dụng khách OpenAI. Nếu không được cung cấp, chúng tôi sẽ sử dụng biến môi trường OPENAI_WEBSOCKET_BASE_URL khi được đặt.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>openai_client</code>
+            </td>
+            <td>
+                  <code>AsyncOpenAI | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Một ứng dụng khách OpenAI tùy chọn để sử dụng. Nếu không được cung cấp, chúng tôi sẽ tạo ứng dụng khách OpenAI mới bằng cách sử dụng api_key và base_url.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>organization</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tổ chức sử dụng cho ứng dụng khách OpenAI.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>project</code>
+            </td>
+            <td>
+                  <code>str | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Dự án sử dụng cho ứng dụng khách OpenAI.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>use_responses</code>
+            </td>
+            <td>
+                  <code>bool | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Có sử dụng API phản hồi OpenAI hay không.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>use_responses_websocket</code>
+            </td>
+            <td>
+                  <code>bool | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Có sử dụng phương thức vận chuyển websocket cho API phản hồi OpenAI hay không.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>strict_feature_validation</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Liệu các mô hình Chat Completions có nên tăng UserError khi người gọi chuyển các tính năng chỉ dành cho Phản hồi như previous_response_id, conversation_id, đầu ra của công cụ nhắc nhở hoặc không chỉ có văn bản hay không. Mặc định là Sai, giúp duy trì hành vi tương thích mặc định.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>agent_registration</code>
+            </td>
+            <td>
+                  <code>OpenAIAgentRegistrationConfig | dict[str, Any] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cấu hình đăng ký agent tùy chọn.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>responses_websocket_options</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" href="../openai_responses/#agents.models.openai_responses.OpenAIResponsesWebSocketOptions">OpenAIResponsesWebSocketOptions</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Các tùy chọn duy trì websocket cấp thấp tùy chọn để vận chuyển websocket OpenAI Responses.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>buffer_streamed_tool_calls</code>
+            </td>
+            <td>
+                  <code>bool</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Liệu các mô hình Chat Completions có nên đệm các delta lệnh gọi công cụ chức năng được truyền trực tuyến và chỉ phát chúng tới SDK sau khi luồng nhà cung cấp kết thúc hay không. Điều này hữu ích cho các nhà cung cấp tương thích OpenAI có ngữ nghĩa khối lệnh gọi công cụ truyền trực tuyến không đủ tin cậy để xử lý gia tăng.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/openai_provider.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def __init__(
+    self,
+    *,
+    api_key: str | None = None,
+    base_url: str | None = None,
+    websocket_base_url: str | None = None,
+    openai_client: AsyncOpenAI | None = None,
+    organization: str | None = None,
+    project: str | None = None,
+    use_responses: bool | None = None,
+    use_responses_websocket: bool | None = None,
+    strict_feature_validation: bool = False,
+    agent_registration: OpenAIAgentRegistrationConfig | dict[str, Any] | None = None,
+    responses_websocket_options: OpenAIResponsesWebSocketOptions | None = None,
+    buffer_streamed_tool_calls: bool = False,
+) -&gt; None:
+    """Create a new OpenAI provider.
+
+    Args:
+        api_key: The API key to use for the OpenAI client. If not provided, we will use the
+            default API key.
+        base_url: The base URL to use for the OpenAI client. If not provided, we will use the
+            default base URL.
+        websocket_base_url: The websocket base URL to use for the OpenAI client. If not
+            provided, we will use the OPENAI_WEBSOCKET_BASE_URL environment variable when set.
+        openai_client: An optional OpenAI client to use. If not provided, we will create a new
+            OpenAI client using the api_key and base_url.
+        organization: The organization to use for the OpenAI client.
+        project: The project to use for the OpenAI client.
+        use_responses: Whether to use the OpenAI responses API.
+        use_responses_websocket: Whether to use websocket transport for the OpenAI responses
+            API.
+        strict_feature_validation: Whether Chat Completions models should raise a UserError
+            when callers pass Responses-only features such as previous_response_id,
+            conversation_id, prompt, or non-text-only tool outputs. Defaults to False, which
+            preserves the default compatibility behavior.
+        agent_registration: Optional agent registration configuration.
+        responses_websocket_options: Optional low-level websocket keepalive options for the
+            OpenAI Responses websocket transport.
+        buffer_streamed_tool_calls: Whether Chat Completions models should buffer streamed
+            function tool-call deltas and emit them to the SDK only after the provider stream
+            finishes. This is useful for OpenAI-compatible providers whose streamed tool-call
+            chunk semantics are not reliable enough for incremental processing.
+    """
+    if openai_client is not None:
+        if any(
+            value is not None
+            for value in (api_key, base_url, websocket_base_url, organization, project)
+        ):
+            raise UserError(
+                "Don't provide api_key, base_url, websocket_base_url, organization, or project "
+                "if you provide openai_client"
+            )
+        self._client: AsyncOpenAI | None = openai_client
+    else:
+        self._client = None
+        self._stored_api_key = api_key
+        self._stored_base_url = base_url
+        self._stored_websocket_base_url = websocket_base_url
+        self._stored_organization = organization
+        self._stored_project = project
+
+    if use_responses is not None:
+        self._use_responses = use_responses
+    else:
+        self._use_responses = _openai_shared.get_use_responses_by_default()
+
+    if use_responses_websocket is not None:
+        self._responses_transport: _openai_shared.OpenAIResponsesTransport = (
+            "websocket" if use_responses_websocket else "http"
+        )
+    else:
+        self._responses_transport = _openai_shared.get_default_openai_responses_transport()
+    # Backward-compatibility shim for internal tests/diagnostics that inspect the legacy flag.
+    self._use_responses_websocket = self._responses_transport == "websocket"
+    self._strict_feature_validation = strict_feature_validation
+    self._responses_websocket_options = responses_websocket_options
+    self._buffer_streamed_tool_calls = buffer_streamed_tool_calls
+
+    # Reuse websocket model wrappers so websocket transport can keep a persistent connection
+    # when callers pass model names as strings through a shared provider.
+    self._ws_model_cache_by_loop: weakref.WeakKeyDictionary[
+        asyncio.AbstractEventLoop, _WSLoopModelCache
+    ] = weakref.WeakKeyDictionary()
+    self._agent_registration = resolve_openai_agent_registration_config(agent_registration)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.models.openai_provider.OpenAIProvider.aclose" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">đến gần</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>aclose() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Đóng mọi tài nguyên mô hình được lưu trong bộ nhớ đệm do nhà cung cấp này nắm giữ.</p>
+<p>Điều này chủ yếu giải phóng các kết nối websocket liên tục được mở bởi các phiên bản <code>OpenAIResponsesWSModel</code>. Nó cố tình không đóng ứng dụng khách <code>AsyncOpenAI</code> cơ bản vì SDK có thể đang chia sẻ ứng dụng khách HTTP giữa các nhà cung cấp/toàn bộ quy trình.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/models/openai_provider.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def aclose(self) -&gt; None:
+    """Close any cached model resources held by this provider.
+
+    This primarily releases persistent websocket connections opened by
+    ``OpenAIResponsesWSModel`` instances. It intentionally does not close the
+    underlying ``AsyncOpenAI`` client because the SDK may be sharing the HTTP client
+    across providers/process-wide.
+    """
+    seen: set[int] = set()
+    current_loop = self._get_running_loop()
+    if current_loop is None:
+        return
+    for loop, loop_cache in list(self._ws_model_cache_by_loop.items()):
+        models_to_close = self._collect_unique_cached_models(loop_cache, seen)
+        await self._close_ws_models_for_loop(loop, models_to_close, current_loop)
+        self._clear_ws_loop_cache_entry(loop, loop_cache)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/models/openai_provider/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/models/openai_provider/">Bản nguồn đã dùng</a> · <a href="../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../ref/models/openai_responses/"><small>← Trang trước</small>Mô hình dùng Responses</a><a href="../../../ref/models/multi_provider/"><small>Trang tiếp →</small>Chọn giữa nhiều nhà cung cấp</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

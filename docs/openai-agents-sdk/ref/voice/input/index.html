@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đầu vào âm thanh · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Với một tệp ghi âm hoàn chỉnh, cung cấp mẫu âm thanh đã đọc từ tệp. Với micro trực tiếp, chuyển lần lượt các khối dữ liệu theo kiểu đầu vào tương ứng.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../assets/aidex-robot.svg">
+<script src="../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../"><img src="../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../">Bài học</a><a href="../../../../chuong/">Chương</a><a href="../../../../ky-nang/">Kỹ năng</a><a href="../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../tai-lieu/">Tài liệu</a> / <a href="../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Giọng nói · 111 / 135</p><h1 id="input">Đầu vào âm thanh</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../muc-luc/#extensions">Extensions</a><a href="../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Với một tệp ghi âm hoàn chỉnh, cung cấp mẫu âm thanh đã đọc từ tệp. Với micro trực tiếp, chuyển lần lượt các khối dữ liệu theo kiểu đầu vào tương ứng.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.voice.input"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.voice.input.AudioInput" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">AudioInput</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Âm thanh tĩnh được sử dụng làm đầu vào cho VoicePipeline.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/voice/input.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass
+class AudioInput:
+    """Static audio to be used as input for the VoicePipeline."""
+
+    buffer: npt.NDArray[np.int16 | np.float32]
+    """
+    A buffer containing the audio data for the agent. Must be a numpy array of int16 or float32.
+    """
+
+    frame_rate: int = DEFAULT_SAMPLE_RATE
+    """The sample rate of the audio data. Defaults to 24000."""
+
+    sample_width: int = 2
+    """The sample width of the audio data. Defaults to 2."""
+
+    channels: int = 1
+    """The number of channels in the audio data. Defaults to 1."""
+
+    def to_audio_file(self) -&gt; tuple[str, io.BytesIO, str]:
+        """Returns a tuple of (filename, bytes, content_type)"""
+        return _buffer_to_audio_file(self.buffer, self.frame_rate, self.sample_width, self.channels)
+
+    def to_base64(self) -&gt; str:
+        """Returns the audio data as a base64 encoded string."""
+        if self.buffer.dtype == np.float32:
+            # convert to int16 without mutating the caller's buffer
+            int16_buffer = (np.clip(self.buffer, -1.0, 1.0) * 32767).astype(np.int16)
+        elif self.buffer.dtype == np.int16:
+            int16_buffer = cast("npt.NDArray[np.int16]", self.buffer)
+        else:
+            raise UserError("Buffer must be a numpy array of int16 or float32")
+
+        return base64.b64encode(int16_buffer.tobytes()).decode("utf-8")
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.voice.input.AudioInput.buffer" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">đệm</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>buffer: NDArray[int16 | float32]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Bộ đệm chứa dữ liệu âm thanh cho agent. Phải là một mảng int16 hoặc float32 có nhiều mảng.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.voice.input.AudioInput.frame_rate" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">frame_rate</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>frame_rate: int = DEFAULT_SAMPLE_RATE
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tốc độ mẫu của dữ liệu âm thanh. Mặc định là 24000.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.voice.input.AudioInput.sample_width" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">sample_width</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>sample_width: int = 2
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Độ rộng mẫu của dữ liệu âm thanh. Mặc định là 2.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.voice.input.AudioInput.channels" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">kênh</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>channels: int = 1
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Số lượng kênh trong dữ liệu âm thanh. Mặc định là 1.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.voice.input.AudioInput.to_audio_file" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_audio_file</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_audio_file() -&gt; tuple[str, BytesIO, str]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về một bộ (tên tệp, byte, content_type)</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/voice/input.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_audio_file(self) -&gt; tuple[str, io.BytesIO, str]:
+    """Returns a tuple of (filename, bytes, content_type)"""
+    return _buffer_to_audio_file(self.buffer, self.frame_rate, self.sample_width, self.channels)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.voice.input.AudioInput.to_base64" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_base64</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>to_base64() -&gt; str
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về dữ liệu âm thanh dưới dạng chuỗi được mã hóa base64.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/voice/input.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def to_base64(self) -&gt; str:
+    """Returns the audio data as a base64 encoded string."""
+    if self.buffer.dtype == np.float32:
+        # convert to int16 without mutating the caller's buffer
+        int16_buffer = (np.clip(self.buffer, -1.0, 1.0) * 32767).astype(np.int16)
+    elif self.buffer.dtype == np.int16:
+        int16_buffer = cast("npt.NDArray[np.int16]", self.buffer)
+    else:
+        raise UserError("Buffer must be a numpy array of int16 or float32")
+
+    return base64.b64encode(int16_buffer.tobytes()).decode("utf-8")
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.voice.input.StreamedAudioInput" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">StreamedAudioInput</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Đầu vào âm thanh được biểu diễn dưới dạng luồng dữ liệu âm thanh. Bạn có thể chuyển dữ liệu này tới <code>VoicePipeline</code> rồi đẩy dữ liệu âm thanh vào hàng đợi bằng phương thức <code>add_audio</code>.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/voice/input.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class StreamedAudioInput:
+    """Audio input represented as a stream of audio data. You can pass this to the `VoicePipeline`
+    and then push audio data into the queue using the `add_audio` method.
+    """
+
+    def __init__(self):
+        self.queue: asyncio.Queue[npt.NDArray[np.int16 | np.float32] | None] = asyncio.Queue()
+
+    async def add_audio(self, audio: npt.NDArray[np.int16 | np.float32] | None) -&gt; None:
+        """Adds more audio data to the stream.
+
+        Args:
+            audio: The audio data to add. Must be a numpy array of int16 or float32 or None.
+                If None passed, it indicates the end of the stream.
+        """
+        await self.queue.put(audio)
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.voice.input.StreamedAudioInput.add_audio" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">add_audio</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>add_audio(audio: NDArray[int16 | float32] | None) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Thêm nhiều dữ liệu âm thanh vào luồng.</p>
+
+
+<p><span class="doc-section-title">Tham số</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Kiểu</th>
+          <th>Mô tả</th>
+          <th>Mặc định</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>audio</code>
+            </td>
+            <td>
+                  <code>NDArray[int16 | float32] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Dữ liệu âm thanh cần thêm. Phải là một mảng có nhiều mảng int16 hoặc float32 hoặc Không có. Nếu Không vượt qua, nó cho biết đã kết thúc luồng.</p>
+              </div>
+            </td>
+            <td>
+                <em>bắt buộc</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/voice/input.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def add_audio(self, audio: npt.NDArray[np.int16 | np.float32] | None) -&gt; None:
+    """Adds more audio data to the stream.
+
+    Args:
+        audio: The audio data to add. Must be a numpy array of int16 or float32 or None.
+            If None passed, it indicates the end of the stream.
+    """
+    await self.queue.put(audio)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/voice/input/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/voice/input/">Bản nguồn đã dùng</a> · <a href="../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../ref/voice/workflow/"><small>← Trang trước</small>Workflow giọng nói</a><a href="../../../ref/voice/result/"><small>Trang tiếp →</small>Kết quả pipeline giọng nói</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

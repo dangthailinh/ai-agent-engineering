@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mức sử dụng và token · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Với một yêu cầu tra ba tài liệu, cộng mức sử dụng của cả lần chạy trước khi so với trường hợp chỉ tra một tài liệu. Đừng suy số token chỉ từ độ dài câu trả lời cuối.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/aidex-robot.svg">
+<script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/paper.css">
+<link rel="stylesheet" href="../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../"><img src="../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../">Bài học</a><a href="../../chuong/">Chương</a><a href="../../ky-nang/">Kỹ năng</a><a href="../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../tai-lieu/">Tài liệu</a> / <a href="../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn · 30 / 135</p><h1 id="usage">Mức sử dụng và token</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../muc-luc/#extensions">Extensions</a><a href="../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Với một yêu cầu tra ba tài liệu, cộng mức sử dụng của cả lần chạy trước khi so với trường hợp chỉ tra một tài liệu. Đừng suy số token chỉ từ độ dài câu trả lời cuối.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p>Agents SDK tự động theo dõi việc sử dụng mã thông báo cho mỗi lần chạy. Bạn có thể truy cập nó từ ngữ cảnh chạy và sử dụng nó để theo dõi chi phí, thực thi các giới hạn hoặc ghi lại số liệu phân tích.</p>
+<h2 id="what-is-tracked">Những gì được theo dõi</h2>
+<ul>
+<li><strong>yêu cầu</strong>: số lệnh gọi API LLM được thực hiện</li>
+<li><strong>input_tokens</strong>: tổng số mã thông báo đầu vào đã gửi</li>
+<li><strong>output_tokens</strong>: tổng số mã thông báo đầu ra đã nhận được</li>
+<li><strong>total_tokens</strong>: đầu vào + đầu ra</li>
+<li><strong>request_usage_entries</strong>: danh sách phân tích mức sử dụng theo yêu cầu</li>
+<li><strong>chi tiết</strong>:</li>
+<li><code>input_tokens_details.cached_tokens</code></li>
+<li><code>input_tokens_details.cache_write_tokens</code></li>
+<li><code>output_tokens_details.reasoning_tokens</code></li>
+</ul>
+<h2 id="accessing-usage-from-a-run">Truy cập mức sử dụng từ một lần chạy</h2>
+<p>Sau <code>Runner.run(...)</code>, truy cập mức sử dụng qua <code>result.context_wrapper.usage</code>.</p>
+<div class="language-python highlight"><pre><code>result = await Runner.run(agent, "What's the weather in Tokyo?")
+usage = result.context_wrapper.usage
+
+print("Requests:", usage.requests)
+print("Input tokens:", usage.input_tokens)
+print("Output tokens:", usage.output_tokens)
+print("Total tokens:", usage.total_tokens)
+</code></pre></div>
+<p>Việc sử dụng được tổng hợp trên tất cả các lệnh gọi mô hình trong quá trình chạy, bao gồm các lệnh gọi mô hình tạo ra các lệnh gọi công cụ hoặc chuyển giao.</p>
+<p>Khi <a class="autorefs autorefs-internal" href="https://openai.github.io/openai-agents-python/ref/memory/openai_responses_compaction_session/#agents.memory.openai_responses_compaction_session.OpenAIResponsesCompactionSession"><code>OpenAIResponsesCompactionSession</code></a> tự động thu gọn lịch sử trước khi quá trình chạy kết thúc, mức sử dụng được báo cáo bởi yêu cầu <code>responses.compact</code> đó cũng được thêm vào tổng số lần chạy tương tự. Lệnh gọi <code>run_compaction()</code> thủ công được thực hiện bên ngoài lần chạy không có ngữ cảnh chạy kèm theo, do đó, nó không cập nhật đối tượng sử dụng được trả về bởi lần chạy trước đó. Xem <a href="../sessions/#openai-responses-compaction-sessions">Phiên nén Phản hồi OpenAI</a>.</p>
+<h3 id="enabling-usage-with-third-party-adapters">Cho phép sử dụng với bộ điều hợp của bên thứ ba</h3>
+<p>Báo cáo sử dụng khác nhau giữa các bộ điều hợp của bên thứ ba và chương trình phụ trợ của nhà cung cấp. Nếu bạn truy cập các mô hình thông qua bộ điều hợp của bên thứ ba và cần các giá trị <code>result.context_wrapper.usage</code> chính xác:</p>
+<ul>
+<li>Với <code>AnyLLMModel</code>, việc sử dụng sẽ tự động được phổ biến khi nhà cung cấp ngược tuyến trả lại. Khi truyền phát phản hồi từ phần phụ trợ Chat Completions, bạn có thể cần <code>ModelSettings(include_usage=True)</code> để phát ra các khối sử dụng.</li>
+<li>Với <code>LitellmModel</code>, một số chương trình phụ trợ của nhà cung cấp không báo cáo mức sử dụng theo mặc định, vì vậy, <code>ModelSettings(include_usage=True)</code> thường được yêu cầu.</li>
+</ul>
+<p>Xem lại các ghi chú dành riêng cho bộ điều hợp trong phần <a href="../models/#third-party-adapters">Bộ điều hợp của bên thứ ba</a> của hướng dẫn Mô hình và xác thực báo cáo sử dụng trên chương trình phụ trợ chính xác của nhà cung cấp mà bạn dự định triển khai.</p>
+<h2 id="per-request-usage-tracking">Theo dõi sử dụng theo yêu cầu</h2>
+<p>SDK tự động theo dõi mức sử dụng cho từng yêu cầu API trong <code>request_usage_entries</code>, hữu ích cho việc tính toán chi phí chi tiết và theo dõi mức tiêu thụ cửa sổ ngữ cảnh.</p>
+<div class="language-python highlight"><pre><code>result = await Runner.run(agent, "What's the weather in Tokyo?")
+
+for i, request in enumerate(result.context_wrapper.usage.request_usage_entries):
+    print(f"Request {i + 1}: {request.input_tokens} in, {request.output_tokens} out")
+</code></pre></div>
+<p>Khi SDK tổng hợp một đối tượng <a class="autorefs autorefs-internal" href="../ref/usage/#agents.usage.Usage"><code>Usage</code></a> thành một đối tượng khác, SDK sẽ sao chép các mục nhập theo yêu cầu và chi tiết mã thông báo đầu vào/đầu ra lồng nhau của chúng. Đột biến sau này của đối tượng sử dụng nguồn không thể thay đổi <code>request_usage_entries</code> của tổng hợp và đột biến của tổng hợp không thể thay đổi các mục nhập nguồn.</p>
+<h2 id="preserving-provider-usage-payloads">Duy trì tải trọng sử dụng của nhà cung cấp</h2>
+<p>Agents SDK bình thường hóa việc sử dụng nhà cung cấp vào các trường <a class="autorefs autorefs-internal" href="../ref/usage/#agents.usage.Usage"><code>Usage</code></a> cung cấp tổng số nhất quán giữa các nhà cung cấp mô hình. Đặt <a class="autorefs autorefs-internal" href="../ref/model_settings/#agents.model_settings.ModelSettings.preserve_raw_usage"><code>ModelSettings.preserve_raw_usage</code></a> thành <code>True</code> khi ứng dụng phải giữ lại các trường sử dụng dành riêng cho nhà cung cấp hoặc phân biệt trường bị bỏ qua với trường không được nhà cung cấp báo cáo:</p>
+<div class="language-python highlight"><pre><code>from agents import Agent, ModelSettings, Runner
+
+agent = Agent(
+    name="Assistant",
+    model_settings=ModelSettings(preserve_raw_usage=True),
+)
+result = await Runner.run(agent, "What's the weather in Tokyo?")
+
+for response in result.raw_responses:
+    print(response.raw_usage)
+</code></pre></div>
+<p>Agents SDK lưu trữ từng giá trị <a class="autorefs autorefs-internal" href="../ref/items/#agents.items.ModelResponse.raw_usage"><code>ModelResponse.raw_usage</code></a> dưới dạng ảnh chụp nhanh tách rời, tương thích JSON của tải trọng của nhà cung cấp cho lệnh gọi mô hình đó. Agents SDK không tổng hợp <code>raw_usage</code> trong suốt quá trình chạy. Giá trị vẫn là <code>None</code> khi tính năng bảo quản bị vô hiệu hóa, nhà cung cấp không trả về tải trọng sử dụng hoặc bộ điều hợp ngược dòng đã loại bỏ thông tin hiện diện trường ban đầu.</p>
+<p><code>preserve_raw_usage</code> chỉ bảo toàn tải trọng sử dụng đến bộ điều hợp mô hình; cài đặt không yêu cầu sử dụng từ nhà cung cấp. Khi nhà cung cấp dịch vụ phát trực tuyến Chat Completions yêu cầu yêu cầu sử dụng rõ ràng, cũng nên đặt <code>ModelSettings(include_usage=True)</code>.</p>
+<p><code>LitellmModel</code> hiện không phổ biến <code>ModelResponse.raw_usage</code> trong các lần chạy phát trực tuyến hoặc không phát trực tuyến, vì vậy <code>preserve_raw_usage=True</code> không có tác dụng với bộ chuyển đổi đó. Tiếp tục sử dụng các trường <a class="autorefs autorefs-internal" href="../ref/usage/#agents.usage.Usage"><code>Usage</code></a> đã chuẩn hóa khi sử dụng <code>LitellmModel</code> hoặc chọn một bộ chuyển đổi hỗ trợ duy trì mức sử dụng thô khi cần có sự hiện diện của trường dành riêng cho nhà cung cấp.</p>
+<h2 id="accessing-usage-with-sessions">Truy cập việc sử dụng với phiên</h2>
+<p>Khi bạn sử dụng <code>Session</code> (ví dụ: <code>SQLiteSession</code>), mỗi lệnh gọi tới <code>Runner.run(...)</code> sẽ trả về mức sử dụng cho lần chạy cụ thể đó. Các phiên duy trì lịch sử hội thoại theo ngữ cảnh nhưng cách sử dụng của mỗi lần chạy là độc lập.</p>
+<div class="language-python highlight"><pre><code>session = SQLiteSession("my_conversation")
+
+first = await Runner.run(agent, "Hi!", session=session)
+print(first.context_wrapper.usage.total_tokens)  # Usage for first run
+
+second = await Runner.run(agent, "Can you elaborate?", session=session)
+print(second.context_wrapper.usage.total_tokens)  # Usage for second run
+</code></pre></div>
+<p>Lưu ý rằng mặc dù các phiên duy trì bối cảnh hội thoại giữa các lần chạy, số liệu sử dụng được trả về bởi mỗi lệnh gọi <code>Runner.run()</code> chỉ thể hiện hoạt động thực thi cụ thể đó. Trong các phiên, các tin nhắn trước đó có thể được cung cấp lại làm đầu vào cho mỗi lần chạy, điều này ảnh hưởng đến số lượng mã thông báo đầu vào trong các lượt tiếp theo.</p>
+<h2 id="usage-in-runstate-checkpoints">Cách sử dụng trong điểm kiểm tra RunState</h2>
+<p><a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResult.to_state"><code>RunResult.to_state()</code></a> chụp ảnh chụp nhanh độc lập về mức sử dụng tích lũy cho đến nay. Quá trình chạy được tiếp tục từ điểm kiểm tra đó bắt đầu bằng tổng số đã ghi và thêm mức sử dụng từ lệnh gọi mô hình của chính nó. Quá trình chạy được tiếp tục không thêm các tổng số mới đó vào <code>RunResult</code> ban đầu hoặc vào một điểm kiểm tra khác được tạo từ kết quả đó.</p>
+<div class="language-python highlight"><pre><code>first = await Runner.run(agent, "First request")
+checkpoint_a = first.to_state()
+checkpoint_b = first.to_state()
+
+resumed_a = await Runner.run(agent, checkpoint_a)
+resumed_b = await Runner.run(agent, checkpoint_b)
+
+assert resumed_a.context_wrapper.usage is not first.context_wrapper.usage
+assert resumed_b.context_wrapper.usage is not resumed_a.context_wrapper.usage
+</code></pre></div>
+<p>Sự cô lập này cũng áp dụng cho danh sách <code>request_usage_entries</code> bên trong <a class="autorefs autorefs-internal" href="../ref/usage/#agents.usage.Usage"><code>Usage</code></a>. Một lần chạy <a class="autorefs autorefs-internal" href="../ref/agent/#agents.agent.Agent.as_tool"><code>Agent.as_tool()</code></a> lồng nhau được tiếp tục là ngoại lệ đối với kế toán cấp cao độc lập: việc sử dụng mô hình sau khi tiếp tục của nó được tổng hợp có chủ ý vào mức sử dụng của lần chạy bên ngoài đang hoạt động, giống như lệnh gọi mô hình trước đó của lần chạy lồng nhau.</p>
+<h2 id="using-usage-in-hooks">Sử dụng cách sử dụng trong hook</h2>
+<p>Nếu bạn đang sử dụng <code>RunHooks</code>, đối tượng <code>context</code> được truyền cho mỗi hook chứa <code>usage</code>. Điều này cho phép bạn ghi lại mức sử dụng tại những thời điểm quan trọng trong vòng đời.</p>
+<div class="language-python highlight"><pre><code>class MyHooks(RunHooks):
+    async def on_agent_end(self, context: RunContextWrapper, agent: Agent, output: Any) -&gt; None:
+        u = context.usage
+        print(f"{agent.name} → {u.requests} requests, {u.total_tokens} total tokens")
+</code></pre></div>
+<h2 id="api-reference">Tham chiếu API</h2>
+<p>Để biết tài liệu API chi tiết, hãy xem:</p>
+<ul>
+<li><a class="autorefs autorefs-internal" href="../ref/usage/#agents.usage.Usage"><code>Usage</code></a> - Cấu trúc dữ liệu theo dõi sử dụng</li>
+<li><a class="autorefs autorefs-internal" href="../ref/usage/#agents.usage.RequestUsage"><code>RequestUsage</code></a> - Chi tiết sử dụng theo yêu cầu</li>
+<li><a class="autorefs autorefs-internal" href="../ref/run_context/#agents.run_context.RunContextWrapper"><code>RunContextWrapper</code></a> - Truy cập mức sử dụng từ ngữ cảnh chạy</li>
+<li><a class="autorefs autorefs-internal" href="../ref/lifecycle/#agents.lifecycle.RunHooks"><code>RunHooks</code></a> - Tham gia vào vòng đời theo dõi sử dụng</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/usage/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/usage/">Bản nguồn đã dùng</a> · <a href="../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../context/"><small>← Trang trước</small>Quản lý ngữ cảnh</a><a href="../mcp/"><small>Trang tiếp →</small>Giao thức MCP</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiểm thử thời gian thực · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Mô phỏng chuỗi sự kiện bắt đầu, nhận phản hồi và kết thúc phiên. Kiểm tra trạng thái giao diện mà không cần người thật nói vào micro.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../../../assets/aidex-robot.svg">
+<script src="../../../../assets/theme.js"></script><link rel="stylesheet" href="../../../../assets/paper.css">
+<link rel="stylesheet" href="../../../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../../../"><img src="../../../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../../../">Bài học</a><a href="../../../../chuong/">Chương</a><a href="../../../../ky-nang/">Kỹ năng</a><a href="../../../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../../../tai-lieu/">Tài liệu</a> / <a href="../../../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Tra cứu API / Thời gian thực · 108 / 135</p><h1 id="testing">Kiểm thử thời gian thực</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../../../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../../../muc-luc/#extensions">Extensions</a><a href="../../../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Mô phỏng chuỗi sự kiện bắt đầu, nhận phản hồi và kết thúc phiên. Kiểm tra trạng thái giao diện mà không cần người thật nói vào micro.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><div class="doc doc-object doc-module">
+
+
+
+<a id="agents.realtime.testing"></a>
+    <div class="doc doc-contents first">
+
+        <p>Vận chuyển mô hình thời gian thực xác định cho các thử nghiệm phiên.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.realtime.testing.RealtimeScriptError" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RealtimeScriptError</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>Exception</code></p>
+
+
+
+        <p>Ngoại lệ cơ sở cho tập lệnh Thời gian thực không hợp lệ hoặc được sử dụng không đầy đủ.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/testing.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class RealtimeScriptError(Exception):
+    """Base exception for an invalid or incompletely consumed Realtime script."""
+</code></pre></div></td></tr></table></div>
+              </details>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.realtime.testing.UnexpectedRealtimeSend" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">UnexpectedRealtimeSend</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.realtime.testing.RealtimeScriptError">RealtimeScriptError</a></code></p>
+
+
+
+        <p>Xảy ra khi một sự kiện gửi đi không khớp với bước theo kịch bản tiếp theo.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/testing.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class UnexpectedRealtimeSend(RealtimeScriptError):
+    """Raised when an outbound event does not match the next scripted step."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        actual: RealtimeModelSendEvent,
+        expected: RealtimeSendMatcher | None,
+    ) -&gt; None:
+        super().__init__(message)
+        self.actual = actual
+        self.expected = expected
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.realtime.testing.UnconsumedRealtimeSteps" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">UnconsumedRealtimeSteps</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="#agents.realtime.testing.RealtimeScriptError">RealtimeScriptError</a></code></p>
+
+
+
+        <p>Xảy ra khi quá trình kiểm tra kết thúc trước khi thực hiện mọi bước gửi đã định cấu hình.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/testing.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class UnconsumedRealtimeSteps(RealtimeScriptError):
+    """Raised when a test finishes before consuming every configured send step."""
+
+    def __init__(self, message: str, *, remaining_steps: int) -&gt; None:
+        super().__init__(message)
+        self.remaining_steps = remaining_steps
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.realtime.testing.RealtimeStep" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RealtimeStep</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Một sự kiện gửi đi dự kiến ​​và các sự kiện gửi đến được chuẩn hóa mà nó kích hoạt.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/testing.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>@dataclass(frozen=True)
+class RealtimeStep:
+    """One expected outbound event and the normalized inbound events it triggers."""
+
+    expect: RealtimeSendMatcher
+    emit: Sequence[RealtimeModelEvent] = field(default_factory=tuple)
+    error: Exception | None = None
+
+    def __post_init__(self) -&gt; None:
+        frozen_emit = tuple(self.emit)
+        if frozen_emit and self.error is not None:
+            raise ValueError("A RealtimeStep cannot define both emit events and an error.")
+        object.__setattr__(self, "emit", frozen_emit)
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.realtime.testing.RealtimeConnectCall" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RealtimeConnectCall</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code>TypedDict</code></p>
+
+
+
+        <p>Ảnh chụp nhanh không có thông tin xác thực về một cuộc gọi kết nối Thời gian thực.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/testing.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class RealtimeConnectCall(TypedDict, total=False):
+    """A credential-free snapshot of one Realtime connection call."""
+
+    api_key_provided: Required[bool]
+    headers_provided: Required[bool]
+    url: str
+    initial_model_settings: RealtimeSessionModelSettings
+    playback_tracker: RealtimePlaybackTracker
+    call_id: str
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="agents.realtime.testing.ScriptedRealtimeModel" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ScriptedRealtimeModel</span>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">Lớp cơ sở: <code><a class="autorefs autorefs-internal" href="../model/#agents.realtime.model.RealtimeModel">RealtimeModel</a></code></p>
+
+
+
+        <p>Phương thức truyền tải Thời gian thực dựa trên bộ nghe, trong bộ nhớ với các bước gửi xác định.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Mã nguồn trong <code>src/agents/realtime/testing.py</code></summary>
+                <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>class ScriptedRealtimeModel(RealtimeModel):
+    """An in-memory, listener-based Realtime transport with deterministic send steps."""
+
+    def __init__(
+        self,
+        steps: Iterable[RealtimeStep] = (),
+        *,
+        connect_events: Iterable[RealtimeModelEvent] = (),
+        connect_error: Exception | None = None,
+        close_error: Exception | None = None,
+        strict: bool = True,
+    ) -&gt; None:
+        connect_event_values = tuple(connect_events)
+        if connect_event_values and connect_error is not None:
+            raise ValueError(
+                "A ScriptedRealtimeModel cannot define both connect events and a connect error."
+            )
+        self._steps = [_snapshot_realtime_step(step) for step in steps]
+        self._connect_events = tuple(_snapshot_model_event(event) for event in connect_event_values)
+        self._connect_error = connect_error
+        self._close_error = close_error
+        self._strict = strict
+        self._listeners: list[RealtimeModelListener] = []
+        self._send_lock = asyncio.Lock()
+        self._delivery_queue: deque[_QueuedRealtimeDelivery] = deque()
+        self._delivery_worker: asyncio.Task[None] | None = None
+        self._active_delivery_result: _RealtimeDeliveryResult | None = None
+        self._connect_calls: list[RealtimeConnectCall] = []
+        self._sent_events: list[RealtimeModelSendEvent] = []
+        self.connected = False
+        self.closed = False
+        self.close_calls = 0
+
+    @property
+    def listeners(self) -&gt; tuple[RealtimeModelListener, ...]:
+        """Return the currently registered listeners."""
+        return tuple(self._listeners)
+
+    @property
+    def connect_calls(self) -&gt; tuple[RealtimeConnectCall, ...]:
+        """Return detached snapshots of recorded connection calls."""
+        return tuple(_clone_connect_call(call) for call in self._connect_calls)
+
+    @property
+    def sent_events(self) -&gt; tuple[RealtimeModelSendEvent, ...]:
+        """Return detached snapshots of recorded outbound events."""
+        return tuple(self._snapshot_send_event(event) for event in self._sent_events)
+
+    @property
+    def remaining_steps(self) -&gt; int:
+        """Return the number of expected outbound sends that remain."""
+        return len(self._steps)
+
+    async def connect(self, options: RealtimeModelConfig) -&gt; None:
+        if self.connected or self._delivery_worker is not None:
+            raise AssertionError("Already connected")
+        self._connect_calls.append(_snapshot_connect_call(options))
+        if self._connect_error is not None:
+            raise self._connect_error
+        self.connected = True
+        self.closed = False
+        try:
+            async with self._send_lock:
+                self._ensure_emit_allowed()
+                event_snapshots = tuple(
+                    _snapshot_model_event(event) for event in self._connect_events
+                )
+                result, reentrant = self._queue_delivery_locked(events=event_snapshots)
+            await self._finish_queued_delivery(result, reentrant)
+        except BaseException:
+            self.connected = False
+            self.closed = True
+            raise
+
+    def add_listener(self, listener: RealtimeModelListener) -&gt; None:
+        if listener not in self._listeners:
+            self._listeners.append(listener)
+
+    def remove_listener(self, listener: RealtimeModelListener) -&gt; None:
+        if listener in self._listeners:
+            self._listeners.remove(listener)
+
+    async def send_event(self, event: RealtimeModelSendEvent) -&gt; None:
+        result, reentrant = await self._commit_send(event)
+        await self._finish_queued_delivery(result, reentrant)
+
+    async def send_event_if(
+        self,
+        event: RealtimeModelSendEvent,
+        send_if: Callable[[], bool],
+    ) -&gt; bool:
+        async with self._send_lock:
+            self._ensure_sendable()
+            if not send_if():
+                return False
+            result, reentrant = self._commit_send_locked(event)
+        await self._finish_queued_delivery(result, reentrant)
+        return True
+
+    async def emit(self, *events: RealtimeModelEvent) -&gt; None:
+        """Deliver normalized model events to all current listeners in order."""
+        async with self._send_lock:
+            self._ensure_emit_allowed()
+            event_snapshots = tuple(_snapshot_model_event(event) for event in events)
+            result, reentrant = self._queue_delivery_locked(events=event_snapshots)
+        await self._finish_queued_delivery(result, reentrant)
+
+    async def _broadcast_events(
+        self,
+        events: Sequence[RealtimeModelEvent],
+        *,
+        committed_close_calls: int,
+    ) -&gt; None:
+        for event in events:
+            listeners = tuple(self._listeners)
+            for listener in listeners:
+                if self.closed or self.close_calls != committed_close_calls:
+                    return
+                await listener.on_event(event)
+
+    async def close(self) -&gt; None:
+        self.close_calls += 1
+        if self.closed:
+            return
+        self.connected = False
+        self.closed = True
+        if self._close_error is not None:
+            raise self._close_error
+
+    def assert_complete(self) -&gt; None:
+        """Raise when expected outbound send steps remain unconsumed."""
+        if self._steps:
+            raise UnconsumedRealtimeSteps(
+                f"{len(self._steps)} scripted Realtime step(s) were not consumed.",
+                remaining_steps=len(self._steps),
+            )
+
+    async def _commit_send(
+        self, event: RealtimeModelSendEvent
+    ) -&gt; tuple[_RealtimeDeliveryResult, bool]:
+        async with self._send_lock:
+            self._ensure_sendable()
+            return self._commit_send_locked(event)
+
+    def _commit_send_locked(
+        self, event: RealtimeModelSendEvent
+    ) -&gt; tuple[_RealtimeDeliveryResult, bool]:
+        event_snapshot = self._snapshot_send_event(event)
+        step = self._pop_matching_step(event, actual_snapshot=event_snapshot)
+        self._sent_events.append(event_snapshot)
+        return self._queue_delivery_locked(
+            events=step.emit if step is not None else (),
+            error=step.error if step is not None else None,
+        )
+
+    def _queue_delivery_locked(
+        self,
+        *,
+        events: Sequence[RealtimeModelEvent],
+        error: Exception | None = None,
+    ) -&gt; tuple[_RealtimeDeliveryResult, bool]:
+        current_task = asyncio.current_task()
+        if current_task is None:
+            raise RuntimeError("A scripted Realtime send requires an active asyncio task.")
+        active_result = self._active_delivery_result
+        if current_task is self._delivery_worker and active_result is not None:
+            reentrant = True
+            result = active_result
+            result.pending_deliveries += 1
+        else:
+            reentrant = False
+            result = _RealtimeDeliveryResult(done=asyncio.get_running_loop().create_future())
+        self._delivery_queue.append(
+            _QueuedRealtimeDelivery(
+                events=tuple(events),
+                error=error,
+                result=result,
+                committed_close_calls=self.close_calls,
+            )
+        )
+        self._ensure_delivery_worker_locked()
+        return result, reentrant
+
+    async def _finish_queued_delivery(
+        self,
+        result: _RealtimeDeliveryResult,
+        reentrant: bool,
+    ) -&gt; None:
+        if reentrant:
+            return
+        error = await asyncio.shield(result.done)
+        if error is not None:
+            raise error
+
+    def _ensure_delivery_worker_locked(self) -&gt; None:
+        if self._delivery_worker is None or self._delivery_worker.done():
+            self._delivery_worker = asyncio.create_task(self._drain_committed_sends())
+
+    async def _drain_committed_sends(self) -&gt; None:
+        while True:
+            async with self._send_lock:
+                if not self._delivery_queue:
+                    self._active_delivery_result = None
+                    self._delivery_worker = None
+                    return
+                delivery = self._delivery_queue.popleft()
+                self._active_delivery_result = delivery.result
+            error = await self._deliver_queued_events(delivery)
+            result = delivery.result
+            if error is not None and result.error is None:
+                result.error = error
+            result.pending_deliveries -= 1
+            if result.pending_deliveries == 0 and not result.done.done():
+                result.done.set_result(result.error)
+
+    async def _deliver_queued_events(
+        self, delivery: _QueuedRealtimeDelivery
+    ) -&gt; BaseException | None:
+        try:
+            if delivery.error is not None:
+                raise delivery.error
+            self._ensure_emit_allowed(delivery.committed_close_calls)
+            await self._broadcast_events(
+                delivery.events,
+                committed_close_calls=delivery.committed_close_calls,
+            )
+        except BaseException as error:
+            return error
+        return None
+
+    def _ensure_sendable(self) -&gt; None:
+        if not self.connected or self.closed:
+            raise RealtimeScriptError(
+                "Cannot send an event while the scripted model is disconnected."
+            )
+
+    def _ensure_emit_allowed(
+        self,
+        committed_close_calls: int | None = None,
+    ) -&gt; None:
+        if (
+            not self.connected
+            or self.closed
+            or (committed_close_calls is not None and self.close_calls != committed_close_calls)
+        ):
+            raise RealtimeScriptError(
+                "Cannot emit events while the scripted model is disconnected."
+            )
+
+    def _pop_matching_step(
+        self,
+        event: RealtimeModelSendEvent,
+        *,
+        actual_snapshot: RealtimeModelSendEvent,
+    ) -&gt; RealtimeStep | None:
+        if not self._steps:
+            if not self._strict:
+                return None
+            raise UnexpectedRealtimeSend(
+                "Unexpected Realtime send: no scripted steps remain.",
+                actual=actual_snapshot,
+                expected=None,
+            )
+        step = self._steps[0]
+        if not _matches(step.expect, event):
+            if not self._strict:
+                return None
+            raise UnexpectedRealtimeSend(
+                "Unexpected Realtime send: event did not match the next scripted expectation.",
+                actual=actual_snapshot,
+                expected=_snapshot_realtime_expectation(step.expect),
+            )
+        return self._steps.pop(0)
+
+    @staticmethod
+    def _snapshot_send_event(event: RealtimeModelSendEvent) -&gt; RealtimeModelSendEvent:
+        return _snapshot_send_event(event)
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.realtime.testing.ScriptedRealtimeModel.listeners" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">người nghe</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>listeners: tuple[RealtimeModelListener, ...]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về những người nghe hiện đã đăng ký.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.realtime.testing.ScriptedRealtimeModel.connect_calls" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">connect_calls</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>connect_calls: tuple[RealtimeConnectCall, ...]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả lại ảnh chụp nhanh tách rời của các cuộc gọi kết nối đã ghi.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.realtime.testing.ScriptedRealtimeModel.sent_events" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">sent_events</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>sent_events: tuple[RealtimeModelSendEvent, ...]
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả lại ảnh chụp nhanh tách rời của các sự kiện gửi đi đã ghi.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="agents.realtime.testing.ScriptedRealtimeModel.remaining_steps" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">remaining_steps</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>remaining_steps: int
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Trả về số lần gửi đi dự kiến ​​còn lại.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.realtime.testing.ScriptedRealtimeModel.emit" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">phát ra</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-async"><code>async</code></small>
+  </span>
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>emit(*events: RealtimeModelEvent) -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Cung cấp các sự kiện mô hình chuẩn hóa cho tất cả các trình nghe hiện tại theo thứ tự.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/realtime/testing.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>async def emit(self, *events: RealtimeModelEvent) -&gt; None:
+    """Deliver normalized model events to all current listeners in order."""
+    async with self._send_lock:
+        self._ensure_emit_allowed()
+        event_snapshots = tuple(_snapshot_model_event(event) for event in events)
+        result, reentrant = self._queue_delivery_locked(events=event_snapshots)
+    await self._finish_queued_delivery(result, reentrant)
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="agents.realtime.testing.ScriptedRealtimeModel.assert_complete" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">assert_complete</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><code>assert_complete() -&gt; None
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tăng khi các bước gửi đi dự kiến ​​vẫn chưa được thực hiện.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Mã nguồn trong <code>src/agents/realtime/testing.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="code"><div><pre><code>def assert_complete(self) -&gt; None:
+    """Raise when expected outbound send steps remain unconsumed."""
+    if self._steps:
+        raise UnconsumedRealtimeSteps(
+            f"{len(self._steps)} scripted Realtime step(s) were not consumed.",
+            remaining_steps=len(self._steps),
+        )
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/ref/realtime/testing/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/ref/realtime/testing/">Bản nguồn đã dùng</a> · <a href="../../../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../../../ref/realtime/model/"><small>← Trang trước</small>Mô hình thời gian thực</a><a href="../../../ref/voice/pipeline/"><small>Trang tiếp →</small>VoicePipeline</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>

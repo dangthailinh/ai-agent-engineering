@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phê duyệt bởi người dùng · OpenAI Agents SDK · AIDEX</title><meta name="description" content="Agent đề nghị đổi địa chỉ nhận hàng. Ứng dụng hiển thị địa chỉ cũ, địa chỉ mới và chờ quyết định. Chỉ sau khi chấp thuận mới tiếp tục tác vụ ghi.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="64x64" href="../../assets/icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/aidex-robot.svg">
+<script src="../../assets/theme.js"></script><link rel="stylesheet" href="../../assets/paper.css">
+<link rel="stylesheet" href="../../assets/sdk.css">
+</head><body><a class="skip" href="#main">Đến nội dung</a>
+<header class="wrap" id="top"><div class="bar"><a class="brand" href="../../"><img src="../../assets/aidex-robot.svg" alt="" width="32" height="32">AIDEX</a>
+<button class="menu-btn icon-btn" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h14m-10 6h10"/></svg><svg class="icon close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<nav id="nav" aria-label="Điều hướng chính"><a href="../../">Bài học</a><a href="../../chuong/">Chương</a><a href="../../ky-nang/">Kỹ năng</a><a href="../../tai-lieu/" aria-current="location">Tài liệu</a><a href="../../ban-tin/">Bản tin</a><a class="icon-btn nav-published" href="../../da-dang/" aria-label="Bài đã đăng" title="Bài đã đăng"><svg class="icon archive" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg><span class="mobile-label">Bài đã đăng</span></a><a class="icon-btn nav-search" href="../../tim-kiem/" aria-label="Tìm kiếm" title="Tìm kiếm"><svg class="icon search" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="mobile-label">Tìm kiếm</span></a>
+<button type="button" class="theme-btn icon-btn" aria-label="Đổi giao diện" title="Đổi giao diện sáng/tối"><svg class="icon moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></div></header>
+<main class="wrap sdk" id="main"><nav class="crumb" aria-label="Đường dẫn"><a href="../../tai-lieu/">Tài liệu</a> / <a href="../muc-luc/">OpenAI Agents SDK</a></nav><p class="sdk-meta">Hướng dẫn · 24 / 135</p><h1 id="human-in-the-loop">Phê duyệt bởi người dùng</h1><nav class="sdk-bar" aria-label="Điều hướng sổ tay"><a href="../muc-luc/">Mục lục tiếng Việt</a><a href="#vi-du-aidex">Ví dụ dễ hiểu</a><a href="../muc-luc/#extensions">Extensions</a><a href="../aidex-openai-agents-sdk-vi.zip" download>Tải cả bộ ↓</a></nav><aside class="sdk-example" id="vi-du-aidex"><h2>Ví dụ dễ hiểu</h2><p>Agent đề nghị đổi địa chỉ nhận hàng. Ứng dụng hiển thị địa chỉ cũ, địa chỉ mới và chờ quyết định. Chỉ sau khi chấp thuận mới tiếp tục tác vụ ghi.</p></aside><article class="sdk-text" lang="vi" aria-label="Tài liệu dịch sang tiếng Việt"><p>Sử dụng luồng con người trong vòng lặp (HITL) để tạm dừng quá trình thực thi agent cho đến khi một người chấp thuận hoặc từ chối các lệnh gọi công cụ nhạy cảm. Các công cụ khai báo thời điểm chúng cần phê duyệt, hiển thị kết quả chạy đang chờ phê duyệt dưới dạng gián đoạn và <code>RunState</code> cho phép bạn tuần tự hóa các lần chạy bị tạm dừng và tiếp tục chúng sau khi đưa ra quyết định.</p>
+<p>Bề mặt phê duyệt đó được áp dụng rộng rãi, không giới hạn ở agent cấp cao nhất hiện tại. Mẫu tương tự cũng được áp dụng khi công cụ thuộc về agent hiện tại, cho một agent được tiếp cận thông qua chuyển giao hoặc cho một thực thi <a class="autorefs autorefs-internal" href="../ref/agent/#agents.agent.Agent.as_tool"><code>Agent.as_tool()</code></a> lồng nhau. Trong trường hợp <code>Agent.as_tool()</code> lồng nhau, sự gián đoạn vẫn xuất hiện ở lần chạy bên ngoài, do đó bạn phê duyệt hoặc từ chối nó ở lần chạy <code>RunState</code> bên ngoài và tiếp tục lần chạy cấp cao nhất ban đầu.</p>
+<p>Với <code>Agent.as_tool()</code>, việc phê duyệt có thể diễn ra ở hai lớp khác nhau: bản thân công cụ agent có thể yêu cầu phê duyệt thông qua <code>Agent.as_tool(..., needs_approval=...)</code> và các công cụ bên trong agent lồng nhau sau này có thể đưa ra phê duyệt của riêng chúng sau khi quá trình chạy lồng nhau bắt đầu. Cả hai đều được xử lý thông qua cùng một luồng gián đoạn chạy bên ngoài.</p>
+<p>Trang này tập trung vào quy trình phê duyệt thủ công thông qua <code>interruptions</code>. Nếu ứng dụng của bạn có thể quyết định bằng mã thì một số loại công cụ cũng hỗ trợ lệnh gọi lại phê duyệt theo chương trình để quá trình chạy có thể tiếp tục mà không cần tạm dừng.</p>
+<h2 id="marking-tools-that-need-approval">Công cụ đánh dấu cần được phê duyệt</h2>
+<p>Đặt <code>needs_approval</code> thành <code>True</code> để luôn yêu cầu phê duyệt hoặc cung cấp chức năng không đồng bộ quyết định cho mỗi cuộc gọi. Hàm có thể gọi sẽ nhận được bối cảnh chạy, các tham số công cụ được phân tích cú pháp và ID lệnh gọi công cụ.</p>
+<p>Quy tắc phê duyệt có thể gọi không đóng được khi SDK không thể kiểm tra các đối số một cách an toàn. Nếu các đối số bị thiếu, trống, chỉ chứa khoảng trắng, JSON không đúng định dạng, là JSON hợp lệ nhưng không phải là đối tượng (ví dụ: <code>null</code> hoặc danh sách) hoặc chứa các hằng số không chuẩn như <code>NaN</code>, <code>Infinity</code> hoặc <code>-Infinity</code>, thì lệnh gọi không được gọi và lệnh gọi yêu cầu phê duyệt thủ công. Hành vi này giống nhau đối với các lệnh gọi công cụ Runner và Realtime.</p>
+<div class="language-python highlight"><pre><code>from agents import Agent
+from agents.decorators import tool
+
+
+@tool(needs_approval=True)
+async def cancel_order(order_id: int) -&gt; str:
+    return f"Cancelled order {order_id}"
+
+
+async def requires_review(_ctx, params, _call_id) -&gt; bool:
+    return "refund" in params.get("subject", "").lower()
+
+
+@tool(needs_approval=requires_review)
+async def send_email(subject: str, body: str) -&gt; str:
+    return f"Sent '{subject}'"
+
+
+agent = Agent(
+    name="Support agent",
+    instructions="Handle tickets and ask for approval when needed.",
+    tools=[cancel_order, send_email],
+)
+</code></pre></div>
+<p><code>needs_approval</code> có sẵn trên <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.function_tool"><code>function_tool</code></a>, <a class="autorefs autorefs-internal" href="../ref/agent/#agents.agent.Agent.as_tool"><code>Agent.as_tool</code></a>, <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ShellTool"><code>ShellTool</code></a> và <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ApplyPatchTool"><code>ApplyPatchTool</code></a>. Máy chủ MCP cục bộ cũng hỗ trợ phê duyệt thông qua <code>require_approval</code> trên <a class="autorefs autorefs-internal" href="../ref/mcp/server/#agents.mcp.server.MCPServerStdio"><code>MCPServerStdio</code></a>, <a class="autorefs autorefs-internal" href="../ref/mcp/server/#agents.mcp.server.MCPServerSse"><code>MCPServerSse</code></a> và <a class="autorefs autorefs-internal" href="../ref/mcp/server/#agents.mcp.server.MCPServerStreamableHttp"><code>MCPServerStreamableHttp</code></a>. Máy chủ MCP được lưu trữ hỗ trợ phê duyệt qua <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.HostedMCPTool"><code>HostedMCPTool</code></a> với <code>tool_config={"require_approval": "always"}</code> và lệnh gọi lại <code>on_approval_request</code> tùy chọn. Các công cụ Shell và apply_patch chấp nhận lệnh gọi lại <code>on_approval</code> nếu bạn muốn tự động phê duyệt hoặc tự động từ chối mà không bị gián đoạn.</p>
+<p>Đối với <code>ShellTool</code> và <code>ApplyPatchTool</code> cục bộ, phê duyệt là chọn tham gia: <code>needs_approval</code> mặc định là <code>False</code>. Chỉ riêng lệnh gọi lại <code>on_approval</code> không cho phép phê duyệt. Đặt <code>needs_approval=True</code> hoặc chính sách phê duyệt có thể gọi được; SDK chỉ gọi lại lệnh gọi lại cho các cuộc gọi yêu cầu phê duyệt và hiện chưa có quyết định phê duyệt nào. Xem <a href="../tools/#approval-for-local-shell-and-file-edits">phê duyệt các chỉnh sửa tập tin và shell cục bộ</a> để biết trách nhiệm thực thi và cấu hình ví dụ.</p>
+<p>Đối với <code>ComputerTool</code>, hãy sử dụng <code>on_safety_check</code> để chấp nhận hoặc từ chối các kiểm tra an toàn do Responses API trả lại. Lệnh gọi lại này chỉ chạy cho các cuộc gọi máy tính có kiểm tra đang chờ xử lý và không sử dụng luồng phê duyệt tạm dừng và tiếp tục được mô tả trên trang này. Xem <a href="../tools/#pending-computer-safety-checks">kiểm tra an toàn máy tính</a> để biết chi tiết và ví dụ.</p>
+<h2 id="how-the-approval-flow-works">Cách hoạt động của luồng phê duyệt</h2>
+<ol>
+<li>Khi mô hình phát ra lệnh gọi công cụ, runner sẽ đánh giá quy tắc phê duyệt của nó (<code>needs_approval</code>, <code>require_approval</code> hoặc tương đương MCP được lưu trữ).</li>
+<li>Nếu quyết định phê duyệt cho lệnh gọi công cụ đó đã được lưu trong <a class="autorefs autorefs-internal" href="../ref/run_context/#agents.run_context.RunContextWrapper"><code>RunContextWrapper</code></a>, trình chạy sẽ tiếp tục mà không cần nhắc. Phê duyệt mỗi cuộc gọi nằm trong phạm vi ID cuộc gọi cụ thể; vượt qua <code>always_approve=True</code> hoặc <code>always_reject=True</code> để duy trì quyết định tương tự cho các lệnh gọi trong tương lai tới cùng một danh tính công cụ.</li>
+<li>Nếu quy tắc phê duyệt yêu cầu phê duyệt và không có quyết định nào cho lệnh gọi công cụ đó được lưu trữ thì quá trình thực thi sẽ tạm dừng và <code>RunResult.interruptions</code> (hoặc <code>RunResultStreaming.interruptions</code>) chứa <a class="autorefs autorefs-internal" href="../ref/items/#agents.items.ToolApprovalItem"><code>ToolApprovalItem</code></a> mục nhập có các chi tiết như <code>agent.name</code>, <code>tool_name</code> và <code>arguments</code>. Điều này bao gồm các phê duyệt được đưa ra sau khi chuyển giao hoặc thực thi <code>Agent.as_tool()</code> lồng nhau bên trong.</li>
+<li>Chuyển đổi kết quả thành <code>RunState</code> với <code>result.to_state()</code>, gọi <code>state.approve(...)</code> hoặc <code>state.reject(...)</code>, sau đó tiếp tục với <code>Runner.run(agent, state)</code> hoặc <code>Runner.run_streamed(agent, state)</code>, trong đó <code>agent</code> là agent cấp cao nhất ban đầu cho lần chạy.</li>
+<li>Quá trình chạy được tiếp tục sẽ tiếp tục ở nơi nó đã dừng lại và sẽ nhập lại quy trình này nếu cần phê duyệt mới.</li>
+</ol>
+<p>Để kiểm tra khả năng chạy của cả hai quyết định với <code>ScriptedModel</code>, hãy xem <a href="../testing/#test-tool-approval-and-rejection">Phê duyệt và từ chối công cụ kiểm tra</a>.</p>
+<p>Các quyết định cố định được tạo bằng <code>always_approve=True</code> hoặc <code>always_reject=True</code> vẫn có hiệu lực trong khi <code>RunContextWrapper</code> mang tính phê duyệt được sử dụng lại, bao gồm cả trên các lệnh gọi <code>Runner.run(...)</code> hoặc <code>Runner.run_streamed(...)</code> riêng biệt. Việc chuyển một đối tượng ngữ cảnh ứng dụng đơn giản sang một lần chạy mới sẽ tạo ra một trình bao bọc mới; việc sử dụng lại đối tượng đó không mang lại sự chấp thuận về phía trước. <code>RunState</code> cũng lưu trữ các quyết định cố định, vì vậy chúng vẫn tồn tại <code>state.to_string()</code> / <code>RunState.from_string(...)</code> và <code>state.to_json()</code> / <code>RunState.from_json(...)</code> khi bạn tiếp tục quá trình chạy bị tạm dừng sau đó.</p>
+<p>Đối với các công cụ chức năng, các quyết định cố định được áp dụng cho agent đã yêu cầu phê duyệt. Công cụ chức năng của agent khác không kế thừa quyết định chỉ vì công cụ này có cùng tên.</p>
+<div class="admonition warning">
+<p class="admonition-title">Các quyết định chỉnh sửa tệp và shell liên tục không nằm trong phạm vi agent</p>
+<p>Đối với <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ShellTool"><code>ShellTool</code></a> và <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ApplyPatchTool"><code>ApplyPatchTool</code></a> cục bộ, các quyết định cố định khớp với loại và tên công cụ chứ không phải agent sở hữu, người thực thi hoặc người chỉnh sửa. Khi agent chia sẻ trạng thái phê duyệt, quyết định <code>always_approve=True</code> có ​​thể áp dụng cho công cụ cùng loại và tên của agent khác sau khi chuyển giao, ngay cả khi người thực thi hoặc người chỉnh sửa có các quyền khác nhau. Tên mặc định lần lượt là <code>shell</code> và <code>apply_patch</code>. SDK không nhắc lại hoặc đánh giá lại chính sách <code>needs_approval</code> hoặc lệnh gọi lại <code>on_approval</code> của công cụ đích khi áp dụng phê duyệt cố định đó. <code>always_reject=True</code> các quyết định được chia sẻ theo cách tương tự.</p>
+<p>Khi người thực thi hoặc người chỉnh sửa có các quyền khác nhau, hãy sử dụng các quyết định cho mỗi cuộc gọi: gọi <code>state.approve(interruption)</code> hoặc <code>state.reject(interruption)</code>, để lại <code>always_approve</code> và <code>always_reject</code> ở giá trị <code>False</code> mặc định của chúng. Để yêu cầu quyết định của con người đối với mỗi lệnh gọi shell hoặc chỉnh sửa tệp mới, hãy đặt <code>needs_approval=True</code> và bỏ qua <code>on_approval</code>. Quyết định cho mỗi cuộc gọi không xóa được quyết định cố định hiện có.</p>
+<p>Khi bắt đầu một lần chạy mới với các quyền thực thi khác nhau, hãy sử dụng <code>RunContextWrapper</code> mới thay vì sử dụng lại trình bao bọc chứa các phê duyệt. Việc tiếp tục <code>RunState</code> hiện có sẽ duy trì sự phê duyệt của nó, ngay cả khi bạn chuyển một đối tượng ngữ cảnh hoặc trình bao bọc mới; ghi đè ngữ cảnh không đặt lại trạng thái phê duyệt.</p>
+</div>
+<p>Đối với các yêu cầu phê duyệt từ <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.HostedMCPTool"><code>HostedMCPTool</code></a>, Agents SDK xác định quyết định công cụ cố định bằng cách kết hợp <code>server_label</code> và tên công cụ. Quyết định luôn phê duyệt cho <code>lookup_account</code> trên một máy chủ MCP được lưu trữ không phê duyệt một công cụ có cùng tên trên một máy chủ khác. Agents SDK chỉ duy trì quyết định luôn phê duyệt hoặc luôn từ chối khi yêu cầu phê duyệt MCP được lưu trữ bao gồm cả hai trường nhận dạng không trống.</p>
+<p>Bạn không cần phải giải quyết mọi phê duyệt đang chờ xử lý trong cùng một lần. <code>interruptions</code> có thể chứa sự kết hợp của các công cụ chức năng thông thường, phê duyệt MCP được lưu trữ và phê duyệt <code>Agent.as_tool()</code> lồng nhau. Nếu bạn chạy lại sau khi chỉ phê duyệt hoặc từ chối một số mục, thì các lệnh gọi đã giải quyết đó có thể tiếp tục trong khi các lệnh gọi chưa được giải quyết vẫn ở trạng thái <code>interruptions</code> và tạm dừng quá trình chạy lại.</p>
+<h2 id="custom-rejection-messages">Thông báo từ chối tùy chỉnh</h2>
+<p>Theo mặc định, lệnh gọi công cụ bị từ chối sẽ trả về văn bản từ chối tiêu chuẩn của SDK khi chạy. Bạn có thể tùy chỉnh thông báo đó thành hai lớp:</p>
+<ul>
+<li>Dự phòng trên toàn bộ lần chạy: đặt <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.RunConfig.tool_error_formatter"><code>RunConfig.tool_error_formatter</code></a> để kiểm soát thông báo mặc định hiển thị trên mô hình đối với các trường hợp từ chối phê duyệt trong toàn bộ lần chạy.</li>
+<li>Ghi đè mỗi cuộc gọi: chuyển <code>rejection_message=...</code> đến <code>state.reject(...)</code> khi bạn muốn một lệnh gọi công cụ bị từ chối cụ thể hiển thị một thông báo khác.</li>
+</ul>
+<p>Nếu cả hai đều được cung cấp, thì <code>rejection_message</code> cho mỗi cuộc gọi sẽ được ưu tiên hơn so với bộ định dạng chạy rộng.</p>
+<div class="language-python highlight"><pre><code>from agents import RunConfig, ToolErrorFormatterArgs
+
+
+def format_rejection(args: ToolErrorFormatterArgs[None]) -&gt; str | None:
+    if args.kind != "approval_rejected":
+        return None
+    return "Publish action was canceled because approval was rejected."
+
+
+run_config = RunConfig(tool_error_formatter=format_rejection)
+
+# Later, while resolving a specific interruption:
+state.reject(
+    interruption,
+    rejection_message="Publish action was canceled because the reviewer denied approval.",
+)
+</code></pre></div>
+<p>Xem <a href="https://github.com/openai/openai-agents-python/tree/main/examples/agent_patterns/human_in_the_loop_custom_rejection.py"><code>examples/agent_patterns/human_in_the_loop_custom_rejection.py</code></a> để biết ví dụ hoàn chỉnh hiển thị cả hai lớp cùng nhau.</p>
+<h2 id="automatic-approval-decisions">Quyết định phê duyệt tự động</h2>
+<p>Hướng dẫn sử dụng <code>interruptions</code> là mẫu chung nhất nhưng không phải là mẫu duy nhất:</p>
+<ul>
+<li><a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ShellTool"><code>ShellTool</code></a> và <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.ApplyPatchTool"><code>ApplyPatchTool</code></a> cục bộ có thể sử dụng <code>on_approval</code> để phê duyệt hoặc từ chối ngay lập tức trong mã.</li>
+<li><a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.HostedMCPTool"><code>HostedMCPTool</code></a> có thể sử dụng <code>tool_config={"require_approval": "always"}</code> cùng với <code>on_approval_request</code> cho cùng một loại quyết định có lập trình.</li>
+<li>Các công cụ <a class="autorefs autorefs-internal" href="../ref/tool/#agents.tool.function_tool"><code>function_tool</code></a> đơn giản và <a class="autorefs autorefs-internal" href="../ref/agent/#agents.agent.Agent.as_tool"><code>Agent.as_tool()</code></a> sử dụng luồng gián đoạn thủ công trên trang này.</li>
+</ul>
+<p>Khi các lệnh gọi lại này trả về một quyết định, quá trình chạy sẽ tiếp tục mà không tạm dừng để chờ phản hồi của con người. Đối với API phiên thoại và thời gian thực, hãy xem quy trình phê duyệt trong <a href="../realtime/guide/">Hướng dẫn thời gian thực</a>.</p>
+<h2 id="streaming-and-sessions">Truyền phát và phiên</h2>
+<p>Luồng gián đoạn tương tự cũng hoạt động trong các lần phát trực tuyến. Sau khi tạm dừng quá trình chạy phát trực tuyến, hãy tiếp tục sử dụng <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming.stream_events"><code>RunResultStreaming.stream_events()</code></a> cho đến khi trình vòng lặp kết thúc, kiểm tra <a class="autorefs autorefs-internal" href="../ref/result/#agents.result.RunResultStreaming.interruptions"><code>RunResultStreaming.interruptions</code></a>, giải quyết chúng và tiếp tục với <a class="autorefs autorefs-internal" href="../ref/run/#agents.run.Runner.run_streamed"><code>Runner.run_streamed(...)</code></a> nếu bạn muốn đầu ra được tiếp tục tiếp tục phát trực tuyến. Xem <a href="../streaming/">Nhận kết quả theo luồng</a> để biết phiên bản phát trực tuyến của mẫu này.</p>
+<p>Nếu bạn cũng đang sử dụng một phiên, hãy tiếp tục chuyển phiên bản tương tự khi bạn tiếp tục từ <code>RunState</code> hoặc chuyển một đối tượng phiên khác được định cấu hình cho cùng một ID phiên và kho dự phòng. Sau đó, lượt tiếp tục sẽ được thêm vào cùng một lịch sử hội thoại được lưu trữ. Xem <a href="../sessions/">Phiên hội thoại</a> để biết chi tiết về vòng đời của phiên.</p>
+<h2 id="example-pause-approve-resume">Ví dụ: tạm dừng, phê duyệt, tiếp tục</h2>
+<p>Đoạn mã bên dưới mô phỏng hướng dẫn HITL JavaScript: đoạn mã này tạm dừng khi một công cụ cần được phê duyệt, duy trì trạng thái trên đĩa, tải lại và tiếp tục lại sau khi đưa ra quyết định.</p>
+<div class="language-python highlight"><pre><code>import asyncio
+import json
+from pathlib import Path
+
+from agents import Agent, Runner, RunState
+from agents.decorators import tool
+
+
+async def needs_oakland_approval(_ctx, params, _call_id) -&gt; bool:
+    return "Oakland" in params.get("city", "")
+
+
+@tool(needs_approval=needs_oakland_approval)
+async def get_temperature(city: str) -&gt; str:
+    return f"The temperature in {city} is 20° Celsius"
+
+
+agent = Agent(
+    name="Weather assistant",
+    instructions="Answer weather questions with the provided tools.",
+    tools=[get_temperature],
+)
+
+STATE_PATH = Path(".cache/hitl_state.json")
+
+
+def prompt_approval(tool_name: str, arguments: str | None) -&gt; bool:
+    answer = input(f"Approve {tool_name} with {arguments}? [y/N]: ").strip().lower()
+    return answer in {"y", "yes"}
+
+
+async def main() -&gt; None:
+    result = await Runner.run(agent, "What is the temperature in Oakland?")
+
+    while result.interruptions:
+        # Persist the paused state.
+        state = result.to_state()
+        STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        STATE_PATH.write_text(state.to_string())
+
+        # Load the state later (could be a different process).
+        stored = json.loads(STATE_PATH.read_text())
+        state = await RunState.from_json(agent, stored)
+
+        for interruption in result.interruptions:
+            approved = await asyncio.get_running_loop().run_in_executor(
+                None, prompt_approval, interruption.name or "unknown_tool", interruption.arguments
+            )
+            if approved:
+                state.approve(interruption, always_approve=False)
+            else:
+                state.reject(interruption)
+
+        result = await Runner.run(agent, state)
+
+    print(result.final_output)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+</code></pre></div>
+<p>Trong ví dụ này, <code>prompt_approval</code> là đồng bộ vì nó sử dụng <code>input()</code> và được thực thi bằng <code>run_in_executor(...)</code>. Nếu nguồn phê duyệt của bạn đã không đồng bộ (ví dụ: yêu cầu HTTP hoặc truy vấn cơ sở dữ liệu không đồng bộ), bạn có thể sử dụng hàm <code>async def</code> và <code>await</code> trực tiếp thay thế.</p>
+<p>Để sử dụng tính năng phát trực tuyến trong một lần chạy có thể tạm dừng để phê duyệt, hãy gọi <code>Runner.run_streamed</code>, sử dụng <code>result.stream_events()</code> cho đến khi hoàn thành, sau đó làm theo tương tự <code>result.to_state()</code> và tiếp tục các bước được hiển thị ở trên.</p>
+<h2 id="repository-patterns-and-examples">Các mẫu và ví dụ về kho lưu trữ</h2>
+<ul>
+<li><strong>Truyền trực tuyến phê duyệt</strong>: <code>examples/agent_patterns/human_in_the_loop_stream.py</code> hiển thị cách thoát <code>stream_events()</code> và sau đó phê duyệt các lệnh gọi công cụ đang chờ xử lý trước khi tiếp tục với <code>Runner.run_streamed(agent, state)</code>.</li>
+<li><strong>Văn bản từ chối tùy chỉnh</strong>: <code>examples/agent_patterns/human_in_the_loop_custom_rejection.py</code> cho biết cách kết hợp mức chạy <code>tool_error_formatter</code> với ghi đè <code>rejection_message</code> mỗi cuộc gọi khi phê duyệt bị từ chối.</li>
+<li><strong>Agent là phê duyệt công cụ</strong>: <code>Agent.as_tool(..., needs_approval=...)</code> áp dụng quy trình gián đoạn tương tự khi nhiệm vụ của agent được ủy quyền cần được xem xét. Các gián đoạn lồng nhau vẫn xuất hiện ở lần chạy bên ngoài, vì vậy, hãy tiếp tục agent cấp cao nhất ban đầu thay vì agent lồng nhau.</li>
+<li><strong>Các công cụ shell và apply_patch cục bộ</strong>: <code>ShellTool</code> và <code>ApplyPatchTool</code> cũng hỗ trợ <code>needs_approval</code>. Sử dụng <code>state.approve(interruption)</code> hoặc <code>state.reject(interruption)</code> cho các quyết định cho mỗi cuộc gọi. Các tùy chọn <code>always_approve=True</code> và <code>always_reject=True</code> duy trì các quyết định trong <code>RunContextWrapper</code> và <code>RunState</code>; hãy xem lại <a href="#how-the-approval-flow-works">cảnh báo phạm vi phê duyệt</a> trước khi sử dụng các tùy chọn này. Để giải quyết phê duyệt trong lệnh gọi lại, hãy cung cấp <code>on_approval</code>; <code>examples/tools/shell.py</code> thể hiện lệnh gọi lại tương tác nhắc nhở người vận hành theo mặc định. Để tự động từ chối các lệnh gọi shell chưa có quyết định phê duyệt hiện tại, hãy đặt <code>needs_approval=True</code> và <code>on_approval=lambda _context, _item: {"approve": False, "reason": "Disabled by policy"}</code> trên <code>ShellTool</code>. Thay vào đó, để ứng dụng xem xét quá trình chạy bị tạm dừng, hãy xử lý các gián đoạn (xem <code>examples/tools/shell_human_in_the_loop.py</code>). Môi trường shell được lưu trữ không hỗ trợ <code>needs_approval</code> hoặc <code>on_approval</code>; xem <a href="../tools/">hướng dẫn công cụ</a>.</li>
+<li><strong>Máy chủ MCP cục bộ</strong>: Sử dụng <code>require_approval</code> trên <code>MCPServerStdio</code> / <code>MCPServerSse</code> / <code>MCPServerStreamableHttp</code> để chuyển các lệnh gọi công cụ MCP (xem <code>examples/mcp/get_all_mcp_tools_example/main.py</code> và <code>examples/mcp/tool_filter_example/main.py</code>).</li>
+<li><strong>Máy chủ MCP được lưu trữ</strong>: Đặt <code>tool_config={"require_approval": "always"}</code> trên <code>HostedMCPTool</code> để buộc HITL, tùy ý cung cấp <code>on_approval_request</code> để tự động phê duyệt hoặc từ chối (xem <code>examples/hosted_mcp/human_in_the_loop.py</code> và <code>examples/hosted_mcp/on_approval.py</code>). Sử dụng <code>"never"</code> cho các máy chủ đáng tin cậy (<code>examples/hosted_mcp/simple.py</code>).</li>
+<li><strong>Phiên và bộ nhớ</strong>: Chuyển phiên tới <code>Runner.run</code> để lưu giữ lịch sử cuộc trò chuyện qua các lượt và sử dụng <code>RunState</code> để lưu giữ các quyết định phê duyệt khi tiếp tục quá trình chạy bị tạm dừng. Các biến thể phiên Hội thoại SQLite và OpenAI có dạng <code>examples/memory/memory_session_hitl_example.py</code> và <code>examples/memory/openai_session_hitl_example.py</code>.</li>
+<li><strong>Agent thời gian thực</strong>: Bản demo thời gian thực hiển thị các thông báo WebSocket phê duyệt hoặc từ chối lệnh gọi công cụ thông qua <code>approve_tool_call</code> / <code>reject_tool_call</code> trên <code>RealtimeSession</code> (xem <code>examples/realtime/app/server.py</code> để biết trình xử lý phía máy chủ và <a href="../realtime/guide/#tool-approvals">Hướng dẫn thời gian thực</a> cho bề mặt API).</li>
+</ul>
+<h2 id="long-running-approvals">Phê duyệt dài hạn</h2>
+<p><code>RunState</code> được thiết kế để có độ bền cao. Sử dụng <code>state.to_json()</code> hoặc <code>state.to_string()</code> để lưu trữ công việc đang chờ xử lý trong cơ sở dữ liệu hoặc hàng đợi và tạo lại công việc đó sau bằng <code>RunState.from_json(...)</code> hoặc <code>RunState.from_string(...)</code>.</p>
+<h3 id="keep-approval-state-on-the-server">Giữ trạng thái phê duyệt trên máy chủ</h3>
+<p>Được tuần tự hóa <code>RunState</code> chứa trạng thái thực thi, bao gồm các quyết định phê duyệt, lệnh gọi công cụ đang chờ xử lý và đối số công cụ. SDK khôi phục trạng thái này; <code>RunState.from_json()</code> và <code>RunState.from_string()</code> không xác thực ảnh chụp nhanh hoặc người gửi ảnh chụp nhanh đó. Chỉ giải tuần tự hóa các ảnh chụp nhanh từ bộ nhớ đáng tin cậy hoặc các ảnh chụp nhanh có tính toàn vẹn và quyền sở hữu hoàn toàn mà ứng dụng đã xác minh. Kiểm tra lược đồ hoặc dấu vân tay cuộc gọi công cụ không xác thực ảnh chụp nhanh.</p>
+<p>Đối với giao diện phê duyệt trình duyệt hoặc thiết bị di động, hãy lưu giữ ảnh chụp nhanh hoàn chỉnh trong bộ lưu trữ máy chủ do ứng dụng kiểm soát. Chỉ gửi cho người đánh giá các thông tin chi tiết về công cụ mà người đánh giá được phép xem và các mã nhận dạng không rõ ràng cho các quyết định đang chờ xử lý. Coi tên và đối số của công cụ là nội dung hiển thị không đáng tin cậy và thoát khỏi chúng khi hiển thị HTML.</p>
+<p>Khi có quyết định, máy chủ phải:</p>
+<ol>
+<li>Xác thực người đánh giá bằng phiên của ứng dụng hoặc phần mềm trung gian xác thực. Không lấy danh tính của người đánh giá từ cơ quan yêu cầu phê duyệt.</li>
+<li>Ủy quyền cho người đánh giá đó thực hiện hành động đối với lượt chạy đã lưu và các cuộc gọi đang chờ xử lý đã chọn. Việc sở hữu ID chạy hoặc ID quyết định không được ủy quyền.</li>
+<li>Xác thực các mã định danh quyết định đã gửi và các quyết định boolean đối với các yêu cầu đang chờ xử lý được lưu trữ trên máy chủ. Tải ảnh chụp nhanh do máy chủ sở hữu và nhận các mục đang chờ xử lý với <code>state.get_interruptions()</code>; không chấp nhận các lệnh gọi công cụ thay thế, đối số, bản ghi phê duyệt hoặc trạng thái được tuần tự hóa từ máy khách.</li>
+<li>Áp dụng <code>state.approve(...)</code> hoặc <code>state.reject(...)</code> cho các mục do máy chủ sở hữu đó, sau đó tiếp tục chạy. Điều phối việc tiêu thụ từng yêu cầu đang chờ xử lý với bộ nhớ để các lần gửi đồng thời hoặc gửi lại không thể tiếp tục cùng một ảnh chụp nhanh hai lần. Trong bộ nhớ dùng chung, hãy sử dụng quá trình chuyển đổi nguyên tử do chủ sở hữu kiểm tra trước khi bắt đầu tiếp tục thực thi.</li>
+</ol>
+<p><a href="https://github.com/openai/openai-agents-python/blob/main/examples/agent_patterns/human_in_the_loop_server.py">ví dụ phê duyệt phía máy chủ</a> thể hiện mẫu này bằng mô phỏng máy khách CLI và một cửa hàng được giới hạn trong một vòng lặp sự kiện trong một quy trình. Nó yêu cầu một quyết định cho mỗi cuộc gọi đang chờ xử lý trong một đợt. Ví dụ này sử dụng một yêu cầu trước khi quá trình khử tuần tự hóa và tiếp tục thực thi, do đó, các lỗi và việc hủy cũng sẽ sử dụng yêu cầu đó. Ứng dụng sản xuất phải cung cấp tính năng xác thực, yêu cầu bảo vệ, lưu giữ bộ nhớ và khôi phục để điều hòa các tác dụng phụ của công cụ trước khi thử lại; ví dụ này không phải là dịch vụ HTTP có thể triển khai.</p>
+<p>Việc thay thế <code>context</code> bằng <code>context_override</code>, đặt <code>strict_context=True</code> hoặc chỉ xóa các bản ghi phê duyệt được tuần tự hóa sẽ không làm cho ảnh chụp nhanh không đáng tin cậy trở nên an toàn. Các trường khác vẫn kiểm soát việc thực hiện tiếp tục. Nếu một ứng dụng truyền tải ảnh chụp nhanh hoàn chỉnh qua máy khách, thì ứng dụng đó phải xác minh tính toàn vẹn của nó, liên kết nó với người dùng được ủy quyền và chạy, đồng thời ngăn chặn việc phát lại trước khi khử tuần tự hóa. Việc xác minh như vậy không mã hóa ảnh chụp nhanh hoặc ẩn nội dung của nó khỏi máy khách.</p>
+<h3 id="recovering-after-a-crash">Phục hồi sau sự cố</h3>
+<p>Phê duyệt cho phép thực hiện lệnh gọi công cụ; nó không đảm bảo thực hiện chính xác một lần. Nếu một công cụ thực hiện một hành động bên ngoài và quá trình dừng lại trước khi ứng dụng lưu trữ trạng thái chạy đã cập nhật thì việc tiếp tục từ ảnh chụp nhanh đã được phê duyệt cũ hơn có thể thực thi lại công cụ đó. Ví dụ: thanh toán có thể hoàn tất ngay cả khi ảnh chụp nhanh đã lưu không có bản ghi kết quả thanh toán.</p>
+<p>Đối với các công cụ có tác dụng phụ mang tính hệ quả, ứng dụng phải gán một khóa bình thường ổn định cho mỗi hành động logic và chuyển khóa đó đến đích nhằm ngăn chặn các hiệu ứng trùng lặp một cách nguyên tử. Sử dụng lại cùng một tham số khóa và hành động trong các lần thử lại, đồng thời tôn trọng khoảng thời gian lưu giữ khóa của đích và các quy tắc thử lại. Một quyết định phê duyệt hoặc cờ hoàn thành cục bộ không thể thực hiện hành động bên ngoài và trạng thái chạy đã lưu thành một hoạt động nguyên tử.</p>
+<p>Nếu tính tạm thời do đích thực thi không có sẵn hoặc không còn hợp lệ, hãy đối chiếu kết quả với đích trước khi thử lại. Kết quả bị thiếu trong tra cứu thông thường không phải là bằng chứng cho thấy việc thử lại là an toàn: quá trình đọc có thể bị trễ và yêu cầu trước đó vẫn có thể hoàn tất. Chỉ thử lại sau khi sự đối chiếu chính thức chứng minh rằng không có nỗ lực nào trước đó đã thực hiện hành động đó hoặc vẫn có thể thực hiện hành động đó. Nếu kết quả vẫn không chắc chắn, ứng dụng sẽ ghi kết quả đó là không xác định và tránh tự động phát lại.</p>
+<h3 id="serialization-options">Tùy chọn tuần tự hóa</h3>
+<p>Các tùy chọn tuần tự hóa hữu ích:</p>
+<ul>
+<li><code>context_serializer</code>: Tùy chỉnh cách sắp xếp thứ tự các đối tượng ngữ cảnh không ánh xạ.</li>
+<li><code>context_deserializer</code>: Xây dựng lại các đối tượng ngữ cảnh không ánh xạ khi tải trạng thái bằng <code>RunState.from_json(...)</code> hoặc <code>RunState.from_string(...)</code>.</li>
+<li><code>strict_context=True</code>: Không thể tuần tự hóa trừ khi ngữ cảnh đã được ánh xạ hoặc bạn cung cấp <code>context_serializer</code>; quá trình khử tuần tự hóa không thành công trừ khi ngữ cảnh đã được ánh xạ hoặc bạn cung cấp <code>context_deserializer</code>.</li>
+<li><code>context_override</code>: Thay thế ngữ cảnh được tuần tự hóa khi tải trạng thái. Điều này hữu ích khi bạn không muốn khôi phục đối tượng bối cảnh ban đầu nhưng không xóa bối cảnh đó khỏi tải trọng đã được tuần tự hóa.</li>
+<li><code>include_tracing_api_key=True</code>: Bao gồm khóa API theo dõi trong tải trọng theo dõi được tuần tự hóa khi bạn cần tiếp tục công việc để tiếp tục xuất dấu vết có cùng thông tin xác thực.</li>
+</ul>
+<p>Trạng thái chạy tuần tự bao gồm ngữ cảnh ứng dụng của bạn cùng với siêu dữ liệu thời gian chạy do SDK quản lý, chẳng hạn như phê duyệt, mức sử dụng, <code>tool_input</code> được tuần tự hóa, nối lại agent dưới dạng công cụ lồng nhau, siêu dữ liệu theo dõi và cài đặt cuộc hội thoại do máy chủ quản lý. Nếu bạn dự định lưu trữ hoặc truyền trạng thái được xê-ri hóa, hãy coi <code>RunContextWrapper.context</code> là dữ liệu cố định và tránh đặt bí mật ở đó trừ khi bạn cố tình muốn chúng đi cùng với trạng thái.</p>
+<h2 id="versioning-pending-tasks">Phiên bản các tác vụ đang chờ xử lý</h2>
+<p>Nếu quá trình phê duyệt có thể mất một lúc, hãy lưu trữ điểm đánh dấu phiên bản cho định nghĩa agent hoặc SDK của bạn cùng với trạng thái được tuần tự hóa. Sau đó, bạn có thể định tuyến quá trình khử tuần tự hóa đến đường dẫn mã phù hợp để tránh tình trạng không tương thích khi mô hình, lời nhắc hoặc định nghĩa công cụ thay đổi.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article><div class="sdk-credit">Bản Việt ngữ của AIDEX, có sử dụng dịch máy. Tên API và mã nguồn giữ theo bản tiếng Anh. <a href="https://openai.github.io/openai-agents-python/human_in_the_loop/">Đối chiếu bản chính thức ↗</a> · <a href="https://github.com/openai/openai-agents-python/tree/99621eecd790790df17fa228fbc070bba2306893/human_in_the_loop/">Bản nguồn đã dùng</a> · <a href="../LICENSE.txt">Giấy phép MIT</a></div><nav class="neighbors" aria-label="Trang liền kề"><a href="../results/"><small>← Trang trước</small>Đọc kết quả lần chạy</a><a href="../sessions/"><small>Trang tiếp →</small>Tổng quan về phiên hội thoại</a></nav></main><footer class="wrap"><div class="foot"><span>AIDEX · Thư viện kỹ năng AI</span>
+<div class="foot-links"><a href="../../de-cuong/">Đề cương</a><a href="https://github.com/dangthailinh/ai-agent-engineering" aria-label="Mã nguồn trên GitHub">GitHub ↗</a></div></div></footer></body></html>
