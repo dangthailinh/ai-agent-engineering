@@ -1,55 +1,55 @@
 {
  "schema": 1,
- "checked": "2026-12-01T16:12:13Z",
+ "checked": "2026-12-02T15:10:17Z",
  "sources": [
   {
    "id": "openai",
    "name": "OpenAI",
    "home": "https://openai.com/news/",
    "ok": true,
-   "lastSuccess": "2026-12-01T16:12:13Z"
+   "lastSuccess": "2026-12-02T15:10:17Z"
   },
   {
    "id": "deepmind",
    "name": "Google DeepMind",
    "home": "https://deepmind.google/blog/",
    "ok": true,
-   "lastSuccess": "2026-12-01T16:12:13Z"
+   "lastSuccess": "2026-12-02T15:10:17Z"
   },
   {
    "id": "hf",
    "name": "Hugging Face Blog",
    "home": "https://huggingface.co/blog",
    "ok": true,
-   "lastSuccess": "2026-12-01T16:12:13Z"
+   "lastSuccess": "2026-12-02T15:10:17Z"
   },
   {
    "id": "agents",
    "name": "OpenAI Agents SDK",
    "home": "https://github.com/openai/openai-agents-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-01T16:12:13Z"
+   "lastSuccess": "2026-12-02T15:10:17Z"
   },
   {
    "id": "adk",
    "name": "Google ADK",
    "home": "https://github.com/google/adk-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-01T16:12:13Z"
+   "lastSuccess": "2026-12-02T15:10:17Z"
   },
   {
    "id": "anthropic",
    "name": "Anthropic Skills",
    "home": "https://github.com/anthropics/skills",
    "ok": true,
-   "lastSuccess": "2026-12-01T16:12:13Z"
+   "lastSuccess": "2026-12-02T15:10:17Z"
   },
   {
    "id": "hf-video",
    "name": "Hugging Face Video",
    "home": "https://www.youtube.com/@HuggingFace/videos",
    "ok": true,
-   "lastSuccess": "2026-12-01T16:12:13Z"
+   "lastSuccess": "2026-12-02T15:10:17Z"
   }
  ],
  "items": [
@@ -535,9 +535,9 @@
    "topic": "Agent Skills",
    "published": null,
    "note": "Skill claude-api của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
-   "revision": "523da4b0c36e7e79fcbf9e81e748e374efa3a6c1",
+   "revision": "6a34dfbe486f8b9479e8690aceb156f09cb95336",
    "seen": "2026-11-30T03:57:03Z",
-   "changed": "2026-11-30T03:57:03Z"
+   "changed": "2026-12-02T15:10:17Z"
   },
   {
    "id": "3d2697b636d74b834fc0e734",
@@ -762,6 +762,20 @@
    "seen": "2026-11-30T03:57:03Z"
   },
   {
+   "id": "5c9175687119df683e6eb2ce",
+   "source": "hf-video",
+   "title": "Neurips2026 ML Intern Repro Hackathon: Mirendil Office Hours",
+   "url": "https://www.youtube.com/watch?v=2Dn7iRX1S5U",
+   "kind": "video",
+   "topic": "Kiến thức AI",
+   "published": "2026-12-01T19:15:58Z",
+   "reading": {
+    "abstract": "Neurips2026 ML Intern Repro Hackathon: Mirendil Office Hours"
+   },
+   "excerpt": "Neurips2026 ML Intern Repro Hackathon: Mirendil Office Hours",
+   "seen": "2026-12-02T15:10:17Z"
+  },
+  {
    "id": "5f721228af3682c2417b4131",
    "source": "openai",
    "title": "Measuring how AI agents handle everyday wet-lab science",
@@ -853,6 +867,41 @@
    },
    "excerpt": "OpenAI models optimized circuits used in Jalapeño silicon and improved RISC‑V core designs, showing progress in…",
    "seen": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "6a125f19dfe50e2c8c824d29",
+   "source": "agents",
+   "title": "OpenAI Agents SDK · v0.26.2",
+   "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+   "kind": "release",
+   "topic": "SDK",
+   "published": "2026-12-01T18:47:42Z",
+   "reading": {
+    "changes": [
+     "clean the session window when a compaction wrapper's store applies the limit",
+     "deps: bump actions/create-github-app-token from 3.3.0 to 3.4.0 (#6301)",
+     "deps: bump actions/upload-artifact from 7.0.1 to 7.0.2 (#6302)",
+     "deps: bump astral-sh/setup-uv from 10.3.2 to 10.4.0 (#6300)",
+     "deps: bump pypa/gh-action-pypi-publish from 1.14.2 to 1.14.3 (#6303)",
+     "deps: bump the codeql group with 2 updates (#6299)",
+     "deps: update openai requirement from <4,>=3.52.0 to >=3.58.0,<4 in /examples/realtime/twilio_sip (#6304)",
+     "deps: update openai requirement in /examples/realtime/twilio_sip",
+     "preserve per-call decisions when changing tool approval defaults",
+     "sandbox: omit unmaterialized eager skills when manifest owns skills path (#6146)",
+     "sandbox: resend the same Cloudflare workspace archive on hydrate retry",
+     "use max_completion_tokens for official Chat Completions",
+     "🟢 LOW — Saved runs and rollback. Version 0.26.2 has been writing schema 1.26 on every save, including nested and previously restored runs. In paired tests, 0.26.2 has been resuming 0.26.1 checkpoints and preserving individual tool decisions across changes to approval defaults. Version 0.26.1 has been rejecting 1.26 checkpoints before execution.",
+     "Rollout options — Upgrading readers first or routing 1.26 checkpoints to compatible workers. During rollback, continued access to compatible workers for pending 1.26 runs.",
+     "Files — src/agents/run_state.py, src/agents/run_context.py.",
+     "🟢 LOW — Handoff input guardrails. With RunConfig(run_handoff_input_guardrails=True), the runner has been checking the receiving agent's input after the handoff and before its first model call. In tests, the runner has been rejecting resumes without that flag before executing the approved tool, then accepting the same checkpoint with the flag.",
+     "Opt-in requirements — Local history across pauses and the same flag on every resume. Scope — destination input after source tools and handoff callbacks.",
+     "Files — src/agents/run_config.py, src/agents/run_internal/run_loop.py.",
+     "🟢 LOW — Chat Completions. On api.openai.com, the adapter has been sending ModelSettings.max_tokens as max_completion_tokens by default, with exceptions for explicit overrides and predicted outputs. In both run modes, the new opt-in has been turning empty responses with extended content-filter reasons into refusals.",
+     "Provider option — recognize_extended_content_filter=True on OpenAIChatCompletionsModel for providers returning content_filter:<reason>.",
+     "File — src/agents/models/openai_chatcompletions.py."
+    ]
+   },
+   "seen": "2026-12-02T15:10:17Z"
   },
   {
    "id": "6a5f72a1ed40d8002f87a567",
@@ -1072,6 +1121,20 @@
    "published": "2026-11-24T00:00:00Z",
    "reading": {},
    "seen": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "8a3a6b050a30c2ccbf1c104c",
+   "source": "deepmind",
+   "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+   "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+   "kind": "article",
+   "topic": "Đánh giá",
+   "published": "2026-12-01T16:58:29Z",
+   "reading": {
+    "abstract": "New Scientific Literature customizations to turn papers into datasets and verified manuscripts."
+   },
+   "excerpt": "New Scientific Literature customizations to turn papers into datasets and verified manuscripts.",
+   "seen": "2026-12-02T15:10:17Z"
   },
   {
    "id": "8a743f361cd25711b69e4fb6",
@@ -1772,6 +1835,28 @@
    "published": "2026-11-18T21:35:43Z",
    "reading": {},
    "seen": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "fe9f3047591c3d6543596311",
+   "source": "agents",
+   "title": "OpenAI Agents SDK · OpenAI Agents SDK v1.0.0-alpha.3",
+   "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.3",
+   "kind": "release",
+   "topic": "SDK",
+   "published": "2026-12-02T08:37:55Z",
+   "reading": {
+    "changes": [
+     "from openai_agents import Agent, Runner now selects Codex. The wheel includes the compiled engine.",
+     "Existing Python workflows can use openai_agents.classic, including Voice and Python model adapters. Use openai_agents.realtime for speech-to-speech applications.",
+     "Codex agents can react to tool results, compact long conversations, and resume saved checkpoints on another worker.",
+     "Unlike alpha.2, this release uses the openai_agents namespace and always runs Codex from the root API. There is no agents alias or provider switch at the root.",
+     "To keep the Python loop, change from agents import Agent, Runner to from openai_agents.classic import Agent, Runner.",
+     "Move Realtime imports to openai_agents.realtime. Voice remains under Classic.",
+     "To use Codex, import Agent and Runner from openai_agents and Codex tools from openai_agents.codex. Read result.output_text instead of Classic's result.final_output.",
+     "Test in a separate environment. Code and saved conversations do not migrate automatically. Keep existing conversations on their original loop until you have verified compatibility."
+    ]
+   },
+   "seen": "2026-12-02T15:10:17Z"
   }
  ]
 }
