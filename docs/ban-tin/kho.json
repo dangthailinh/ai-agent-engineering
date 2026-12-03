@@ -1,55 +1,55 @@
 {
  "schema": 1,
- "checked": "2026-12-02T15:10:17Z",
+ "checked": "2026-12-03T19:33:59Z",
  "sources": [
   {
    "id": "openai",
    "name": "OpenAI",
    "home": "https://openai.com/news/",
    "ok": true,
-   "lastSuccess": "2026-12-02T15:10:17Z"
+   "lastSuccess": "2026-12-03T19:33:59Z"
   },
   {
    "id": "deepmind",
    "name": "Google DeepMind",
    "home": "https://deepmind.google/blog/",
    "ok": true,
-   "lastSuccess": "2026-12-02T15:10:17Z"
+   "lastSuccess": "2026-12-03T19:33:59Z"
   },
   {
    "id": "hf",
    "name": "Hugging Face Blog",
    "home": "https://huggingface.co/blog",
    "ok": true,
-   "lastSuccess": "2026-12-02T15:10:17Z"
+   "lastSuccess": "2026-12-03T19:33:59Z"
   },
   {
    "id": "agents",
    "name": "OpenAI Agents SDK",
    "home": "https://github.com/openai/openai-agents-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-02T15:10:17Z"
+   "lastSuccess": "2026-12-03T19:33:59Z"
   },
   {
    "id": "adk",
    "name": "Google ADK",
    "home": "https://github.com/google/adk-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-02T15:10:17Z"
+   "lastSuccess": "2026-12-03T19:33:59Z"
   },
   {
    "id": "anthropic",
    "name": "Anthropic Skills",
    "home": "https://github.com/anthropics/skills",
    "ok": true,
-   "lastSuccess": "2026-12-02T15:10:17Z"
+   "lastSuccess": "2026-12-03T19:33:59Z"
   },
   {
    "id": "hf-video",
    "name": "Hugging Face Video",
    "home": "https://www.youtube.com/@HuggingFace/videos",
    "ok": true,
-   "lastSuccess": "2026-12-02T15:10:17Z"
+   "lastSuccess": "2026-12-03T19:33:59Z"
   }
  ],
  "items": [
@@ -449,6 +449,44 @@
    "revision": "5ffb7dc66b9fd4c25c3e400a4c00da99a349b714",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "2b43126f3da26b225f4a9314",
+   "source": "adk",
+   "title": "Google ADK · v2.16.0",
+   "url": "https://github.com/google/adk-python/releases/tag/v2.16.0",
+   "kind": "release",
+   "topic": "SDK",
+   "published": "2026-12-03T19:30:36Z",
+   "reading": {
+    "changes": [
+     "GroundingPlugin: Verify agent responses against session- and turn-scoped facts (with optional agent_names filtering) using the experimental GroundingPlugin. See the unit guide for more details. (9efe125, 8f4e747)",
+     "GridSearchAgentOptimizer: Sweep dotted parameter overrides across agent trees and score candidates on multiple objectives with GridSearchAgentOptimizer and clone_agent_with_params. See the unit guide for more details. (276b7e0, d723cb8)",
+     "GeminiDecisionsClassifier: Route workflows and tool gates through the Gemini Decisions API with GeminiDecisionsClassifier (now the default in classifier samples). See the unit guide for more details. (b4ae4fb, 5697bbd)",
+     "Skills, integrations, and dependencies: Build skills directly from Markdown text with load_skill_from_markdown (see the unit guide for more details), promote EventarcToolset and EventarcToolConfig to stable, support Azure artifact metadata in FsspecArtifactService, and allow google-genai 3.x (<4). (6686413, e357631, 481e1b2, 163bfc0)",
+     "Workflow retries and security hardening: Retry failed static Workflow children in place without cancelling running siblings (see the unit guide for more details), bound and user-scope the default in-memory A2A task store, reject workspace-escaping paths in remote sandbox environments, and add SECURITY.md. (f04b5fe, a492932, b72f466, 740eacc)",
+     "Workflow.retry_config is frozen and child policies replace parent fallback: Assigning retry_config on a Workflow after construction (including in model_post_init) now raises pydantic.ValidationError; pass Workflow(..., retry_config=...) or node(workflow, retry_config=...) instead. A child's own retry_config now replaces Workflow.retry_config for that child rather than falling back to a whole-workflow retry.",
+     "Default in-memory A2A task store bounds and user scoping: The default task store in to_a2a and get_fast_api_app(a2a=True) now drops finished tasks after 1 hour (capped at 10,000 tasks) and scopes authenticated tasks to their creator; pass an explicit task_store or task_store_uri if you need cross-user lookup or longer retention.",
+     "Remote sandbox workspace path validation: read_file, read_file_stream, and write_file on DaytonaEnvironment, E2BEnvironment, OpenSandboxEnvironment, and AgentEngineEnvironment now raise ValueError for relative or workspace-prefixed paths escaping the workspace root via .. (pass an explicit outer absolute path instead); EditFileTool returns an error dict on ValueError instead of raising.",
+     "Live before_model_callback isolation: In live runs, a before_model_callback's in-place edits to the request config and tools are discarded; configure them on the agent instead.",
+     "add GroundingPlugin for grounding verification",
+     "artifacts: support artifact metadata on Azure in FsspecArtifactService",
+     "classifiers: add GeminiDecisionsClassifier for the Gemini Decisions API",
+     "cli: warn on duplicate Agent Engine display name and add --update_if_exists",
+     "features: promote the Eventarc toolset and its config to stable",
+     "integrations: add session and turn scoped facts and agent_names to the experimental GroundingPlugin",
+     "optimization: add agent tree cloner for dotted parameter overrides",
+     "optimization: add multi-objective GridSearchAgentOptimizer",
+     "skills: add load_skill_from_markdown to build a skill from SKILL.md text",
+     "telemetry: record gen_ai.client.inference.duration",
+     "telemetry: support experimental reasoning parts in gen_ai messages",
+     "a2a: propagate CancelledError raised inside runner.run_async",
+     "allow google-genai 3",
+     "artifacts: preserve display names for URI-backed artifacts",
+     "artifacts: tighten S3 metadata checks in FsspecArtifactService"
+    ]
+   },
+   "seen": "2026-12-03T19:33:59Z"
   },
   {
    "id": "395eb2f50bbc7a2cf6a2187c",
@@ -910,7 +948,7 @@
    "url": "https://www.youtube.com/watch?v=xIISDN1iFe8",
    "kind": "video",
    "topic": "Kiến thức AI",
-   "published": "2026-11-30T19:17:07Z",
+   "published": "2026-12-03T05:33:11Z",
    "reading": {
     "abstract": "Neurips2026 ML Intern Repro Hackathon: Modal Office Hours"
    },
@@ -1228,6 +1266,20 @@
    "seen": "2026-11-30T03:57:03Z"
   },
   {
+   "id": "8fe571ad384ef01f083e9297",
+   "source": "hf",
+   "title": "Voice Code Bench joins the Open ASR Leaderboard",
+   "url": "https://huggingface.co/blog/voice-code-bench",
+   "kind": "article",
+   "topic": "Đa phương thức",
+   "published": "2026-12-02T00:00:00Z",
+   "reading": {
+    "abstract": "Word Error Rate (WER) measures transcript similarity, treating every word as equal. However, not every word is equal. For critical entities like email addresses,…"
+   },
+   "originalMarkdown": true,
+   "seen": "2026-12-03T19:33:59Z"
+  },
+  {
    "id": "922abf43cf5c230a16ca2b2d",
    "source": "hf-video",
    "title": "What you missed at Hugging Face Open Together",
@@ -1385,6 +1437,17 @@
    "seen": "2026-11-30T03:57:03Z"
   },
   {
+   "id": "a946de570e778246012ff6af",
+   "source": "deepmind",
+   "title": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
+   "url": "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/",
+   "kind": "article",
+   "topic": "Mô hình và suy luận",
+   "published": "2026-11-18T21:35:43Z",
+   "reading": {},
+   "seen": "2026-12-03T19:33:59Z"
+  },
+  {
    "id": "abdb22d1039cf6cb83b8c9f1",
    "source": "agents",
    "title": "OpenAI Agents SDK · Agents SDK v0.24.0-alpha.7",
@@ -1476,6 +1539,20 @@
    },
    "originalMarkdown": false,
    "seen": "2026-11-30T19:24:07Z"
+  },
+  {
+   "id": "b0b0d8a03e09294cc39e6c1f",
+   "source": "openai",
+   "title": "Momentic builds software tests that adapt as products change",
+   "url": "https://openai.com/business/customer-stories/momentic",
+   "kind": "article",
+   "topic": "Lập trình với AI",
+   "published": "2026-12-02T00:00:00Z",
+   "reading": {
+    "abstract": "Using GPT-6.2 Sol and GPT-6 Luna, Momentic’s agents test workflows, bug-bash apps, diagnose failures, and more, freeing engineers to build."
+   },
+   "excerpt": "Using GPT-6.2 Sol and GPT-6 Luna, Momentic’s agents test workflows, bug-bash apps, diagnose failures, and more,…",
+   "seen": "2026-12-03T19:33:59Z"
   },
   {
    "id": "b30178819836d6f45a5d086c",
@@ -1623,6 +1700,20 @@
    "seen": "2026-11-30T19:24:07Z"
   },
   {
+   "id": "c86dc9c84cf7f4909bc18a79",
+   "source": "hf",
+   "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+   "url": "https://huggingface.co/blog/allenai/molmo3",
+   "kind": "article",
+   "topic": "Đa phương thức",
+   "published": "2026-12-03T15:55:32Z",
+   "reading": {
+    "abstract": "We're introducing Molmo 3, a vision-language family of models with open weights, data, and code that brings together scene geometry understanding, 3D grounding, and…"
+   },
+   "originalMarkdown": false,
+   "seen": "2026-12-03T19:33:59Z"
+  },
+  {
    "id": "ca93444cdf7bad51a68924ee",
    "source": "anthropic",
    "title": "Đọc và tạo tài liệu Word",
@@ -1634,6 +1725,20 @@
    "revision": "1ee48004300dcd1b30aa2aec2246c0b4f54c5f89",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "cbe7fe7c43bf2c4248c737e9",
+   "source": "hf",
+   "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+   "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+   "kind": "article",
+   "topic": "Đa phương thức",
+   "published": "2026-12-03T05:01:31Z",
+   "reading": {
+    "abstract": "Today, Tether AI Research is proud to announce VisionPsy2, the next generation of our lightweight, on-device multimodal model family."
+   },
+   "originalMarkdown": false,
+   "seen": "2026-12-03T19:33:59Z"
   },
   {
    "id": "d79f0c94a46be338e0e0a90b",
@@ -1812,6 +1917,20 @@
    "reading": {},
    "originalMarkdown": true,
    "seen": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "edaed740a369273314dc42e4",
+   "source": "hf",
+   "title": "Evaluating agents entirely on the Hub",
+   "url": "https://huggingface.co/blog/agent-evals-on-the-hub",
+   "kind": "article",
+   "topic": "Đánh giá",
+   "published": "2026-11-28T00:00:00Z",
+   "reading": {
+    "abstract": "TDLR: Agents can now be evaluated on realistic, long-running benchmarks entirely on the Hugging Face Hub. We evaluated six open models, from Hy4 to…"
+   },
+   "originalMarkdown": true,
+   "seen": "2026-12-03T19:33:59Z"
   },
   {
    "id": "f0b81ce3c14612880642c854",
