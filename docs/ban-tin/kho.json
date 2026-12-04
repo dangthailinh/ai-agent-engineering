@@ -1,55 +1,55 @@
 {
  "schema": 1,
- "checked": "2026-12-03T19:33:59Z",
+ "checked": "2026-12-04T13:27:31Z",
  "sources": [
   {
    "id": "openai",
    "name": "OpenAI",
    "home": "https://openai.com/news/",
    "ok": true,
-   "lastSuccess": "2026-12-03T19:33:59Z"
+   "lastSuccess": "2026-12-04T13:27:31Z"
   },
   {
    "id": "deepmind",
    "name": "Google DeepMind",
    "home": "https://deepmind.google/blog/",
    "ok": true,
-   "lastSuccess": "2026-12-03T19:33:59Z"
+   "lastSuccess": "2026-12-04T13:27:31Z"
   },
   {
    "id": "hf",
    "name": "Hugging Face Blog",
    "home": "https://huggingface.co/blog",
    "ok": true,
-   "lastSuccess": "2026-12-03T19:33:59Z"
+   "lastSuccess": "2026-12-04T13:27:31Z"
   },
   {
    "id": "agents",
    "name": "OpenAI Agents SDK",
    "home": "https://github.com/openai/openai-agents-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-03T19:33:59Z"
+   "lastSuccess": "2026-12-04T13:27:31Z"
   },
   {
    "id": "adk",
    "name": "Google ADK",
    "home": "https://github.com/google/adk-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-03T19:33:59Z"
+   "lastSuccess": "2026-12-04T13:27:31Z"
   },
   {
    "id": "anthropic",
    "name": "Anthropic Skills",
    "home": "https://github.com/anthropics/skills",
    "ok": true,
-   "lastSuccess": "2026-12-03T19:33:59Z"
+   "lastSuccess": "2026-12-04T13:27:31Z"
   },
   {
    "id": "hf-video",
    "name": "Hugging Face Video",
    "home": "https://www.youtube.com/@HuggingFace/videos",
    "ok": true,
-   "lastSuccess": "2026-12-03T19:33:59Z"
+   "lastSuccess": "2026-12-04T13:27:31Z"
   }
  ],
  "items": [
@@ -806,12 +806,35 @@
    "url": "https://www.youtube.com/watch?v=2Dn7iRX1S5U",
    "kind": "video",
    "topic": "Kiến thức AI",
-   "published": "2026-12-01T19:15:58Z",
+   "published": "2026-12-04T06:43:24Z",
    "reading": {
     "abstract": "Neurips2026 ML Intern Repro Hackathon: Mirendil Office Hours"
    },
    "excerpt": "Neurips2026 ML Intern Repro Hackathon: Mirendil Office Hours",
    "seen": "2026-12-02T15:10:17Z"
+  },
+  {
+   "id": "5f11de0ecd2801a3ade7ed48",
+   "source": "agents",
+   "title": "OpenAI Agents SDK · OpenAI Agents SDK v1.0.0-alpha.4",
+   "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.4",
+   "kind": "release",
+   "topic": "SDK",
+   "published": "2026-12-04T03:46:21Z",
+   "reading": {
+    "changes": [
+     "Validate final answers against JSON Schema before returning them to callers.",
+     "Apply tool policies and defer individual function definitions. Let Codex recover from invalid arguments in the same turn for decorated functions without approval or an input transform.",
+     "Connect MCP servers, including stdio servers running in sandboxes. Call another agent as a tool.",
+     "Use the A2A client to contact approved endpoints and continue tasks that need more input.",
+     "Store session checkpoints in Redis, filter conversation snapshots before storage, and trace streams with OpenTelemetry.",
+     "Test offline with scripted Responses API replies and explore new sandbox examples.",
+     "Replace deprecated Codex Runner calls with agent.run(). Omit the deprecated Agent.name.",
+     "Replace RealtimeRunner with agent.start().",
+     "Upgrade all workers sharing a SQLite session database together."
+    ]
+   },
+   "seen": "2026-12-04T13:27:31Z"
   },
   {
    "id": "5f721228af3682c2417b4131",
