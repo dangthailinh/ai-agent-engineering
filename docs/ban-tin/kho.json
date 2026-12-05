@@ -1,55 +1,55 @@
 {
  "schema": 1,
- "checked": "2026-12-04T13:27:31Z",
+ "checked": "2026-12-05T01:01:34Z",
  "sources": [
   {
    "id": "openai",
    "name": "OpenAI",
    "home": "https://openai.com/news/",
    "ok": true,
-   "lastSuccess": "2026-12-04T13:27:31Z"
+   "lastSuccess": "2026-12-05T01:01:34Z"
   },
   {
    "id": "deepmind",
    "name": "Google DeepMind",
    "home": "https://deepmind.google/blog/",
    "ok": true,
-   "lastSuccess": "2026-12-04T13:27:31Z"
+   "lastSuccess": "2026-12-05T01:01:34Z"
   },
   {
    "id": "hf",
    "name": "Hugging Face Blog",
    "home": "https://huggingface.co/blog",
    "ok": true,
-   "lastSuccess": "2026-12-04T13:27:31Z"
+   "lastSuccess": "2026-12-05T01:01:34Z"
   },
   {
    "id": "agents",
    "name": "OpenAI Agents SDK",
    "home": "https://github.com/openai/openai-agents-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-04T13:27:31Z"
+   "lastSuccess": "2026-12-05T01:01:34Z"
   },
   {
    "id": "adk",
    "name": "Google ADK",
    "home": "https://github.com/google/adk-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-04T13:27:31Z"
+   "lastSuccess": "2026-12-05T01:01:34Z"
   },
   {
    "id": "anthropic",
    "name": "Anthropic Skills",
    "home": "https://github.com/anthropics/skills",
    "ok": true,
-   "lastSuccess": "2026-12-04T13:27:31Z"
+   "lastSuccess": "2026-12-05T01:01:34Z"
   },
   {
    "id": "hf-video",
    "name": "Hugging Face Video",
    "home": "https://www.youtube.com/@HuggingFace/videos",
    "ok": true,
-   "lastSuccess": "2026-12-04T13:27:31Z"
+   "lastSuccess": "2026-12-05T01:01:34Z"
   }
  ],
  "items": [
@@ -573,9 +573,9 @@
    "topic": "Agent Skills",
    "published": null,
    "note": "Skill claude-api của Anthropic. Đọc hướng dẫn và tệp SKILL.md trên AIDEX.",
-   "revision": "6a34dfbe486f8b9479e8690aceb156f09cb95336",
+   "revision": "41fcafed54f1ea1cc72340cfc119d0b25e3e2c95",
    "seen": "2026-11-30T03:57:03Z",
-   "changed": "2026-12-02T15:10:17Z"
+   "changed": "2026-12-05T01:01:34Z"
   },
   {
    "id": "3d2697b636d74b834fc0e734",
@@ -752,6 +752,20 @@
    },
    "excerpt": "Training Agents IRL: four talks and a panel on post-training agents with open models",
    "seen": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "4d233fcb8e8623e42c81533a",
+   "source": "hf",
+   "title": "Ash: a leading Physical AI model built for the edge",
+   "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+   "kind": "article",
+   "topic": "Mô hình và suy luận",
+   "published": "2026-12-04T15:30:06Z",
+   "reading": {
+    "abstract": "While a robot's low-level controls run on board, the AI models driving them often can't. Vision-Language-Action models (VLAs) are currently the standard for this…"
+   },
+   "originalMarkdown": false,
+   "seen": "2026-12-05T01:01:34Z"
   },
   {
    "id": "4e31b829ae6885914a657352",
@@ -1762,6 +1776,20 @@
    },
    "originalMarkdown": false,
    "seen": "2026-12-03T19:33:59Z"
+  },
+  {
+   "id": "d5586bff1aad9fb6a4c5d0d1",
+   "source": "openai",
+   "title": "Sierra completes 3 months of work in 2 days with Codex",
+   "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+   "kind": "article",
+   "topic": "Agent",
+   "published": "2026-12-04T00:00:00Z",
+   "reading": {
+    "abstract": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more."
+   },
+   "excerpt": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers,…",
+   "seen": "2026-12-05T01:01:34Z"
   },
   {
    "id": "d79f0c94a46be338e0e0a90b",
