@@ -1,55 +1,55 @@
 {
  "schema": 1,
- "checked": "2026-12-08T02:10:59Z",
+ "checked": "2026-12-08T18:39:47Z",
  "sources": [
   {
    "id": "openai",
    "name": "OpenAI",
    "home": "https://openai.com/news/",
    "ok": true,
-   "lastSuccess": "2026-12-08T02:10:59Z"
+   "lastSuccess": "2026-12-08T18:39:47Z"
   },
   {
    "id": "deepmind",
    "name": "Google DeepMind",
    "home": "https://deepmind.google/blog/",
    "ok": true,
-   "lastSuccess": "2026-12-08T02:10:59Z"
+   "lastSuccess": "2026-12-08T18:39:47Z"
   },
   {
    "id": "hf",
    "name": "Hugging Face Blog",
    "home": "https://huggingface.co/blog",
    "ok": true,
-   "lastSuccess": "2026-12-08T02:10:59Z"
+   "lastSuccess": "2026-12-08T18:39:47Z"
   },
   {
    "id": "agents",
    "name": "OpenAI Agents SDK",
    "home": "https://github.com/openai/openai-agents-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-08T02:10:59Z"
+   "lastSuccess": "2026-12-08T18:39:47Z"
   },
   {
    "id": "adk",
    "name": "Google ADK",
    "home": "https://github.com/google/adk-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-08T02:10:59Z"
+   "lastSuccess": "2026-12-08T18:39:47Z"
   },
   {
    "id": "anthropic",
    "name": "Anthropic Skills",
    "home": "https://github.com/anthropics/skills",
    "ok": true,
-   "lastSuccess": "2026-12-08T02:10:59Z"
+   "lastSuccess": "2026-12-08T18:39:47Z"
   },
   {
    "id": "hf-video",
    "name": "Hugging Face Video",
    "home": "https://www.youtube.com/@HuggingFace/videos",
    "ok": true,
-   "lastSuccess": "2026-12-08T02:10:59Z"
+   "lastSuccess": "2026-12-08T18:39:47Z"
   }
  ],
  "items": [
@@ -1021,6 +1021,20 @@
    "seen": "2026-11-30T03:57:03Z"
   },
   {
+   "id": "6e720a665ec56d087e1ee869",
+   "source": "openai",
+   "title": "Perplexity builds and secures AI search with Codex and Daybreak",
+   "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+   "kind": "article",
+   "topic": "Agent",
+   "published": "2026-12-08T08:00:00Z",
+   "reading": {
+    "abstract": "See how Perplexity users complete complex tasks with GPT-6 Astra and GPT-6 Sol, while its engineers build software with Codex and Daybreak."
+   },
+   "excerpt": "See how Perplexity users complete complex tasks with GPT-6 Astra and GPT-6 Sol, while its engineers…",
+   "seen": "2026-12-08T18:39:47Z"
+  },
+  {
    "id": "701a571706ec6c00de8bbc6a",
    "source": "hf",
    "title": "Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost",
@@ -1406,6 +1420,20 @@
    },
    "excerpt": "OpenAI explains how it manages frontier AI risk from training through deployment with model alignment, sandboxing,…",
    "seen": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "9d9823e93f22dcd61429d201",
+   "source": "openai",
+   "title": "Millennium expands access to OpenAI models and expertise",
+   "url": "https://openai.com/index/millennium-expands-openai-access",
+   "kind": "article",
+   "topic": "Mô hình và suy luận",
+   "published": "2026-12-08T05:00:00Z",
+   "reading": {
+    "abstract": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams."
+   },
+   "excerpt": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue…",
+   "seen": "2026-12-08T18:39:47Z"
   },
   {
    "id": "a128fb5fc5b63fae716949b1",
