@@ -1,55 +1,55 @@
 {
  "schema": 1,
- "checked": "2026-12-09T11:34:50Z",
+ "checked": "2026-12-10T03:13:12Z",
  "sources": [
   {
    "id": "openai",
    "name": "OpenAI",
    "home": "https://openai.com/news/",
    "ok": true,
-   "lastSuccess": "2026-12-09T11:34:50Z"
+   "lastSuccess": "2026-12-10T03:13:12Z"
   },
   {
    "id": "deepmind",
    "name": "Google DeepMind",
    "home": "https://deepmind.google/blog/",
    "ok": true,
-   "lastSuccess": "2026-12-09T11:34:50Z"
+   "lastSuccess": "2026-12-10T03:13:12Z"
   },
   {
    "id": "hf",
    "name": "Hugging Face Blog",
    "home": "https://huggingface.co/blog",
    "ok": true,
-   "lastSuccess": "2026-12-09T11:34:50Z"
+   "lastSuccess": "2026-12-10T03:13:12Z"
   },
   {
    "id": "agents",
    "name": "OpenAI Agents SDK",
    "home": "https://github.com/openai/openai-agents-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-09T11:34:50Z"
+   "lastSuccess": "2026-12-10T03:13:12Z"
   },
   {
    "id": "adk",
    "name": "Google ADK",
    "home": "https://github.com/google/adk-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-09T11:34:50Z"
+   "lastSuccess": "2026-12-10T03:13:12Z"
   },
   {
    "id": "anthropic",
    "name": "Anthropic Skills",
    "home": "https://github.com/anthropics/skills",
    "ok": true,
-   "lastSuccess": "2026-12-09T11:34:50Z"
+   "lastSuccess": "2026-12-10T03:13:12Z"
   },
   {
    "id": "hf-video",
    "name": "Hugging Face Video",
    "home": "https://www.youtube.com/@HuggingFace/videos",
    "ok": true,
-   "lastSuccess": "2026-12-09T11:34:50Z"
+   "lastSuccess": "2026-12-10T03:13:12Z"
   }
  ],
  "items": [
@@ -465,6 +465,20 @@
    "changed": "2026-11-30T03:57:03Z"
   },
   {
+   "id": "28093f77227eb7cb76965558",
+   "source": "hf",
+   "title": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
+   "url": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
+   "kind": "article",
+   "topic": "Mô hình và suy luận",
+   "published": "2026-12-09T19:14:53Z",
+   "reading": {
+    "abstract": "Dharma-AI was one of the startups Lenovo and NVIDIA selected for their hackathon. There, we trained two models, quantized two, served four at once…"
+   },
+   "originalMarkdown": false,
+   "seen": "2026-12-10T03:13:12Z"
+  },
+  {
    "id": "2b43126f3da26b225f4a9314",
    "source": "adk",
    "title": "Google ADK · v2.16.0",
@@ -539,6 +553,20 @@
     ]
    },
    "seen": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "39b148bd8d8c41677030d35e",
+   "source": "hf",
+   "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
+   "url": "https://huggingface.co/blog/recall-eval",
+   "kind": "article",
+   "topic": "Agent",
+   "published": "2026-12-09T00:00:00Z",
+   "reading": {
+    "abstract": "Coding agents are goldfish, and memory tools keep them consistent between sessions. To improve our own, funes, we needed a benchmark."
+   },
+   "originalMarkdown": true,
+   "seen": "2026-12-10T03:13:12Z"
   },
   {
    "id": "39bd24bc2f037c803c480f61",
@@ -640,6 +668,20 @@
    "revision": "290670f304c67cf36725d7612583cf203f7a4e50",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "43db9794c5546acd7bc55447",
+   "source": "hf",
+   "title": "Agents That Wake Up: How CUGA Listens, Acts and Reports Back",
+   "url": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up",
+   "kind": "article",
+   "topic": "Agent",
+   "published": "2026-12-09T17:04:49Z",
+   "reading": {
+    "abstract": "It is easy to get a CUGA agent off the ground, now you want it to wake up periodically work without a prompt and…"
+   },
+   "originalMarkdown": false,
+   "seen": "2026-12-10T03:13:12Z"
   },
   {
    "id": "4429878c784dc5cc2cd1ea66",
@@ -891,6 +933,26 @@
    },
    "excerpt": "OpenAI introduces BioBasicsBench, a 100-task benchmark measuring how well AI agents interpret raw experimental data and…",
    "seen": "2026-11-30T04:01:26Z"
+  },
+  {
+   "id": "61530c50297d2d9a21f6f72d",
+   "source": "adk",
+   "title": "Google ADK · v2.16.1",
+   "url": "https://github.com/google/adk-python/releases/tag/v2.16.1",
+   "kind": "release",
+   "topic": "SDK",
+   "published": "2026-12-09T18:38:31Z",
+   "reading": {
+    "changes": [
+     "Live: Enjoy seamless support for Gemini 4 and later Live models out of the box.",
+     "Tools: Avoid unexpected authentication failures with automatic reloads of mTLS certificates and service account tokens upon 401 errors.",
+     "Tools: Maintain uninterrupted service in GoogleApiToolset when mTLS client certificates are rotated.",
+     "live: use the Gemini 3 Live handling for Gemini 4 and later Live models",
+     "tools: reload mTLS cert and service account token on 401",
+     "tools: reload rotated mTLS client certs in GoogleApiToolset"
+    ]
+   },
+   "seen": "2026-12-10T03:13:12Z"
   },
   {
    "id": "64a3d90d4cac3d32d5a8a1c8",
@@ -2109,6 +2171,44 @@
    },
    "originalMarkdown": true,
    "seen": "2026-12-03T19:33:59Z"
+  },
+  {
+   "id": "ef488c591331a9f81377af4c",
+   "source": "agents",
+   "title": "OpenAI Agents SDK · v0.27.0",
+   "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.27.0",
+   "kind": "release",
+   "topic": "SDK",
+   "published": "2026-12-09T18:30:20Z",
+   "reading": {
+    "changes": [
+     "realtime: include the call ID in tool start and end events (#6450)",
+     "tracing: let processors opt in to function tool call IDs (#6526)",
+     "ci: disable persisted checkout credentials in test jobs (#6328)",
+     "close sequential MCP connections in reverse order after a retry (#6512)",
+     "deps-dev: bump aiosqlite from 0.21.0 to 0.22.1 (#6551)",
+     "deps-dev: bump fastapi from 0.162.2 to 0.162.5 (#6552)",
+     "deps-dev: bump mkdocs-static-i18n from 1.3.0 to 1.3.1 (#6553)",
+     "deps-dev: bump mypy from 1.17.1 to 2.4.1 (#6204)",
+     "deps-dev: bump playwright from 1.63.0 to 1.65.2 (#6202)",
+     "deps-dev: bump pyright from 1.1.408 to 1.1.414 (#6203)",
+     "deps: update fastapi requirement from >=0.162.2 to >=0.163.1 in /examples/realtime/twilio_sip (#6199)",
+     "deps: update fastapi requirement from >=0.163.1 to >=0.165.0 in /examples/realtime/twilio_sip (#6547)",
+     "deps: update fastapi requirement in /examples/realtime/twilio_sip",
+     "deps: update httpx2 requirement from >=2.16.2 to >=2.17.0 in /examples/realtime/twilio (#6546)",
+     "deps: update httpx2 requirement from >=2.16.2 to >=2.17.0 in /examples/realtime/twilio_sip (#6550)",
+     "deps: update httpx2 requirement in /examples/realtime/twilio",
+     "deps: update httpx2 requirement in /examples/realtime/twilio_sip",
+     "deps: update openai requirement from <4,>=3.58.0 to >=3.61.0,<4 in /examples/realtime/twilio_sip (#6548)",
+     "deps: update openai requirement in /examples/realtime/twilio_sip",
+     "deps: update uvicorn requirement from >=0.54.0 to >=0.55.0 in /examples/realtime/twilio_sip (#6549)",
+     "escape terminal control characters in run error details (#6395)",
+     "keep one pending approval per child call after a partial rejection (#6479)",
+     "mcp: explain closed stdio connections in tracebacks (#6452)",
+     "mcp: keep HTTP sessions usable after same-origin redirects (#6396)"
+    ]
+   },
+   "seen": "2026-12-10T03:13:12Z"
   },
   {
    "id": "f0b81ce3c14612880642c854",
