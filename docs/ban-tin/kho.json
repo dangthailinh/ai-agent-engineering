@@ -1,55 +1,55 @@
 {
  "schema": 1,
- "checked": "2026-12-14T14:20:08Z",
+ "checked": "2026-12-15T14:01:48Z",
  "sources": [
   {
    "id": "openai",
    "name": "OpenAI",
    "home": "https://openai.com/news/",
    "ok": true,
-   "lastSuccess": "2026-12-14T14:20:08Z"
+   "lastSuccess": "2026-12-15T14:01:48Z"
   },
   {
    "id": "deepmind",
    "name": "Google DeepMind",
    "home": "https://deepmind.google/blog/",
    "ok": true,
-   "lastSuccess": "2026-12-14T14:20:08Z"
+   "lastSuccess": "2026-12-15T14:01:48Z"
   },
   {
    "id": "hf",
    "name": "Hugging Face Blog",
    "home": "https://huggingface.co/blog",
    "ok": true,
-   "lastSuccess": "2026-12-14T14:20:08Z"
+   "lastSuccess": "2026-12-15T14:01:48Z"
   },
   {
    "id": "agents",
    "name": "OpenAI Agents SDK",
    "home": "https://github.com/openai/openai-agents-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-14T14:20:08Z"
+   "lastSuccess": "2026-12-15T14:01:48Z"
   },
   {
    "id": "adk",
    "name": "Google ADK",
    "home": "https://github.com/google/adk-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-14T14:20:08Z"
+   "lastSuccess": "2026-12-15T14:01:48Z"
   },
   {
    "id": "anthropic",
    "name": "Anthropic Skills",
    "home": "https://github.com/anthropics/skills",
    "ok": true,
-   "lastSuccess": "2026-12-14T14:20:08Z"
+   "lastSuccess": "2026-12-15T14:01:48Z"
   },
   {
    "id": "hf-video",
    "name": "Hugging Face Video",
    "home": "https://www.youtube.com/@HuggingFace/videos",
    "ok": true,
-   "lastSuccess": "2026-12-14T14:20:08Z"
+   "lastSuccess": "2026-12-15T14:01:48Z"
   }
  ],
  "items": [
@@ -241,6 +241,33 @@
    "seen": "2026-11-30T19:24:07Z"
   },
   {
+   "id": "0e467a0a26455e9c6aeee22c",
+   "source": "agents",
+   "title": "OpenAI Agents SDK · OpenAI Agents SDK v1.0.0-alpha.7",
+   "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.7",
+   "kind": "release",
+   "topic": "SDK",
+   "published": "2026-12-14T18:56:50Z",
+   "reading": {
+    "changes": [
+     "The SDK checks size before validating structuredContent. With output_transform, the raw payload must fit max_output_chars before the transform runs. Without a transform, the SDK checks the final encoded result first.",
+     "Missing structured content or a value that fails the declared schema raises an error. MCP v2 can distinguish an explicit JSON null from a missing field. A nullable schema can accept that explicit value.",
+     "Only then can the transform run. The final encoded response, including its wrapper, must also fit the character limit.",
+     "Streaming apps (#6640, #6641). StreamText drops unfinished text when a new assistant message starts or the turn ends. This also handles retries without a retry event (#6632). Completed messages and raw events stay intact. Use one instance per turn. Pass every event, including the result, to update(). Replace the preview whenever text is not None. An empty string clears it. Show result.output_text on success. Clear the preview on cancellation, failure or stop.",
+     "Proxies (#6618). The default User-Agent for native Responses requests with an API key starts with Agents/Python 1.0.0a7 and includes Codex details. SDK-created Chat Completions requests use Agents/Python 1.0.0a7. Update exact matches. Explicit native overrides, app-owned clients and ChatGPT sign-in keep their existing behavior.",
+     "Saved sessions (#6598). Upgrade every worker that reads sessions or resumes approvals before you enable direct_only=True. Reopen with the same tool bindings. Alpha.6 rejects the new restriction in JSON state, SQLite sessions and pending approval checkpoints. Back up existing sessions first. For rollback, drain or keep restricted sessions on alpha.7. Never remove the restriction from saved state.",
+     "Temporal workflows (#6620, #6621). Keep the original worker build for open workflows. Start new work on a separate task queue. Replay representative histories before moving workers. Replay can succeed even if the new build cannot reopen a saved conversation. To continue outside Temporal, export a full snapshot on the original build. Test it on the new build.",
+     "Coming from v0. Keep your v0 lockfile and use a separate environment. Both versions install as openai-agents. Import openai_agents for Codex or openai_agents.classic for the previous Python runner. See the v0 migration guide.",
+     "Response chain. Start with result = await agent.run(prompt, store_response=True). On the next turn, pass previous_response_id=result.usage.responses[-1].response_id.",
+     "Provider conversation. Pass the same server_conversation_id on every turn. Omit previous_response_id. The deprecated conversation_id refers to local storage.",
+     "From the alpha.7 checkout, run python -I examples/codex/diagnose_turn.py (#6596). The turn diagnostic runs offline by default. It reports elapsed time and event counts without payloads. Set --heartbeat (default 10 seconds) and --timeout (default 120 seconds). The deadline cancels the turn and waits for cleanup, which can take longer. Use --chatgpt --model YOUR_MODEL with an existing ChatGPT login for a live run. SDK timeouts stay unchanged.",
+     "The installation guides now cover alpha.6 and the reference includes WAV audio and Chat Completions (#6608). Use the alpha.7 commands below wherever a guide still pins alpha.6.",
+     "The session workflow now checks Temporal replay and delegation in a separate environment. The release workflow checks that catalog queries see only metadata and that each cell starts fresh (#6620, #6621)."
+    ]
+   },
+   "seen": "2026-12-15T14:01:48Z"
+  },
+  {
    "id": "0e9fb0eb84f13acffdc59012",
    "source": "deepmind",
    "title": "Introducing AlphaProof Code: a breakthrough in verifying complex software at depth",
@@ -412,6 +439,20 @@
    "published": "2026-11-16T06:00:00Z",
    "reading": {},
    "seen": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "227cc7531f91ba329ec0cb52",
+   "source": "hf",
+   "title": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
+   "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+   "kind": "article",
+   "topic": "Đánh giá",
+   "published": "2026-12-14T21:49:44Z",
+   "reading": {
+    "abstract": "A language model can get the substance of a request right and still miss a checkable requirement. For example, a sentence may exceed a…"
+   },
+   "originalMarkdown": false,
+   "seen": "2026-12-15T14:01:48Z"
   },
   {
    "id": "230d7e70e475f7aad0b7693e",
@@ -902,6 +943,20 @@
    "revision": "aad9fca510bd437479fdd5f55cbd70247f7b5780",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "5410625b4f9dcddccce55f13",
+   "source": "openai",
+   "title": "At CodeRabbit, a designer turns ideas into software with Codex",
+   "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+   "kind": "article",
+   "topic": "Agent",
+   "published": "2026-12-14T00:00:00Z",
+   "reading": {
+    "abstract": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production."
+   },
+   "excerpt": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to…",
+   "seen": "2026-12-15T14:01:48Z"
   },
   {
    "id": "55cb0588b3e8436e78b20ba9",
@@ -1886,6 +1941,20 @@
    "seen": "2026-11-30T04:01:26Z"
   },
   {
+   "id": "be7dd943d58146611d41c5ec",
+   "source": "openai",
+   "title": "How teams across MIXI build software with Codex",
+   "url": "https://openai.com/business/customer-stories/mixi-codex",
+   "kind": "article",
+   "topic": "Agent",
+   "published": "2026-12-14T00:00:00Z",
+   "reading": {
+    "abstract": "MIXI uses Codex to test mobile games and build tools across teams. One employee who had never coded connected a robot to a sensor…"
+   },
+   "excerpt": "MIXI uses Codex to test mobile games and build tools across teams. One employee who had…",
+   "seen": "2026-12-15T14:01:48Z"
+  },
+  {
    "id": "c2bd7953104652e48b060cb8",
    "source": "hf",
    "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
@@ -1980,6 +2049,20 @@
    },
    "originalMarkdown": false,
    "seen": "2026-12-03T19:33:59Z"
+  },
+  {
+   "id": "cf43bdf1328935a67eb62f09",
+   "source": "openai",
+   "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
+   "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+   "kind": "article",
+   "topic": "Agent",
+   "published": "2026-12-14T00:00:00Z",
+   "reading": {
+    "abstract": "Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes."
+   },
+   "excerpt": "Ollive AI is building an insurance layer for AI liability using the Decisions API to flag…",
+   "seen": "2026-12-15T14:01:48Z"
   },
   {
    "id": "cfc2143870a368b919d711c3",
