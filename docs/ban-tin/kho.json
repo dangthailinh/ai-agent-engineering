@@ -1,55 +1,55 @@
 {
  "schema": 1,
- "checked": "2026-12-15T14:01:48Z",
+ "checked": "2026-12-16T08:39:19Z",
  "sources": [
   {
    "id": "openai",
    "name": "OpenAI",
    "home": "https://openai.com/news/",
    "ok": true,
-   "lastSuccess": "2026-12-15T14:01:48Z"
+   "lastSuccess": "2026-12-16T08:39:19Z"
   },
   {
    "id": "deepmind",
    "name": "Google DeepMind",
    "home": "https://deepmind.google/blog/",
    "ok": true,
-   "lastSuccess": "2026-12-15T14:01:48Z"
+   "lastSuccess": "2026-12-16T08:39:19Z"
   },
   {
    "id": "hf",
    "name": "Hugging Face Blog",
    "home": "https://huggingface.co/blog",
    "ok": true,
-   "lastSuccess": "2026-12-15T14:01:48Z"
+   "lastSuccess": "2026-12-16T08:39:19Z"
   },
   {
    "id": "agents",
    "name": "OpenAI Agents SDK",
    "home": "https://github.com/openai/openai-agents-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-15T14:01:48Z"
+   "lastSuccess": "2026-12-16T08:39:19Z"
   },
   {
    "id": "adk",
    "name": "Google ADK",
    "home": "https://github.com/google/adk-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-15T14:01:48Z"
+   "lastSuccess": "2026-12-16T08:39:19Z"
   },
   {
    "id": "anthropic",
    "name": "Anthropic Skills",
    "home": "https://github.com/anthropics/skills",
    "ok": true,
-   "lastSuccess": "2026-12-15T14:01:48Z"
+   "lastSuccess": "2026-12-16T08:39:19Z"
   },
   {
    "id": "hf-video",
    "name": "Hugging Face Video",
    "home": "https://www.youtube.com/@HuggingFace/videos",
    "ok": true,
-   "lastSuccess": "2026-12-15T14:01:48Z"
+   "lastSuccess": "2026-12-16T08:39:19Z"
   }
  ],
  "items": [
@@ -416,6 +416,20 @@
    "seen": "2026-11-30T03:57:03Z"
   },
   {
+   "id": "1e8315f87ebad291c6264fd0",
+   "source": "hf",
+   "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
+   "url": "https://huggingface.co/blog/diffusersjs",
+   "kind": "article",
+   "topic": "Đa phương thức",
+   "published": "2026-12-15T00:00:00Z",
+   "reading": {
+    "abstract": "Today we're releasing Diffusers.js, a JavaScript library that runs state-of-the-art diffusion models locally, in your browser. You can generate, edit, and upscale images, make…"
+   },
+   "originalMarkdown": true,
+   "seen": "2026-12-16T08:39:19Z"
+  },
+  {
    "id": "216ae4d806c3e286b3cc2d52",
    "source": "hf-video",
    "title": "Hugging Face Journal Club: Score Centering Stabilizes Off-policy Reinforcement Learning",
@@ -570,6 +584,17 @@
    },
    "originalMarkdown": false,
    "seen": "2026-12-10T22:56:06Z"
+  },
+  {
+   "id": "33f75fa8623c51b024d4cc1c",
+   "source": "deepmind",
+   "title": "Gemini Decision 2: A frontier decision model",
+   "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+   "kind": "article",
+   "topic": "Mô hình và suy luận",
+   "published": "2026-12-15T09:55:26Z",
+   "reading": {},
+   "seen": "2026-12-16T08:39:19Z"
   },
   {
    "id": "361e2de483d07cc468862547",
@@ -793,6 +818,20 @@
    },
    "excerpt": "The AI revolution will not be centralized. 🤗",
    "seen": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "470c3da240f30e89a18916ad",
+   "source": "hf",
+   "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+   "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+   "kind": "article",
+   "topic": "Mô hình và suy luận",
+   "published": "2026-12-15T18:00:53Z",
+   "reading": {
+    "abstract": "NVIDIA Kumo-Labs Tabular Language Prediction (TLP) is a multimodal large language model that uses NVIDIA Kumo Tabular, a tabular foundation model (TFM) encoder to…"
+   },
+   "originalMarkdown": false,
+   "seen": "2026-12-16T08:39:19Z"
   },
   {
    "id": "474bb1da5ce2cb83256bf502",
@@ -1714,6 +1753,20 @@
    "seen": "2026-11-30T03:57:03Z"
   },
   {
+   "id": "a83e276b86e03943633c2af1",
+   "source": "hf",
+   "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
+   "url": "https://huggingface.co/blog/ibm-research/rad-tfm",
+   "kind": "article",
+   "topic": "Mô hình và suy luận",
+   "published": "2026-12-15T15:13:08Z",
+   "reading": {
+    "abstract": "Identifying and addressing systematic model weaknesses through adaptive synthetic data generation"
+   },
+   "originalMarkdown": false,
+   "seen": "2026-12-16T08:39:19Z"
+  },
+  {
    "id": "a946de570e778246012ff6af",
    "source": "deepmind",
    "title": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
@@ -1804,6 +1857,20 @@
    "seen": "2026-11-30T03:57:03Z"
   },
   {
+   "id": "b0322f4778df8572a9539599",
+   "source": "hf",
+   "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+   "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+   "kind": "article",
+   "topic": "Agent Skills",
+   "published": "2026-12-15T15:47:52Z",
+   "reading": {
+    "abstract": "In our first post we said Ash is built for the edge. Here it is, driving a real arm from a Jetson Orin Nano…"
+   },
+   "originalMarkdown": false,
+   "seen": "2026-12-16T08:39:19Z"
+  },
+  {
    "id": "b0781d4fb6cfd1395c8efda7",
    "source": "hf",
    "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
@@ -1868,6 +1935,20 @@
     ]
    },
    "seen": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "b8d15c129b8995d54fb4d67d",
+   "source": "hf",
+   "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
+   "url": "https://huggingface.co/blog/phonon-small",
+   "kind": "article",
+   "topic": "Đa phương thức",
+   "published": "2026-12-15T00:00:00Z",
+   "reading": {
+    "abstract": "On October 20, we released Gradium Phonon, open-source text-to-speech that runs with no server and no network. Many of you told us 31M parameters…"
+   },
+   "originalMarkdown": true,
+   "seen": "2026-12-16T08:39:19Z"
   },
   {
    "id": "b9f9e32e694d9a37f7c2a1d5",
@@ -2008,6 +2089,17 @@
    },
    "excerpt": "Netomi’s Agentic Digital Experience Studio uses OpenAI’s frontier intelligence to shape a brand’s digital world as…",
    "seen": "2026-11-30T19:24:07Z"
+  },
+  {
+   "id": "c6f69cb6981c8bfd8f3562b8",
+   "source": "deepmind",
+   "title": "How Gemini 4 is helping scientists accelerate their research",
+   "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+   "kind": "article",
+   "topic": "Mô hình và suy luận",
+   "published": "2026-12-15T17:53:30Z",
+   "reading": {},
+   "seen": "2026-12-16T08:39:19Z"
   },
   {
    "id": "c86dc9c84cf7f4909bc18a79",
