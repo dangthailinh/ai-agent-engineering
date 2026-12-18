@@ -1,55 +1,55 @@
 {
  "schema": 1,
- "checked": "2026-12-17T22:11:26Z",
+ "checked": "2026-12-18T05:30:17Z",
  "sources": [
   {
    "id": "openai",
    "name": "OpenAI",
    "home": "https://openai.com/news/",
    "ok": true,
-   "lastSuccess": "2026-12-17T22:11:26Z"
+   "lastSuccess": "2026-12-18T05:30:17Z"
   },
   {
    "id": "deepmind",
    "name": "Google DeepMind",
    "home": "https://deepmind.google/blog/",
    "ok": true,
-   "lastSuccess": "2026-12-17T22:11:26Z"
+   "lastSuccess": "2026-12-18T05:30:17Z"
   },
   {
    "id": "hf",
    "name": "Hugging Face Blog",
    "home": "https://huggingface.co/blog",
    "ok": true,
-   "lastSuccess": "2026-12-17T22:11:26Z"
+   "lastSuccess": "2026-12-18T05:30:17Z"
   },
   {
    "id": "agents",
    "name": "OpenAI Agents SDK",
    "home": "https://github.com/openai/openai-agents-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-17T22:11:26Z"
+   "lastSuccess": "2026-12-18T05:30:17Z"
   },
   {
    "id": "adk",
    "name": "Google ADK",
    "home": "https://github.com/google/adk-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-17T22:11:26Z"
+   "lastSuccess": "2026-12-18T05:30:17Z"
   },
   {
    "id": "anthropic",
    "name": "Anthropic Skills",
    "home": "https://github.com/anthropics/skills",
    "ok": true,
-   "lastSuccess": "2026-12-17T22:11:26Z"
+   "lastSuccess": "2026-12-18T05:30:17Z"
   },
   {
    "id": "hf-video",
    "name": "Hugging Face Video",
    "home": "https://www.youtube.com/@HuggingFace/videos",
    "ok": true,
-   "lastSuccess": "2026-12-17T22:11:26Z"
+   "lastSuccess": "2026-12-18T05:30:17Z"
   }
  ],
  "items": [
@@ -212,6 +212,35 @@
    "revision": "1dc8bd3584b80568edae7da16382363e24ecf0f0",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "04f365e3534c7676b173e6b2",
+   "source": "adk",
+   "title": "Google ADK · v1.40.0",
+   "url": "https://github.com/google/adk-python/releases/tag/v1.40.0",
+   "kind": "release",
+   "topic": "SDK",
+   "published": "2026-12-18T01:52:40Z",
+   "reading": {
+    "changes": [
+     "agents: block yaml / ruamel deserialization entry points, internal ADK toggles, core dependency execution gadgets, and private built-in tool names in YAML agent configs (#8745)",
+     "cli: validate app_name and Dockerfile ENV/literal values against newlines and render Dockerfile RUN / CMD instructions in exec form (#8745)",
+     "deps: require authlib>=1.9.1,<2 and raise opentelemetry-api / opentelemetry-sdk ceiling to <=1.45.2 (with OpenTelemetry 1.45 compatibility for telemetry/setup.py and CloudLoggingExporter) (#8745)",
+     "models: keep proxied LiteLLM file uploads inside the configured proxy endpoint and fail closed when the proxy endpoint is unknown (#8745)",
+     "sessions: restrict legacy v0 events.actions unpickling to an explicit allowlist of ADK, Pydantic, and stdlib data types (#8745)",
+     "tools: add SSRF protection (host/IP validation, IP pinning, redirect blocking, and allow_private_network_access opt-in) to RestApiTool, OpenAPIToolset, APIHubToolset, ApplicationIntegrationToolset, load_web_page, and ComputerUseToolset (#8745)",
+     "tools: add BigQuery SQL injection guards (including detect_anomalies target_data subquery validation) and enforce BigQuery WriteMode.PROTECTED confinement to the session anonymous dataset (#8745)",
+     "tools: validate Spanner database_id against the Spanner grammar before CREATE DATABASE and match ExecuteBashTool allowlists on whole shell tokens (#8745)",
+     "models: forward the ADK session ID as x-litellm-session-id to LiteLLM Proxy requests while respecting caller correlation headers and body fields (#8746)",
+     "tools: stop using obsolete Gemini 1.x / 2+ model-id checks in UrlContextTool, BuiltInCodeExecutor, VertexAiRagRetrieval, output_schema_utils, and built-in search/grounding tools (#8747, #8748)",
+     "eval: send ThinkingLevel.HIGH / ThinkingLevel.MEDIUM instead of default thinking_budget=10240 to Gemini 4+ and unnumbered current Gemini models (#8749, #8752)",
+     "models: enable server-side built-in and function tool combination (include_server_side_tool_invocations=True) on Gemini 3+ and unnumbered current Gemini models on the Gemini Developer API (#8751, #8752)",
+     "models: stop retrying explicit context-cache creation on models that refuse it (#8750)",
+     "models: treat unnumbered current Gemini model names (such as gemini-flash-latest) as current models (#8752)",
+     "sessions: disable pool_reset_on_return for StaticPool in DatabaseSessionService to prevent concurrent in-memory SQLite rollbacks (#8757)"
+    ]
+   },
+   "seen": "2026-12-18T05:30:17Z"
   },
   {
    "id": "08955d51118973ac41019759",
@@ -2086,6 +2115,20 @@
    "seen": "2026-12-15T14:01:48Z"
   },
   {
+   "id": "bfb1dfb3f52ab1a91d7fdd08",
+   "source": "hf",
+   "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+   "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+   "kind": "article",
+   "topic": "Lập trình với AI",
+   "published": "2026-12-18T05:00:13Z",
+   "reading": {
+    "abstract": "If the prompt already says “Use Arabic script only,” does it matter whether it’s written in English or Arabic?"
+   },
+   "originalMarkdown": false,
+   "seen": "2026-12-18T05:30:17Z"
+  },
+  {
    "id": "c2bd7953104652e48b060cb8",
    "source": "hf",
    "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
@@ -2416,6 +2459,22 @@
    "revision": "d79e2a5bb4df4a386c2adcdd9ab8709bba28c3f6",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "e329d83fa782d5c299062b26",
+   "source": "adk",
+   "title": "Google ADK · v2.17.1",
+   "url": "https://github.com/google/adk-python/releases/tag/v2.17.1",
+   "kind": "release",
+   "topic": "SDK",
+   "published": "2026-12-17T23:22:02Z",
+   "reading": {
+    "changes": [
+     "Models: Track session context downstream by automatically forwarding ADK session IDs to LiteLLM proxies.",
+     "Models: Use unversioned Gemini model names directly without encountering model resolution issues."
+    ]
+   },
+   "seen": "2026-12-18T05:30:17Z"
   },
   {
    "id": "e4b77e51b5208a8e91e2682f",
