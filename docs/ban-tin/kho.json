@@ -1,55 +1,55 @@
 {
  "schema": 1,
- "checked": "2026-12-21T15:37:12Z",
+ "checked": "2026-12-22T00:43:35Z",
  "sources": [
   {
    "id": "openai",
    "name": "OpenAI",
    "home": "https://openai.com/news/",
    "ok": true,
-   "lastSuccess": "2026-12-21T15:37:12Z"
+   "lastSuccess": "2026-12-22T00:43:35Z"
   },
   {
    "id": "deepmind",
    "name": "Google DeepMind",
    "home": "https://deepmind.google/blog/",
    "ok": true,
-   "lastSuccess": "2026-12-21T15:37:12Z"
+   "lastSuccess": "2026-12-22T00:43:35Z"
   },
   {
    "id": "hf",
    "name": "Hugging Face Blog",
    "home": "https://huggingface.co/blog",
    "ok": true,
-   "lastSuccess": "2026-12-21T15:37:12Z"
+   "lastSuccess": "2026-12-22T00:43:35Z"
   },
   {
    "id": "agents",
    "name": "OpenAI Agents SDK",
    "home": "https://github.com/openai/openai-agents-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-21T15:37:12Z"
+   "lastSuccess": "2026-12-22T00:43:35Z"
   },
   {
    "id": "adk",
    "name": "Google ADK",
    "home": "https://github.com/google/adk-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-21T15:37:12Z"
+   "lastSuccess": "2026-12-22T00:43:35Z"
   },
   {
    "id": "anthropic",
    "name": "Anthropic Skills",
    "home": "https://github.com/anthropics/skills",
    "ok": true,
-   "lastSuccess": "2026-12-21T15:37:12Z"
+   "lastSuccess": "2026-12-22T00:43:35Z"
   },
   {
    "id": "hf-video",
    "name": "Hugging Face Video",
    "home": "https://www.youtube.com/@HuggingFace/videos",
    "ok": true,
-   "lastSuccess": "2026-12-21T15:37:12Z"
+   "lastSuccess": "2026-12-22T00:43:35Z"
   }
  ],
  "items": [
@@ -1074,6 +1074,20 @@
    "changed": "2026-11-30T03:57:03Z"
   },
   {
+   "id": "52890464b930b8e67fe19c59",
+   "source": "hf",
+   "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+   "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+   "kind": "article",
+   "topic": "Agent",
+   "published": "2026-12-21T17:08:49Z",
+   "reading": {
+    "abstract": "NVIDIA Isaac Sim now supports Microduck’s native APIs, letting you build and test robot applications in simulation. Add scene understanding, navigation, and scene Q&A…"
+   },
+   "originalMarkdown": false,
+   "seen": "2026-12-22T00:43:35Z"
+  },
+  {
    "id": "5410625b4f9dcddccce55f13",
    "source": "openai",
    "title": "At CodeRabbit, a designer turns ideas into software with Codex",
@@ -1427,6 +1441,20 @@
     ]
    },
    "seen": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "7bcfd617ed679f324479c874",
+   "source": "openai",
+   "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+   "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+   "kind": "article",
+   "topic": "Mô hình và suy luận",
+   "published": "2026-12-21T00:00:00Z",
+   "reading": {
+    "abstract": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red."
+   },
+   "excerpt": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early…",
+   "seen": "2026-12-22T00:43:35Z"
   },
   {
    "id": "7ef71285d2196e3efc14e99a",
@@ -2629,6 +2657,44 @@
    "revision": "ff7f37394819e5fa311324f953e3c0053a12309d",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "eb973781eaccfab945dcf5df",
+   "source": "agents",
+   "title": "OpenAI Agents SDK · v0.29.0",
+   "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.29.0",
+   "kind": "release",
+   "topic": "SDK",
+   "published": "2026-12-21T21:16:51Z",
+   "reading": {
+    "changes": [
+     "add an optional A2A Agent executor (#6670)",
+     "add camera-assisted clothing stock checks to the GPT-Live example",
+     "add cooperative cancellation for non-streaming Runner tasks (#6778)",
+     "expose Agents SDK runs through an optional A2A executor",
+     "a2a: reject malformed agent card entries before RPC dispatch (#6870)",
+     "a2a: reject oversized continuations before remote reads (#6879)",
+     "accept advertised argument names for strict tools with AliasPath (#6823)",
+     "apply-diff: preserve mixed line endings in file updates (#6889)",
+     "apply-diff: reject ambiguous matches across repeated anchors (#6861)",
+     "apply-diff: reuse searches when checking for ambiguous edits (#6907)",
+     "block resume after an unconfirmed streamed input write (#6894)",
+     "computer: initialize each tool once per run context (#6856)",
+     "computer: isolate provider lifetimes across runs sharing a context (#6899)",
+     "examples: Reject mixed previews in the LangChain citations example (#6878)",
+     "examples: return 400 for missing Twilio SIP webhook headers (#6863)",
+     "finish streamed teardown after cancellation (#6831)",
+     "isolate hosted MCP retry metadata from unrelated exceptions (#6896)",
+     "mcp: avoid hashing non-string required entries (#6835)",
+     "mcp: honor retry backoff for ambiguous tool errors (#6842)",
+     "memory: Keep AdvancedSQLiteSession compaction on the selected branch",
+     "memory: keep AdvancedSQLiteSession compaction on the selected branch (#6859)",
+     "memory: restore computer screenshots in Conversations sessions (#6865)",
+     "models: reject cancelled Responses before tool execution (#6864)",
+     "omit hosted tool settings from Chat Completions errors (#6871)"
+    ]
+   },
+   "seen": "2026-12-22T00:43:35Z"
   },
   {
    "id": "ec56b5eff9affb1c339e466c",
