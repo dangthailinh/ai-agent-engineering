@@ -1,55 +1,55 @@
 {
  "schema": 1,
- "checked": "2026-12-22T00:43:35Z",
+ "checked": "2026-12-22T14:12:45Z",
  "sources": [
   {
    "id": "openai",
    "name": "OpenAI",
    "home": "https://openai.com/news/",
    "ok": true,
-   "lastSuccess": "2026-12-22T00:43:35Z"
+   "lastSuccess": "2026-12-22T14:12:45Z"
   },
   {
    "id": "deepmind",
    "name": "Google DeepMind",
    "home": "https://deepmind.google/blog/",
    "ok": true,
-   "lastSuccess": "2026-12-22T00:43:35Z"
+   "lastSuccess": "2026-12-22T14:12:45Z"
   },
   {
    "id": "hf",
    "name": "Hugging Face Blog",
    "home": "https://huggingface.co/blog",
    "ok": true,
-   "lastSuccess": "2026-12-22T00:43:35Z"
+   "lastSuccess": "2026-12-22T14:12:45Z"
   },
   {
    "id": "agents",
    "name": "OpenAI Agents SDK",
    "home": "https://github.com/openai/openai-agents-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-22T00:43:35Z"
+   "lastSuccess": "2026-12-22T14:12:45Z"
   },
   {
    "id": "adk",
    "name": "Google ADK",
    "home": "https://github.com/google/adk-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-22T00:43:35Z"
+   "lastSuccess": "2026-12-22T14:12:45Z"
   },
   {
    "id": "anthropic",
    "name": "Anthropic Skills",
    "home": "https://github.com/anthropics/skills",
    "ok": true,
-   "lastSuccess": "2026-12-22T00:43:35Z"
+   "lastSuccess": "2026-12-22T14:12:45Z"
   },
   {
    "id": "hf-video",
    "name": "Hugging Face Video",
    "home": "https://www.youtube.com/@HuggingFace/videos",
    "ok": true,
-   "lastSuccess": "2026-12-22T00:43:35Z"
+   "lastSuccess": "2026-12-22T14:12:45Z"
   }
  ],
  "items": [
@@ -803,6 +803,20 @@
    "published": "2026-10-28T17:00:58Z",
    "reading": {},
    "seen": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "405742c61e44c0a92470f34c",
+   "source": "deepmind",
+   "title": "Bringing real-time security oversight to AI agents",
+   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+   "kind": "article",
+   "topic": "Agent",
+   "published": "2026-12-22T14:02:46Z",
+   "reading": {
+    "abstract": "An early assessment of Google DeepMind’s built-in security oversight agent."
+   },
+   "excerpt": "An early assessment of Google DeepMind’s built-in security oversight agent.",
+   "seen": "2026-12-22T14:12:45Z"
   },
   {
    "id": "4094d4340f9e66f9e2fcbdf5",
