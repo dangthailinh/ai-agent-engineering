@@ -1,55 +1,55 @@
 {
  "schema": 1,
- "checked": "2026-12-24T06:16:08Z",
+ "checked": "2026-12-24T13:59:26Z",
  "sources": [
   {
    "id": "openai",
    "name": "OpenAI",
    "home": "https://openai.com/news/",
    "ok": true,
-   "lastSuccess": "2026-12-24T06:16:08Z"
+   "lastSuccess": "2026-12-24T13:59:26Z"
   },
   {
    "id": "deepmind",
    "name": "Google DeepMind",
    "home": "https://deepmind.google/blog/",
    "ok": true,
-   "lastSuccess": "2026-12-24T06:16:08Z"
+   "lastSuccess": "2026-12-24T13:59:26Z"
   },
   {
    "id": "hf",
    "name": "Hugging Face Blog",
    "home": "https://huggingface.co/blog",
    "ok": true,
-   "lastSuccess": "2026-12-24T06:16:08Z"
+   "lastSuccess": "2026-12-24T13:59:26Z"
   },
   {
    "id": "agents",
    "name": "OpenAI Agents SDK",
    "home": "https://github.com/openai/openai-agents-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-24T06:16:08Z"
+   "lastSuccess": "2026-12-24T13:59:26Z"
   },
   {
    "id": "adk",
    "name": "Google ADK",
    "home": "https://github.com/google/adk-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-24T06:16:08Z"
+   "lastSuccess": "2026-12-24T13:59:26Z"
   },
   {
    "id": "anthropic",
    "name": "Anthropic Skills",
    "home": "https://github.com/anthropics/skills",
    "ok": true,
-   "lastSuccess": "2026-12-24T06:16:08Z"
+   "lastSuccess": "2026-12-24T13:59:26Z"
   },
   {
    "id": "hf-video",
    "name": "Hugging Face Video",
    "home": "https://www.youtube.com/@HuggingFace/videos",
-   "ok": false,
-   "lastSuccess": "2026-12-23T23:05:59Z"
+   "ok": true,
+   "lastSuccess": "2026-12-24T13:59:26Z"
   }
  ],
  "items": [
@@ -254,6 +254,44 @@
    "revision": "d9df960e61fe2bafe9183e37de6f9f6b73b74087",
    "seen": "2026-11-30T03:57:03Z",
    "changed": "2026-11-30T03:57:03Z"
+  },
+  {
+   "id": "08aea7ba9a78806882193d24",
+   "source": "agents",
+   "title": "OpenAI Agents SDK · v0.30.0",
+   "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0",
+   "kind": "release",
+   "topic": "SDK",
+   "published": "2026-12-24T08:36:13Z",
+   "reading": {
+    "changes": [
+     "configure the input format for initial guardrails (#6951)",
+     "allow input before a pending handoff on resume (#6957)",
+     "allow RunState.add_input before a pending handoff (#6962)",
+     "avoid repeated output scans when restoring legacy RunState checkpoints (#6917)",
+     "compact only session history retained after appends (#6984)",
+     "deps-dev: bump coverage from 7.16.1 to 7.16.2 (#6942)",
+     "deps: bump mcp from 1.30.0 to 2.3.0 (#6940)",
+     "deps: bump pydantic from 2.14.3 to 2.14.4 (#6939)",
+     "deps: bump python-multipart from 0.0.31 to 0.0.32 (#6938)",
+     "deps: update fastapi requirement from >=0.165.0 to >=0.168.1 in /examples/realtime/twilio_sip (#6935)",
+     "deps: update fastapi requirement in /examples/realtime/twilio_sip",
+     "deps: update locked Daytona clients to 0.240.0 (#6941)",
+     "deps: update openai requirement from <4,>=3.66.0 to >=3.69.1,<4 in /examples/realtime/twilio_sip (#6936)",
+     "deps: update openai requirement in /examples/realtime/twilio_sip",
+     "deps: update uvicorn requirement from >=0.56.0 to >=0.57.0 in /examples/realtime/twilio_sip (#6937)",
+     "deps: update uvicorn requirement in /examples/realtime/twilio_sip",
+     "derive missing token totals in Chat Completions (#6952)",
+     "examples: Escape terminal controls in LangChain citation output (#6916)",
+     "finish computer disposal on immediate stream cancellation (#6923)",
+     "handoffs: honor input filters after tool approval (#6883)",
+     "invalidate stale compaction response IDs after session appends (#6980)",
+     "keep UnixLocal PTY writes from blocking the event loop (#6983)",
+     "mark hosted MCP WebSocket send and receive timeouts as replay-unsafe (#6973)",
+     "preserve compaction rollback history when sessions clear items in place (#6945)"
+    ]
+   },
+   "seen": "2026-12-24T13:59:26Z"
   },
   {
    "id": "0a3390a79dd7dfa6c76d113a",
