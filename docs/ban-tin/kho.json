@@ -1,55 +1,55 @@
 {
  "schema": 1,
- "checked": "2026-12-27T13:28:15Z",
+ "checked": "2026-12-27T22:23:06Z",
  "sources": [
   {
    "id": "openai",
    "name": "OpenAI",
    "home": "https://openai.com/news/",
    "ok": true,
-   "lastSuccess": "2026-12-27T13:28:15Z"
+   "lastSuccess": "2026-12-27T22:23:06Z"
   },
   {
    "id": "deepmind",
    "name": "Google DeepMind",
    "home": "https://deepmind.google/blog/",
    "ok": true,
-   "lastSuccess": "2026-12-27T13:28:15Z"
+   "lastSuccess": "2026-12-27T22:23:06Z"
   },
   {
    "id": "hf",
    "name": "Hugging Face Blog",
    "home": "https://huggingface.co/blog",
    "ok": true,
-   "lastSuccess": "2026-12-27T13:28:15Z"
+   "lastSuccess": "2026-12-27T22:23:06Z"
   },
   {
    "id": "agents",
    "name": "OpenAI Agents SDK",
    "home": "https://github.com/openai/openai-agents-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-27T13:28:15Z"
+   "lastSuccess": "2026-12-27T22:23:06Z"
   },
   {
    "id": "adk",
    "name": "Google ADK",
    "home": "https://github.com/google/adk-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-27T13:28:15Z"
+   "lastSuccess": "2026-12-27T22:23:06Z"
   },
   {
    "id": "anthropic",
    "name": "Anthropic Skills",
    "home": "https://github.com/anthropics/skills",
    "ok": true,
-   "lastSuccess": "2026-12-27T13:28:15Z"
+   "lastSuccess": "2026-12-27T22:23:06Z"
   },
   {
    "id": "hf-video",
    "name": "Hugging Face Video",
    "home": "https://www.youtube.com/@HuggingFace/videos",
    "ok": true,
-   "lastSuccess": "2026-12-27T13:28:15Z"
+   "lastSuccess": "2026-12-27T22:23:06Z"
   }
  ],
  "items": [
@@ -1273,6 +1273,17 @@
     ]
    },
    "seen": "2026-12-10T03:13:12Z"
+  },
+  {
+   "id": "626a9cf1fa76876d35b8ec4f",
+   "source": "deepmind",
+   "title": "Dedicated cryptanalysis safeguards for Gemini",
+   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+   "kind": "article",
+   "topic": "Mô hình và suy luận",
+   "published": "2026-12-27T14:50:31Z",
+   "reading": {},
+   "seen": "2026-12-27T22:23:06Z"
   },
   {
    "id": "64a3d90d4cac3d32d5a8a1c8",
