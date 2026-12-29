@@ -1,55 +1,55 @@
 {
  "schema": 1,
- "checked": "2026-12-29T07:17:03Z",
+ "checked": "2026-12-29T20:03:24Z",
  "sources": [
   {
    "id": "openai",
    "name": "OpenAI",
    "home": "https://openai.com/news/",
    "ok": true,
-   "lastSuccess": "2026-12-29T07:17:03Z"
+   "lastSuccess": "2026-12-29T20:03:24Z"
   },
   {
    "id": "deepmind",
    "name": "Google DeepMind",
    "home": "https://deepmind.google/blog/",
    "ok": true,
-   "lastSuccess": "2026-12-29T07:17:03Z"
+   "lastSuccess": "2026-12-29T20:03:24Z"
   },
   {
    "id": "hf",
    "name": "Hugging Face Blog",
    "home": "https://huggingface.co/blog",
    "ok": true,
-   "lastSuccess": "2026-12-29T07:17:03Z"
+   "lastSuccess": "2026-12-29T20:03:24Z"
   },
   {
    "id": "agents",
    "name": "OpenAI Agents SDK",
    "home": "https://github.com/openai/openai-agents-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-29T07:17:03Z"
+   "lastSuccess": "2026-12-29T20:03:24Z"
   },
   {
    "id": "adk",
    "name": "Google ADK",
    "home": "https://github.com/google/adk-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-29T07:17:03Z"
+   "lastSuccess": "2026-12-29T20:03:24Z"
   },
   {
    "id": "anthropic",
    "name": "Anthropic Skills",
    "home": "https://github.com/anthropics/skills",
    "ok": true,
-   "lastSuccess": "2026-12-29T07:17:03Z"
+   "lastSuccess": "2026-12-29T20:03:24Z"
   },
   {
    "id": "hf-video",
    "name": "Hugging Face Video",
    "home": "https://www.youtube.com/@HuggingFace/videos",
-   "ok": false,
-   "lastSuccess": "2026-12-28T22:34:58Z"
+   "ok": true,
+   "lastSuccess": "2026-12-29T20:03:24Z"
   }
  ],
  "items": [
@@ -241,6 +241,20 @@
     ]
    },
    "seen": "2026-12-18T05:30:17Z"
+  },
+  {
+   "id": "06b0b1797e87defb31c6e046",
+   "source": "hf-video",
+   "title": "What's new in Transformers.js 4.4?",
+   "url": "https://www.youtube.com/shorts/xEwKzkeVC-I",
+   "kind": "video",
+   "topic": "Mô hình và suy luận",
+   "published": "2026-12-29T17:00:29Z",
+   "reading": {
+    "abstract": "We just released Transformers.js 4.4. Here are three things you can try with it:"
+   },
+   "excerpt": "We just released Transformers.js 4.4. Here are three things you can try with it:",
+   "seen": "2026-12-29T20:03:24Z"
   },
   {
    "id": "08955d51118973ac41019759",
