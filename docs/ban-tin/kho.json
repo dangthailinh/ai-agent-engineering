@@ -1,55 +1,55 @@
 {
  "schema": 1,
- "checked": "2026-12-31T06:35:58Z",
+ "checked": "2026-12-31T19:55:54Z",
  "sources": [
   {
    "id": "openai",
    "name": "OpenAI",
    "home": "https://openai.com/news/",
    "ok": true,
-   "lastSuccess": "2026-12-31T06:35:58Z"
+   "lastSuccess": "2026-12-31T19:55:54Z"
   },
   {
    "id": "deepmind",
    "name": "Google DeepMind",
    "home": "https://deepmind.google/blog/",
    "ok": true,
-   "lastSuccess": "2026-12-31T06:35:58Z"
+   "lastSuccess": "2026-12-31T19:55:54Z"
   },
   {
    "id": "hf",
    "name": "Hugging Face Blog",
    "home": "https://huggingface.co/blog",
    "ok": true,
-   "lastSuccess": "2026-12-31T06:35:58Z"
+   "lastSuccess": "2026-12-31T19:55:54Z"
   },
   {
    "id": "agents",
    "name": "OpenAI Agents SDK",
    "home": "https://github.com/openai/openai-agents-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-31T06:35:58Z"
+   "lastSuccess": "2026-12-31T19:55:54Z"
   },
   {
    "id": "adk",
    "name": "Google ADK",
    "home": "https://github.com/google/adk-python/releases",
    "ok": true,
-   "lastSuccess": "2026-12-31T06:35:58Z"
+   "lastSuccess": "2026-12-31T19:55:54Z"
   },
   {
    "id": "anthropic",
    "name": "Anthropic Skills",
    "home": "https://github.com/anthropics/skills",
    "ok": true,
-   "lastSuccess": "2026-12-31T06:35:58Z"
+   "lastSuccess": "2026-12-31T19:55:54Z"
   },
   {
    "id": "hf-video",
    "name": "Hugging Face Video",
    "home": "https://www.youtube.com/@HuggingFace/videos",
-   "ok": false,
-   "lastSuccess": "2026-12-30T19:38:47Z"
+   "ok": true,
+   "lastSuccess": "2026-12-31T19:55:54Z"
   }
  ],
  "items": [
@@ -2299,6 +2299,20 @@
    },
    "excerpt": "Cult.fit is using Codex to help teams across functions build tools, move faster, and change how…",
    "seen": "2026-11-30T04:01:26Z"
+  },
+  {
+   "id": "bd9980bea6647d2dc4f8e89d",
+   "source": "hf",
+   "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+   "url": "https://huggingface.co/blog/agentic-resource-discovery",
+   "kind": "article",
+   "topic": "Agent",
+   "published": "2026-12-30T00:00:00Z",
+   "reading": {
+    "abstract": "TL;DR: Agentic Resource Discovery (ARD) 1.0 and the Open Knowledge Format (OKF) give agents a standard way to find and use data. Banyan, a…"
+   },
+   "originalMarkdown": true,
+   "seen": "2026-12-31T19:55:54Z"
   },
   {
    "id": "be7dd943d58146611d41c5ec",
