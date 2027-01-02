@@ -1,54 +1,54 @@
 {
  "schema": 1,
- "checked": "2027-01-01T19:56:28Z",
+ "checked": "2027-01-02T06:35:17Z",
  "sources": [
   {
    "id": "openai",
    "name": "OpenAI",
    "home": "https://openai.com/news/",
    "ok": true,
-   "lastSuccess": "2027-01-01T19:56:28Z"
+   "lastSuccess": "2027-01-02T06:35:17Z"
   },
   {
    "id": "deepmind",
    "name": "Google DeepMind",
    "home": "https://deepmind.google/blog/",
    "ok": true,
-   "lastSuccess": "2027-01-01T19:56:28Z"
+   "lastSuccess": "2027-01-02T06:35:17Z"
   },
   {
    "id": "hf",
    "name": "Hugging Face Blog",
    "home": "https://huggingface.co/blog",
    "ok": true,
-   "lastSuccess": "2027-01-01T19:56:28Z"
+   "lastSuccess": "2027-01-02T06:35:17Z"
   },
   {
    "id": "agents",
    "name": "OpenAI Agents SDK",
    "home": "https://github.com/openai/openai-agents-python/releases",
    "ok": true,
-   "lastSuccess": "2027-01-01T19:56:28Z"
+   "lastSuccess": "2027-01-02T06:35:17Z"
   },
   {
    "id": "adk",
    "name": "Google ADK",
    "home": "https://github.com/google/adk-python/releases",
    "ok": true,
-   "lastSuccess": "2027-01-01T19:56:28Z"
+   "lastSuccess": "2027-01-02T06:35:17Z"
   },
   {
    "id": "anthropic",
    "name": "Anthropic Skills",
    "home": "https://github.com/anthropics/skills",
    "ok": true,
-   "lastSuccess": "2027-01-01T19:56:28Z"
+   "lastSuccess": "2027-01-02T06:35:17Z"
   },
   {
    "id": "hf-video",
    "name": "Hugging Face Video",
    "home": "https://www.youtube.com/@HuggingFace/videos",
-   "ok": true,
+   "ok": false,
    "lastSuccess": "2027-01-01T19:56:28Z"
   }
  ],
